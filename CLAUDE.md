@@ -126,6 +126,12 @@ answer is an external nudge — `gh workflow run autopublish.yml -R pem725/the-s
 from a machine that is actually awake — because a `workflow_dispatch` fires
 immediately while a `schedule` does not.
 
+**The nudge is the editor's call, never routine.** On 2026-11-28 a dispatch at 5:51am
+published #243 before the editor had read it; a late cron is his review window. Ask first.
+The same morning a human push landed mid-run and the bot's push was rejected three times:
+`push_with_retry` now rebases onto origin on a non-fast-forward and retries, and fails
+loudly only if the rebase conflicts.
+
 **Reader-facing impact:** Buttondown polls the RSS feed, so a late publish is a
 late *email*. That is the part subscribers notice.
 

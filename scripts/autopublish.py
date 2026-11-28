@@ -110,6 +110,18 @@ def safe_push(today):
             print("Another runner published first — our push is redundant. "
                   "Exiting cleanly.")
             sys.exit(0)
+        # Someone else pushed (a human commit, a refresh). Retrying the same
+        # push can never succeed -- that is how 2026-11-28 failed three times in
+        # a row. Replay our commit on top of theirs, then retry. If the rebase
+        # conflicts (a human edited the same lines), abort and fail loudly.
+        if "non-fast-forward" in result.stderr or "fetch first" in result.stderr:
+            rb = run("git pull --rebase origin main", check=False)
+            if rb.returncode != 0:
+                run("git rebase --abort", check=False)
+                fail(f"push rejected and rebase conflicted: {rb.stderr.strip()}")
+            print(f"push attempt {attempt + 1}/3 rejected; rebased onto origin, retrying...",
+                  file=sys.stderr)
+            continue
         # Otherwise treat it as transient and retry after a short backoff.
         print(f"push attempt {attempt + 1}/3 failed; retrying...",
               file=sys.stderr)
