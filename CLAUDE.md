@@ -671,6 +671,13 @@ Season" a week after its calendar ended. Out of season, the fan gets the return 
 in-season leagues get a tab. **Surprise me** picks each board's best game and spins between boards, because stakes
 are not on one scale across sports (hockey's is closeness alone and would win every time).
 
+**Stakes first, no betting tenor in the notes** (editor, 2026-11-28: *"I really want to know
+what's at stake. Bragging rights, recruiting, whatever. Less gambling, please."*). Generated
+notes lead with the rivalry and its trophy (the `RIV` table in watch.html, hand-kept, real
+trophy names only), then a bye or cut-line spot, then a pro team's playoff chance, and only
+then the chance, said as a count ("about 64 times in 100"). No over/under, no "market",
+no "bookmaker's cut". The line stays. Recruiting has no measure yet, so it is not claimed.
+
 **Notes.** `data/watch-notes.json`, keyed by ESPN event id, holds hand-written
 lines; every fact in one must trace to a named source. Games without a note get a
 generated sentence from the line and the rankings.
