@@ -40,14 +40,21 @@ ITER = 250_000
 MARK = "<!--TSP-BOARD-OK-->"
 
 
-def have_passphrase():
-    return bool(os.environ.get(ENV))
+# Wording for the gate. The board's is the default; the family pool page passes its own
+# (and its own passphrase variable), so the family never needs the board's passphrase.
+BOARD = dict(env=ENV, key="tsp-board-pass", eyebrow="For the Editorial Board", heading="The Board",
+             user="board", placeholder="Board passphrase", button="Open the board",
+             note="Ask Patrick for the passphrase. This page is encrypted; without it, there is nothing here to read.")
 
 
-def _encrypt(plain):
+def have_passphrase(env=ENV):
+    return bool(os.environ.get(env))
+
+
+def _encrypt(plain, env=ENV):
     out = subprocess.run(
         ["openssl", "enc", "-aes-256-cbc", "-pbkdf2", "-iter", str(ITER), "-md", "sha256",
-         "-salt", "-pass", f"env:{ENV}"],
+         "-salt", "-pass", f"env:{env}"],
         input=(MARK + plain).encode("utf-8"), capture_output=True, check=True,
     ).stdout
     if not out.startswith(b"Salted__"):
@@ -55,27 +62,31 @@ def _encrypt(plain):
     return base64.b64encode(out).decode("ascii")
 
 
-def _decrypt_check(b64):
+def _decrypt_check(b64, env=ENV):
     """Round-trip through openssl so a page that cannot be opened is never written."""
     raw = base64.b64decode(b64)
     plain = subprocess.run(
         ["openssl", "enc", "-d", "-aes-256-cbc", "-pbkdf2", "-iter", str(ITER), "-md", "sha256",
-         "-pass", f"env:{ENV}"],
+         "-pass", f"env:{env}"],
         input=raw, capture_output=True, check=True,
     ).stdout.decode("utf-8")
     return plain.startswith(MARK)
 
 
-def lock(plain_html, title="The Sports Page"):
-    if not have_passphrase():
-        raise SystemExit(f"{ENV} is not set -- refusing to write an unprotected board")
-    blob = _encrypt(plain_html)
-    if not _decrypt_check(blob):
+def lock(plain_html, title="The Sports Page", gate=None):
+    g = dict(BOARD, **(gate or {}))
+    if not have_passphrase(g["env"]):
+        raise SystemExit(f"{g['env']} is not set -- refusing to write an unprotected page")
+    blob = _encrypt(plain_html, g["env"])
+    if not _decrypt_check(blob, g["env"]):
         raise SystemExit("locked page failed its own round-trip -- not writing it")
     t = H.escape(title)
-    return LOCK_PAGE.replace("{{TITLE}}", t).replace("{{BLOB}}", blob) \
-                    .replace("{{ITER}}", str(ITER)).replace("{{MARK}}", MARK) \
-                    .replace("{{NONCE}}", secrets.token_hex(4))
+    out = LOCK_PAGE
+    for k in ("key", "eyebrow", "heading", "user", "placeholder", "button", "note"):
+        out = out.replace("{{G_%s}}" % k.upper(), H.escape(g[k]))
+    return out.replace("{{TITLE}}", t).replace("{{BLOB}}", blob) \
+              .replace("{{ITER}}", str(ITER)).replace("{{MARK}}", MARK) \
+              .replace("{{NONCE}}", secrets.token_hex(4))
 
 
 def not_ready_page(title="The Sports Page"):
@@ -119,19 +130,19 @@ button{margin-top:.9rem;width:100%;background:var(--rust);color:#fff;border:none
 LOCK_PAGE = _HEAD + """<body>
 <form class="gate" id="gate" autocomplete="on">
   <img src="https://thesportspage.net/assets/logo-badge.png" alt="" width="72" height="72">
-  <div class="eyebrow">For the Editorial Board</div>
-  <h1>The Board</h1>
-  <input type="text" name="username" value="board" autocomplete="username" hidden>
-  <input type="password" id="pw" autocomplete="current-password" placeholder="Board passphrase" aria-label="Board passphrase" required>
+  <div class="eyebrow">{{G_EYEBROW}}</div>
+  <h1>{{G_HEADING}}</h1>
+  <input type="text" name="username" value="{{G_USER}}" autocomplete="username" hidden>
+  <input type="password" id="pw" autocomplete="current-password" placeholder="{{G_PLACEHOLDER}}" aria-label="{{G_PLACEHOLDER}}" required>
   <label class="rem"><input type="checkbox" id="rem" checked> Remember on this device</label>
-  <button type="submit">Open the board</button>
+  <button type="submit">{{G_BUTTON}}</button>
   <p class="err" id="err" role="alert"></p>
-  <p class="note">Ask Patrick for the passphrase. This page is encrypted; without it, there is nothing here to read.</p>
+  <p class="note">{{G_NOTE}}</p>
 </form>
 <script id="blob" type="application/octet-stream">{{BLOB}}</script>
 <script>
 (function () {
-  var KEY = 'tsp-board-pass', ITER = {{ITER}}, MARK = '{{MARK}}';
+  var KEY = '{{G_KEY}}', ITER = {{ITER}}, MARK = '{{MARK}}';
   var form = document.getElementById('gate'), pw = document.getElementById('pw'),
       rem = document.getElementById('rem'), err = document.getElementById('err');
 
