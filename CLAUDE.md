@@ -316,7 +316,15 @@ To dry-run locally: `python3 scripts/autopublish.py --dry-run`
 
 ### Sunday Edition Workflow (Sundays ONLY — runs every Sunday at 4:30am ET)
 
-This workflow runs instead of the Regular Workflow every Sunday. It uses a copy-from-template pattern so the template itself is never modified or consumed.
+This workflow runs instead of the Regular Workflow every Sunday.
+
+**STEP ZERO — IF TODAY'S SUNDAY EDITION IS ALREADY PUBLISHED, STOP.** Before computing
+NNN, check `git log origin/main --since=midnight --grep="Sunday Edition"` and the newest
+entry in index.html. If a Sunday Edition was published today (by the editor, the evening
+before or overnight), the job is done: **exit successfully without drafting, publishing or
+opening an issue.** Never publish a second Sunday Edition on the same day. Added
+2026-11-29: No. 034 was published by hand at 2:29am, and the 3am routine would otherwise
+have computed NNN = 035, found no draft, and built a second edition from web search. It uses a copy-from-template pattern so the template itself is never modified or consumed.
 
 **The canonical template lives at `reserve/sunday-recap-template.html` and must NEVER be modified in place.** Copy it, edit the copy, publish the copy, leave the original alone.
 
