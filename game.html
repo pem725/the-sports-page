@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>The Sports Page &mdash; Game Card</title>
-<meta name="description" content="One game, read by the numbers: the market's chance, where the uncertainty is, and the checks to make at halftime, with how often each one is right this season.">
+<meta name="description" content="One game, read by the numbers: what is at stake, the crowd's chance, where the uncertainty is, and the checks to make at halftime, with how often each one is right this season.">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Roboto+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#1a1208;--cream:#f5f0e8;--aged:#e0d8c5;--rust:#b83a1e;--steel:#2c4a6e;
@@ -95,8 +95,10 @@ details.more summary:focus-visible{outline:2px solid var(--rust);outline-offset:
 a{color:var(--steel)}
 .footer{border-top:3px double var(--ink);padding-top:.7rem;margin-top:2rem;display:flex;justify-content:space-between;
 flex-wrap:wrap;gap:.3rem;font-family:'Roboto Mono',monospace;font-size:.63rem;color:var(--muted);letter-spacing:.07em}
+.stake{display:block;font-weight:700;margin-bottom:.25rem}
 </style>
 <script src="assets/sitenav.js" defer></script>
+<script src="assets/rivalries.js"></script>
 </head>
 <body>
 <div class="masthead">
@@ -108,7 +110,7 @@ flex-wrap:wrap;gap:.3rem;font-family:'Roboto Mono',monospace;font-size:.63rem;co
   <div id="card"><p class="note">Fetching the game&hellip;</p></div>
 
   <div class="how">
-    <p><b>How to read this card.</b> The bottom line comes first: the market's chance, with the bookmaker's cut removed.
+    <p><b>How to read this card.</b> The bottom line comes first: what is at stake, then the crowd's chance, read from the line (the judgment people settle on before kickoff).
     Then no more than three things to know, each with why it matters and what goes wrong if you miss it.
     The checkpoint (halftime; after two periods in hockey) shows how often it has held, counted on this season's games
     (<span id="built">&hellip;</span>) with the code in <code>scripts/halftime_baselines.py</code>.
@@ -206,11 +208,11 @@ function keys(d, ctx){
         why:esc(g.name)+' '+(g.confirmed?'starts':'is expected to start')+', not '+esc(g.usual.name)+' ('+g.usual.gp+' games). The goalie faces every shot.',
         miss:'You read tonight off a goalie who is not playing.'});
   });
-  // 3. The market and ESPN's model 10+ points apart: someone knows something.
+  // 3. The crowd's line and ESPN's model 10+ points apart: someone knows something.
   if(ctx.mkt && ctx.espn!=null && Math.abs(ctx.mkt.p-ctx.espn)>=0.10)
-    out.push({fig:bars([['Market',ctx.mkt.p,pct(ctx.mkt.p)],['ESPN',ctx.espn,pct(ctx.espn)]]),
+    out.push({fig:bars([['Crowd',ctx.mkt.p,pct(ctx.mkt.p)],['ESPN',ctx.espn,pct(ctx.espn)]]),
       head:'Two forecasts, '+Math.round(100*Math.abs(ctx.mkt.p-ctx.espn))+' points apart',
-      why:'Both are for '+esc(ctx.homeName)+'. A gap this big usually means injury or lineup news one of them has not priced.',
+      why:'Both are for '+esc(ctx.homeName)+'. A gap this big usually means injury or lineup news one of them has not heard.',
       miss:'You trust whichever number you saw first.'});
   // 4. Five straight, either way.
   (d.lastFiveGames||[]).forEach(function(T){
@@ -377,6 +379,23 @@ function inNet(G){
     'Starters are announced late; this card checks again each time you open it.</p>';
 }
 
+function atStake(H, A){
+  var out = [];
+  function names(t){ return [t.team.location, t.team.shortDisplayName, t.team.displayName].filter(Boolean); }
+  if(lg==='cfb'){
+    var riv = window.tspRivalry && tspRivalry(names(H), names(A));
+    if(riv) out.push(riv+' and a year of bragging rights');
+    var rk = [H,A].filter(function(t){ return t.rank && t.rank<=25; }).sort(function(a,b){ return a.rank-b.rank; });
+    if(rk.length && rk[0].rank<=4) out.push('a first-round bye for No. '+rk[0].rank+' '+esc(nm(rk[0])));
+    else { var c = rk.filter(function(t){ return t.rank>=9 && t.rank<=14; });
+      if(c.length) out.push('No. '+c[0].rank+' '+esc(nm(c[0]))+'&rsquo;s place near the playoff cut line'); }
+  } else if(lg==='nfl'){
+    [A,H].forEach(function(t){ var p = nflOdds[t.team.name];
+      if(p!=null && p>0.1 && p<0.9) out.push('the '+esc(t.team.name)+'&rsquo; playoff hopes (about '+Math.round(100*p)+' in 100)'); });
+  }
+  return out.length ? out.join('; ')+'.' : '';
+}
+
 function render(d){
   var c = d.header.competitions[0], H=null, A=null;
   c.competitors.forEach(function(t){ if(t.homeAway==='home') H=t; else A=t; });
@@ -404,8 +423,8 @@ function render(d){
     var hs = +H.score, as = +A.score, W = hs>as?H:A, pw = pH==null ? null : (W===H?pH:1-pH);
     num = esc(W.score)+'–'+esc((W===H?A:H).score);
     line = '<b>'+esc(nm(W))+' won.</b> '+(pw==null ? '' : pw<0.5
-      ? 'An upset: the market gave them '+pct(pw)+'. That happens '+Math.round(100*pw)+' times in 100.'
-      : 'The favorite held: the market gave them '+pct(pw)+'.');
+      ? 'An upset: the crowd gave them '+pct(pw)+'. That happens '+Math.round(100*pw)+' times in 100.'
+      : 'The favorite held: the crowd gave them '+pct(pw)+'.');
   } else if(state==='in'){
     var hs2 = +H.score, as2 = +A.score, Lt = hs2===as2 ? null : (hs2>as2?H:A);
     num = Math.max(hs2,as2)+'–'+Math.min(hs2,as2);
@@ -419,12 +438,14 @@ function render(d){
       (fp<0.60 ? 'Close to a coin flip.' : fp<0.70 ? 'A real favorite, not a lock.' : fp<0.85 ? 'A clear favorite.' : 'A heavy favorite.')+
       (P3.length && P3[0].key ? ' Watch this: '+P3[0].head.replace(/<[^>]+>/g,'')+'.' : '');
   } else { num = '—'; line = 'No line yet. Check back closer to the start.'; }
+  // What is at stake comes before the chance (editor, 2026-11-28: "less gambling").
+  if(state!=='post'){ var stake = atStake(H, A); if(stake) line = '<span class="stake">At stake: '+stake+'</span> '+line; }
   h += '<div class="bluf"><div class="bn">'+num+'</div><div class="bl"><span class="tagline">Bottom line</span>'+line+'</div>';
   if(pH!=null){ var aw = Math.round(100*(1-pH));
-    h += '<div class="split" aria-label="Market: '+esc(nm(A))+' '+aw+'%, '+esc(nm(H))+' '+(100-aw)+'%">'+
+    h += '<div class="split" aria-label="The crowd: '+esc(nm(A))+' '+aw+'%, '+esc(nm(H))+' '+(100-aw)+'%">'+
       '<i class="sa" style="width:'+aw+'%">'+esc(A.team.abbreviation)+' '+aw+'%</i><i class="sh" style="width:'+(100-aw)+'%">'+esc(H.team.abbreviation)+' '+(100-aw)+'%</i></div>'+
-      '<div class="splitcap">'+(state==='pre'?'The market’s chance, bookmaker’s cut removed':'The market before the start')+
-      (mkt.line?' &middot; '+esc(mkt.line):'')+(mkt.total?' &middot; total '+esc(mkt.total):'')+'</div>'; }
+      '<div class="splitcap">'+(state==='pre'?'The crowd’s chance, from the line':'The crowd’s chance before the start')+
+      (mkt.line?' &middot; '+esc(mkt.line):'')+'</div>'; }
   h += '</div>';
 
   // THREE POINTS. Each: the figure and headline, why it matters, what goes wrong if you miss it.
@@ -442,7 +463,7 @@ function render(d){
   // THE DETAILS, closed by default: everything a fan might want, nothing a skimmer needs.
   var dt = '';
   if(espn!=null) dt += '<p class="small">ESPN’s model: '+esc(nm(H))+' '+pct(espn)+'.</p>';
-  else if(lg==='nhl') dt += '<p class="small">ESPN publishes no win-probability model for hockey, so the market stands alone.</p>';
+  else if(lg==='nhl') dt += '<p class="small">ESPN publishes no win-probability model for hockey, so the crowd&rsquo;s line stands alone.</p>';
   if(lg==='nfl'){
     var po = [A,H].map(function(t){ var p = nflOdds[t.team.name]; return p==null ? '' : 'the '+esc(t.team.name)+' are '+pct(p)+' to make the playoffs'; }).filter(Boolean);
     if(po.length) dt += '<p class="small">On our <a href="https://thesportspage.net/odds.html">Odds Board</a>, '+po.join(' and ')+'.</p>';
