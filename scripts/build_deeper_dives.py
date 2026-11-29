@@ -72,6 +72,7 @@ pre.code .fn{{color:#88c8ff}}
 hr{{border:none;border-top:1px solid var(--div);margin:1.5rem 0}}
 </style>
 <script data-goatcounter="https://thesportspage.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{{"token": "7992ee8f5e134982b2c06f6268da0670"}}'></script>
 </head>
 <body>
 <a href="#main-content" class="skip-link">Skip to main content</a>
