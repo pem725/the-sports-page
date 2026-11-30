@@ -72,10 +72,12 @@ def topic_of(text):
     return m.group(1).strip() if m else None
 
 
-def apply(path, check=False):
+def apply(path, check=False, topic=None):
     p = pathlib.Path(path)
     t = p.read_text(encoding="utf-8")
-    topic = topic_of(t)
+    # Sunday Editions come from the template and carry no PUBLISH-META, so the
+    # topic is passed in: --topic CFB. Every Sunday lacked a glyph until 2026-11-30.
+    topic = topic or topic_of(t)
     if not topic:
         return f"{p.name}: no topic in PUBLISH-META"
     key = TOPIC_TO_GLYPH.get(topic.strip().lower())
@@ -113,10 +115,11 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("paths", nargs="+")
     ap.add_argument("--check", action="store_true")
+    ap.add_argument("--topic", help="topic when the file has no PUBLISH-META (Sunday Editions), e.g. CFB")
     a = ap.parse_args()
     files = [f for pat in a.paths for f in glob.glob(pat)]
     for f in sorted(files):
-        print("  " + apply(f, a.check))
+        print("  " + apply(f, a.check, a.topic))
     return 0
 
 
