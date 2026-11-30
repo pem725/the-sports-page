@@ -1,6 +1,7 @@
 <!-- PUBLISH-META
 topic: MLB
 decay: keeps
+receipt: scripts/receipts/216-what-repeats-hitters.py
 tags: MLB:mlb, What Repeats, Reliability
 -->
 <!DOCTYPE html>
@@ -143,14 +144,14 @@ window.goatcounter = { path: function (p) {
   <div class="byline">By The Sports Page &middot; The Professor &middot; Lesson: how much of a number is the player?</div>
 
   <div class="stat-row">
-    <div class="sc"><div class="v good">.95</div><div class="l">of sprint speed repeats the next season</div></div>
-    <div class="sc"><div class="v now">.83</div><div class="l">of strikeouts repeats</div></div>
-    <div class="sc"><div class="v bad">.47</div><div class="l">of batting average repeats (.43&ndash;.51)</div></div>
+    <div class="sc"><div class="v good"><span data-claim="sprint_r">.95</span></div><div class="l">of sprint speed repeats the next season</div></div>
+    <div class="sc"><div class="v now"><span data-claim="so_r">.83</span></div><div class="l">of strikeouts repeats</div></div>
+    <div class="sc"><div class="v bad"><span data-claim="avg_r">.47</span></div><div class="l">of batting average repeats (<span data-claim="avg_lo">.43</span>&ndash;<span data-claim="avg_hi">.51</span>)</div></div>
   </div>
 
   <p><strong>The question:</strong> when a hitter has a big year, how much of it is really him?</p>
 
-  <p><strong>The answer:</strong> it depends on which number you look at. Some numbers come back almost whole the next season. Sprint speed comes back .95 of the way, on a scale where 1 means all of it. Strikeouts come back .83. Batting average comes back only .47, and OPS .49.</p>
+  <p><strong>The answer:</strong> it depends on which number you look at. Some numbers come back almost whole the next season. Sprint speed comes back <span data-claim="sprint_r">.95</span> of the way, on a scale where 1 means all of it. Strikeouts come back <span data-claim="so_r">.83</span>. Batting average comes back only <span data-claim="avg_r">.47</span>, and OPS <span data-claim="ops_r">.49</span>.</p>
 
   <p><strong>Why that is surprising:</strong> the back of a baseball card treats every number the same way. Same type, same size, same line. Most fans read them all as the player. But the numbers we print biggest, batting average and OPS, are the ones that come back least.</p>
 
@@ -160,7 +161,7 @@ window.goatcounter = { path: function (p) {
 
   <p>Think about two numbers in your own life. Your shoe size this year tells you your shoe size next year almost exactly. It is <em>you</em>. How many green lights you hit on the way to work this week tells you almost nothing about next week. You drove the same way. The lights did the rest.</p>
 
-  <p>Most sports numbers sit somewhere between those two. Here is how to place them. Take every hitter who came to the plate 300 times in back-to-back seasons, from 2015 through 2025. That is 1,625 pairs of seasons. For each number, ask one question: did the hitters who were high on it one year stay high the next? The answer runs from 0, no pull at all, to 1, every hitter in the same place.</p>
+  <p>Most sports numbers sit somewhere between those two. Here is how to place them. Take every hitter who came to the plate 300 times in back-to-back seasons, from 2015 through 2025. That is <span data-claim="n">1,625</span> pairs of seasons. For each number, ask one question: did the hitters who were high on it one year stay high the next? The answer runs from 0, no pull at all, to 1, every hitter in the same place.</p>
 
   <figure style="margin:1.6rem 0">
 <svg class="chart" viewBox="0 0 680 412" role="img" aria-label="Dot chart of how much of each hitting stat repeats the next season, 2015 to 2025, with 95 percent intervals. sprint speed: 0.95; swings and misses: 0.88; chasing bad pitches: 0.84; strikeouts: 0.83; exit velocity: 0.77; walks: 0.71; home runs: 0.64; singles: 0.64; doubles: 0.25; on-base percentage: 0.54; OPS: 0.49; batting average: 0.47." style="max-width:680px;margin:0 auto;display:block" font-family="'Roboto Mono',monospace">
@@ -232,7 +233,7 @@ window.goatcounter = { path: function (p) {
 
   <p>Now look at the red dots at the bottom. On-base percentage, OPS and batting average are not one thing. Each is a mix of several, and one part of the mix is where the ball happens to land. A hard line drive can find a glove. A weak flare can drop in. That part does not come back.</p>
 
-  <p>And notice doubles, at .25. A double is often a single that rolled into the gap, or a fly ball the outfielder just missed. Of all the hits, it is the most green light.</p>
+  <p>And notice doubles, at <span data-claim="double_r">.25</span>. A double is often a single that rolled into the gap, or a fly ball the outfielder just missed. Of all the hits, it is the most green light.</p>
 
   <div class="pull">
     <p>The numbers we print biggest are the ones that come back least.</p>
@@ -241,13 +242,13 @@ window.goatcounter = { path: function (p) {
 
   <h2 class="sh">Bryce Harper&rsquo;s two seasons</h2>
 
-  <p>In 2015 Bryce Harper won the National League MVP. He got 33 hits for every 100 at-bats. In 2016 he got 24. That looks like a different player.</p>
+  <p>In 2015 Bryce Harper won the National League MVP. He got <span data-claim="harper_hits_per100_2015">33</span> hits for every 100 at-bats. In 2016 he got <span data-claim="harper_hits_per100_2016">24</span>. That looks like a different player.</p>
 
-  <p>Look at his strikeouts instead. In 2015 he struck out on 20 of every 100 trips to the plate. In 2016, 19. The part of Harper that comes back every year came back. The part that depends on where the ball lands did not.</p>
+  <p>Look at his strikeouts instead. In 2015 he struck out on <span data-claim="harper_so_per100_2015">20</span> of every 100 trips to the plate. In 2016, <span data-claim="harper_so_per100_2016">19</span>. The part of Harper that comes back every year came back. The part that depends on where the ball lands did not.</p>
 
-  <p>Here is how to use a repeat rate yourself. Take how far a player was from average. Multiply by the repeat rate. Add that to average, and you have a fair guess for next year. The average hitter in 2015 got about 26 hits per 100 at-bats, so Harper was 7 above. Half of 7 is about 3. So a fair guess for his 2016 was about 30. He got 24, worse than the guess. Luck runs both ways, and a guess only says where to start.</p>
+  <p>Here is how to use a repeat rate yourself. Take how far a player was from average. Multiply by the repeat rate. Add that to average, and you have a fair guess for next year. The average hitter in 2015 got about <span data-claim="league_hits_per100_2015">26</span> hits per 100 at-bats, so Harper was <span data-claim="harper_above_avg">7</span> above. Half of 7 is about 3. So a fair guess for his 2016 was about <span data-claim="harper_2016_guess">29</span>. He got 24, worse than the guess. Luck runs both ways, and a guess only says where to start.</p>
 
-  <p>Do the same with his strikeouts and almost nothing changes, because strikeouts repeat .83 of the way. That is what a high repeat rate buys you: a number you can trust next year.</p>
+  <p>Do the same with his strikeouts and almost nothing changes, because strikeouts repeat <span data-claim="so_r">.83</span> of the way. That is what a high repeat rate buys you: a number you can trust next year.</p>
 
   <h2 class="sh">What to take home</h2>
 
@@ -264,9 +265,9 @@ window.goatcounter = { path: function (p) {
 
   <div class="box">
     <h3>How we did it</h3>
-    <p><strong>Who.</strong> Every hitter with 300 or more trips to the plate in a season, 2015&ndash;2025 (the 2020 bar scaled to its 60 games): 3,048 seasons. A pair is the same hitter in back-to-back seasons; pairs that touch 2020 are left out. That leaves 1,625 pairs.</p>
-    <p><strong>The repeat rate</strong> is the correlation between one season and the next across those pairs. The 95% intervals use the standard Fisher method. Counting stats are taken per trip to the plate (and square-rooted, which steadies a rate). Batting average .47 (.43&ndash;.51); OPS .49 (.46&ndash;.53); on-base .54 (.50&ndash;.57); strikeouts .83 (.82&ndash;.85); walks .71; home runs .64; singles .64; doubles .25 (.20&ndash;.30).</p>
-    <p><strong>Two feeds.</strong> Every box-score number here comes from the MLB Stats API and was recomputed from the Lahman database; the repeat rates match to the hundredth, pair for pair. Harper&rsquo;s seasons match on both feeds (654 and 627 trips to the plate). Sprint speed (.95), swings and misses (.88), chases (.84) and exit velocity (.77) come from Baseball Savant alone. That is one feed. We publish only these summary figures, never the per-player data.</p>
+    <p><strong>Who.</strong> Every hitter with 300 or more trips to the plate in a season, 2015&ndash;2025 (the 2020 bar scaled to its 60 games): <span data-claim="hitter_seasons">3,048</span> seasons. A pair is the same hitter in back-to-back seasons; pairs that touch 2020 are left out. That leaves <span data-claim="n">1,625</span> pairs.</p>
+    <p><strong>The repeat rate</strong> is the correlation between one season and the next across those pairs. The 95% intervals use the standard Fisher method. Counting stats are taken per trip to the plate (and square-rooted, which steadies a rate). Batting average <span data-claim="avg_r">.47</span> (<span data-claim="avg_lo">.43</span>&ndash;<span data-claim="avg_hi">.51</span>); OPS <span data-claim="ops_r">.49</span> (<span data-claim="ops_lo">.46</span>&ndash;<span data-claim="ops_hi">.53</span>); on-base <span data-claim="obp_r">.54</span> (<span data-claim="obp_lo">.50</span>&ndash;<span data-claim="obp_hi">.57</span>); strikeouts <span data-claim="so_r">.83</span> (<span data-claim="so_lo">.82</span>&ndash;<span data-claim="so_hi">.85</span>); walks <span data-claim="ubb_r">.71</span>; home runs <span data-claim="hr_r">.64</span>; singles <span data-claim="single_r">.64</span>; doubles <span data-claim="double_r">.25</span> (<span data-claim="double_lo">.20</span>&ndash;<span data-claim="double_hi">.30</span>).</p>
+    <p><strong>Two feeds.</strong> Every box-score number here comes from the MLB Stats API and was recomputed from the Lahman database; the repeat rates match to the hundredth, pair for pair. Harper&rsquo;s seasons match on both feeds (<span data-claim="harper_pa_2015">654</span> and <span data-claim="harper_pa_2016">627</span> trips to the plate). Sprint speed (<span data-claim="sprint_r">.95</span>), swings and misses (<span data-claim="whiff_r">.88</span>), chases (<span data-claim="chase_r">.84</span>) and exit velocity (<span data-claim="ev_r">.77</span>) come from Baseball Savant alone. That is one feed. We publish only these summary figures, never the per-player data.</p>
     <p><strong>Limits.</strong> The same hitter can appear in several pairs, so the intervals are a little too narrow. Only hitters who kept their jobs are in the pairs, and players who slumped out of the lineup are missing. The &ldquo;fair guess&rdquo; rule assumes the spread of a stat is about the same each year, which holds closely here. Code: <code>research/constructs/baseball-validation/</code> in our repository.</p>
   </div>
 

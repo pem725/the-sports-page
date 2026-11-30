@@ -1,6 +1,7 @@
 <!-- PUBLISH-META
 topic: NFL
 decay: keeps
+receipt: scripts/receipts/219-what-repeats-pass-rush.py
 tags: NFL:nfl, What Repeats, Regression to the Mean
 -->
 <!DOCTYPE html>
@@ -143,14 +144,14 @@ window.goatcounter = { path: function (p) {
   <div class="byline">By The Sports Page &middot; The Professor &middot; Lesson: how much of a number is the player?</div>
 
   <div class="stat-row">
-    <div class="sc"><div class="v good">.68</div><div class="l">how closely a pass rusher&rsquo;s pressures repeat the next season (.64&ndash;.71)</div></div>
-    <div class="sc"><div class="v now">.43</div><div class="l">how closely his sacks repeat (.38&ndash;.48)</div></div>
-    <div class="sc"><div class="v bad">.01</div><div class="l">how closely the share of pressures that become sacks repeats (about zero)</div></div>
+    <div class="sc"><div class="v good"><span data-claim="press_r">.68</span></div><div class="l">how closely a pass rusher&rsquo;s pressures repeat the next season (<span data-claim="press_lo">.64</span>&ndash;<span data-claim="press_hi">.71</span>)</div></div>
+    <div class="sc"><div class="v now"><span data-claim="sack_r">.43</span></div><div class="l">how closely his sacks repeat (<span data-claim="sack_lo">.38</span>&ndash;<span data-claim="sack_hi">.48</span>)</div></div>
+    <div class="sc"><div class="v bad"><span data-claim="finish_r">.01</span></div><div class="l">how closely the share of pressures that become sacks repeats (about zero)</div></div>
   </div>
 
   <p><strong>The question:</strong> when a pass rusher piles up sacks, how much of that number is him?</p>
 
-  <p><strong>The answer:</strong> less than half. A lineman&rsquo;s sacks repeat at .43 on a scale where 1 means the same every year and 0 means no link at all. His pressures, every time he hurries, hits or sacks the quarterback, repeat at .68. The finish, the share of pressures that become sacks, repeats at .01. That part is luck.</p>
+  <p><strong>The answer:</strong> less than half. A lineman&rsquo;s sacks repeat at <span data-claim="sack_r">.43</span> on a scale where 1 means the same every year and 0 means no link at all. His pressures, every time he hurries, hits or sacks the quarterback, repeat at <span data-claim="press_r">.68</span>. The finish, the share of pressures that become sacks, repeats at <span data-claim="finish_r">.01</span>. That part is luck.</p>
 
   <p><strong>Why that is surprising:</strong> the sack is the stat on the screen, in the record book and in the contract. It feels like the purest measure of a pass rusher. It is really two things multiplied together: a skill that repeats, and a finish that does not.</p>
 
@@ -164,7 +165,7 @@ window.goatcounter = { path: function (p) {
 
   <h2 class="sh">Same player, next season</h2>
 
-  <p>We took every defensive lineman and edge rusher with 300 or more snaps in a season, from 2018 through 2025. For each stat, we counted it per 100 snaps. Then we paired each player&rsquo;s season with his next one, 1,078 pairs in all, and asked how closely the second season followed the first.</p>
+  <p>We took every defensive lineman and edge rusher with 300 or more snaps in a season, from 2018 through 2025. For each stat, we counted it per 100 snaps. Then we paired each player&rsquo;s season with his next one, <span data-claim="pairs">1,078</span> pairs in all, and asked how closely the second season followed the first.</p>
 
   <figure style="margin:1.6rem 0">
 <svg class="chart" viewBox="0 0 680 430" role="img" aria-label="Same pass rusher, next season: how closely each stat repeats, with 95 percent intervals. Pressures 0.68, tackles on running plays 0.60, knockdowns 0.48, hurries 0.46, sacks 0.43, run stuffs 0.24, forced fumbles 0.23, sacks per pressure 0.01." style="max-width:680px;margin:0 auto" font-family="'Roboto Mono',monospace">
@@ -223,9 +224,9 @@ window.goatcounter = { path: function (p) {
     <figcaption style="font-family:'Roboto Mono',monospace;font-size:.7rem;color:var(--muted);text-align:center;margin-top:.5rem">Defensive linemen and edge rushers with 300+ snaps, 2018&ndash;2025, per 100 snaps. Each dot is the correlation between a player&rsquo;s stat in one season and the same stat the next; the line is its 95% interval. Pressures are hurries, knockdowns and sacks added up. Sources: nflverse play-by-play and snap counts; Pro Football Reference charting.</figcaption>
   </figure>
 
-  <p>Read it from the top. Pressures repeat best: a man who gets after the quarterback this year mostly does it again. Notice where sacks sit, below hurries and knockdowns, the parts of a pass rush nobody puts on a highlight reel. Now look at the bottom row. About 1 pass rush in 4 that reaches the quarterback ends in a sack. Whether a given player beats that rate one year tells you almost nothing about the next.</p>
+  <p>Read it from the top. Pressures repeat best: a man who gets after the quarterback this year mostly does it again. Notice where sacks sit, below hurries and knockdowns, the parts of a pass rush nobody puts on a highlight reel. Now look at the bottom row. About <span data-claim="sacks_per_pressure_in4">1</span> pass rush in 4 that reaches the quarterback ends in a sack. Whether a given player beats that rate one year tells you almost nothing about the next.</p>
 
-  <p>Garrett shows both halves. In 2025 he had 53 charted pressures, his most since the charting began in 2018, so the skill was real. But he turned 23 of them into sacks, about 4 in 10, against roughly 1 in 4 for everyone else. The pressure is him. The finish depends on whether the quarterback held the ball and whether the coverage held up behind him.</p>
+  <p>Garrett shows both halves. In 2025 he had <span data-claim="garrett_press">53</span> charted pressures, his most since the charting began in 2018, so the skill was real. But he turned <span data-claim="garrett_sacks">23</span> of them into sacks, about <span data-claim="garrett_finish_in10">4</span> in 10, against roughly 1 in 4 for everyone else. The pressure is him. The finish depends on whether the quarterback held the ball and whether the coverage held up behind him.</p>
 
   <div class="pull">
     <p>The pressure is the player. The finish is the quarterback, the coverage and the bounce of the ball.</p>
@@ -234,17 +235,17 @@ window.goatcounter = { path: function (p) {
 
   <h2 class="sh">Use the pressures, not the sacks</h2>
 
-  <p>Try a practical test. To guess a lineman&rsquo;s sacks next season, which works better: this season&rsquo;s sacks, or this season&rsquo;s pressures? The pressures win, .53 to .43, and the gap is not chance (it runs from about .06 to .14). The sack count you can see predicts future sacks worse than the pressure count you usually cannot.</p>
+  <p>Try a practical test. To guess a lineman&rsquo;s sacks next season, which works better: this season&rsquo;s sacks, or this season&rsquo;s pressures? The pressures win, <span data-claim="press_to_sack">.53</span> to <span data-claim="sack_to_sack">.43</span>, and the gap is not chance (it runs from about <span data-claim="diff_lo">.06</span> to <span data-claim="diff_hi">.14</span>). The sack count you can see predicts future sacks worse than the pressure count you usually cannot.</p>
 
-  <p>The repeat rate also tells you how far to pull a big year back toward average. Sacks repeat at about .4. So a man who beats the average by a lot this year should keep about 4 parts in 10 of that edge. Pressures repeat at about .7, so he keeps about 7 in 10 of that. That is <a href="https://thesportspage.net/concepts/regression-to-the-mean.html">regression to the mean</a>, measured.</p>
+  <p>The repeat rate also tells you how far to pull a big year back toward average. Sacks repeat at about <span data-claim="sack_r">.4</span>. So a man who beats the average by a lot this year should keep about 4 parts in 10 of that edge. Pressures repeat at about <span data-claim="press_r">.7</span>, so he keeps about 7 in 10 of that. That is <a href="https://thesportspage.net/concepts/regression-to-the-mean.html">regression to the mean</a>, measured.</p>
 
   <h2 class="sh">A tackle for loss is two stats under one name</h2>
 
-  <p>The official tackle for loss has the same problem in another form. Most sacks are also scored as tackles for loss. For an edge rusher, 58 of every 100 official tackles for loss are sacks; for an interior lineman, 47. So the stat is about half pass rush and half something else.</p>
+  <p>The official tackle for loss has the same problem in another form. Most sacks are also scored as tackles for loss. For an edge rusher, <span data-claim="sack_share_of_tfl_edge">58</span> of every 100 official tackles for loss are sacks; for an interior lineman, <span data-claim="sack_share_of_tfl_interior">47</span>. So the stat is about half pass rush and half something else.</p>
 
   <p>The something else is a run stuff: a runner tackled behind the line. Is that quickness, the same burst that gets a man to the quarterback? The numbers say no. Run stuffs have almost no link to sacks, hurries or knockdowns. They go with tackles on running plays: run defense. And the two jobs pull against each other. The linemen who rush the passer best make fewer tackles on runs, because they are upfield and gone.</p>
 
-  <p>Run defense is real, too. Tackles on running plays repeat at .60. But the splashy part, the stuff in the backfield, repeats at only .24. It makes the highlight. It is mostly the play.</p>
+  <p>Run defense is real, too. Tackles on running plays repeat at <span data-claim="tk_run_r">.60</span>. But the splashy part, the stuff in the backfield, repeats at only <span data-claim="tfl_run_r">.24</span>. It makes the highlight. It is mostly the play.</p>
 
   <h2 class="sh">What to take home</h2>
 
@@ -261,8 +262,8 @@ window.goatcounter = { path: function (p) {
 
   <div class="box">
     <h3>How we did it</h3>
-    <p><strong>Data.</strong> Defensive linemen and edge rushers with 300+ defensive snaps, regular seasons 2018&ndash;2025: 1,737 player-seasons. Sacks, tackles for loss, tackles on running and passing plays, and forced fumbles from nflverse play-by-play; snaps from nflverse snap counts; hurries, knockdowns and pressures from Pro Football Reference&rsquo;s charting, via nflverse. Positions use each player&rsquo;s role (edge or interior), not his current roster label. All rates are per 100 snaps.</p>
-    <p><strong>Repeat rates.</strong> The correlation between a player&rsquo;s rate in one season and his rate the next, over 1,078 consecutive-season pairs (1,070 for the share of pressures that became sacks). Intervals are 95%, by Fisher&rsquo;s z. Pressures predicting next season&rsquo;s sacks: .53; sacks predicting them: .43; difference .10 (.06&ndash;.14, from 2,000 resamples of pairs).</p>
+    <p><strong>Data.</strong> Defensive linemen and edge rushers with 300+ defensive snaps, regular seasons 2018&ndash;2025: <span data-claim="player_seasons">1,737</span> player-seasons. Sacks, tackles for loss, tackles on running and passing plays, and forced fumbles from nflverse play-by-play; snaps from nflverse snap counts; hurries, knockdowns and pressures from Pro Football Reference&rsquo;s charting, via nflverse. Positions use each player&rsquo;s role (edge or interior), not his current roster label. All rates are per 100 snaps.</p>
+    <p><strong>Repeat rates.</strong> The correlation between a player&rsquo;s rate in one season and his rate the next, over <span data-claim="pairs">1,078</span> consecutive-season pairs (<span data-claim="finish_n">1,070</span> for the share of pressures that became sacks). Intervals are 95%, by Fisher&rsquo;s z. Pressures predicting next season&rsquo;s sacks: <span data-claim="press_to_sack">.53</span>; sacks predicting them: <span data-claim="sack_to_sack">.43</span>; difference <span data-claim="diff">.10</span> (<span data-claim="diff_lo">.06</span>&ndash;<span data-claim="diff_hi">.14</span>, from 2,000 resamples of pairs).</p>
     <p><strong>Second feeds.</strong> Sacks: 59 of 60 randomly drawn player-seasons match ESPN exactly (the miss was a player traded midseason). Garrett&rsquo;s 23 in 2025: nflverse and ESPN; the most since 1982 by StatMuse&rsquo;s list and by nflverse back to 1999. History: sacks unofficial until 1982 and Klecko&rsquo;s 20.5 in 1981, from the Pro Football Hall of Fame and Wikipedia; Gastineau&rsquo;s 22 in 1984, from Wikipedia and StatMuse. <em>One feed only:</em> the charted pressures, hurries and knockdowns (Pro Football Reference), and the tackle-for-loss split (nflverse play-by-play; ESPN does not publish tackles for loss).</p>
     <p><strong>Limits.</strong> Charting services disagree on what counts as a pressure. Pro Football Reference counts fewer than some, which is why about 1 in 4 of its pressures is a sack. Per-snap rates mix passing and running downs. A repeat rate also carries team changes, new schemes and injuries, so it measures the player in his setting, not the player alone. Code: <code>research/constructs/football/</code> in our repository.</p>
   </div>

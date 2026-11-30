@@ -79,6 +79,12 @@ def article_text(path):
     for sel in ("script", "style", "nav", "svg", "figcaption", "table"):
         for t in body.find_all(sel):
             t.decompose()
+    # Receipt marks (<span data-claim>, scripts/check_receipts.py) sit inside words
+    # and numbers ("<span>79</span>th"); get_text(" ") would split them into "79 th".
+    # Unwrap and re-merge the strings so the prose is measured as the reader sees it.
+    for t in body.find_all(attrs={"data-claim": True}):
+        t.unwrap()
+    body.smooth()
     # Furniture, not prose. The byline and the stat cards are scanned like a
     # dashboard, and flattening them produced two distinct measurement errors:
     # they were reported as one enormous run-on "sentence" ("The Sports Page -

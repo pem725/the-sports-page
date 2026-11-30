@@ -132,9 +132,9 @@ established backs. What the data say:
   36% had exactly one.
 - **Reliability rises with carries.** Same back, next season, yards per carry: r = .24 (100+ carries
   both years, n = 741), .29 (200+), .32 (250+), .42 (300+, n = 49). Rushing yards per game: .52.
-- **Chance is most of a season.** One NFL run: mean 4.5, median 3, SD 6.3 (137,000 runs, 2016–25).
+- **Chance is most of a season.** One NFL run: mean 4.3, median 3, SD 6.3 (102,113 designed runs, 2018–25; scrambles out. An earlier pass that kept scrambles gave a 4.5 mean). Receipt: scripts/receipts/215-henderson.py.
   At the typical 176 carries, chance alone is about 56% of the spread in a season's yards per carry.
-  Half signal needs about 230 carries; 80% needs about 900.
+  Half signal needs about 220 carries (224); 80% needs about 900.
 - **A 1,000-yard season (scaled to 16 games) repeats 47% [42, 52] of the time**; a track record does
   not raise it (47% after one, 44% after two, 48% after three); 36% at 29 and older.
 - **The link was rebuilt on every carry** (it had used only 100-carry seasons). 92 backs with 200+

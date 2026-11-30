@@ -29,6 +29,10 @@ error was a right number (34) attached to the wrong outcome ("never returns"
 instead of "returns"). Name each value for what it means (skenes_recover_pct,
 not p1) so the mismatch is in plain sight; a person still reads the sentence.
 
+A number the text rounds on purpose says so: "about <span data-claim="n_80"
+data-round="100">900</span> carries" passes for 897.8 and would fail for 960.
+Without data-round, "900" is held to 899.5-900.5.
+
 THE CHECK runs the receipt and compares every marked number with the value it
 names, to the precision the text printed it at: "76" passes for 76.34 and fails
 for 79.7; "0.11" passes for 0.108. A marked number with no receipt, a name the
@@ -48,9 +52,11 @@ import sys
 
 REPO = pathlib.Path(__file__).resolve().parent.parent
 RECEIPTS = REPO / "scripts" / "receipts"
-CLAIM = re.compile(r'<(\w+)[^>]*\bdata-claim="([\w.-]+)"[^>]*>(.*?)</\1>', re.S)
+CLAIM = re.compile(r'<(\w+)([^>]*\bdata-claim="([\w.-]+)"[^>]*)>(.*?)</\1>', re.S)
+ROUND = re.compile(r'\bdata-round="(\d+(?:\.\d+)?)"')
 ESTIMATE_WORDS = re.compile(r"\b(\d+ in (?:100|every 100)|chance|probability|projected|expected to|"
-                            r"credible interval|forecast|would win about)\b", re.I)
+                            r"credible interval|forecast|would win about|repeats? at|comes? back \.\d+|correlation|"
+                            r"area under the curve|95% intervals?)\b", re.I)
 
 
 def meta(text):
@@ -91,7 +97,10 @@ def run_receipt(path):
 def check(path):
     """Returns (ok, lines)."""
     text = pathlib.Path(path).read_text(encoding="utf-8")
-    claims = [(k, raw) for _, k, raw in CLAIM.findall(text)]
+    claims = []
+    for _, attrs, k, raw in CLAIM.findall(text):
+        r = ROUND.search(attrs)
+        claims.append((k, raw, float(r.group(1)) if r else None))
     rec = meta(text).get("receipt")
     out = []
     if not claims and not rec:
@@ -103,14 +112,14 @@ def check(path):
     except Exception as e:                                   # a broken receipt is a failed receipt
         return False, [f"{pathlib.Path(path).name}: receipt {rec} failed: {e}"]
     ok = True
-    for key, raw in claims:
+    for key, raw, rounding in claims:
         shown, dec = printed_number(raw)
         if key not in values:
             ok = False; out.append(f"  MISSING  {key}: the receipt does not report it"); continue
         if shown is None:
             ok = False; out.append(f"  NO NUMBER  {key}: marked text has no number ({raw!r})"); continue
         want = float(values[key])
-        tol = 0.5 * 10 ** (-dec) + 1e-9
+        tol = (rounding / 2 if rounding else 0.5 * 10 ** (-dec)) + 1e-9
         good = abs(shown - want) <= tol
         ok &= good
         out.append(f"  {'OK      ' if good else 'WRONG   '} {key}: printed {shown:g}, receipt says {want:.4g}")

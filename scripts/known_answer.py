@@ -130,9 +130,38 @@ def test_phi(rng):
           f"phi {r['phi']:+.2f}, exact p {r['p_exact']:.2f}, chi-square p {r['p_chi2']:.3f} (invalid)")
 
 
+def test_repeat_rate(rng):
+    # 2,000 worlds of 300 player pairs with a known season-to-season correlation.
+    for rho in (0.15, 0.6):
+        hits = 0; est_r = []
+        for _ in range(2000):
+            x = rng.normal(size=300)
+            y = rho * x + np.sqrt(1 - rho ** 2) * rng.normal(size=300)
+            r = est.repeat_rate(x, y)
+            hits += r["lo"] <= rho <= r["hi"]; est_r.append(r["r"])
+        check(f"repeat rate: 95% interval holds rho={rho} ~95%", abs(hits / 2000 - 0.95) <= 0.02,
+              f"coverage {hits / 2000:.1%}, mean r {np.mean(est_r):.3f}")
+
+
+def test_auc(rng):
+    # Two normal groups a known distance apart: the true AUC is Phi(d / sqrt 2).
+    d = 1.0
+    truth = stats.norm.cdf(d / np.sqrt(2))
+    vals = [est.auc(np.r_[rng.normal(d, 1, 200), rng.normal(0, 1, 2000)],
+                    np.r_[np.ones(200, bool), np.zeros(2000, bool)]) for _ in range(300)]
+    check("auc: recovers a planted separation", abs(np.mean(vals) - truth) < 0.01,
+          f"mean {np.mean(vals):.3f} vs truth {truth:.3f}")
+    # Positives hold the five LOWEST scores: auc 0, and 1 - auc = 1 when lower is better
+    # (fewer interceptions). Getting the direction wrong is Issue #1's error in a new coat.
+    low = est.auc(np.arange(10.0), np.r_[np.ones(5, bool), np.zeros(5, bool)])
+    check("auc: direction is explicit (lower-is-better reads as 1 - auc)", low == 0.0 and 1 - low == 1.0,
+          f"auc {low:.2f} when the positives hold the lowest scores")
+
+
 def main():
     rng = np.random.default_rng(20261130)
-    for t in (test_season_projection, test_gamma_poisson, test_stabilization, test_phi):
+    for t in (test_season_projection, test_gamma_poisson, test_stabilization, test_phi,
+              test_repeat_rate, test_auc):
         t(rng)
     bad = [r for r in RESULTS if not r[1]]
     print(f"known-answer tests: {len(RESULTS) - len(bad)} of {len(RESULTS)} passed")

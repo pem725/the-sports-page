@@ -1,6 +1,7 @@
 <!-- PUBLISH-META
 topic: CFB
 decay: keeps
+receipt: scripts/receipts/214-yard-gap.py
 tags: CFB:cfb, NFL:nfl, Measurement, Methods
 -->
 <!DOCTYPE html>
@@ -143,16 +144,16 @@ window.goatcounter = { path: function (p) {
   <div class="byline">By The Sports Page &middot; The Professor &middot; Lesson: is it the same ruler?</div>
 
   <div class="stat-row">
-    <div class="sc"><div class="v now">4.4</div><div class="l">yards a carry, college, as it counts them (2014&ndash;2025)</div></div>
-    <div class="sc"><div class="v good">4.3</div><div class="l">yards a carry, NFL, as it counts them</div></div>
-    <div class="sc"><div class="v bad">1.0</div><div class="l">yards a carry between them, counted the same way (0.9&ndash;1.1)</div></div>
+    <div class="sc"><div class="v now"><span data-claim="cfb_ypc">4.4</span></div><div class="l">yards a carry, college, as it counts them (2014&ndash;2025)</div></div>
+    <div class="sc"><div class="v good"><span data-claim="nfl_ypc_own">4.3</span></div><div class="l">yards a carry, NFL, as it counts them</div></div>
+    <div class="sc"><div class="v bad"><span data-claim="gap_as_runs">1.0</span></div><div class="l">yards a carry between them, counted the same way (<span data-claim="gap_as_runs_lo">0.9</span>&ndash;<span data-claim="gap_as_runs_hi">1.1</span>)</div></div>
   </div>
 
   <p><strong>The question:</strong> is a yard per carry in college worth the same as a yard per carry in the NFL?</p>
 
-  <p><strong>The answer:</strong> no. Count sacks as runs in both leagues, the college way, and college runs gain 4.4 yards to the NFL&rsquo;s 3.4. Count them as passes, the NFL way, and it is 5.0 to 4.3. Either way, the college carry goes farther: about a yard the first way, about four-fifths of a yard the second.</p>
+  <p><strong>The answer:</strong> no. Count sacks as runs in both leagues, the college way, and college runs gain <span data-claim="cfb_ypc">4.4</span> yards to the NFL&rsquo;s <span data-claim="nfl_ypc_college_way">3.4</span>. Count them as passes, the NFL way, and it is 5.0 to 4.3. Either way, the college carry goes farther: about a yard the first way, about four-fifths of a yard the second.</p>
 
-  <p><strong>Why that is surprising:</strong> the two numbers on the screen look the same. In 2024, both leagues averaged 4.4 yards a carry. You would assume a 4.4 is a 4.4. It is not, because the two leagues are not measuring the same thing.</p>
+  <p><strong>Why that is surprising:</strong> the two numbers on the screen look the same. In 2024, both leagues averaged <span data-claim="cfb_ypc_2024">4.4</span> yards a carry. You would assume a 4.4 is a 4.4. It is not, because the two leagues are not measuring the same thing.</p>
 
   <p><strong>What you get:</strong> a question to ask before you compare any number across two leagues, two eras or two countries. Psychologists call it <strong>measurement invariance</strong>. You can call it &ldquo;is it the same ruler?&rdquo;</p>
 
@@ -160,9 +161,9 @@ window.goatcounter = { path: function (p) {
 
   <p>When a quarterback is sacked, somebody has to be charged with the lost yards. In college, the sack goes into the team&rsquo;s rushing. In the NFL, it goes into passing.</p>
 
-  <p>That one bookkeeping rule moves a lot. A sack costs about 6.6 yards in either league. A college team is sacked about two dozen times a season, and all of those losses land on its rushing line. An NFL team is sacked more, about 40 times a season, and its rushing line never sees one of them.</p>
+  <p>That one bookkeeping rule moves a lot. A sack costs about <span data-claim="nfl_yds_per_sack">6.6</span> yards in either league. A college team is sacked about two dozen times a season, and all of those losses land on its rushing line. An NFL team is sacked more, about <span data-claim="nfl_sacks_per_season" data-round="10">40</span> times a season, and its rushing line never sees one of them.</p>
 
-  <p>So start by putting both leagues on one ruler. We took 12 seasons, 2014 through 2025: 1,523 college team-seasons and 384 NFL team-seasons. Then we counted the sacks both ways.</p>
+  <p>So start by putting both leagues on one ruler. We took <span data-claim="seasons">12</span> seasons, 2014 through 2025: <span data-claim="cfb_team_seasons">1,523</span> college team-seasons and <span data-claim="nfl_team_seasons">384</span> NFL team-seasons. Then we counted the sacks both ways.</p>
 
   <figure style="margin:1.6rem 0">
 <svg class="chart" viewBox="0 0 680 300" role="img" aria-label="Yards per carry, 2014 to 2025 averages with 95 percent intervals. As each league counts it: college 4.38, NFL 4.27. With sacks counted as runs: college 4.38, NFL 3.37. With sacks counted as passes: college 5.03, NFL 4.27." style="max-width:680px;margin:0 auto" font-family="'Roboto Mono',monospace">
@@ -218,7 +219,7 @@ window.goatcounter = { path: function (p) {
     <figcaption style="font-family:'Roboto Mono',monospace;font-size:.7rem;color:var(--muted);text-align:center;margin-top:.5rem">Average yards per carry for a team-season, 2014&ndash;2025. College: major-college (FBS) teams. Black lines are 95% intervals from resampling team-seasons; each is good to within about a twentieth of a yard. Sources: CollegeFootballData, nflverse, and ESPN as the second feed.</figcaption>
   </figure>
 
-  <p>Look at the middle pair and then the right pair. Notice that the gap never goes away; it only changes size. Counted as runs, the gap is 1.0 yards (0.9 to 1.1). Counted as passes, it is 0.8 (0.7 to 0.8). It shows up in all 12 seasons. The smallest gap, 2022 counted the NFL way, was still half a yard.</p>
+  <p>Look at the middle pair and then the right pair. Notice that the gap never goes away; it only changes size. Counted as runs, the gap is <span data-claim="gap_as_runs">1.0</span> yards (<span data-claim="gap_as_runs_lo">0.9</span> to <span data-claim="gap_as_runs_hi">1.1</span>). Counted as passes, it is 0.8 (0.7 to 0.8). It shows up in all <span data-claim="seasons_college_ahead">12</span> seasons. The smallest gap, 2022 counted the NFL way, was still half a yard.</p>
 
   <p>The left pair is the one you see on television. It hides the gap because the two rules push in opposite directions. College loads its sacks into its rushing, which drags its average down to meet the NFL&rsquo;s.</p>
 
@@ -255,10 +256,10 @@ window.goatcounter = { path: function (p) {
 
   <div class="box">
     <h3>How we did it</h3>
-    <p><strong>Data.</strong> Team-season offense, 2014&ndash;2025. College: 1,523 FBS team-seasons from CollegeFootballData (<code>/stats/season</code>). NFL: 384 regular-season team-seasons from nflverse. Second feed: ESPN&rsquo;s team statistics for every team and season (1,555 college and 382 NFL team-seasons). The two feeds agree within a hundredth of a yard on every average both can compute: college as counted, NFL as counted, NFL with sacks as runs, and the gap. The college feed from CollegeFootballData includes bowl games; ESPN&rsquo;s regular season does not. One check confirmed where college sacks go: Kent State&rsquo;s 2024 rushing (no bowl game) matches on both feeds, with its 43 sacks inside it.</p>
+    <p><strong>Data.</strong> Team-season offense, 2014&ndash;2025. College: <span data-claim="cfb_team_seasons">1,523</span> FBS team-seasons from CollegeFootballData (<code>/stats/season</code>). NFL: <span data-claim="nfl_team_seasons">384</span> regular-season team-seasons from nflverse. Second feed: ESPN&rsquo;s team statistics for every team and season (1,555 college and 382 NFL team-seasons). The two feeds agree within a hundredth of a yard on every average both can compute: college as counted, NFL as counted, NFL with sacks as runs, and the gap. The college feed from CollegeFootballData includes bowl games; ESPN&rsquo;s regular season does not. One check confirmed where college sacks go: Kent State&rsquo;s 2024 rushing (no bowl game) matches on both feeds, with its 43 sacks inside it.</p>
     <p><strong>Two ways of counting.</strong> Sacks as runs: NFL rushing yards plus sack yards, over carries plus sacks. Sacks as passes: college rushing yards with sack yards taken back out, over carries minus sacks. College sack yards come from ESPN alone. So the sacks-as-passes college figure (5.0) and its gap (0.8) rest on one feed. The two feeds do agree on the sack count where we checked it (Kent State, 43). Kneel-downs count as carries in both leagues, both ways.</p>
     <p><strong>The invariance test.</strong> We fit a two-factor model in both leagues at once. Passing: yards per pass, completion rate, touchdown rate, interception rate, sack rate. Running: yards per carry, rushing touchdown rate. We added two bookkeeping links: a touchdown is either a run or a pass, and a pass is either caught or intercepted. Fit (CFI, where 1 is perfect): same pieces .95; same weights .94; same zeros .83, a clear failure.</p>
-    <p><strong>Uncertainty.</strong> Intervals are 95%, from 4,000 resamples of team-seasons. They cover chance only. Gaps, college minus NFL: sacks as runs 1.0 (0.9&ndash;1.1); sacks as passes 0.8 (0.7&ndash;0.8); as each league counts 0.1 (0.05&ndash;0.2).</p>
+    <p><strong>Uncertainty.</strong> Intervals are 95%, from 4,000 resamples of team-seasons. They cover chance only. Gaps, college minus NFL: sacks as runs <span data-claim="gap_as_runs">1.0</span> (<span data-claim="gap_as_runs_lo">0.9</span>&ndash;<span data-claim="gap_as_runs_hi">1.1</span>); sacks as passes 0.8 (0.7&ndash;0.8); as each league counts <span data-claim="gap_as_counted">0.1</span> (<span data-claim="gap_as_counted_lo">0.05</span>&ndash;<span data-claim="gap_as_counted_hi">0.2</span>).</p>
     <p><strong>Limits.</strong> The running factor has only two stats, so the test cannot say which of them broke, only that the pair did. These are team averages, which mix talent with game plans and with the score. Defense is left out. Code and full results: <code>research/constructs/football/</code> in our repository.</p>
   </div>
 

@@ -141,3 +141,33 @@ def best_of_k_null(k, n_days, p_up, sims=20000, seed=1):
     den = np.sqrt((a + b) * (c + d) * (a + c) * (b + d))
     phi = np.where(den > 0, (a * d - b * c) / np.where(den > 0, den, 1), 0.0)
     return np.abs(phi).max(-1)
+
+
+# ---------------------------------------------------------------------------
+# What repeats: the same player's stat in two seasons in a row
+# ---------------------------------------------------------------------------
+def repeat_rate(this_year, next_year, level=0.95):
+    """Pearson r between paired seasons, with a Fisher-z interval.
+
+    The "What Repeats" series reads r as the share of a player's gap from
+    average that he keeps next season: .8 is mostly the player, .2 mostly the
+    season. The interval covers chance only, not a change in the game.
+    """
+    x = np.asarray(this_year, float); y = np.asarray(next_year, float)
+    ok = ~(np.isnan(x) | np.isnan(y)); x, y = x[ok], y[ok]
+    n = len(x)
+    r = float(np.corrcoef(x, y)[0, 1])
+    z = math.atanh(r); se = 1 / math.sqrt(n - 3); q = stats.norm.ppf(0.5 + level / 2)
+    return {"r": r, "lo": math.tanh(z - q * se), "hi": math.tanh(z + q * se), "n": n}
+
+
+def auc(scores, labels):
+    """Area under the ROC curve: the chance a random positive outscores a random
+    negative (ties count half). "Sort an All-Pro and a non-All-Pro by yards, and
+    the All-Pro comes out ahead 98 times in 100" is auc = .98.
+    """
+    s = np.asarray(scores, float); y = np.asarray(labels, bool)
+    ok = ~np.isnan(s); s, y = s[ok], y[ok]
+    r = stats.rankdata(s)
+    n1 = y.sum(); n0 = (~y).sum()
+    return float((r[y].sum() - n1 * (n1 + 1) / 2) / (n1 * n0))

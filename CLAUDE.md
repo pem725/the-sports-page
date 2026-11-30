@@ -1069,6 +1069,18 @@ for doing simulations as well as validations of any estimate... we're severely o
   mismatch at the printed precision holds the piece like a wrong score.
   `--survey queue/*.html` lists pieces that read like estimates but carry no receipt.
   **Limit:** it checks the number, not the sentence ("34% never" vs "34% do").
+- **Rounded on purpose? Say so:** `<span data-claim="n_80" data-round="100">900</span>`
+  passes for 897.8. Without `data-round`, "900" must be 899.5&ndash;900.5.
+- **Every piece in QUEUE_ORDER has a receipt as of 2026-11-30** (214&ndash;222). Wiring them
+  caught five real slips: a run average that counted QB scrambles (4.5, designed runs
+  4.3), a rounding drift (230, really 224), bootstrap intervals printed under a
+  "Fisher's z" label (217, 220), and arithmetic that said 26 + 3 = 30 (216). Rule of
+  thumb: **an interval must be the one its methods line names.**
+- Receipts read only committed data. Where data must stay private (Baseball Savant), the
+  receipt re-runs the analysis when the files are present and otherwise reads the
+  committed aggregates that analysis writes (`scripts/receipts/_baseball_repeats.py`).
+  Shared helpers start with `_`; `build_script_index.py --check` fails on a receipt no
+  piece (or `tracking/` draft) names.
 
 ## Every script has a job
 

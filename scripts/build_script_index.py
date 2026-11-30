@@ -127,12 +127,39 @@ def main():
                 note = "DOES NOT COMPILE. " + note
         rows.append((role, name, note))
 
+    # Receipts (scripts/receipts/): each must compile and be named by a piece's
+    # PUBLISH-META "receipt:" line; a helper (leading underscore) must be imported
+    # by a receipt. Added 2026-11-30 with the receipts themselves.
+    receipts = []
+    rec_dir = SCRIPTS / "receipts"
+    rtexts = {p: p.read_text(encoding="utf-8") for p in git_files("scripts/receipts/*.py")}
+    for r in sorted(rtexts):
+        name = f"receipts/{r.name}"
+        try:
+            compile(rtexts[r], str(r), "exec")
+        except SyntaxError:
+            broken.append(name)
+        if r.name.startswith("_"):
+            users = [q.name for q, t in rtexts.items() if q != r and re.search(rf"\bfrom {r.stem} import|\bimport {r.stem}\b", t)]
+            who = ("helper for " + ", ".join(users)) if users else ""
+        else:
+            who = ", ".join(sorted(p.relative_to(REPO).as_posix() for p, t in pages.items()
+                                   if f"receipt: scripts/{name}" in t))
+        if not who:                                      # a piece still being drafted
+            drafts = sorted(p.relative_to(REPO).as_posix() for p, t in texts.items()
+                            if "tracking" in p.parts and f"scripts/{name}" in t)
+            who = ("in drafting: " + ", ".join(drafts)) if drafts else ""
+        if not who:
+            strays.append(name)
+            who = "STRAY: no piece names it"
+        receipts.append((name, who))
+
     if check:
         for n in broken:
             print(f"BROKEN  scripts/{n}")
         for n in strays:
             print(f"STRAY   scripts/{n}  (give it a role in ROLES, or retire it)")
-        print(f"{len(rows)} scripts; {len(broken)} broken; {len(strays)} strays")
+        print(f"{len(rows)} scripts and {len(receipts)} receipts; {len(broken)} broken; {len(strays)} strays")
         sys.exit(1 if broken or strays else 0)
 
     order = ["daily", "library", "documented", "tool", "receipt", "bank", "STRAY"]
@@ -150,6 +177,12 @@ def main():
             continue
         lines += [f"## {heads[r]} ({len(group)})", "", "| script | what it is for |", "|---|---|"]
         lines += [f"| `{n}` | {note.replace('|', '/')} |" for _, n, note in group]
+        lines.append("")
+    if receipts:
+        lines += [f"## Receipts: scripts that re-run a piece's printed numbers ({len(receipts)})", "",
+                  "Checked before publishing by `check_receipts.py`. See CLAUDE.md, "
+                  "\"No number without a receipt\".", "", "| receipt | named by |", "|---|---|"]
+        lines += [f"| `{n}` | {w} |" for n, w in receipts]
         lines.append("")
     OUT.write_text("\n".join(lines), encoding="utf-8")
     print(f"wrote {OUT.relative_to(REPO)}: {len(rows)} scripts, {len(strays)} strays, {len(broken)} broken")

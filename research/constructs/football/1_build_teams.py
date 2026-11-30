@@ -23,7 +23,10 @@ for y in range(2014,2026):
           int=s['interceptions']/pa,
           sack=sk/(pa+sk), third=s['thirdDownConversions']/s['thirdDowns'],
           fdpp=s['firstDowns']/plays, fum=s['fumblesLost']/plays, runshare=ra/plays,
-          ypc_nfl=float('nan')))
+          ypc_nfl=float('nan'),
+          # raw counts, so a receipt can recompute any rate (2026-11-30). College: sacks are
+          # inside rush_att/rush_yds; sacks_allowed is CFBD's sacksOpponent; sack yards unknown.
+          rush_att=ra, rush_yds=s['rushingYards'], sacks_allowed=sk, sack_yds=float('nan')))
 for y in range(2014,2026):
     for s in csv.DictReader(open(os.path.join(RAW,f'nfl{y}.csv'))):
         f=lambda k: float(s[k] or 0)
@@ -35,7 +38,8 @@ for y in range(2014,2026):
           ypc_nfl=f('rushing_yards')/ra,                               # NFL's own definition
           rtd=f('rushing_tds')/(ra+sk), ypa=f('passing_yards')/pa, comp=f('completions')/pa,
           ptd=f('passing_tds')/pa, int=f('passing_interceptions')/pa, sack=sk/(pa+sk),
-          third=float('nan'), fdpp=fd/plays, fum=f('fumbles_lost_total')/plays, runshare=(ra+sk)/plays))
+          third=float('nan'), fdpp=fd/plays, fum=f('fumbles_lost_total')/plays, runshare=(ra+sk)/plays,
+          rush_att=ra, rush_yds=f('rushing_yards'), sacks_allowed=sk, sack_yds=f('sack_yards_lost')))
 w=csv.DictWriter(open(os.path.join(HERE,'data','teams.csv'),'w'),fieldnames=list(rows[0]));w.writeheader();w.writerows(rows)
 import collections;print(collections.Counter(r['lg'] for r in rows))
 for lg in ['CFB','NFL']:

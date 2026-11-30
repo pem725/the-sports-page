@@ -1,6 +1,7 @@
 <!-- PUBLISH-META
 topic: NFL
 decay: keeps
+receipt: scripts/receipts/215-henderson.py
 tags: NFL:nfl, CFB:cfb, Regression to the Mean, Reliability
 -->
 <!DOCTYPE html>
@@ -137,20 +138,20 @@ window.goatcounter = { path: function (p) {
   <h1 class="hed"><span class="hed-glyph" style="color:var(--steel)" title="NFL"><svg class="tg" width="26" height="20" viewBox="0 0 26 20" aria-hidden="true"><ellipse cx="13" cy="10" rx="10.6" ry="6.1" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10 10h6" stroke="currentColor" stroke-width="1.7"/></svg></span>90 of 92 Backs Were Worse in the Pros. <em>The Best Fell Hardest.</em></h1>
 
   <div class="deck">
-    Darrell Henderson ran for 8.9 yards a carry in each of his last two seasons at Memphis. In five NFL seasons he averaged 4.2. He was not unusual. Of 92 running backs with 200 carries in both college and the NFL, 90 gained less in the pros, about a yard and a half less.
+    Darrell Henderson ran for 8.9 yards a carry in each of his last two seasons at Memphis. In five NFL seasons he averaged <span data-claim="henderson_nfl_ypc">4.2</span>. He was not unusual. Of <span data-claim="backs">92</span> running backs with 200 carries in both college and the NFL, <span data-claim="backs_lower">90</span> gained less in the pros, about a yard and a half less.
   </div>
 
   <div class="byline">By The Sports Page &middot; The Professor &middot; Lesson: how many tries stand behind a rate?</div>
 
   <div class="stat-row">
     <div class="sc"><div class="v now">90</div><div class="l">of 92 backs gained fewer yards a carry in the NFL than in college</div></div>
-    <div class="sc"><div class="v bad">1.5</div><div class="l">yards a carry lost by the typical back (1.4&ndash;1.7)</div></div>
-    <div class="sc"><div class="v good">900</div><div class="l">carries before a back&rsquo;s average is mostly about him</div></div>
+    <div class="sc"><div class="v bad"><span data-claim="drop">1.5</span></div><div class="l">yards a carry lost by the typical back (<span data-claim="drop_lo">1.4</span>&ndash;<span data-claim="drop_hi">1.7</span>)</div></div>
+    <div class="sc"><div class="v good"><span data-claim="n_80" data-round="100">900</span></div><div class="l">carries before a back&rsquo;s average is mostly about him</div></div>
   </div>
 
   <p><strong>The question:</strong> does a great yards-per-carry average in college tell you a back will be great in the NFL?</p>
 
-  <p><strong>The answer:</strong> barely. The same back drops from 5.9 yards a carry in college to 4.3 in the NFL. And the order mostly does not survive the move. For each extra yard a back gained per carry in college, he gained about a tenth of a yard more in the NFL.</p>
+  <p><strong>The answer:</strong> barely. The same back drops from <span data-claim="cfb_ypc">5.9</span> yards a carry in college to <span data-claim="nfl_ypc">4.3</span> in the NFL. And the order mostly does not survive the move. For each extra yard a back gained per carry in college, he gained about a tenth of a yard more in the NFL.</p>
 
   <p><strong>Why that is surprising:</strong> good running backs are good running backs. Derrick Henry ran over people at Alabama and kept doing it for a decade. Nobody comes out of the woodwork. So you would expect the college number to carry over. It hardly does.</p>
 
@@ -278,13 +279,13 @@ window.goatcounter = { path: function (p) {
 
   <p>Notice two things. First, almost every dot sits below the dashed line. Only Isiah Pacheco and D&rsquo;Ernest Johnson gained more in the pros. Second, the blue line is nearly flat. Henderson, the dot far to the right, was the best college runner on the chart by a wide margin. In the NFL he landed in the crowd, just under the league&rsquo;s 4.3.</p>
 
-  <p>The correlation is .22, somewhere between about zero and .4 allowing for chance. The picture says what that number means: the college average tells you a little, and only a little.</p>
+  <p>The correlation is <span data-claim="r">.22</span>, somewhere between about zero and <span data-claim="r_hi">.4</span> allowing for chance. The picture says what that number means: the college average tells you a little, and only a little.</p>
 
   <h2 class="sh">Where did a yard and a half go?</h2>
 
   <p><strong>About a yard of it is the league.</strong> College runs gain more than NFL runs, even when both leagues count sacks the same way. Measured two ways, team by team and back by back, that gap comes to most of a yard a carry. It is not that Henderson got worse. The ruler changed.</p>
 
-  <p><strong>The rest is regression to the mean.</strong> The backs who reach the NFL were not typical college backs. Their college seasons sat around the 79th percentile of all college backs. Some of that was skill. Some was a good line, a weak schedule or a lucky year, and luck does not come with you to the next level. Pick the top of any noisy list and the second measurement will come in lower. The bigger the first number, the bigger the fall. Henderson&rsquo;s fall was the biggest on the chart.</p>
+  <p><strong>The rest is regression to the mean.</strong> The backs who reach the NFL were not typical college backs. Their college seasons sat around the <span data-claim="college_percentile">79</span>th percentile of all college backs. Some of that was skill. Some was a good line, a weak schedule or a lucky year, and luck does not come with you to the next level. Pick the top of any noisy list and the second measurement will come in lower. The bigger the first number, the bigger the fall. Henderson&rsquo;s fall was the biggest on the chart.</p>
 
   <div class="pull">
     <p>A running back&rsquo;s career is too short for his own average to catch up with him.</p>
@@ -293,9 +294,9 @@ window.goatcounter = { path: function (p) {
 
   <h2 class="sh">One carry is a wild number</h2>
 
-  <p>The third thing explains why the order falls apart. A single NFL run averages 4.5 yards, but the middle run gains 3. Most runs gain a little; a few gain 40. From one carry to the next, the spread is more than six yards.</p>
+  <p>The third thing explains why the order falls apart. A designed NFL run averages <span data-claim="run_mean">4.3</span> yards, but the middle run gains <span data-claim="run_median">3</span>. Most runs gain a little; a few gain 40. From one carry to the next, the spread is more than six yards.</p>
 
-  <p>Average a wild number over a season and plenty of the wildness is still in it. In a typical NFL season, more than half the difference between one back&rsquo;s average and another&rsquo;s is chance alone. A back needs about 230 carries before his average is even half signal. He needs about 900 before it is mostly about him and his surroundings.</p>
+  <p>Average a wild number over a season and plenty of the wildness is still in it. In a typical NFL season, more than half the difference between one back&rsquo;s average and another&rsquo;s is chance alone. A back needs about <span data-claim="n_half" data-round="10">220</span> carries before his average is even half signal. He needs about <span data-claim="n_80" data-round="100">900</span> before it is mostly about him and his surroundings.</p>
 
   <p>That is three or four full seasons. The typical NFL back gets two seasons of 100 carries or more, and then he is gone. So the number we use to judge running backs rarely gets enough carries to become reliable. Good backs may well be good backs. Their average is just too short a sample to prove it.</p>
 
@@ -309,9 +310,9 @@ window.goatcounter = { path: function (p) {
 
   <div class="box">
     <h3>How we did it</h3>
-    <p><strong>Data.</strong> College rushing by player from CollegeFootballData, 2014&ndash;2025 seasons; NFL regular-season rushing from nflverse, 2014&ndash;2025. A back is linked across leagues by his ESPN athlete number, or by name and college where the college feed uses an older number. 92 backs had 200+ carries in each league. Their college average was 5.9 (5.7&ndash;6.0), their NFL average 4.3 (4.3&ndash;4.4), the drop 1.5 (1.4&ndash;1.7); correlation .22 (.01&ndash;.40). Intervals are 95%, from 4,000 resamples of backs. Second feed: ESPN career rushing, which covers 68 of the 92 in both leagues: drop 1.5, 66 of 68 lower in the NFL, correlation .24. Henderson on both feeds: 431 college carries for 3,545 yards; 442 NFL carries for 1,854 yards.</p>
-    <p><strong>The league and the selection.</strong> Backs with 100+ carries in a season, 2014&ndash;2025: college 5.3 yards a carry, NFL 4.3. Team offenses counted the same way give a similar gap. Our backs&rsquo; college seasons ranked at the 79th percentile (median) of all college backs with 100+ carries.</p>
-    <p><strong>Chance.</strong> The spread of one NFL run is 6.3 yards (137,000 runs, 2016&ndash;2025, nflverse play-by-play, kneel-downs left out; one feed). With the typical season&rsquo;s carries, chance alone accounts for about 56% of the spread in yards per carry between backs. Reliability then rises with carries as the true spread over the true spread plus chance: half at about 230 carries, 80% at about 900. &ldquo;True&rdquo; here includes the line and the scheme, not just the back. A back&rsquo;s career length: the median back whose first 100-carry season came in 1999&ndash;2015 had two such seasons.</p>
+    <p><strong>Data.</strong> College rushing by player from CollegeFootballData, 2014&ndash;2025 seasons; NFL regular-season rushing from nflverse, 2014&ndash;2025. A back is linked across leagues by his ESPN athlete number, or by name and college where the college feed uses an older number. 92 backs had 200+ carries in each league. Their college average was <span data-claim="cfb_ypc">5.9</span> (<span data-claim="cfb_ypc_lo">5.7</span>&ndash;<span data-claim="cfb_ypc_hi">6.0</span>), their NFL average <span data-claim="nfl_ypc">4.3</span> (<span data-claim="nfl_ypc_lo">4.2</span>&ndash;<span data-claim="nfl_ypc_hi">4.4</span>), the drop <span data-claim="drop">1.5</span> (<span data-claim="drop_lo">1.4</span>&ndash;<span data-claim="drop_hi">1.7</span>); correlation <span data-claim="r">.22</span> (<span data-claim="r_lo">.02</span>&ndash;<span data-claim="r_hi">.40</span>). Intervals are 95%, from 4,000 resamples of backs. Second feed: ESPN career rushing, which covers 68 of the 92 in both leagues: drop 1.5, 66 of 68 lower in the NFL, correlation .24. Henderson on both feeds: 431 college carries for 3,545 yards; 442 NFL carries for 1,854 yards.</p>
+    <p><strong>The league and the selection.</strong> Backs with 100+ carries in a season, 2014&ndash;2025: college <span data-claim="league_cfb_ypc">5.3</span> yards a carry, NFL <span data-claim="league_nfl_ypc">4.3</span>. Team offenses counted the same way give a similar gap. Our backs&rsquo; college seasons ranked at the <span data-claim="college_percentile">79</span>th percentile (median) of all college backs with 100+ carries.</p>
+    <p><strong>Chance.</strong> The spread of one NFL run is <span data-claim="run_sd">6.3</span> yards (<span data-claim="runs" data-round="1000">102,000</span> designed runs, 2018&ndash;2025, nflverse play-by-play; kneel-downs and quarterback scrambles left out; one feed). Across all <span data-claim="back_seasons">1,217</span> NFL back-seasons of 100+ carries since 1999, chance alone accounts for about <span data-claim="chance_share_pct">56</span>% of the spread in yards per carry between backs. Reliability then rises with carries as the true spread over the true spread plus chance: half at about <span data-claim="n_half" data-round="10">220</span> carries, 80% at about <span data-claim="n_80" data-round="100">900</span>. &ldquo;True&rdquo; here includes the line and the scheme, not just the back. A back&rsquo;s career length: the median back whose first 100-carry season came in 1999&ndash;2015 had two such seasons.</p>
     <p><strong>Limits.</strong> College seasons before 2014 are not in the data, so older backs are judged on part of their college careers. Only backs who reached 200 NFL carries are in the chart; the ones who never got there are missing, which can flatten a trend. Code: <code>research/constructs/football/</code> in our repository.</p>
   </div>
 

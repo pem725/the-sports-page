@@ -1,6 +1,7 @@
 <!-- PUBLISH-META
 topic: NFL
 decay: keeps
+receipt: scripts/receipts/217-what-repeats-quarterbacks.py
 tags: NFL:nfl, What Repeats, Reliability, Regression to the Mean
 -->
 <!DOCTYPE html>
@@ -143,14 +144,14 @@ window.goatcounter = { path: function (p) {
   <div class="byline">By The Sports Page &middot; The Professor &middot; Lesson: how much of a number is the player?</div>
 
   <div class="stat-row">
-    <div class="sc"><div class="v bad">.18</div><div class="l">how much a QB&rsquo;s interception rate repeats next season (.02&ndash;.32)</div></div>
-    <div class="sc"><div class="v good">.80</div><div class="l">how much his scrambles repeat (.74&ndash;.85)</div></div>
-    <div class="sc"><div class="v now">187</div><div class="l">pairs of seasons by the same starter, 2018&ndash;2025</div></div>
+    <div class="sc"><div class="v bad"><span data-claim="int_r">.18</span></div><div class="l">how much a QB&rsquo;s interception rate repeats next season (<span data-claim="int_lo">.03</span>&ndash;<span data-claim="int_hi">.31</span>)</div></div>
+    <div class="sc"><div class="v good"><span data-claim="scr_r">.80</span></div><div class="l">how much his scrambles repeat (<span data-claim="scr_lo">.74</span>&ndash;<span data-claim="scr_hi">.84</span>)</div></div>
+    <div class="sc"><div class="v now"><span data-claim="pairs">187</span></div><div class="l">pairs of seasons by the same starter, 2018&ndash;2025</div></div>
   </div>
 
   <p><strong>The question:</strong> does a quarterback&rsquo;s interception total tell you how careless he is?</p>
 
-  <p><strong>The answer:</strong> barely. Measure the same quarterback in two seasons in a row, and his interception rate repeats at .18. On this scale, 1 means it repeats perfectly and 0 means not at all. His scrambles repeat at .80.</p>
+  <p><strong>The answer:</strong> barely. Measure the same quarterback in two seasons in a row, and his interception rate repeats at <span data-claim="int_r">.18</span>. On this scale, 1 means it repeats perfectly and 0 means not at all. His scrambles repeat at <span data-claim="scr_r">.80</span>.</p>
 
   <p><strong>Why that is surprising:</strong> an interception feels like the most personal mistake in football. He threw it; nobody else did. So you would expect the careless passers to stay careless. Mostly, they do not.</p>
 
@@ -246,11 +247,11 @@ window.goatcounter = { path: function (p) {
 
   <p>A repeat rate tells you how much to trust the gap between a player and the average. Multiply the gap by the repeat rate, and that is what you should expect next year.</p>
 
-  <p>The typical NFL starter throws about 2.2 interceptions per 100 passes. Allen&rsquo;s 2023 rate was 3.1. The gap is about 0.9, and 0.9 times .18 is about 0.2. So the best guess for his 2024 was about 2.3 per 100: barely worse than average, not a turnover machine. He came in at 1.2. The bad year was mostly the year.</p>
+  <p>The typical NFL starter throws about <span data-claim="league_int_per100">2.2</span> interceptions per 100 passes. Allen&rsquo;s 2023 rate was <span data-claim="allen_2023_per100">3.1</span>. The gap is about <span data-claim="allen_gap">0.9</span>, and 0.9 times .18 is about 0.2. So the best guess for his 2024 was about <span data-claim="allen_2024_guess">2.3</span> per 100: barely worse than average, not a turnover machine. He came in at <span data-claim="allen_2024_per100">1.2</span>. The bad year was mostly the year.</p>
 
-  <p>The voters do not do this. Take an All-Pro quarterback and a starter who was not, from any season since 2018, and bet on the one who threw fewer picks per pass. You win that bet about 86 times in 100. The voters lean on the most wobbly number on the sheet.</p>
+  <p>The voters do not do this. Take an All-Pro quarterback and a starter who was not, from any season since 2018, and bet on the one who threw fewer picks per pass. You win that bet about <span data-claim="fewer_int_in100">86</span> times in 100. The voters lean on the most wobbly number on the sheet.</p>
 
-  <p>Not every skill is as steady as scrambling. Accuracy and moving the chains repeat at about .45: half signal, half everything else. A quarterback shares his numbers with his line, his receivers and his play-caller, and they change from year to year too.</p>
+  <p>Not every skill is as steady as scrambling. Accuracy and moving the chains repeat at about <span data-claim="acc_chains_r">.45</span>: half signal, half everything else. A quarterback shares his numbers with his line, his receivers and his play-caller, and they change from year to year too.</p>
 
   <h2 class="sh">What to take home</h2>
 
@@ -269,8 +270,8 @@ window.goatcounter = { path: function (p) {
 
   <div class="box">
     <h3>How we did it</h3>
-    <p><strong>Data.</strong> NFL regular seasons 2018&ndash;2025. Quarterbacks with at least 200 dropbacks and 150 passes in a season: 294 seasons. They make 187 pairs of back-to-back seasons by the same player. Counts come from nflverse play-by-play by player id (a dropback is a pass, a sack or a scramble; spikes are left out). Time to throw and completions over expected come from Next Gen Stats; bad throws and throwaways from Pro Football Reference charting. Those are one feed each.</p>
-    <p><strong>Second feed.</strong> ESPN&rsquo;s season stats for the same players give an interception repeat rate of .17 (.03&ndash;.31), against our .18. For touchdown passes, both give .38. Josh Allen&rsquo;s interceptions match on both feeds in every season from 2021 to 2025; their pass counts differ by a few. His scramble counts come from nflverse alone, since ESPN does not separate scrambles from designed runs. League interception rate: 2.2 per 100 passes over our 294 seasons.</p>
+    <p><strong>Data.</strong> NFL regular seasons 2018&ndash;2025. Quarterbacks with at least 200 dropbacks and 150 passes in a season: <span data-claim="seasons">294</span> seasons. They make <span data-claim="pairs">187</span> pairs of back-to-back seasons by the same player. Counts come from nflverse play-by-play by player id (a dropback is a pass, a sack or a scramble; spikes are left out). Time to throw and completions over expected come from Next Gen Stats; bad throws and throwaways from Pro Football Reference charting. Those are one feed each.</p>
+    <p><strong>Second feed.</strong> ESPN&rsquo;s season stats for the same players give an interception repeat rate of .17 (.03&ndash;.31), against our <span data-claim="int_r">.18</span>. For touchdown passes, both give <span data-claim="td_r">.38</span>. Josh Allen&rsquo;s interceptions match on both feeds in every season from 2021 to 2025; their pass counts differ by a few. His scramble counts come from nflverse alone, since ESPN does not separate scrambles from designed runs. League interception rate: 2.2 per 100 passes over our 294 seasons.</p>
     <p><strong>The repeat rate</strong> is the correlation between a stat in one season and the same stat the next season. Intervals are 95%, by Fisher&rsquo;s z, and cover chance only. The groups of stats come from a factor analysis, confirmed on a second half of the players. All-Pro lists, 2018&ndash;2025, are from Wikipedia (one source); the &ldquo;86 in 100&rdquo; is the area under the curve for fewer interceptions.</p>
     <p><strong>Limits.</strong> Only quarterbacks who kept a job for two seasons are in the pairs, so the worst ones are missing, which can shrink a repeat rate. A team change between seasons counts as the same player. Code and full results: <code>research/constructs/football/qb_wr/</code> in our repository.</p>
   </div>
