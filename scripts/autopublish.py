@@ -249,6 +249,25 @@ def score_check(path):
     return None
 
 
+def receipt_check(path):
+    """Run check_receipts.py: every number marked data-claim must match the value
+    its receipt script computes. Added 2026-11-30 after four published estimates
+    (Issues #1, #24, #26, #32) disagreed with the code that was meant to produce
+    them. Same contract as score_check: exit 1 holds the piece; a checker that
+    cannot run never blocks the paper."""
+    try:
+        p = subprocess.run([sys.executable, "scripts/check_receipts.py", path],
+                           capture_output=True, text=True, timeout=900)
+    except Exception as ex:
+        print(f"  receipt check could not run ({ex}); publishing without it")
+        return None
+    if p.returncode == 1:
+        return p.stdout.strip()
+    if p.returncode not in (0, 1):
+        print(f"  receipt check errored (exit {p.returncode}); publishing without it")
+    return None
+
+
 def report_score_skip(filename, report):
     today = datetime.date.today().strftime("%Y-%m-%d")
     body = (f"The score check held back `{filename}` today and the next piece in the queue "
@@ -321,6 +340,12 @@ def pick_file(last_topic):
         if bad:
             print(f"  Skipping {filename} (score check failed):\n{bad}")
             report_score_skip(filename, bad)
+            continue
+
+        bad = receipt_check(path)
+        if bad:
+            print(f"  Skipping {filename} (receipt check failed):\n{bad}")
+            report_score_skip(filename, "RECEIPT CHECK (scripts/check_receipts.py)\n" + bad)
             continue
 
         return filename, path

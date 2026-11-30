@@ -12,3 +12,4 @@ cairosvg>=2.7       # rasterises the inline SVG figures into those cards
 textstat>=0.7       # Flesch-Kincaid scoring for scripts/check_readability.py
 beautifulsoup4>=4.12 # HTML parsing for the readability and copyright scripts
 numpy>=1.24        # simulation in scripts/refresh_odds.py
+scipy>=1.10        # distributions in scripts/estimators.py, proven by scripts/known_answer.py

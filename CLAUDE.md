@@ -1049,6 +1049,27 @@ fact -- the same rule as web-search summarizers, for the same reason. The family
 privacy rule also applies: anything private goes to the box or nowhere, secrets to
 no model at all.
 
+## No number without a receipt; no method without a known answer
+
+Set by the editor 2026-11-30, after four published estimates (Issues #1, #24,
+#26, #32) turned out wrong for one shared reason: the printed number was never
+re-run against the code that produced it. *"If we don't have a built-in mechanism
+for doing simulations as well as validations of any estimate... we're severely off."*
+
+- **`scripts/estimators.py`** holds the paper's models (season projection with
+  banked wins, Gamma-Poisson rates, stabilization, phi with the right test).
+  A piece that estimates something calls these, not a fresh one-off.
+- **`scripts/known_answer.py`** plants a truth in simulated data and requires every
+  estimator to find it and to give 90% ranges that hold it ~90% of the time. It
+  also runs each old mistake and requires the test to catch it. Runs daily; a
+  failure opens a `publish-failure` issue. Add a test with every new estimator.
+- **`scripts/check_receipts.py`**: mark estimates `<span data-claim="name">76</span>`,
+  name the script in PUBLISH-META (`receipt: scripts/receipts/NNN-slug.py`, which
+  prints one JSON object), and the publisher re-runs it before publishing; a
+  mismatch at the printed precision holds the piece like a wrong score.
+  `--survey queue/*.html` lists pieces that read like estimates but carry no receipt.
+  **Limit:** it checks the number, not the sentence ("34% never" vs "34% do").
+
 ## Every script has a job
 
 `scripts/INDEX.md` lists every script and its role (daily run, library, tool,

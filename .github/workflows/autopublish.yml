@@ -144,6 +144,8 @@ jobs:
         # the step and are non-fatal; the only way out with a non-zero code is a
         # failed PUSH, which genuinely loses work and is worth an alert email.
         # Marking this green hid a real failure for a week.
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           # Each refresher runs INDEPENDENTLY and a failure is recorded rather
           # than fatal. The previous version ran refresh_odds.py with
@@ -200,6 +202,13 @@ jobs:
           # this season. Recount daily so the rate never trails the season it
           # describes. nflverse + ESPN scoreboards, no key.
           python3 scripts/halftime_baselines.py  || failed="$failed halftime"
+          # Known-answer tests: every estimator in scripts/estimators.py must
+          # recover a planted truth and give honest 90% intervals (2026-11-30).
+          if ! python3 scripts/known_answer.py > /tmp/known-answer.txt 2>&1; then
+            failed="$failed known-answer"
+            ka_body="An estimator no longer recovers a planted truth; numbers built on it cannot be trusted until it is fixed. Output of scripts/known_answer.py: $(tail -40 /tmp/known-answer.txt)"
+            gh issue create --title "Known-answer test failed: $(date +%F)" --label publish-failure --body "$ka_body" || true
+          fi
           # Yards per play, offense and defense, adjusted for the schedule: the game
           # cards and programs read it. CFBD (about 3 calls; older weeks are cached)
           # plus nflverse. A failed league keeps yesterday's numbers.
