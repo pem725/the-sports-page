@@ -55,6 +55,7 @@ hr{border:none;border-top:1px solid var(--div);margin:1.5rem 0}
 .cc-i:hover,.cc-i:focus{background:var(--gold);color:var(--cream);outline:none}
 .cc[data-preview]:hover::after,.cc[data-preview]:focus-within::after{content:attr(data-preview);position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);background:var(--ink);color:var(--cream);font-family:'Roboto Mono',monospace;font-style:normal;font-weight:400;font-size:.72rem;line-height:1.55;letter-spacing:.02em;padding:.65rem .85rem;border-radius:3px;box-shadow:0 4px 14px rgba(0,0,0,.25);width:min(280px,calc(100vw - 2rem));white-space:normal;text-align:left;z-index:50;pointer-events:none}
 .cc[data-preview]:hover::after{left:0;transform:none}
+.correction{border:2px solid var(--rust);background:#ede5d2;padding:.9rem 1.1rem;margin:0 0 1.4rem}
 </style>
 <script>
 /* Collapse the GitHub Pages path namespace into the custom domain's. Half of all
@@ -97,6 +98,11 @@ window.goatcounter = { path: function (p) {
 <div class="deck">A hitter goes .450 in April and fans call him the MVP. He cools off and they call him finished. Both readings are wrong for the same reason: too few at-bats. Batting average needs about <strong>910</strong> of them before it means much. Strikeout rate needs <strong>60</strong>. Here is the card.</div>
 <div class="byline">By The Professor &middot; The Sports Page &middot; A Reader&rsquo;s Pocket Guide</div>
 
+<div class="correction" data-scorecheck="skip" style="font-size:.92rem;line-height:1.6">
+<p style="font-family:'Roboto Mono',monospace;font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--rust);font-weight:600;margin:0 0 .35rem">Correction, November 2026</p>
+<p style="margin:0 0 .5rem"><strong>We described the threshold wrong.</strong> This issue said each number is &ldquo;the point where about half of what you see is real ability and half is still luck.&rdquo; The published thresholds use a stricter bar: two halves of a season correlating at 0.7, which is closer to 70% ability. The half-and-half point comes much sooner, at about 3/7 of each number (about 390 at-bats for batting average, not 910).</p>
+<p style="margin:0">Three smaller errors. The first figure below, &ldquo;150 PA for Batting Average&rdquo;, contradicts the table; the right figure is about 910. Batting average is counted in at-bats, not plate appearances. And for hitters, slugging settles at about 320 at-bats and ISO at about 160; the 550 in the table is the figure for slugging allowed by pitchers. Figures are Russell Carleton&rsquo;s, as collected in FanGraphs&rsquo; sample-size library. The text below is left as printed. See the <a href="026-stabilization-thresholds-deeper.html">Deeper Dive</a> for the math.</p>
+</div>
 <div class="stat-row">
   <div class="sc"><div class="v bad">150</div><div class="l">PA for Batting Average</div></div>
   <div class="sc"><div class="v now">50</div><div class="l">IP for ERA (Weak)</div></div>

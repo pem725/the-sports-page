@@ -358,6 +358,10 @@ have computed NNN = 035, found no draft, and built a second edition from web sea
    **above the first section**: the checker reads the first 130 words, and the
    week-in-review list alone eats that budget.
 
+   **First read `tracking/sunday-NNN-must-include.md` if it exists.** It holds
+   lines the editor has already approved for this edition (for No. 035: four
+   archive corrections). They go in as written.
+
    `{{THE_MISS}}` is the important one. Name the week's most interesting wrong
    call plainly and say what it cost. **If the misses were dull, say so** — do not
    manufacture drama. A Sunday Edition that cannot find anything it got wrong is

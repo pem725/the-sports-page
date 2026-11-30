@@ -124,6 +124,7 @@ textarea#qi::placeholder{color:#6b5e4a}
 .cc-i:hover,.cc-i:focus{background:var(--gold);color:var(--cream);outline:none}
 .cc[data-preview]:hover::after,.cc[data-preview]:focus-within::after{content:attr(data-preview);position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);background:var(--ink);color:var(--cream);font-family:'Roboto Mono',monospace;font-style:normal;font-weight:400;font-size:.72rem;line-height:1.55;letter-spacing:.02em;padding:.65rem .85rem;border-radius:3px;box-shadow:0 4px 14px rgba(0,0,0,.25);width:min(280px,calc(100vw - 2rem));white-space:normal;text-align:left;z-index:50;pointer-events:none}
 .cc[data-preview]:hover::after{left:0;transform:none}
+.correction{border:2px solid var(--rust);background:#ede5d2;padding:.9rem 1.1rem;margin:0 0 1.4rem}
 </style>
 <script>
 /* Collapse the GitHub Pages path namespace into the custom domain's. Half of all
@@ -181,7 +182,12 @@ window.goatcounter = { path: function (p) {
 
   <div class="byline">By The Stats Desk · March 27, 2026 · All figures as of Opening Day</div>
 
-  <div class="stat-row">
+  <div class="correction" data-scorecheck="skip" style="font-size:.92rem;line-height:1.6">
+<p style="font-family:'Roboto Mono',monospace;font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--rust);font-weight:600;margin:0 0 .35rem">Correction, November 2026</p>
+<p style="margin:0 0 .5rem"><strong>We read our own model backwards.</strong> This issue said there was &ldquo;a 34% probability he never returns to 1.97 this season.&rdquo; The model says the reverse: in about 34 of every 100 simulated seasons he gets back to 1.97 within 32 starts, and in about 66 he does not. The recovery table below is also conditional: its starts count only the simulated seasons where he recovered at all, which is about half of them within 162 starts.</p>
+<p style="margin:0">He was one of the 34. His career ERA was back to 1.97 on May 12 against Colorado, his eighth start after Opening Day. A smaller slip: his career line coming in was 70 earned runs in 320&#8532; innings (MLB Stats API), not 71 in 324; the ERA rounds the same. The text below is left as printed. We found this while finishing the <a href="001-skenes-era-deeper.html">Deeper Dive</a> on this model.</p>
+</div>
+<div class="stat-row">
     <div class="sc"><div class="v bad">67.5</div><div class="l">Opening Day ERA</div></div>
     <div class="sc"><div class="v now">2.107</div><div class="l">Career ERA (Now)</div></div>
     <div class="sc"><div class="v good">1.97</div><div class="l">Target (Pre-Game)</div></div>

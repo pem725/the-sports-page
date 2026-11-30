@@ -79,6 +79,7 @@ hr{border:none;border-top:1px solid var(--div);margin:1.5rem 0}
 .cc-i:hover,.cc-i:focus{background:var(--gold);color:var(--cream);outline:none}
 .cc[data-preview]:hover::after,.cc[data-preview]:focus-within::after{content:attr(data-preview);position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);background:var(--ink);color:var(--cream);font-family:'Roboto Mono',monospace;font-style:normal;font-weight:400;font-size:.72rem;line-height:1.55;letter-spacing:.02em;padding:.65rem .85rem;border-radius:3px;box-shadow:0 4px 14px rgba(0,0,0,.25);width:min(280px,calc(100vw - 2rem));white-space:normal;text-align:left;z-index:50;pointer-events:none}
 @media(max-width:520px){.cc[data-preview]:hover::after{left:0;transform:none}}
+.correction{border:2px solid var(--rust);background:#ede5d2;padding:.9rem 1.1rem;margin:0 0 1.4rem}
 </style>
 <script>
 /* Collapse the GitHub Pages path namespace into the custom domain's. Half of all
@@ -136,7 +137,12 @@ window.goatcounter = { path: function (p) {
   <div class="byline">By The Sports Page &middot; The Professor &middot; April 21, 2026</div>
 
   <!-- STAT CARDS -->
-  <div class="stat-row">
+  <div class="correction" data-scorecheck="skip" style="font-size:.92rem;line-height:1.6">
+<p style="font-family:'Roboto Mono',monospace;font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--rust);font-weight:600;margin:0 0 .35rem">Correction, November 2026</p>
+<p style="margin:0 0 .5rem"><strong>Our &ldquo;statistically significant&rdquo; was not.</strong> This issue called the Mets result p &lt; 0.05, from a chi-square test. That test needs about five days expected in every cell of the table; one cell expected fewer than one. Fisher&rsquo;s exact test, built for tables this small, gives p = 0.11. The joke still works, and the lesson gets better: the one &ldquo;significant&rdquo; team was not even significant.</p>
+<p style="margin:0">Two smaller errors. The Pirates went 7&ndash;6 on the matched days, not 8&ndash;5 (their phi of +0.225 is right). And the window ran March 26 to April 17, not April 21; the sixteen trading days are correct. The text below is left as printed. We found this while finishing the <a href="019-spurious-correlation-deeper.html">Deeper Dive</a>.</p>
+</div>
+<div class="stat-row">
     <div class="sc"><div class="v bad">&minus;0.567</div><div class="l">Phi Coefficient (Mets vs S&amp;P)</div></div>
     <div class="sc"><div class="v bad">90%</div><div class="l">Mets Loss Rate on Market-Up Days</div></div>
     <div class="sc"><div class="v now">p &lt; 0.05</div><div class="l">&ldquo;Statistically Significant&rdquo;</div></div>
