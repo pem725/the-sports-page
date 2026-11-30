@@ -344,12 +344,12 @@ SOTO = {
 
 <pre class="code"><span class="kw">def</span> <span class="fn">il_severity_p_ge_10</span>(team_signal=<span class="str">"two_to_three_weeks"</span>,
                        contract_value_m=<span class="num">765</span>):
-    <span class="str">"""P(missed games >= 10) for a confirmed-IL calf strain.
+    <span class="str">&quot;&quot;&quot;P(missed games >= 10) for a confirmed-IL calf strain.
 
     base_rates derived from MLB position-player calf-strain history
     2018-2025. Adjustments encode team-language signal and contract-value
     incentives toward conservative handling.
-    """</span>
+    &quot;&quot;&quot;</span>
     <span class="com"># Discrete-bucket prior for ALL calf events (incl. non-IL)</span>
     base_rates = {
         <span class="str">"mild"</span>:     <span class="num">0.22</span>,    <span class="com"># 0-4 days, never reaches IL</span>
@@ -485,7 +485,7 @@ teams = {
 }
 
 <span class="kw">def</span> <span class="fn">phi_coefficient</span>(x, y):
-    <span class="str">"""Phi for two binary sequences of equal length."""</span>
+    <span class="str">&quot;&quot;&quot;Phi for two binary sequences of equal length.&quot;&quot;&quot;</span>
     a = <span class="fn">sum</span>(<span class="num">1</span> <span class="kw">for</span> xi, yi <span class="kw">in</span> <span class="fn">zip</span>(x, y) <span class="kw">if</span> xi == <span class="num">1</span> <span class="kw">and</span> yi == <span class="num">1</span>)
     b = <span class="fn">sum</span>(<span class="num">1</span> <span class="kw">for</span> xi, yi <span class="kw">in</span> <span class="fn">zip</span>(x, y) <span class="kw">if</span> xi == <span class="num">1</span> <span class="kw">and</span> yi == <span class="num">0</span>)
     c = <span class="fn">sum</span>(<span class="num">1</span> <span class="kw">for</span> xi, yi <span class="kw">in</span> <span class="fn">zip</span>(x, y) <span class="kw">if</span> xi == <span class="num">0</span> <span class="kw">and</span> yi == <span class="num">1</span>)
@@ -572,7 +572,7 @@ METS = {
 
     <div class="worked-example">
       <h4>Worked example: how the streak-ending shifted the posterior</h4>
-      <p>The article published April 23. The Mets won 3-2 over Minnesota that night, then 10-8 the next. After updating to 9-15 (24 games):</p>
+      <p>The article published April 23. The Mets won 3-2 over Minnesota that night, then 10-8 the next night, April 23. After updating to 9-15 (24 games):</p>
       <div class="step"><strong>New posterior:</strong> Beta(83+9, 79+15) = Beta(92, 94)</div>
       <div class="step"><strong>New mean:</strong> 92/186 = 0.4946 &rarr; <strong>~80.1 wins projected</strong></div>
       <div class="step"><strong>Change from pre-streak-ending posterior:</strong> +0.4 wins. The Mets winning 2 of 3 against the Twins barely moved the needle, because 3 games is small relative to a 186-trial Beta posterior.</div>
@@ -699,13 +699,13 @@ STABILIZATION = {
 <span class="kw">from</span> scipy.stats <span class="kw">import</span> pearsonr
 
 <span class="kw">def</span> <span class="fn">stabilization_threshold</span>(rates_first_half, rates_second_half):
-    <span class="str">"""
+    <span class="str">&quot;&quot;&quot;
     Given a stat computed on first-half and second-half samples for many
     players (each pair derived from the same player), compute n* = the
     sample size at which reliability equals 0.5.
 
     Inputs are arrays of equal length, one per player.
-    """</span>
+    &quot;&quot;&quot;</span>
     <span class="com"># Pearson correlation across players, halves vs halves</span>
     r_half, _ = pearsonr(rates_first_half, rates_second_half)
 
@@ -746,9 +746,14 @@ STABILIZATION = {
 # Generate
 # ---------------------------------------------------------------------------
 def main():
+    import argparse
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--out", default=PUBLISHED, help="directory to write to (default: published/)")
+    out = ap.parse_args().out
+    os.makedirs(out, exist_ok=True)
     pieces = [SKENES, SOTO, SPURIOUS, METS, STABILIZATION]
     for p in pieces:
-        path = os.path.join(PUBLISHED, p["filename"])
+        path = os.path.join(out, p["filename"])
         with open(path, "w", encoding="utf-8") as f:
             f.write(SHELL.format(**p))
         print(f"wrote {path}")

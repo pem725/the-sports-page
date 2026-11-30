@@ -173,6 +173,7 @@ jobs:
           BOARD_PASSPHRASE="${{ secrets.BOARD_PASSPHRASE }}" \
           BUTTONDOWN_KEY="${{ secrets.BUTTONDOWN_KEY }}" \
           GOATCOUNTER_TOKEN="${{ secrets.GOATCOUNTER_TOKEN }}" \
+          CLOUDFLARE_API_TOKEN="${{ secrets.CLOUDFLARE_API_TOKEN }}" \
             python3 scripts/build_budget.py       || failed="$failed budget"
           # Readership for the Sunday Edition. The Sunday routine runs in a cloud
           # sandbox with no secrets, so it cannot call GoatCounter itself (from

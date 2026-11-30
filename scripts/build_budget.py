@@ -100,7 +100,7 @@ def esc(s):
 
 def count_strip(s):
     """The readership numbers at the top of the board. Empty if no source answered."""
-    if not s or not any(k in s for k in ("subscribers", "views_7d")):
+    if not s or not any(k in s for k in ("subscribers", "views_7d", "cf_visits_7d")):
         return ""
     cells = []
     if "subscribers" in s:
@@ -113,6 +113,11 @@ def count_strip(s):
     if "views_7d" in s:
         cells.append(f'<div><span>Site visits</span><b>{s["views_7d"]:,}</b>'
                      f'<small>last 7 days; {s.get("views_prev_7d", 0):,} the week before</small></div>')
+    if "cf_visits_7d" in s:
+        # Cloudflare's second count, beside GoatCounter's. They never agree exactly.
+        cells.append(f'<div><span>Visits, Cloudflare\'s count</span><b>{s["cf_visits_7d"]:,}</b>'
+                     f'<small>{s["cf_views_7d"]:,} pages read; {s.get("cf_prev_visits_7d", 0):,} visits '
+                     f'the week before. A second counter, so it will differ from the one beside it.</small></div>')
     if "top" in s:
         t = s["top"]
         cells.append(f'<div class="top"><span>Most read this week</span>'

@@ -29,6 +29,10 @@ GOAL_READERS = 2000      # "a few thousand readers" -- the low end, by issue 500
 GOAL_ISSUE = 500
 BD = "https://api.buttondown.com/v1"
 GC = "https://thesportspage.goatcounter.com/api/v0"
+CF = "https://api.cloudflare.com/client/v4"
+# The Web Analytics site for thesportspage.net (dashboard id, not a secret). The
+# beacon beside every GoatCounter tag reports here; scripts/add_cf_beacon.py.
+CF_SITE = "a1be1a0ab6a14d7eb2449ca219f8f071"
 
 
 def _get(url, auth):
@@ -95,10 +99,57 @@ def goatcounter(today):
     return out
 
 
+def _cf_post(query, variables, tok):
+    req = urllib.request.Request(f"{CF}/graphql", method="POST",
+                                 data=json.dumps({"query": query, "variables": variables}).encode(),
+                                 headers={"Authorization": f"Bearer {tok}", "Content-Type": "application/json"})
+    body = json.load(urllib.request.urlopen(req, timeout=30))
+    if body.get("errors"):
+        raise RuntimeError(body["errors"][0].get("message", "graphql error"))
+    return body["data"]
+
+
+CF_QUERY = """query($acct: string, $f: AccountRumPageloadEventsAdaptiveGroupsFilter_InputObject) {
+  viewer { accounts(filter: {accountTag: $acct}) {
+    rumPageloadEventsAdaptiveGroups(filter: $f, limit: 1) { count sum { visits } }
+  } }
+}"""
+
+
+def cloudflare(today):
+    """Cloudflare Web Analytics, the second count (added 2026-11-30).
+
+    GoatCounter stays the count of record; this one sits beside it on the board
+    so the two can be compared. They will not agree: ad blockers and bot
+    filtering treat them differently, and the editor's own network blocks this
+    beacon. Needs CLOUDFLARE_API_TOKEN with Account Analytics: Read; the account
+    is found from the token, so nothing else is configured.
+    """
+    tok = os.environ.get("CLOUDFLARE_API_TOKEN")
+    if not tok:
+        return {}
+    accts = _get(f"{CF}/accounts?per_page=5", f"Bearer {tok}")["result"]
+    if not accts:
+        return {}
+    acct = accts[0]["id"]
+    end = today - datetime.timedelta(days=1)
+    out = {}
+    for key, e in (("cf", end), ("cf_prev", end - datetime.timedelta(days=7))):
+        s = e - datetime.timedelta(days=6)
+        f = {"AND": [{"date_geq": str(s), "date_leq": str(e)}, {"siteTag": CF_SITE}, {"bot": 0}]}
+        rows = _cf_post(CF_QUERY, {"acct": acct, "f": f}, tok)["viewer"]["accounts"][0][
+            "rumPageloadEventsAdaptiveGroups"]
+        row = rows[0] if rows else {"count": 0, "sum": {"visits": 0}}
+        out[f"{key}_views_7d"] = row["count"]
+        out[f"{key}_visits_7d"] = row["sum"]["visits"]
+    return out
+
+
 def stats(published=None):
     now = datetime.datetime.now(datetime.timezone.utc)
     out = {}
-    for name, fn, arg in (("buttondown", buttondown, now), ("goatcounter", goatcounter, now.date())):
+    for name, fn, arg in (("buttondown", buttondown, now), ("goatcounter", goatcounter, now.date()),
+                          ("cloudflare", cloudflare, now.date())):
         try:
             out.update(fn(arg))
         except Exception as e:                       # one dead source drops one number
