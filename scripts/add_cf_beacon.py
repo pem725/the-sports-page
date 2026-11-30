@@ -29,8 +29,8 @@ MARKER = "static.cloudflareinsights.com/beacon.min.js"
 BEACON = ("<script defer src='https://static.cloudflareinsights.com/beacon.min.js' "
           "data-cf-beacon='{\"token\": \"" + TOKEN + "\"}'></script>")
 
-# The Sunday template is read-only by rule; it changes only with the editor's say-so.
-SKIP = {"reserve/sunday-recap-template.html"}
+# The Sunday template is read-only by rule; the editor approved this one line on 2026-11-30.
+SKIP = set()
 
 
 def escaped(text: str, path: pathlib.Path) -> str:
