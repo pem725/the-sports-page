@@ -1,0 +1,217 @@
+<!-- DEEPER DIVE for Issue #32 -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deeper Dive — Where Stabilization Thresholds Come From — The Sports Page</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Roboto+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1a1208;--cream:#f5f0e8;--aged:#e0d8c5;--rust:#b83a1e;--steel:#2c4a6e;--gold:#c9962a;--muted:#6b5e4a;--div:#c8b99a;--card:#ede5d2;--green:#2a6e3f;--code-bg:#1a2330}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--aged);color:var(--ink);font-family:'Libre Baskerville',Georgia,serif;font-size:16px;line-height:1.72;padding:1.5rem 1rem 3rem}
+.masthead{max-width:820px;margin:0 auto;text-align:center;border-top:4px solid var(--steel);padding:.5rem 0 0}
+.kicker{font-family:'Roboto Mono',monospace;font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--steel);font-weight:600}
+.title{font-family:'Playfair Display',serif;font-size:clamp(2rem,5vw,3.2rem);font-weight:700;line-height:1.1;letter-spacing:.04em;text-transform:uppercase;margin:.1rem 0}
+.tagline{font-family:'Playfair Display',serif;font-style:italic;font-size:.95rem;color:var(--muted);margin:.2rem 0 .4rem}
+.datebar{display:flex;justify-content:space-between;font-family:'Roboto Mono',monospace;font-size:.65rem;color:var(--muted);letter-spacing:.1em;border-top:1px solid var(--steel);border-bottom:3px double var(--steel);padding:.3rem 0;margin-top:.3rem}
+.paper{max-width:820px;margin:.8rem auto 0;background:var(--cream);padding:2.5rem 3rem 2.8rem;box-shadow:0 6px 40px rgba(0,0,0,.2);border:1px solid var(--div)}
+@media(max-width:600px){.paper{padding:1.6rem 1.4rem}}
+.hed{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,4.5vw,2.6rem);font-weight:900;line-height:1.15;margin-bottom:.4rem}
+.hed em{color:var(--steel);font-style:italic}
+.deck{font-family:'Libre Baskerville',serif;font-style:italic;font-size:1.05rem;color:var(--muted);border-left:3px solid var(--steel);padding-left:.9rem;margin:.8rem 0 1.2rem;line-height:1.5}
+.byline{font-family:'Roboto Mono',monospace;font-size:.68rem;letter-spacing:.1em;color:var(--muted);text-transform:uppercase;margin-bottom:1.4rem}
+.toc{background:var(--card);border:1px solid var(--div);padding:1rem 1.2rem;margin:1.2rem 0;font-family:'Roboto Mono',monospace;font-size:.78rem}
+.toc strong{color:var(--steel);letter-spacing:.1em;text-transform:uppercase;font-size:.7rem;display:block;margin-bottom:.5rem}
+.toc a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--div)}
+.toc a:hover{border-bottom-color:var(--steel)}
+.toc-sep{color:var(--muted);margin:0 .35rem}
+.back-link{font-family:'Roboto Mono',monospace;font-size:.7rem;letter-spacing:.08em}
+.back-link a{color:var(--rust);text-decoration:none;border-bottom:1px solid rgba(184,58,30,.3)}
+.tier{margin:2.4rem 0 1.5rem;padding-top:1.5rem;border-top:3px double var(--steel)}
+.tier-kicker{font-family:'Roboto Mono',monospace;font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--steel);font-weight:600;margin-bottom:.3rem}
+.tier-hed{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:900;line-height:1.2;margin-bottom:.6rem}
+.tier-hed em{color:var(--steel);font-style:italic}
+p{margin-bottom:.9rem}
+.callout{background:var(--card);border-left:4px solid var(--gold);padding:.9rem 1.1rem;margin:1.2rem 0;font-size:.92rem;line-height:1.65}
+.callout strong{color:var(--rust)}
+table.def{width:100%;border-collapse:collapse;font-size:.88rem;margin:1rem 0}
+table.def th{font-family:'Roboto Mono',monospace;font-size:.63rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);border-bottom:2px solid var(--steel);padding:.4rem .6rem;text-align:left;background:var(--card)}
+table.def td{padding:.55rem .6rem;border-bottom:1px solid var(--div);vertical-align:top}
+table.def tr:last-child td{border-bottom:none}
+table.def .lab{font-family:'Roboto Mono',monospace;font-size:.74rem;color:var(--steel);font-weight:600;width:80px;white-space:nowrap}
+.math-block{font-family:'Roboto Mono',monospace;background:var(--steel);color:#dce8f5;padding:1rem 1.2rem;font-size:.82rem;line-height:1.85;margin:1rem 0;white-space:pre-wrap;overflow-x:auto}
+.math-block .accent{color:var(--gold);font-weight:600}
+pre.code{background:var(--code-bg);color:#e0e8f5;padding:1.2rem 1.4rem;font-family:'Roboto Mono',monospace;font-size:.78rem;line-height:1.65;overflow-x:auto;margin:1rem 0;border-left:4px solid var(--steel)}
+pre.code .kw{color:#ff8b6b}
+pre.code .str{color:#a8e0c8}
+pre.code .num{color:#c9b890}
+pre.code .com{color:#7d8a9c;font-style:italic}
+pre.code .fn{color:#88c8ff}
+.snapshot-note{font-family:'Roboto Mono',monospace;font-size:.66rem;color:var(--muted);letter-spacing:.05em;margin-top:-.5rem;margin-bottom:1.2rem;padding:.5rem .8rem;background:var(--card);border-left:3px solid var(--gold);font-style:italic}
+.snapshot-note a{color:var(--steel)}
+.worked-example{background:#fff;border:1px solid var(--div);padding:1rem 1.2rem;margin:1rem 0;font-size:.92rem}
+.worked-example h4{font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:700;color:var(--rust);margin-bottom:.5rem}
+.worked-example .step{margin-left:1.2rem;margin-bottom:.4rem}
+.worked-example .verdict{font-family:'Roboto Mono',monospace;font-size:.78rem;color:var(--rust);font-weight:600;letter-spacing:.05em;margin-top:.6rem}
+.footer{border-top:3px double var(--steel);padding-top:.7rem;margin-top:2.5rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.3rem;font-family:'Roboto Mono',monospace;font-size:.63rem;color:var(--muted);letter-spacing:.07em}
+.skip-link{position:absolute;top:-40px;left:0;background:var(--ink);color:var(--cream);padding:.5rem 1rem;z-index:100;font-family:"Roboto Mono",monospace;font-size:.75rem;transition:top .2s}.skip-link:focus{top:0}
+hr{border:none;border-top:1px solid var(--div);margin:1.5rem 0}
+</style>
+<script data-goatcounter="https://thesportspage.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "7992ee8f5e134982b2c06f6268da0670"}'></script>
+</head>
+<body>
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<div class="masthead">
+  <div class="kicker">Deeper Dive &middot; Methodology Supplement</div>
+  <div class="title"><a href="../index.html" style="color:inherit;text-decoration:none"><style>@media(max-width:520px){img[data-emblem]{display:block!important;height:1.25em!important;margin:0 auto .2rem!important}}</style><img data-emblem src="https://thesportspage.net/assets/logo-badge.png" srcset="https://thesportspage.net/assets/logo-badge.png 1x, https://thesportspage.net/assets/logo-badge@2x.png 2x" alt="" width="40" height="40" style="display:inline-block;height:1.05em;width:auto;vertical-align:-.17em;margin-right:.28em;border:none">The Sports Page</a></div>
+  <div class="tagline">Where the math lives</div>
+  <div class="datebar">
+    <span>Supplement to Issue No. 32</span>
+    <span>Where Stabilization Thresholds Come From</span>
+    <span>For readers who want the math</span>
+  </div>
+</div>
+
+<nav style="max-width:820px;margin:.4rem auto 0" class="back-link" aria-label="Page navigation">
+  <a href="../index.html">&larr; Back to Archive</a> &middot;
+  <a href="026-stabilization-thresholds.html">Read the original article &rarr;</a>
+</nav>
+
+<div id="main-content" class="paper">
+
+  <h1 class="hed">Where <em>Stabilization Thresholds</em> Come From</h1>
+
+  <div class="deck">
+    The companion piece to Issue #32, &ldquo;When the Number Starts to Mean Something.&rdquo; The reference card&rsquo;s numbers (batting average settles at about 910 at-bats, strikeout rate at about 60 plate appearances) come from published research by Russell Carleton, who measured them with split-half reliability. Three sections walk you through what reliability means, the formula behind it, and a Python check you can run yourself.
+  </div>
+
+  <div class="byline">Methodology Supplement &middot; Issue #32 &middot; Originally published April 29, 2026</div>
+
+  <div class="toc" role="navigation" aria-label="Sections of this supplement">
+    <strong>Three sections, jump to your level</strong>
+    <a href="#the-idea">The Idea</a>
+    <span class="toc-sep">&middot;</span>
+    <a href="#the-math">The Math</a>
+    <span class="toc-sep">&middot;</span>
+    <a href="#the-code">The Code</a>
+  </div>
+
+  <section id="the-idea" class="tier" aria-labelledby="the-idea-hed">
+    <div class="tier-kicker">The Idea</div>
+    <h2 id="the-idea-hed" class="tier-hed">A stat &ldquo;stabilizes&rdquo; when it stops <em>bouncing around</em></h2>
+
+    <p>Split a hitter&rsquo;s season in two: his odd-numbered plate appearances and his even-numbered ones. Compute his strikeout rate on each half. If the stat measures something real about him, the two halves should agree &mdash; not exactly, but closely. Do that for every hitter and correlate the halves. That correlation is the stat&rsquo;s <strong>reliability</strong> at that sample size.</p>
+
+    <p>Reliability of 0.5 is the point where his own number and the league average deserve equal weight: half of what you see is him, half is luck. The published thresholds use a stricter bar. Russell Carleton called a stat stabilized when the two halves correlate at <strong>0.7</strong>, and that is the convention behind every number in Issue #32.</p>
+
+    <p>Different stats settle at very different sizes. Strikeout rate settles fast: every plate appearance gives a clean answer about something very personal to the hitter. Batting average settles slowly, because most of it runs through balls in play, where defense, parks and luck all pile on.</p>
+
+    <div class="callout">
+      <strong>How this is commonly misread.</strong> &ldquo;He&rsquo;s hitting .380 through 50 plate appearances&rdquo; sounds like an MVP. But 50 is about 5% of the 910 at-bats where batting average stabilizes, and the league average (about .245) still predicts his rest of season better than his .380 does. A hitter striking out 40% of the time through 50 plate appearances <em>is</em> telling you something: strikeout rate settles at about 60.
+    </div>
+  </section>
+
+  <section id="the-math" class="tier" aria-labelledby="the-math-hed">
+    <div class="tier-kicker">The Math</div>
+    <h2 id="the-math-hed" class="tier-hed">From split-half reliability to <em>the threshold formula</em></h2>
+
+    <p>Reliability at sample size n, written &rho;(n), runs from 0 (pure noise) to 1 (perfect measurement). If each plate appearance is one more noisy look at the same talent, reliability grows with n in a fixed shape:</p>
+
+    <div class="math-block"><span class="accent">&rho;(n) = n / (n + n*)</span></div>
+
+    <p>Here n* is the sample where reliability reaches 0.5. It equals the luck variance of a single plate appearance divided by the spread of true talent across players: little luck, or a wide spread of talent, and the stat settles fast. Every stat follows the same curve; only n* changes. Solve for n* from one measured reliability:</p>
+
+    <div class="math-block"><span class="accent">n* = n &times; (1 &minus; &rho;) / &rho;</span></div>
+
+    <p>One catch, and it matters. The published thresholds are not n*. &ldquo;Batting average stabilizes at 910 at-bats&rdquo; marks where reliability reaches 0.7. Put &rho; = 0.7 and n = 910 into the formula and n* &asymp; 390 at-bats: that is where batting average is half talent, half luck. The 0.7 point always sits at 7/3 of n*.</p>
+
+    <p>The table from Issue #32, against Carleton&rsquo;s values as listed in <a href="https://library.fangraphs.com/principles/sample-size/" target="_blank" rel="noopener">FanGraphs&rsquo; sample-size library</a> (all at the 0.7 bar):</p>
+
+    <table class="def">
+      <thead><tr><th>Stat</th><th>Stabilizes at</th><th>Why it&rsquo;s fast or slow</th></tr></thead>
+      <tbody>
+        <tr><td class="lab">K%</td><td>~60 PA</td><td>One clean signal per PA, very player-specific</td></tr>
+        <tr><td class="lab">BB%</td><td>~120 PA</td><td>Approach-driven; consistent</td></tr>
+        <tr><td class="lab">HR rate</td><td>~170 PA</td><td>Power is sticky</td></tr>
+        <tr><td class="lab">OBP</td><td>~460 PA</td><td>Walks help; balls in play drag</td></tr>
+        <tr><td class="lab">SLG / ISO</td><td>~320 / ~160 AB</td><td>Issue #32 printed ~550 PA; that is the figure for slugging allowed by <em>pitchers</em></td></tr>
+        <tr><td class="lab">BABIP</td><td>~820 balls in play</td><td>Mostly luck until very large samples</td></tr>
+        <tr><td class="lab">BA</td><td>~910 AB</td><td>Many noise inputs on every ball in play</td></tr>
+      </tbody>
+    </table>
+
+    <div class="worked-example">
+      <h4>Worked example: a hitter at .380 through 50 at-bats</h4>
+      <p>What should you expect from him the rest of the way?</p>
+      <div class="step"><strong>Half-and-half point:</strong> n* = 910 &times; 0.3 / 0.7 &asymp; 390 at-bats</div>
+      <div class="step"><strong>Reliability at 50:</strong> &rho;(50) = 50 / (50 + 390) &asymp; 0.11</div>
+      <div class="step"><strong>Shrink toward the league:</strong> expected = &rho; &times; observed + (1 &minus; &rho;) &times; league &nbsp;=&nbsp; 0.11 &times; .380 + 0.89 &times; .245 &nbsp;&asymp;&nbsp; <strong>.26</strong></div>
+      <div class="verdict">After 50 at-bats, the best guess for a .380 hitter is about .260: only 15 points above an ordinary hitter. The hot start has barely moved the needle.</div>
+    </div>
+  </section>
+
+  <section id="the-code" class="tier" aria-labelledby="the-code-hed">
+    <div class="tier-kicker">The Code</div>
+    <h2 id="the-code-hed" class="tier-hed">Measure n* yourself, and <em>check it on a known answer</em></h2>
+
+    <p>The split-half correlation is already the reliability of a sample that size, so it gives n* directly; no further adjustment is needed. The sample below first builds a league where we know the right answer, then checks that the function finds it.</p>
+
+<pre class="code"><span class="kw">import</span> numpy <span class="kw">as</span> np
+<span class="kw">from</span> scipy.stats <span class="kw">import</span> pearsonr
+
+<span class="kw">def</span> <span class="fn">stabilization_threshold</span>(first_half, second_half, n_per_half):
+    <span class="str">&quot;&quot;&quot;Split-half reliability -&gt; the sample size where a stat is half signal.
+
+    first_half, second_half: one rate per player, from odd and even PAs.
+    n_per_half: how many PAs each half holds.
+    &quot;&quot;&quot;</span>
+    r, _ = pearsonr(first_half, second_half)      <span class="com"># reliability of an n_per_half sample</span>
+    n_star = n_per_half * (<span class="num">1</span> - r) / r             <span class="com"># reliability 0.5: half signal, half luck</span>
+    n_70 = n_star * <span class="num">0.7</span> / <span class="num">0.3</span>                     <span class="com"># reliability 0.7: the published convention</span>
+    <span class="kw">return</span> r, n_star, n_70
+
+<span class="com"># Check it on a league where we know the answer: 400 hitters,</span>
+<span class="com"># true strikeout rates around .22 (spread .055), 150 PA in each half.</span>
+rng = np.random.default_rng(<span class="num">7</span>)
+talent = np.clip(rng.normal(<span class="num">0.22</span>, <span class="num">0.055</span>, <span class="num">400</span>), <span class="num">0.02</span>, <span class="num">0.6</span>)
+n = <span class="num">150</span>
+odd = rng.binomial(n, talent) / n
+even = rng.binomial(n, talent) / n
+r, n_star, n_70 = <span class="fn">stabilization_threshold</span>(odd, even, n)
+true_n_star = (<span class="num">0.22</span> * <span class="num">0.78</span>) / <span class="num">0.055</span>**<span class="num">2</span>            <span class="com"># luck variance / talent variance</span>
+<span class="fn">print</span>(<span class="str">f"split-half r {r:.2f}; n* {n_star:.0f} PA (true {true_n_star:.0f}); 0.7 point {n_70:.0f} PA"</span>)
+<span class="com"># split-half r 0.72; n* 57 PA (true 57); 0.7 point 133 PA</span>
+</pre>
+
+    <div class="snapshot-note">The thresholds in Issue #32 are published values, not ours: the baseball numbers are Russell Carleton&rsquo;s (Baseball Prospectus; he also wrote as &ldquo;Pizza Cutter&rdquo;), collected in <a href="https://library.fangraphs.com/principles/sample-size/" target="_blank" rel="noopener">FanGraphs&rsquo; sample-size library</a>. We have not recomputed them from raw data; the code above shows the method and proves it on a league where the answer is known.</div>
+
+    <p><strong>To run it on real data</strong>: take every hitter with enough plate appearances, split each one&rsquo;s season into odd and even plate appearances (a first-half/second-half split mixes in aging, injuries and slumps), compute the rate on each half, and pass the two arrays in. Use a fixed number of plate appearances per half for everyone.</p>
+
+    <h3 style="font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--steel);margin-top:1.4rem;margin-bottom:.5rem">Caveats and known limitations</h3>
+    <ul style="margin:.3rem 0 .6rem 1.4rem;font-size:.92rem">
+      <li>The formula assumes every plate appearance is an equal, independent look at the same talent. Aging, injuries and changes of approach break that; treat n* as an approximation.</li>
+      <li>The cutoff is a convention. The published thresholds use 0.7; the point where a player&rsquo;s own number and the league average get equal weight is 0.5, which comes much sooner (3/7 of the way).</li>
+      <li>The thresholds are pooled across all hitters. A league with a wider spread of talent settles faster.</li>
+      <li>Counting stats (HR, RBI, runs) have no threshold in this sense; the framework applies to rates.</li>
+    </ul>
+  </section>
+
+  <hr>
+
+  <p style="text-align:center;font-family:'Libre Baskerville',serif;font-style:italic;color:var(--muted);margin-top:1.5rem">
+    Read the article that uses this analysis: <a href="026-stabilization-thresholds.html" style="color:var(--rust)">When the Number Starts to Mean Something &rarr;</a>
+  </p>
+
+  <div class="footer">
+    <span>The Sports Page &middot; Deeper Dive</span>
+    <span>Methodology Supplement to Issue No. 32</span>
+    <span>Reproducibility receipts on every methodology piece</span>
+  </div>
+
+</div>
+
+</body>
+</html>

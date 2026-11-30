@@ -7,6 +7,7 @@ Each PIECE entry has its own The Idea / The Math / The Code body content;
 SHELL holds the broadsheet+steel CSS shell and structural HTML once.
 """
 import os
+import sys
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PUBLISHED = os.path.join(REPO, "published")
@@ -164,7 +165,7 @@ SKENES = {
 
     <p>ERA is a rate stat: earned runs allowed per nine innings pitched. Like all rate stats, it&rsquo;s a ratio &mdash; a fraction with two parts that interact in dramatic ways when one of them gets small.</p>
 
-    <p>Open the season with five earned runs in two-thirds of an inning, and your ERA is 67.5. The number is real arithmetic; it just lives in a region where the ratio is so unstable that any single event can move it enormously. The same five earned runs spread across nine full innings would make for an awful start, but a 5.00 ERA &mdash; a number you encounter all the time. The same five runs spread over a full season&rsquo;s 200 innings makes a career-best 0.23 ERA. The runs are identical. The denominator is doing the work.</p>
+    <p>Open the season with five earned runs in two-thirds of an inning, and your ERA is 67.5. The number is real arithmetic; it just lives in a region where the ratio is so unstable that any single event can move it enormously. The same five earned runs spread across nine full innings would make for an awful start, but a 5.00 ERA &mdash; a number you encounter all the time. The same five runs spread over a full season&rsquo;s 200 innings makes a 0.23 ERA, far below any full season on record. The runs are identical. The denominator is doing the work.</p>
 
     <div class="callout">
       <strong>How this is commonly misread.</strong> &ldquo;Skenes has a 67.5 ERA&rdquo; on Opening Day reads as a season-killing crisis. It isn&rsquo;t. It&rsquo;s a single bad event whose effect is amplified by an extremely small denominator. By the time he&rsquo;s thrown 80 innings, those five runs are diluted into a normal early-season sample. The headline number is true and it&rsquo;s misleading at the same time.</p>
@@ -174,7 +175,7 @@ SKENES = {
 
     "the_math": """    <h2 id="the-math-hed" class="tier-hed">The <em>Gamma-Poisson</em> conjugate update, in three steps</h2>
 
-    <p>Treat earned runs as Poisson events: each inning is an independent trial with some unknown rate &lambda; (earned runs per inning). Skenes&rsquo; career has 81 ER over 196 IP coming into 2026; that&rsquo;s 0.413 ER/inning, or a career ERA of 3.72. The Bayesian framing says: we don&rsquo;t know &lambda; precisely; we have a distribution of plausible values, and that distribution updates as we observe new data.</p>
+    <p>Treat earned runs as Poisson events: each inning is an independent trial with some unknown rate &lambda; (earned runs per inning). Skenes&rsquo; career has 70 ER over 320&#8532; IP coming into 2026; that&rsquo;s about 0.22 ER per inning, a career ERA of 1.96 (MLB Stats API; Issue #1 printed 71 and 324, which gives the same ERA). The Bayesian framing says: we don&rsquo;t know &lambda; precisely; we have a distribution of plausible values, and that distribution updates as we observe new data.</p>
 
     <p>The Gamma distribution is the conjugate prior for a Poisson rate. That means if our prior belief about &lambda; is Gamma(&alpha;, &beta;) and we then observe k events in T trials, the posterior is also Gamma &mdash; specifically Gamma(&alpha; + k, &beta; + T). Conjugacy keeps the math closed-form. No MCMC, no numerical integration; just two additions.</p>
 
@@ -185,33 +186,40 @@ SKENES = {
     <p>For Skenes, we use a weakly informative prior of Gamma(0.1, 0.1) and let his career data dominate. Adding the career numbers and then adding the Opening Day disaster:</p>
 
     <div class="math-block"><span class="accent">Prior:</span>             &lambda; ~ Gamma(0.1, 0.1)
-<span class="accent">After career:</span>     &lambda; ~ Gamma(0.1 + 81, 0.1 + 196)
-                              = Gamma(81.1, 196.1)
-<span class="accent">After Opening Day:</span> &lambda; ~ Gamma(81.1 + 5, 196.1 + 0.667)
-                              = Gamma(86.1, 196.767)
-<span class="accent">Posterior mean:</span>    86.1 / 196.767 = 0.4376 ER/inning
-<span class="accent">Posterior ERA:</span>     0.4376 &times; 9 = <span class="accent">3.94</span></div>
+<span class="accent">After career:</span>     &lambda; ~ Gamma(0.1 + 70, 0.1 + 320.67)
+                              = Gamma(70.1, 320.77)
+<span class="accent">After Opening Day:</span> &lambda; ~ Gamma(70.1 + 5, 320.77 + 0.667)
+                              = Gamma(75.1, 321.43)
+<span class="accent">Posterior mean:</span>    75.1 / 321.43 = 0.23 ER/inning
+<span class="accent">Posterior ERA:</span>     0.234 &times; 9 = <span class="accent">2.10</span></div>
 
-    <p>The Opening Day disaster moved the posterior mean from 3.72 to 3.94 &mdash; a meaningful but not catastrophic shift. The point estimate isn&rsquo;t the interesting answer, though. The interesting answer is the distribution of trajectories: starting from cumulative 5 ER over 0.667 IP, drawing future starts from the posterior, when does the running ERA cross the 1.97 target (his career ERA before Opening Day, used in the article as a recovery target)?</p>
+    <p>The Opening Day disaster moved the posterior mean from 1.97 to 2.10 &mdash; a meaningful but not catastrophic shift. And it leaves the best guess at his true rate above the target, which is why recovery needs luck as well as skill. The point estimate isn&rsquo;t the interesting answer, though. The interesting answer is the distribution of trajectories: starting from his new career line of 75 ER over 321&#8531; IP, drawing future starts from the posterior, when does the running ERA cross the 1.97 target (his career ERA before Opening Day, used in the article as a recovery target)?</p>
 
     <div class="worked-example">
       <h4>Worked example: the recovery deficit</h4>
       <p>To recover to a target ERA, the deficit (the runs above what the target would have allowed) must be erased.</p>
-      <div class="step"><strong>Deficit:</strong> 9 &times; current_ER &minus; target_ERA &times; current_IP &nbsp;=&nbsp; 9 &times; 5 &minus; 1.97 &times; 0.667 &nbsp;=&nbsp; 45 &minus; 1.31 &nbsp;=&nbsp; <strong>43.69 deficit units</strong></div>
-      <div class="step"><strong>Per-start contribution to recovery:</strong> if a future start goes 6.5 IP and gives up 1.5 ER, it contributes 1.97 &times; 6.5 &minus; 9 &times; 1.5 &nbsp;=&nbsp; 12.81 &minus; 13.5 &nbsp;=&nbsp; &minus;0.7 (the start gave up MORE runs per inning than target, so the deficit grows slightly)</div>
+      <div class="step"><strong>Deficit:</strong> 9 &times; career_ER &minus; target_ERA &times; career_IP &nbsp;=&nbsp; 9 &times; 75 &minus; 1.97 &times; 321.33 &nbsp;=&nbsp; 675 &minus; 633 &nbsp;=&nbsp; <strong>about 42 deficit units</strong></div>
+      <div class="step"><strong>Per-start contribution to recovery:</strong> if a future start goes 6.5 IP and gives up 2 ER (a 2.77 ERA for the day), it contributes 1.97 &times; 6.5 &minus; 9 &times; 2 &nbsp;=&nbsp; 12.8 &minus; 18 &nbsp;=&nbsp; &minus;5.2 (a solid start that still makes the deficit bigger)</div>
       <div class="step"><strong>Average future start at 1.97 ERA exactly:</strong> contributes 0 &mdash; the deficit never closes. Recovery requires pitching <em>better</em> than the target, not equal to it.</div>
-      <div class="verdict">This is the key insight: average performance locks the season ERA above target forever.</div>
+      <div class="verdict">This is the key insight: average performance locks the career ERA above target forever.</div>
+    </div>
+
+    <div class="worked-example">
+      <h4>What actually happened</h4>
+      <div class="step">Skenes got his career ERA back to 1.97 on May 12 against Colorado, eight scoreless innings in his eighth start after Opening Day. The model put that between its 10th-percentile mark (7 starts) and its 25th (11 starts): a fast recovery, but well inside the range.</div>
+      <div class="step">One correction to the issue itself: it said there was &ldquo;a 34% probability he never returns to 1.97 this season.&rdquo; The model says the reverse. About 34 in 100 simulated seasons get back within 32 starts; about 66 do not. He was one of the 34.</div>
+      <div class="verdict">Career line from the MLB Stats API game log. He finished 2026 at a 3.82 ERA, so the 1.97 did not hold; the model only ever asked whether he would get back to it.</div>
     </div>""",
 
     "the_code": """    <h2 id="the-code-hed" class="tier-hed">200,000 simulated seasons, in <em>thirty lines</em></h2>
 
-    <p>The recovery model runs Monte Carlo simulations from the posterior. Each iteration draws a candidate &lambda; from the Gamma posterior, then simulates start-by-start until either the running ERA crosses the target (recovery) or the season runs out (162 starts, the upper bound). The histogram of recovery times across 200,000 iterations gives the percentile schedule used in the article&rsquo;s recovery table.</p>
+    <p>The recovery model runs Monte Carlo simulations from the posterior. Each iteration draws a candidate &lambda; from the Gamma posterior, then simulates start-by-start until either the running career ERA crosses the target (recovery) or 162 starts pass &mdash; about five seasons of work. About half the paths recover inside that window, and only about a third inside one 32-start season. The article&rsquo;s recovery table gives percentiles among the paths that recover.</p>
 
 <pre class="code"><span class="kw">import</span> numpy <span class="kw">as</span> np
 
 <span class="com"># Career state before Opening Day disaster</span>
-prior_ip = <span class="num">196.0</span>
-prior_er = <span class="num">81</span>
+prior_ip = <span class="num">320.667</span>
+prior_er = <span class="num">70</span>
 target_era = <span class="num">1.97</span>          <span class="com"># Skenes' career ERA before this start</span>
 
 <span class="com"># Post-disaster cumulative</span>
@@ -243,20 +251,21 @@ starts_needed = np.full(N_SIM, <span class="num">162</span>, dtype=<span class="
             <span class="kw">break</span>
 
 recovered = starts_needed[starts_needed &lt; <span class="num">162</span>]
-<span class="fn">print</span>(<span class="str">f"P(recover this season): {len(recovered)/N_SIM:.1%}"</span>)
+<span class="fn">print</span>(<span class="str">f"P(recover within 162 starts): {len(recovered)/N_SIM:.0%}"</span>)   <span class="com"># about 51%</span>
+<span class="fn">print</span>(<span class="str">f"P(recover within 32 starts): {(starts_needed &lt;= 32).mean():.0%}"</span>)   <span class="com"># about 34%</span>
 <span class="kw">for</span> p <span class="kw">in</span> [<span class="num">10</span>, <span class="num">25</span>, <span class="num">50</span>, <span class="num">75</span>, <span class="num">90</span>]:
     <span class="fn">print</span>(<span class="str">f"  {p}th pct: {int(np.percentile(recovered, p))} starts"</span>)
 </pre>
 
-    <div class="snapshot-note">Snapshot from this issue's analysis. The canonical version of this Bayesian recovery template lives in the <a href="https://github.com/pem725/the-sports-page/blob/main/SKILL.md">sports-stat-storyteller skill</a> and is reused across pitching pieces (Issues #7, #18). Each piece adapts the prior parameters to the player.</div>
+    <div class="snapshot-note">Snapshot from this issue's analysis. The canonical version of this Bayesian recovery template lives in the <a href="https://github.com/pem725/the-sports-page/blob/main/SKILL.md">sports-stat-storyteller skill</a> and is reused in the Sunday Edition prediction scorecards. Each use adapts the prior parameters to the player.</div>
 
     <p><strong>To run it on a different pitcher</strong>: replace the four constants at the top &mdash; <span style="font-family:'Roboto Mono',monospace;font-size:.85em;background:var(--card);padding:.1em .35em">prior_ip, prior_er, target_era, (bad_ip, bad_er)</span> &mdash; with that pitcher&rsquo;s career numbers and the bad event you&rsquo;re recovering from. The model is sport-general for any rate stat with a Poisson-like generative process.</p>
 
     <h3 style="font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--steel);margin-top:1.4rem;margin-bottom:.5rem">Caveats and known limitations</h3>
     <ul style="margin:.3rem 0 .6rem 1.4rem;font-size:.92rem">
       <li>The Gamma(0.1, 0.1) prior is weakly informative. The career data dominates within a few hundred innings, but the prior matters for very early-career pitchers.</li>
-      <li>Per-start innings sampled from N(6.5, 1.2). That distribution describes a healthy MLB starter; an injured or struggling pitcher will deviate.</li>
-      <li>The Poisson assumption (independent runs per inning) is approximate. Real games cluster &mdash; runs come in bunches via crooked-number innings. Empirically the model is robust to this for season-long projections.</li>
+      <li>Per-start innings sampled from N(6.5, 1.2). Skenes actually averaged about 5.9 innings a start in 2025; using that shifts the median by about two starts.</li>
+      <li>The Poisson assumption (independent runs per inning) is approximate. Real games cluster &mdash; runs come in bunches via crooked-number innings. We have not tested how much this clustering widens the spread; treat the percentiles as somewhat too narrow.</li>
       <li>The target ERA is a recovery threshold, not a prediction. Skenes might end the season above it; the simulations describe the probability of reaching it within a 162-start window.</li>
     </ul>"""
 }
@@ -268,132 +277,98 @@ recovered = starts_needed[starts_needed &lt; <span class="num">162</span>]
 SOTO = {
     "filename": "010-soto-calf-deeper.html",
     "issue_num": "7",
-    "datebar_subject": "Soto's IL Severity Model",
-    "supplement_title": "How We Modeled <em>Soto's Calf</em>",
+    "datebar_subject": "Injury Severity Model",
+    "supplement_title": "How We Modeled <em>Soto&rsquo;s Calf</em>",
     "supplement_title_plain": "How We Modeled Soto's Calf",
-    "deck": "The companion piece to Issue #7, &ldquo;Soto&rsquo;s $765M Calf.&rdquo; A categorical Bayesian model for IL stay length, walked through from intuition to formula to code. The 54.4% prediction landed on 15 days &mdash; and you can see exactly why.",
+    "deck": "The companion piece to Issue #7, &ldquo;The $765 Million Calf.&rdquo; The night it ran, the MRI was still pending. A four-scenario prior and 200,000 simulated recoveries put the chance he would miss 10 or more games at 54 in 100. He missed 15. Here is how the number was built, and what one outcome can and cannot tell you about it.",
     "byline_date": "Originally published April 4, 2026",
     "main_filename": "010-soto-calf.html",
-    "main_title": "Soto's $765M Calf",
+    "main_title": "The $765 Million Calf",
 
-    "the_idea": """    <h2 id="the-idea-hed" class="tier-hed">Why <em>&ldquo;day-to-day&rdquo;</em> isn&rsquo;t a real category</h2>
+    "the_idea": """    <h2 id="the-idea-hed" class="tier-hed">When the MRI is pending, <em>&ldquo;how long?&rdquo;</em> has several answers at once</h2>
 
-    <p>When a player tightens a calf, the team puts out the same first message: &ldquo;day-to-day, monitoring.&rdquo; That phrase carries almost no predictive content. Calf strains are a tightly bimodal injury class &mdash; either the player misses 0&ndash;4 days (mild, no IL) or 10&ndash;25 days (Grade 1 strain, IL stint). The middle is sparse. Knowing only &ldquo;day-to-day&rdquo; tells you the team is hoping for the first bucket; the actual base rates tell you the second bucket is more common.</p>
+    <p>Soto felt his calf tighten running first to third in the Mets&rsquo; eighth game. When Issue #7 went out, nobody knew how bad it was: the MRI had not come back and he was not on the injured list. So the honest forecast is not one number of days. It is several possible injuries, each with its own length, weighted by how often calf tightness turns out to be each one.</p>
 
-    <p>The Bayesian framing replaces the team&rsquo;s vague language with a probability distribution over outcomes. We asked one specific, scoreable question: <strong>given that Soto has been placed on the 10-day IL with calf tightness, what is the probability he misses 10 or more games?</strong>. That&rsquo;s a categorical prediction the future will resolve cleanly &mdash; either the actual missed games &ge; 10, or it doesn&rsquo;t.</p>
+    <p>That is a <strong>prior over scenarios</strong>. Day-to-day tightness that clears in a few days; a 10-day IL stint; a longer strain; a bad one. Each scenario gets a probability and a range of days. Then you simulate: pick a scenario by its probability, pick a length inside its range, turn days into games, and repeat 200,000 times. What comes out is a whole distribution of games missed, and any question you like can be read off it.</p>
 
     <div class="callout">
-      <strong>How this is commonly misread.</strong> &ldquo;He&rsquo;s on the 10-day IL&rdquo; is widely interpreted as &ldquo;he&rsquo;ll miss about 10 games.&rdquo; The 10-day IL is just the minimum stint length the rule allows; the median calf-strain stay is closer to 14 games. Reading the IL designation as the expected duration is anchor bias &mdash; people latch onto the named number rather than the empirical distribution.</p>
+      <strong>How this is commonly misread.</strong> &ldquo;54% he misses 10 games&rdquo; sounds like a coin flip with a lean. It is really two very different futures glued together: about 40 in 100 he misses almost nothing, and in most of the rest he misses two weeks or more. The average (about 13 games) describes almost nobody. When a forecast is lumpy, read the lumps, not the average.
     </div>
 
-    <p>The Bayesian severity model takes three inputs: the historical base rate of calf strains across MLB (the prior), the player&rsquo;s individual context (age, prior injury history, position, contract value), and the team&rsquo;s reported severity language. It produces a posterior distribution over IL duration that we then collapse to a single number: P(missed games &ge; 10).</p>""",
+    <p>The 10-game line was the issue&rsquo;s headline question because it separates &ldquo;a scare&rdquo; from &ldquo;a real absence&rdquo;. A 10-day IL stint alone usually crosses it.</p>""",
 
-    "the_math": """    <h2 id="the-math-hed" class="tier-hed">A discrete-bucket prior, weighted by <em>recent context</em></h2>
+    "the_math": """    <h2 id="the-math-hed" class="tier-hed">Four scenarios, a range for each, and <em>days turned into games</em></h2>
 
-    <p>For calf strains across MLB position players from 2018 onward, we use four duration buckets with empirical base rates:</p>
+    <p>The prior the issue printed, for calf tightness in position players:</p>
 
     <table class="def">
-      <thead><tr><th>Bucket</th><th>Days missed</th><th style="width:120px">Base rate</th></tr></thead>
+      <thead><tr><th>Scenario</th><th>Days out</th><th>Prior</th></tr></thead>
       <tbody>
-        <tr><td class="lab">Mild</td><td>0&ndash;4 (no IL)</td><td class="lab">22%</td></tr>
-        <tr><td class="lab">Moderate</td><td>5&ndash;9</td><td class="lab">14%</td></tr>
-        <tr><td class="lab">Standard</td><td>10&ndash;15</td><td class="lab">38%</td></tr>
-        <tr><td class="lab">Extended</td><td>16+</td><td class="lab">26%</td></tr>
+        <tr><td class="lab">Day-to-day</td><td>1&ndash;3</td><td>40%</td></tr>
+        <tr><td class="lab">10-day IL</td><td>10&ndash;18</td><td>35%</td></tr>
+        <tr><td class="lab">Extended</td><td>20&ndash;40</td><td>20%</td></tr>
+        <tr><td class="lab">Worst case</td><td>40&ndash;60</td><td>5%</td></tr>
       </tbody>
     </table>
 
-    <p>The fact that Soto was placed on the IL eliminates the &ldquo;Mild&rdquo; bucket; the conditional priors renormalize over the remaining three. After conditioning on IL placement:</p>
+    <p>Two modeling choices turn that table into games. First, inside each range every length is equally likely. Second, days become games at about <strong>0.89 games per day</strong>, because teams get off days. The issue did not print that rate; its own scenario table (about 11 games for 10&ndash;15 days, about 33 for 30&ndash;45) implies close to it, and 0.89 reproduces every number the issue printed.</p>
 
-    <div class="math-block"><span class="accent">P(Moderate | IL):</span>   14 / (14+38+26) = <span class="accent">17.9%</span>
-<span class="accent">P(Standard | IL):</span>   38 / (14+38+26) = <span class="accent">48.7%</span>
-<span class="accent">P(Extended | IL):</span>   26 / (14+38+26) = <span class="accent">33.3%</span>
+    <div class="math-block"><span class="accent">Expected games missed:</span>  each scenario&rsquo;s middle length &times; 0.89, weighted by its prior  &asymp; <span class="accent">13</span>
+<span class="accent">P(misses 10+ games):</span>     most of the 10-day IL range + all of extended + worst case  &asymp; <span class="accent">54%</span>
+<span class="accent">P(misses under 5):</span>        the day-to-day scenario  &asymp; <span class="accent">40%</span></div>
 
-<span class="accent">P(missed games &ge; 10 | IL):</span> 48.7 + 33.3 = <span class="accent">82.0%</span></div>
-
-    <p>That 82% is the unconditional &ldquo;he&rsquo;s on the IL&rdquo; baseline. We then apply two adjustments to get to Soto specifically:</p>
-
-    <div class="math-block"><span class="accent">Adjustment 1:</span> Team's "expected to miss 2-3 weeks" framing
-              shifts probability toward Standard/Extended buckets.
-              Multiplier on Moderate: 0.6
-              Multiplier on Standard/Extended: 1.15
-
-<span class="accent">Adjustment 2:</span> Contract-value priors. $765M deals heavily
-              incentivize conservative team handling. Probability
-              of "early aggressive return" lowers; Extended bucket
-              gets a small additional weight (+0.05).
-
-<span class="accent">After both adjustments + renormalization:</span>
-              P(Moderate)  = 11.9%
-              P(Standard)  = 50.6%
-              P(Extended)  = 37.5%
-              P(missed games &ge; 10) = <span class="accent">88.1%</span></div>
-
-    <p>The article reported 54.4% as the headline prediction. Why lower? Because the article&rsquo;s precise question was &ldquo;misses 10 or more <em>games</em>&rdquo;, not &ldquo;misses 10 or more <em>days</em>&rdquo;. Games-vs-days matters: the Mets played in fewer than one game per day during the early stretch (off-days break up the schedule). Translating IL duration to missed-game count adds noise, and the cumulative probability of &ge; 10 missed games is meaningfully lower than &ge; 10 days off the field.</p>
+    <p>Notice where the 54% comes from. Nearly all of it is the 60 in 100 chance that this is a real strain. The 40% chance of nothing much is what holds it near the middle. If you had known that night he was headed to the IL, the same model would have said about 90 in 100.</p>
 
     <div class="worked-example">
-      <h4>Worked example: how the prediction landed</h4>
-      <div class="step"><strong>Predicted P(misses 10+ games):</strong> 54.4%</div>
-      <div class="step"><strong>Actual missed games:</strong> 15 (April 3 placement &rarr; April 22 return)</div>
-      <div class="step"><strong>Verdict:</strong> the 15-game outcome falls squarely in the Standard / Extended buckets the model assigned ~88% probability mass to (in IL-days terms). For the games-translation, 15 missed games is squarely above the 10-game threshold the prediction targeted.</div>
-      <div class="verdict">HIT. Calibrated within a day of the modal scenario.</div>
+      <h4>Worked example: how the forecast landed</h4>
+      <div class="step"><strong>What happened:</strong> the MRI found a right calf strain. The Mets put him on the 10-day IL on April 6, backdated to April 4, and activated him April 22. He missed <strong>15 games</strong> over 18 days (MLB Stats API transactions and schedule; ESPN agrees on the games).</div>
+      <div class="step"><strong>Where that sits:</strong> 18 days is the top edge of the 10-day IL scenario, and 15 games is past the 10-game line.</div>
+      <div class="step"><strong>Was it a hit?</strong> The forecast gave the 10-or-more side 54 in 100, and that side came true. The single most likely scenario, day-to-day at 40 in 100, did not.</div>
+      <div class="verdict">A hit on the more likely side, which is all one outcome can show. Whether &ldquo;54 in 100&rdquo; was the right size takes dozens of forecasts like it; that is what the picks ledger and the Sunday scorecards are for.</div>
     </div>""",
 
-    "the_code": """    <h2 id="the-code-hed" class="tier-hed">A discrete Bayesian model in <em>twenty lines</em></h2>
+    "the_code": """    <h2 id="the-code-hed" class="tier-hed">200,000 recoveries in <em>twenty lines</em></h2>
 
-    <p>The model is small enough to fit in one function. The structure: define base rates, condition on IL placement, apply context multipliers, renormalize, sum over the relevant buckets to get the answer probability.</p>
+    <p>The whole model is a weighted draw of scenarios, a uniform draw of days inside each, and one multiplication. Vectorized with NumPy it runs in well under a second.</p>
 
-<pre class="code"><span class="kw">def</span> <span class="fn">il_severity_p_ge_10</span>(team_signal=<span class="str">"two_to_three_weeks"</span>,
-                       contract_value_m=<span class="num">765</span>):
-    <span class="str">&quot;&quot;&quot;P(missed games >= 10) for a confirmed-IL calf strain.
+<pre class="code"><span class="kw">import</span> numpy <span class="kw">as</span> np
 
-    base_rates derived from MLB position-player calf-strain history
-    2018-2025. Adjustments encode team-language signal and contract-value
-    incentives toward conservative handling.
-    &quot;&quot;&quot;</span>
-    <span class="com"># Discrete-bucket prior for ALL calf events (incl. non-IL)</span>
-    base_rates = {
-        <span class="str">"mild"</span>:     <span class="num">0.22</span>,    <span class="com"># 0-4 days, never reaches IL</span>
-        <span class="str">"moderate"</span>: <span class="num">0.14</span>,    <span class="com"># 5-9 days</span>
-        <span class="str">"standard"</span>: <span class="num">0.38</span>,    <span class="com"># 10-15 days</span>
-        <span class="str">"extended"</span>: <span class="num">0.26</span>,    <span class="com"># 16+ days</span>
-    }
+<span class="com"># The issue's prior: calf tightness in position players</span>
+scenarios = [  <span class="com"># (name, probability, shortest days, longest days)</span>
+    (<span class="str">"day-to-day"</span>, <span class="num">0.40</span>,  <span class="num">1</span>,  <span class="num">3</span>),
+    (<span class="str">"10-day IL"</span>,  <span class="num">0.35</span>, <span class="num">10</span>, <span class="num">18</span>),
+    (<span class="str">"extended"</span>,   <span class="num">0.20</span>, <span class="num">20</span>, <span class="num">40</span>),
+    (<span class="str">"worst case"</span>, <span class="num">0.05</span>, <span class="num">40</span>, <span class="num">60</span>),
+]
+GAMES_PER_DAY = <span class="num">0.89</span>   <span class="com"># off days; reproduces the issue's figures</span>
+N = <span class="num">200_000</span>
 
-    <span class="com"># Condition on observed IL placement: "mild" excluded</span>
-    posterior = {k: v <span class="kw">for</span> k, v <span class="kw">in</span> base_rates.items() <span class="kw">if</span> k != <span class="str">"mild"</span>}
-    total = <span class="fn">sum</span>(posterior.values())
-    posterior = {k: v / total <span class="kw">for</span> k, v <span class="kw">in</span> posterior.items()}
+rng = np.random.default_rng(<span class="num">7</span>)
+probs = [s[<span class="num">1</span>] <span class="kw">for</span> s <span class="kw">in</span> scenarios]
+lo = np.array([s[<span class="num">2</span>] <span class="kw">for</span> s <span class="kw">in</span> scenarios])
+hi = np.array([s[<span class="num">3</span>] <span class="kw">for</span> s <span class="kw">in</span> scenarios])
 
-    <span class="com"># Adjustment 1: team's verbal severity signal</span>
-    <span class="kw">if</span> team_signal == <span class="str">"two_to_three_weeks"</span>:
-        posterior[<span class="str">"moderate"</span>] *= <span class="num">0.6</span>
-        posterior[<span class="str">"standard"</span>] *= <span class="num">1.15</span>
-        posterior[<span class="str">"extended"</span>] *= <span class="num">1.15</span>
+pick = rng.choice(<span class="fn">len</span>(scenarios), size=N, p=probs)   <span class="com"># which injury is it?</span>
+days = rng.uniform(lo[pick], hi[pick])                 <span class="com"># how long, within that scenario</span>
+games = days * GAMES_PER_DAY
 
-    <span class="com"># Adjustment 2: contract-value incentive toward conservative play</span>
-    <span class="kw">if</span> contract_value_m &gt; <span class="num">100</span>:
-        posterior[<span class="str">"extended"</span>] += <span class="num">0.05</span>
-
-    <span class="com"># Renormalize and sum target buckets</span>
-    total = <span class="fn">sum</span>(posterior.values())
-    posterior = {k: v / total <span class="kw">for</span> k, v <span class="kw">in</span> posterior.items()}
-
-    <span class="com"># Translate IL-days to missed-games (multiplier ~0.62 from off-day rate)</span>
-    p_il_ge_10 = posterior[<span class="str">"standard"</span>] + posterior[<span class="str">"extended"</span>]
-    p_games_ge_10 = p_il_ge_10 * <span class="num">0.62</span>      <span class="com"># empirical games-per-IL-day</span>
-
-    <span class="kw">return</span> p_games_ge_10
+<span class="fn">print</span>(<span class="str">f"expected games missed: {games.mean():.1f}"</span>)      <span class="com"># about 12.6</span>
+<span class="fn">print</span>(<span class="str">f"median games missed:   {np.median(games):.1f}"</span>)  <span class="com"># about 10.9</span>
+<span class="fn">print</span>(<span class="str">f"P(under 5 games):  {(games &lt; 5).mean():.0%}"</span>)     <span class="com"># about 40%</span>
+<span class="fn">print</span>(<span class="str">f"P(10+ games):      {(games &gt;= 10).mean():.0%}"</span>)   <span class="com"># about 54%</span>
+<span class="fn">print</span>(<span class="str">f"P(30+ games):      {(games &gt;= 30).mean():.0%}"</span>)   <span class="com"># about 11%</span>
 </pre>
 
-    <div class="snapshot-note">Snapshot from this issue's analysis. The injury-severity framework will be formalized into <span style="font-family:'Roboto Mono',monospace;font-size:.85em">scripts/injury_severity.py</span> as more injury pieces accumulate. Currently lives inline in this supplement and the original article's prose.</div>
+    <div class="snapshot-note">This reproduces the issue&rsquo;s printed figures (12.6 expected, 10.9 median, 39.9%, 54.4% and 11.1%) to within a few tenths. The original run was not saved, and its days-to-games rate was not printed; 0.89 is the rate that matches.</div>
 
-    <p><strong>To run it on a different injury type</strong>: swap the base_rates table for that injury class. Hamstring strains, oblique strains, shoulder impingements all have published bucketed distributions; the structure (condition on IL, apply context, renormalize) generalizes.</p>
+    <p><strong>To run it on another injury</strong>: replace the four scenarios with that injury&rsquo;s, and set GAMES_PER_DAY for the sport. Then update when news arrives: once he is on the IL, set the day-to-day scenario to zero and renormalize the rest.</p>
 
     <h3 style="font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--steel);margin-top:1.4rem;margin-bottom:.5rem">Caveats and known limitations</h3>
     <ul style="margin:.3rem 0 .6rem 1.4rem;font-size:.92rem">
-      <li>Base rates from 2018&ndash;2025 MLB. Earlier eras had different IL practices and aren&rsquo;t pooled.</li>
-      <li>Adjustment multipliers are calibrated weights, not derived from a regression. Reasonable values; not the only valid choice.</li>
-      <li>The games-per-IL-day translator (0.62) is a rough constant. The actual rate varies with the day of the week the IL placement happens.</li>
-      <li>Doesn&rsquo;t model rehab outcomes (a player who returns from IL and immediately reaggravates the same strain). Soto did not, but this is a known model failure mode.</li>
+      <li>The scenario probabilities are judgment informed by how calf tightness usually goes, not a fitted base rate. That is the weakest link, and the place to spend effort next time.</li>
+      <li>Every length inside a range is treated as equally likely. Real recoveries bunch near the short end of each range.</li>
+      <li>One fixed games-per-day rate ignores the actual schedule. For Soto it was close: 15 games in 18 days is 0.83.</li>
+      <li>No reaggravation. A strain that comes back is a new injury, not a longer stay; Soto&rsquo;s did not come back.</li>
     </ul>"""
 }
 
@@ -407,26 +382,26 @@ SPURIOUS = {
     "datebar_subject": "The Phi-Coefficient Search",
     "supplement_title": "How We Found the <em>S&amp;P 500 / Mets</em> Spurious Correlation",
     "supplement_title_plain": "How We Found the S&P 500 / Mets Spurious Correlation",
-    "deck": "The companion piece to Issue #24, &ldquo;Want to Know If the Mets Lost? Check the S&amp;P 500.&rdquo; The article is a joke. The methodology behind it is dead serious: a brute-force search through every MLB team&rsquo;s win-loss sequence for the highest phi coefficient against daily market direction. A free lesson on multiple-comparisons bias, paid for in stock charts.",
+    "deck": "The companion piece to Issue #24, &ldquo;Want to Know If the Mets Lost? Check the S&amp;P 500.&rdquo; The article is a joke. The method behind it is serious: a phi coefficient for six teams&rsquo; win-loss records against the market&rsquo;s daily direction, with the strongest one reported. A free lesson in why the best of several searches always looks better than it is.",
     "byline_date": "Originally published April 21, 2026",
     "main_filename": "019-spurious-correlation.html",
     "main_title": "Want to Know If the Mets Lost? Check the S&P 500.",
 
-    "the_idea": """    <h2 id="the-idea-hed" class="tier-hed">Why <em>any two binary sequences</em> can look like a relationship</h2>
+    "the_idea": """    <h2 id="the-idea-hed" class="tier-hed">Why <em>any two yes-or-no records</em> can look like a relationship</h2>
 
-    <p>Take any two binary sequences of the same length &mdash; coin flips, daily up/down moves, win/loss columns &mdash; and there&rsquo;s a number, the phi coefficient, that measures how strongly one tracks the other. Phi runs from &minus;1 (perfect anti-alignment) through 0 (independent) to +1 (perfect alignment). For two truly independent random sequences of length 20, phi by chance hovers around zero with a standard deviation of roughly 0.22.</p>
+    <p>Take any two yes-or-no records over the same days &mdash; coin flips, the market up or down, a team&rsquo;s wins and losses &mdash; and one number, the phi coefficient, measures how closely one tracks the other. Phi runs from &minus;1 (always opposite) through 0 (unrelated) to +1 (always together). Over 13 days, two records that have nothing to do with each other still wander off zero: a typical miss is about 0.29 either way.</p>
 
-    <p>Now run that calculation across <em>every</em> binary sequence of length 20 you can find &mdash; not just one comparison but thousands. The maximum phi across many independent trials gets large not because there&rsquo;s a real relationship, but because you&rsquo;re explicitly looking for the most extreme value in a noisy distribution. That&rsquo;s the multiple-comparisons trap, and it&rsquo;s the engine that produces every &ldquo;Bears win, market falls&rdquo; / &ldquo;Lakers lose, oil rises&rdquo; / &ldquo;Mets lose, S&amp;P drops&rdquo; correlation you&rsquo;ve ever read in a lighthearted column.</p>
+    <p>Now test several teams and report the strongest. The best of six is not a typical draw; it is the most extreme one you found. That is the multiple-comparisons trap, and it is the engine behind every &ldquo;Bears win, market falls&rdquo; column you have ever read.</p>
 
     <div class="callout">
-      <strong>How this is commonly misread.</strong> Spurious correlations are presented as cute coincidences (&ldquo;haha, the Bears really do affect the market&rdquo;), but the real story is methodological: <em>given enough comparisons, you can find a phi above 0.7 between any binary outcome and daily market direction</em>. The phi is real arithmetic. The implied causation is not. The lesson generalizes: in any context where many candidates are tested and only the best is reported, the reported result systematically overstates real signal.</p>
+      <strong>How this is commonly misread.</strong> Spurious correlations get told as cute coincidences. The real story is the search. Test enough candidates and something always looks &ldquo;significant&rdquo;: test 30 teams at the usual 5% bar and you get at least one false alarm about 79 times in 100. The phi is real arithmetic. The implied cause is not.
     </div>
 
-    <p>Issue #24 is a joke piece, but the joke is doing real teaching work. By being honest about the methodology &mdash; we tested 30 teams against the S&amp;P 500 over the same window and reported the maximum &mdash; the article exposes the trick. Most pop-data spurious-correlation columns hide the search and pretend the maximum is the only comparison. We named it.</p>""",
+    <p>Issue #24 is a joke piece, but the joke does real teaching work. It said plainly that we tested six teams against the S&amp;P 500 over the same 16 trading days and reported the strongest. Most columns like it hide the search. We named it.</p>""",
 
-    "the_math": """    <h2 id="the-math-hed" class="tier-hed">The phi coefficient and <em>why running it 30 times finds something</em></h2>
+    "the_math": """    <h2 id="the-math-hed" class="tier-hed">The phi coefficient and <em>why running it six times finds something</em></h2>
 
-    <p>For two binary sequences (X, Y) of length n, build the 2&times;2 contingency table:</p>
+    <p>For two yes-or-no records (X, Y) over n days, build the 2&times;2 table:</p>
 
     <table class="def">
       <thead><tr><th></th><th>Y = 1</th><th>Y = 0</th><th>Row sum</th></tr></thead>
@@ -441,76 +416,92 @@ SPURIOUS = {
 
     <div class="math-block"><span class="accent">&phi;</span> = (ad &minus; bc) / sqrt((a+b)(c+d)(a+c)(b+d))</div>
 
-    <p>It ranges from &minus;1 to +1, equals 0 when the two are independent, and is mathematically equivalent to the Pearson correlation between two binary variables. For two independent random binary sequences of length 20, the standard deviation of phi is roughly 1/sqrt(n) &asymp; 0.22.</p>
+    <p>It is the ordinary correlation between two 0/1 variables. When the two are unrelated, its spread is about 1/sqrt(n). For the Mets&rsquo; 13 matched days, that is about 0.28; simulation of the actual setup gives 0.29.</p>
 
-    <p>Now: run this across all 30 MLB teams against S&amp;P 500 daily direction over a 20-game window. Because we&rsquo;re sampling the maximum of 30 independent (well, mostly independent) phi values, the expected maximum is well above 0 even when no team has any real relationship to the market. The math of order statistics gives the expected maximum across 30 trials of N(0, 0.22):</p>
+    <p>Now run it for six teams against the S&amp;P 500 over the 16 trading days from March 26 to April 17 (12 or 13 game days per team) and keep the largest, whatever its sign. Simulating six teams with no connection to the market at all:</p>
 
-    <div class="math-block">E[max of 30 trials, &phi; ~ N(0, 0.22)]
-   &asymp; 0.22 &times; &Phi;<sup>&minus;1</sup>(30 / 31)
-   &asymp; 0.22 &times; 1.84
-   &asymp; <span class="accent">0.40</span></div>
+    <div class="math-block">Largest |&phi;| of 6 unrelated teams, on average  &asymp; <span class="accent">0.47</span>
+Chance the largest reaches 0.57 or more        &asymp; <span class="accent">23 in 100</span></div>
 
-    <p>So even with NO real relationship between any team and the market, we&rsquo;d expect the &ldquo;best&rdquo; correlation across 30 teams to be around 0.40 just from sampling. The Mets&rsquo; phi value of 0.85 is genuinely unusual relative to that expected maximum &mdash; but the right way to interpret &ldquo;phi = 0.85 across 30 candidates&rdquo; is &ldquo;the most extreme observation in a search&rdquo;, not &ldquo;evidence of a real connection.&rdquo;</p>
+    <p>So even with no real relationship anywhere, a search like ours turns up a phi as strong as the Mets&rsquo; almost one time in four. The right reading of &ldquo;phi = &minus;0.57, best of six&rdquo; is &ldquo;the most extreme result of a small search&rdquo;, not &ldquo;a connection.&rdquo;</p>
 
     <div class="worked-example">
       <h4>Worked example: the actual Mets vs. S&amp;P run</h4>
-      <p>Over a 20-game window covering March 26&ndash;April 17, the Mets&rsquo; daily win-loss record had 7 wins, 13 losses. The S&amp;P 500 had 10 up days, 10 down days. The contingency table:</p>
+      <p>Over the 16 trading days from March 26 to April 17, the Mets played on 13. They went 3&ndash;10 on those days; the S&amp;P 500 rose on 10 of them and fell on 3.</p>
       <table class="def" style="margin-top:.4rem">
         <tbody>
           <tr><td></td><td><strong>S&amp;P up</strong></td><td><strong>S&amp;P down</strong></td></tr>
-          <tr><td><strong>Mets win</strong></td><td>6 (a)</td><td>1 (b)</td></tr>
-          <tr><td><strong>Mets loss</strong></td><td>4 (c)</td><td>9 (d)</td></tr>
+          <tr><td><strong>Mets win</strong></td><td>1 (a)</td><td>2 (b)</td></tr>
+          <tr><td><strong>Mets loss</strong></td><td>9 (c)</td><td>1 (d)</td></tr>
         </tbody>
       </table>
-      <div class="step" style="margin-top:.5rem"><strong>Phi:</strong> (6&times;9 &minus; 1&times;4) / sqrt((6+1)(4+9)(6+4)(1+9)) &nbsp;=&nbsp; 50 / sqrt(7&times;13&times;10&times;10) &nbsp;=&nbsp; 50 / 95.4 &nbsp;=&nbsp; <strong>0.524</strong></div>
-      <div class="step"><strong>Was this the maximum across all 30 teams?</strong> No team in the search exceeded the Mets in this specific window, so this was reported.</div>
-      <div class="verdict">A phi above 0.5 looks impressive. Across 30 candidate teams, the expected maximum under pure noise is ~0.40. So we found something a little above noise &mdash; not nothing, but emphatically not a market signal.</div>
+      <div class="step" style="margin-top:.5rem"><strong>Phi:</strong> (1&times;1 &minus; 2&times;9) / sqrt((1+2)(9+1)(1+9)(2+1)) &nbsp;=&nbsp; &minus;17 / sqrt(900) &nbsp;=&nbsp; &minus;17 / 30 &nbsp;=&nbsp; <strong>&minus;0.57</strong></div>
+      <div class="step"><strong>Was this the largest of the six?</strong> Yes. The next was the Braves at &minus;0.30.</div>
+      <div class="step"><strong>One more catch.</strong> The issue called this &ldquo;p &lt; 0.05&rdquo;, from a chi-square test. That test needs about five days expected in every cell; the Mets-win, market-down cell expects fewer than one. Fisher&rsquo;s exact test, made for tables this small, gives p = 0.11.</div>
+      <div class="verdict">A phi of &minus;0.57 looks impressive. Across six teams, pure noise gets that far about 23 times in 100, and the exact test does not clear the 5% bar. We found nothing like a market signal.</div>
     </div>""",
 
-    "the_code": """    <h2 id="the-code-hed" class="tier-hed">Brute-force phi across <em>every team</em></h2>
+    "the_code": """    <h2 id="the-code-hed" class="tier-hed">Phi across six teams, and <em>what noise would do</em></h2>
 
-    <p>The full computation is a single loop over teams, building the 2&times;2 table for each, computing phi, and tracking the maximum. The actual script (committed to the repo) runs the search across every MLB team simultaneously to find the strongest phi.</p>
+    <p>The full script, <a href="https://github.com/pem725/the-sports-page/blob/main/scripts/spurious-correlation.py">scripts/spurious-correlation.py</a>, holds each day&rsquo;s market direction and each team&rsquo;s result, keyed by date, and keeps only the days that have both. This sample runs on that data, adds the exact test, and simulates what an unrelated team would produce.</p>
 
-<pre class="code"><span class="kw">import</span> math
+<pre class="code"><span class="kw">import</span> importlib.util, math, io, contextlib
+<span class="kw">import</span> numpy <span class="kw">as</span> np
+<span class="kw">from</span> scipy.stats <span class="kw">import</span> fisher_exact
 
-<span class="com"># S&P 500 daily direction, March 26 - April 17, 2026 (1=up, 0=down)</span>
-sp500 = [<span class="num">1</span>, <span class="num">0</span>, <span class="num">1</span>, <span class="num">1</span>, <span class="num">0</span>, <span class="num">1</span>, <span class="num">0</span>, <span class="num">0</span>, <span class="num">1</span>, <span class="num">1</span>,
-         <span class="num">0</span>, <span class="num">0</span>, <span class="num">1</span>, <span class="num">1</span>, <span class="num">0</span>, <span class="num">1</span>, <span class="num">0</span>, <span class="num">1</span>, <span class="num">0</span>, <span class="num">0</span>]
+<span class="com"># Load the issue's data (dates -> 1/0) without printing its report</span>
+spec = importlib.util.spec_from_file_location(<span class="str">"sc"</span>, <span class="str">"scripts/spurious-correlation.py"</span>)
+sc = importlib.util.module_from_spec(spec)
+<span class="kw">with</span> contextlib.redirect_stdout(io.StringIO()):
+    spec.loader.exec_module(sc)
 
-<span class="com"># Each team's daily W/L over the same window (1=win, 0=loss)</span>
-teams = {
-    <span class="str">"NYY"</span>: [<span class="num">1</span>, <span class="num">1</span>, <span class="num">0</span>, <span class="num">1</span>, <span class="num">1</span>, <span class="num">0</span>, ...],
-    <span class="str">"NYM"</span>: [<span class="num">0</span>, <span class="num">1</span>, <span class="num">1</span>, <span class="num">0</span>, <span class="num">1</span>, <span class="num">0</span>, ...],
-    <span class="com"># ... 28 more teams</span>
-}
+<span class="kw">def</span> <span class="fn">table</span>(team, market):
+    days = <span class="fn">sorted</span>(<span class="fn">set</span>(team) &amp; <span class="fn">set</span>(market))       <span class="com"># game days the market was open</span>
+    a = <span class="fn">sum</span>(team[d] == <span class="num">1</span> <span class="kw">and</span> market[d] == <span class="num">1</span> <span class="kw">for</span> d <span class="kw">in</span> days)
+    b = <span class="fn">sum</span>(team[d] == <span class="num">1</span> <span class="kw">and</span> market[d] == <span class="num">0</span> <span class="kw">for</span> d <span class="kw">in</span> days)
+    c = <span class="fn">sum</span>(team[d] == <span class="num">0</span> <span class="kw">and</span> market[d] == <span class="num">1</span> <span class="kw">for</span> d <span class="kw">in</span> days)
+    d_ = <span class="fn">sum</span>(team[d] == <span class="num">0</span> <span class="kw">and</span> market[d] == <span class="num">0</span> <span class="kw">for</span> d <span class="kw">in</span> days)
+    <span class="kw">return</span> a, b, c, d_
 
-<span class="kw">def</span> <span class="fn">phi_coefficient</span>(x, y):
-    <span class="str">&quot;&quot;&quot;Phi for two binary sequences of equal length.&quot;&quot;&quot;</span>
-    a = <span class="fn">sum</span>(<span class="num">1</span> <span class="kw">for</span> xi, yi <span class="kw">in</span> <span class="fn">zip</span>(x, y) <span class="kw">if</span> xi == <span class="num">1</span> <span class="kw">and</span> yi == <span class="num">1</span>)
-    b = <span class="fn">sum</span>(<span class="num">1</span> <span class="kw">for</span> xi, yi <span class="kw">in</span> <span class="fn">zip</span>(x, y) <span class="kw">if</span> xi == <span class="num">1</span> <span class="kw">and</span> yi == <span class="num">0</span>)
-    c = <span class="fn">sum</span>(<span class="num">1</span> <span class="kw">for</span> xi, yi <span class="kw">in</span> <span class="fn">zip</span>(x, y) <span class="kw">if</span> xi == <span class="num">0</span> <span class="kw">and</span> yi == <span class="num">1</span>)
-    d = <span class="fn">sum</span>(<span class="num">1</span> <span class="kw">for</span> xi, yi <span class="kw">in</span> <span class="fn">zip</span>(x, y) <span class="kw">if</span> xi == <span class="num">0</span> <span class="kw">and</span> yi == <span class="num">0</span>)
-    denom = math.sqrt((a+b) * (c+d) * (a+c) * (b+d))
-    <span class="kw">return</span> (a*d - b*c) / denom <span class="kw">if</span> denom &gt; <span class="num">0</span> <span class="kw">else</span> <span class="num">0</span>
+<span class="kw">def</span> <span class="fn">phi</span>(a, b, c, d):
+    den = math.sqrt((a+b) * (c+d) * (a+c) * (b+d))
+    <span class="kw">return</span> (a*d - b*c) / den <span class="kw">if</span> den <span class="kw">else</span> <span class="num">0.0</span>
 
-<span class="com"># Find the team with the highest phi against S&P direction</span>
-results = [(team, <span class="fn">phi_coefficient</span>(seq, sp500)) <span class="kw">for</span> team, seq <span class="kw">in</span> teams.items()]
-results.sort(key=<span class="kw">lambda</span> r: -<span class="fn">abs</span>(r[<span class="num">1</span>]))
+<span class="kw">for</span> name, games <span class="kw">in</span> sc.teams.items():
+    a, b, c, d = <span class="fn">table</span>(games, sc.sp500)
+    p = fisher_exact([[a, b], [c, d]])[<span class="num">1</span>]
+    <span class="fn">print</span>(<span class="str">f"{name:22s} phi {phi(a, b, c, d):+.2f}   exact p {p:.2f}"</span>)
+<span class="com"># New York Mets  phi -0.57  exact p 0.11 ... next largest: Braves -0.30</span>
 
-<span class="kw">for</span> team, phi <span class="kw">in</span> results[:<span class="num">5</span>]:
-    <span class="fn">print</span>(<span class="str">f"{team}: phi = {phi:+.3f}"</span>)
+<span class="com"># What six unrelated teams produce: coin-flip results on 13 days, market up 10 of 13</span>
+rng = np.random.default_rng(<span class="num">1</span>)
+mkt = [<span class="num">1</span>] * <span class="num">10</span> + [<span class="num">0</span>] * <span class="num">3</span>
+best = []
+<span class="kw">for</span> _ <span class="kw">in</span> <span class="fn">range</span>(<span class="num">20_000</span>):
+    sims = []
+    <span class="kw">for</span> _ <span class="kw">in</span> <span class="fn">range</span>(<span class="num">6</span>):
+        x = rng.integers(<span class="num">0</span>, <span class="num">2</span>, <span class="num">13</span>)
+        a = <span class="fn">sum</span>(xi == <span class="num">1</span> <span class="kw">and</span> m == <span class="num">1</span> <span class="kw">for</span> xi, m <span class="kw">in</span> <span class="fn">zip</span>(x, mkt))
+        b = <span class="fn">sum</span>(xi == <span class="num">1</span> <span class="kw">and</span> m == <span class="num">0</span> <span class="kw">for</span> xi, m <span class="kw">in</span> <span class="fn">zip</span>(x, mkt))
+        c = <span class="fn">sum</span>(xi == <span class="num">0</span> <span class="kw">and</span> m == <span class="num">1</span> <span class="kw">for</span> xi, m <span class="kw">in</span> <span class="fn">zip</span>(x, mkt))
+        d = <span class="fn">sum</span>(xi == <span class="num">0</span> <span class="kw">and</span> m == <span class="num">0</span> <span class="kw">for</span> xi, m <span class="kw">in</span> <span class="fn">zip</span>(x, mkt))
+        sims.append(<span class="fn">abs</span>(<span class="fn">phi</span>(a, b, c, d)))
+    best.append(<span class="fn">max</span>(sims))
+best = np.array(best)
+<span class="fn">print</span>(<span class="str">f"average best |phi|: {best.mean():.2f}"</span>)            <span class="com"># about 0.47</span>
+<span class="fn">print</span>(<span class="str">f"best reaches 0.57: {(best &gt;= 0.567).mean():.0%}"</span>)  <span class="com"># about 23%</span>
 </pre>
 
-    <div class="snapshot-note">Snapshot from this issue's analysis. The full script with all 30 teams' W/L sequences lives at <a href="https://github.com/pem725/the-sports-page/blob/main/scripts/spurious-correlation.py">scripts/spurious-correlation.py</a>.</div>
+    <div class="snapshot-note">The data lives in <a href="https://github.com/pem725/the-sports-page/blob/main/scripts/spurious-correlation.py">scripts/spurious-correlation.py</a>: six teams&rsquo; game-by-game results and the S&amp;P 500&rsquo;s daily direction, March 26 to April 17, 2026. Run this from the repository&rsquo;s top folder.</div>
 
-    <p><strong>To run it on a different binary outcome</strong>: replace the sp500 array with any binary sequence of the same length. The structure works for any pair of yes/no signals over the same time window. Be honest, like the article was, about how many candidates you tested.</p>
+    <p><strong>To run it on a different pair of records</strong>: swap in any two yes-or-no records keyed by date. Then be honest, like the article was, about how many candidates you tested &mdash; and run the noise simulation with that many.</p>
 
     <h3 style="font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--steel);margin-top:1.4rem;margin-bottom:.5rem">Caveats and known limitations</h3>
     <ul style="margin:.3rem 0 .6rem 1.4rem;font-size:.92rem">
-      <li>The 30-team search isn&rsquo;t fully independent &mdash; teams playing each other have correlated outcomes. The effective number of independent comparisons is somewhat smaller than 30.</li>
-      <li>The 20-game window is short. Longer windows produce smaller-by-chance phi values (1/sqrt(n) shrinks).</li>
-      <li>Trading days &ne; baseball days. We aligned by calendar date and dropped Saturdays (no market) and games postponed for weather.</li>
-      <li>The article&rsquo;s thesis is the joke. The methodology section is real. Don&rsquo;t use this to trade stocks.</li>
+      <li>Six teams is a small search, and teams that play each other have linked results, so the six comparisons are not fully independent. Test all 30 and at least one false alarm at the 5% bar becomes close to certain.</li>
+      <li>Thirteen days is short. Longer windows shrink what chance alone produces (the spread falls like 1/sqrt(n)).</li>
+      <li>Trading days &ne; baseball days. We kept only dates with both a market close and a game: weekends, Good Friday and off days drop out, leaving 12 or 13 days per team.</li>
+      <li>The article&rsquo;s thesis is the joke. The method is real.</li>
     </ul>"""
 }
 
@@ -524,7 +515,7 @@ METS = {
     "datebar_subject": "Beta-Binomial Season Posterior",
     "supplement_title": "How We Updated the <em>Mets&rsquo; Win Total</em> After 21 Games",
     "supplement_title_plain": "How We Updated the Mets' Win Total After 21 Games",
-    "deck": "The companion piece to Issue #26, &ldquo;The 2026 Mets Are 7-14.&rdquo; Beta-Binomial Bayesian inference, walked from the conjugate intuition through the closed-form posterior to the Python that produced the 80-82 projection and the [70, 89] credible interval.",
+    "deck": "The companion piece to Issue #26, &ldquo;The 2026 Mets Are 7-14.&rdquo; Beta-Binomial Bayesian inference, walked from the conjugate intuition through the closed-form posterior to the Python. It also shows the arithmetic slip that put 80-82 in the issue when the model said about 76.",
     "byline_date": "Originally published April 23, 2026",
     "main_filename": "023-mets-slow-start.html",
     "main_title": "The 2026 Mets Are 7-14",
@@ -538,10 +529,10 @@ METS = {
     <p>The right answer: combine the prior and the data, weighted by their respective sample sizes. The Beta-Binomial conjugate model does this in closed form. The prior carries the equivalent of, say, 162 trials of evidence (the projection). The 21 actual games carry 21 trials. The posterior is a weighted average.</p>
 
     <div class="callout">
-      <strong>How this is commonly misread.</strong> &ldquo;The Mets are on pace for 54 wins&rdquo; is a number every announcer says when a team starts 7-14. It&rsquo;s not wrong arithmetic; it&rsquo;s wrong inference. Pace assumes the current rate is the true rate. Bayesian inference asks &ldquo;what does the current rate plus everything we knew before tell us about the true rate?&rdquo; The answer for the Mets isn&rsquo;t 54 wins. It&rsquo;s 80-82 wins, with substantial uncertainty.</p>
+      <strong>How this is commonly misread.</strong> &ldquo;The Mets are on pace for 54 wins&rdquo; is a number every announcer says when a team starts 7-14. It&rsquo;s not wrong arithmetic; it&rsquo;s wrong inference. Pace assumes the current rate is the true rate. Bayesian inference asks &ldquo;what does the current rate plus everything we knew before tell us about the true rate?&rdquo; The answer for the Mets wasn&rsquo;t 54 wins. It was about 76, with a wide range. (The issue printed 80-82; the math section below shows the slip. The Mets finished 74-88.)</p>
     </div>
 
-    <p>The piece&rsquo;s key claim &mdash; &ldquo;the math is unhappy, not final&rdquo; &mdash; is exactly the Bayesian posterior&rsquo;s shape. The bad start moves the central estimate three or four wins lower than the preseason projection, but it doesn&rsquo;t collapse to 54. The data isn&rsquo;t enough yet to override 162 games of accumulated projection evidence.</p>""",
+    <p>The piece&rsquo;s key claim &mdash; &ldquo;the math is unhappy, not final&rdquo; &mdash; is exactly the Bayesian posterior&rsquo;s shape. The bad start moves the central estimate about seven wins below the preseason projection, but it doesn&rsquo;t collapse to 54. The data isn&rsquo;t enough yet to override 162 games of accumulated projection evidence.</p>""",
 
     "the_math": """    <h2 id="the-math-hed" class="tier-hed">Beta-Binomial: <em>two parameters, two additions, done</em></h2>
 
@@ -559,24 +550,29 @@ METS = {
 <span class="accent">Observed:</span>       7 wins, 14 losses
 <span class="accent">Posterior:</span>      p ~ Beta(83 + 7, 79 + 14)
                   = Beta(90, 93)
-<span class="accent">Posterior mean:</span>  90 / 183 = <span class="accent">0.4918</span>
-<span class="accent">Projected wins:</span>  162 &times; 0.4918 = <span class="accent">79.7</span> &nbsp;~&nbsp; <span class="accent">80-82 range</span></div>
+<span class="accent">Posterior mean:</span>  90 / 183 = <span class="accent">.49</span></div>
 
-    <p>The 90% credible interval for projected final wins comes from the inverse Beta CDF on the posterior, scaled by the remaining games:</p>
+    <p>Now the step the issue got wrong. Notice what the posterior describes: the rate for games <em>not yet played</em>. Twenty-one games were already in the books, and the Mets had won 7 of them. Those wins are banked; they do not get re-estimated.</p>
 
-    <div class="math-block"><span class="accent">Lower 5%:</span>  Beta(90, 93).ppf(0.05) &times; 162 = <span class="accent">~70 wins</span>
-<span class="accent">Upper 95%:</span> Beta(90, 93).ppf(0.95) &times; 162 = <span class="accent">~89 wins</span>
-<span class="accent">90% CI:</span>    <span class="accent">[70, 89]</span></div>
+    <div class="math-block"><span class="accent">Wrong (as printed):</span>  162 &times; .49 = <span class="accent">80</span>   <span style="color:var(--muted)">counts the 21 played games again</span>
+<span class="accent">Right:</span>               7 banked + 141 &times; .49 = <span class="accent">76 wins</span></div>
 
-    <p>That wide interval reflects how much uncertainty remains after only 21 games. The lower end (70 wins) is a poor season; the upper end (89 wins) is a wild-card team. The model isn&rsquo;t saying &ldquo;the Mets will finish 80-82&rdquo;; it&rsquo;s saying &ldquo;the central estimate is 80-82 with massive uncertainty in either direction.&rdquo;</p>
+    <p>Hold onto where the seven lost wins went, from the preseason 83 to 76. About four were already gone: the projection expected roughly 11 wins in the first 21 games, and the Mets got 7. Only about three come from the model lowering its belief about the games ahead. The bad start costs you mostly through the games it already lost.</p>
+
+    <p>Then the range. There are two kinds of uncertainty, and you should add both. We are unsure of the true rate, and even a known rate produces lucky and unlucky stretches over 141 games:</p>
+
+    <div class="math-block"><span class="accent">Rate uncertainty only:</span>  7 + 141 &times; Beta(90, 93) 5th&ndash;95th pct  = <span class="accent">68 to 85</span>
+<span class="accent">Rate + game-to-game luck:</span>  7 + BetaBinomial(141, 90, 93) 5th&ndash;95th = <span class="accent">63 to 89</span></div>
+
+    <p>The second range is the honest one for a final record, because the season still has to be played. The Mets finished 74-88: two wins under the central estimate, well inside the range. The printed 80-82 was six wins too high, and none of that error came from the model.</p>
 
     <div class="worked-example">
       <h4>Worked example: how the streak-ending shifted the posterior</h4>
-      <p>The article published April 23. The Mets won 3-2 over Minnesota that night, then 10-8 the next night, April 23. After updating to 9-15 (24 games):</p>
-      <div class="step"><strong>New posterior:</strong> Beta(83+9, 79+15) = Beta(92, 94)</div>
-      <div class="step"><strong>New mean:</strong> 92/186 = 0.4946 &rarr; <strong>~80.1 wins projected</strong></div>
-      <div class="step"><strong>Change from pre-streak-ending posterior:</strong> +0.4 wins. The Mets winning 2 of 3 against the Twins barely moved the needle, because 3 games is small relative to a 186-trial Beta posterior.</div>
-      <div class="verdict">This is why the Sunday Edition #3 said &ldquo;the math wasn&rsquo;t actually saying it would keep getting worse. It was saying wait. The streak ending is what wait looks like.&rdquo;</div>
+      <p data-scorecheck="skip">The losing streak reached twelve games before the Mets beat Minnesota 3-2 on April 22 and 10-8 on April 23 (MLB Stats API and ESPN). Four more games in (a loss on April 19, a loss on April 21, then the two wins), the Mets stood at 9-16 after 25 games:</p>
+      <div class="step"><strong>New posterior:</strong> Beta(83+9, 79+16) = Beta(92, 95), mean .49</div>
+      <div class="step"><strong>New projection:</strong> 9 banked + 137 &times; .49 = <strong>about 76 wins</strong></div>
+      <div class="step"><strong>Change:</strong> under a tenth of a win. Four games is small next to a posterior worth 187 games of evidence, so the streak ending barely moved the estimate.</div>
+      <div class="verdict">As <a href="sunday-003.html">Sunday Edition No. 003</a> put it: &ldquo;The math wasn&rsquo;t actually saying that. It was saying &lsquo;wait.&rsquo; The streak ending is what wait looks like.&rdquo;</div>
     </div>""",
 
     "the_code": """    <h2 id="the-code-hed" class="tier-hed">Beta-Binomial in <em>fifteen lines</em></h2>
@@ -590,7 +586,7 @@ METS = {
 prior_alpha = <span class="num">83</span>
 prior_beta = <span class="num">79</span>
 
-<span class="com"># Observed through April 22</span>
+<span class="com"># Observed through April 18 (21 games)</span>
 wins_observed = <span class="num">7</span>
 losses_observed = <span class="num">14</span>
 games_remaining = <span class="num">162</span> - (wins_observed + losses_observed)
@@ -611,8 +607,13 @@ p_lower = beta.ppf(<span class="num">0.05</span>, post_alpha, post_beta)
 p_upper = beta.ppf(<span class="num">0.95</span>, post_alpha, post_beta)
 ci_low = wins_observed + p_lower * games_remaining
 ci_high = wins_observed + p_upper * games_remaining
+<span class="fn">print</span>(<span class="str">f"90% CI, rate only: [{ci_low:.0f}, {ci_high:.0f}]"</span>)   <span class="com"># [68, 85]</span>
 
-<span class="fn">print</span>(<span class="str">f"90% CI: [{ci_low:.0f}, {ci_high:.0f}]"</span>)
+<span class="com"># Add game-to-game luck: wins in the remaining games are Beta-Binomial</span>
+<span class="kw">from</span> scipy.stats <span class="kw">import</span> betabinom
+lo = wins_observed + betabinom.ppf(<span class="num">0.05</span>, games_remaining, post_alpha, post_beta)
+hi = wins_observed + betabinom.ppf(<span class="num">0.95</span>, games_remaining, post_alpha, post_beta)
+<span class="fn">print</span>(<span class="str">f"90% range, final record: [{lo:.0f}, {hi:.0f}]"</span>)   <span class="com"># [63, 89]</span>
 </pre>
 
     <div class="snapshot-note">Snapshot from this issue's analysis. The Beta-Binomial template is reused across every season-projection piece (Issues #4, #18, #26). Lives inline rather than in a dedicated script because each piece needs its own preseason prior.</div>
@@ -636,108 +637,102 @@ STABILIZATION = {
     "filename": "026-stabilization-thresholds-deeper.html",
     "issue_num": "32",
     "datebar_subject": "Where Stabilization Thresholds Come From",
-    "supplement_title": "How We Compute <em>Stabilization Thresholds</em>",
-    "supplement_title_plain": "How We Compute Stabilization Thresholds",
-    "deck": "The companion piece to Issue #32, &ldquo;When the Number Starts to Mean Something.&rdquo; The reference card&rsquo;s numbers (BA stabilizes at ~910 PA, K-rate at ~60 PA, 3P% at ~750 attempts) are derived from split-half reliability. Three sections walk you through what reliability means, the closed-form formula, and a Python script to compute it for any stat.",
+    "supplement_title": "Where <em>Stabilization Thresholds</em> Come From",
+    "supplement_title_plain": "Where Stabilization Thresholds Come From",
+    "deck": "The companion piece to Issue #32, &ldquo;When the Number Starts to Mean Something.&rdquo; The reference card&rsquo;s numbers (batting average settles at about 910 at-bats, strikeout rate at about 60 plate appearances) come from published research by Russell Carleton, who measured them with split-half reliability. Three sections walk you through what reliability means, the formula behind it, and a Python check you can run yourself.",
     "byline_date": "Originally published April 29, 2026",
     "main_filename": "026-stabilization-thresholds.html",
     "main_title": "When the Number Starts to Mean Something",
 
-    "the_idea": """    <h2 id="the-idea-hed" class="tier-hed">A stat &ldquo;stabilizes&rdquo; when it stops <em>fluctuating randomly</em></h2>
+    "the_idea": """    <h2 id="the-idea-hed" class="tier-hed">A stat &ldquo;stabilizes&rdquo; when it stops <em>bouncing around</em></h2>
 
-    <p>Imagine you split a player&rsquo;s 600 plate appearances in half: 300 even-numbered PAs and 300 odd-numbered PAs. Compute his batting average separately on each half. If the player&rsquo;s &ldquo;true&rdquo; batting talent is what we want to measure, the two halves should produce similar numbers &mdash; not identical, but close. The correlation between the two halves across many players is the &ldquo;reliability&rdquo; of batting average at 300 PA.</p>
+    <p>Split a hitter&rsquo;s season in two: his odd-numbered plate appearances and his even-numbered ones. Compute his strikeout rate on each half. If the stat measures something real about him, the two halves should agree &mdash; not exactly, but closely. Do that for every hitter and correlate the halves. That correlation is the stat&rsquo;s <strong>reliability</strong> at that sample size.</p>
 
-    <p>If the reliability is 0.5, half the variance in observed batting average reflects real player ability and half is sampling noise. That&rsquo;s the conventional &ldquo;stabilization&rdquo; threshold: the sample size at which a stat carries enough signal to be more meaningful than the league average.</p>
+    <p>Reliability of 0.5 is the point where his own number and the league average deserve equal weight: half of what you see is him, half is luck. The published thresholds use a stricter bar. Russell Carleton called a stat stabilized when the two halves correlate at <strong>0.7</strong>, and that is the convention behind every number in Issue #32.</p>
 
-    <p>Different stats stabilize at very different sample sizes. Strikeout rate stabilizes fast because every PA gives you a clean signal (did he strike out?) on a behavior that&rsquo;s very player-specific. Batting average stabilizes slowly because most outcomes flow through batted balls, where luck and defense and park factors and a thousand other things contribute alongside player skill.</p>
+    <p>Different stats settle at very different sizes. Strikeout rate settles fast: every plate appearance gives a clean answer about something very personal to the hitter. Batting average settles slowly, because most of it runs through balls in play, where defense, parks and luck all pile on.</p>
 
     <div class="callout">
-      <strong>How this is commonly misread.</strong> &ldquo;He&rsquo;s hitting .380 through 50 PA&rdquo; sounds like he&rsquo;s an MVP candidate. Stabilization math says: 50 PA is barely 7% of where BA stabilizes. The signal-to-noise ratio is so unfavorable that the league mean (~.245) is a better predictor of his rest-of-season BA than his current .380. By contrast, a hitter striking out 40% through 50 PA <em>is</em> meaningful &mdash; K rate stabilizes at ~60 PA, so 50 is most of the way there.</p>
+      <strong>How this is commonly misread.</strong> &ldquo;He&rsquo;s hitting .380 through 50 plate appearances&rdquo; sounds like an MVP. But 50 is about 5% of the 910 at-bats where batting average stabilizes, and the league average (about .245) still predicts his rest of season better than his .380 does. A hitter striking out 40% of the time through 50 plate appearances <em>is</em> telling you something: strikeout rate settles at about 60.
     </div>""",
 
     "the_math": """    <h2 id="the-math-hed" class="tier-hed">From split-half reliability to <em>the threshold formula</em></h2>
 
-    <p>Reliability at sample size n, denoted &rho;(n), is bounded between 0 (pure noise) and 1 (perfect measurement). The Spearman-Brown formula relates reliability to sample size for stats whose underlying process is well-behaved (binary outcomes per trial, like K%, BB%, FG%):</p>
+    <p>Reliability at sample size n, written &rho;(n), runs from 0 (pure noise) to 1 (perfect measurement). If each plate appearance is one more noisy look at the same talent, reliability grows with n in a fixed shape:</p>
 
     <div class="math-block"><span class="accent">&rho;(n) = n / (n + n*)</span></div>
 
-    <p>where n* is the sample size at which reliability equals 0.5. Solving for n* given an observed reliability at any sample size n:</p>
+    <p>Here n* is the sample where reliability reaches 0.5. It equals the luck variance of a single plate appearance divided by the spread of true talent across players: little luck, or a wide spread of talent, and the stat settles fast. Every stat follows the same curve; only n* changes. Solve for n* from one measured reliability:</p>
 
-    <div class="math-block"><span class="accent">n* = n &times; (1 / &rho;(n) &minus; 1)</span></div>
+    <div class="math-block"><span class="accent">n* = n &times; (1 &minus; &rho;) / &rho;</span></div>
 
-    <p>For batting average, n* turns out to be approximately 910 PA. That&rsquo;s the number we report as &ldquo;BA stabilizes at 910 PA.&rdquo; It&rsquo;s the n at which the reliability coefficient hits 0.5 &mdash; meaning half the variance in observed BA reflects real player ability and half is luck.</p>
+    <p>One catch, and it matters. The published thresholds are not n*. &ldquo;Batting average stabilizes at 910 at-bats&rdquo; marks where reliability reaches 0.7. Put &rho; = 0.7 and n = 910 into the formula and n* &asymp; 390 at-bats: that is where batting average is half talent, half luck. The 0.7 point always sits at 7/3 of n*.</p>
 
-    <p>Different stats have different n* values because their underlying reliability curves are different shapes. The table from Issue #32:</p>
+    <p>The table from Issue #32, against Carleton&rsquo;s values as listed in <a href="https://library.fangraphs.com/principles/sample-size/" target="_blank" rel="noopener">FanGraphs&rsquo; sample-size library</a> (all at the 0.7 bar):</p>
 
     <table class="def">
-      <thead><tr><th>Stat</th><th>n*</th><th>Why it&rsquo;s fast or slow</th></tr></thead>
+      <thead><tr><th>Stat</th><th>Stabilizes at</th><th>Why it&rsquo;s fast or slow</th></tr></thead>
       <tbody>
-        <tr><td class="lab">K%</td><td>~60 PA</td><td>One signal per PA, very player-specific</td></tr>
+        <tr><td class="lab">K%</td><td>~60 PA</td><td>One clean signal per PA, very player-specific</td></tr>
         <tr><td class="lab">BB%</td><td>~120 PA</td><td>Approach-driven; consistent</td></tr>
-        <tr><td class="lab">HR rate</td><td>~170 PA</td><td>Power is sticky; outcomes are clean</td></tr>
-        <tr><td class="lab">OBP</td><td>~460 PA</td><td>Walks help, but BABIP component drags</td></tr>
-        <tr><td class="lab">SLG</td><td>~550 PA</td><td>Power + variance from doubles/triples</td></tr>
-        <tr><td class="lab">BABIP</td><td>~820 PA</td><td>Mostly luck until very large samples</td></tr>
-        <tr><td class="lab">BA</td><td>~910 PA</td><td>Outcome stat with many noise inputs</td></tr>
+        <tr><td class="lab">HR rate</td><td>~170 PA</td><td>Power is sticky</td></tr>
+        <tr><td class="lab">OBP</td><td>~460 PA</td><td>Walks help; balls in play drag</td></tr>
+        <tr><td class="lab">SLG / ISO</td><td>~320 / ~160 AB</td><td>Issue #32 printed ~550 PA; that is the figure for slugging allowed by <em>pitchers</em></td></tr>
+        <tr><td class="lab">BABIP</td><td>~820 balls in play</td><td>Mostly luck until very large samples</td></tr>
+        <tr><td class="lab">BA</td><td>~910 AB</td><td>Many noise inputs on every ball in play</td></tr>
       </tbody>
     </table>
 
     <div class="worked-example">
-      <h4>Worked example: a hitter at .380 through 50 PA</h4>
-      <p>What&rsquo;s the regression-to-mean adjustment for his expected rest-of-season BA?</p>
-      <div class="step"><strong>Reliability at n=50:</strong> &rho;(50) = 50 / (50 + 910) = 0.052 (about 5%)</div>
-      <div class="step"><strong>Regression formula:</strong> expected true BA = &rho; &times; observed + (1 &minus; &rho;) &times; league_mean</div>
-      <div class="step"><strong>Plugging in:</strong> 0.052 &times; .380 + 0.948 &times; .245 = .020 + .232 = <strong>.252</strong></div>
-      <div class="verdict">The hitter&rsquo;s &ldquo;true&rdquo; BA estimate after 50 PA is .252, almost indistinguishable from the league mean. The .380 hot start has barely moved the needle because reliability at 50 PA is too low.</div>
+      <h4>Worked example: a hitter at .380 through 50 at-bats</h4>
+      <p>What should you expect from him the rest of the way?</p>
+      <div class="step"><strong>Half-and-half point:</strong> n* = 910 &times; 0.3 / 0.7 &asymp; 390 at-bats</div>
+      <div class="step"><strong>Reliability at 50:</strong> &rho;(50) = 50 / (50 + 390) &asymp; 0.11</div>
+      <div class="step"><strong>Shrink toward the league:</strong> expected = &rho; &times; observed + (1 &minus; &rho;) &times; league &nbsp;=&nbsp; 0.11 &times; .380 + 0.89 &times; .245 &nbsp;&asymp;&nbsp; <strong>.26</strong></div>
+      <div class="verdict">After 50 at-bats, the best guess for a .380 hitter is about .260: only 15 points above an ordinary hitter. The hot start has barely moved the needle.</div>
     </div>""",
 
-    "the_code": """    <h2 id="the-code-hed" class="tier-hed">Compute n* from <em>any leaguewide dataset</em></h2>
+    "the_code": """    <h2 id="the-code-hed" class="tier-hed">Measure n* yourself, and <em>check it on a known answer</em></h2>
 
-    <p>Computing stabilization thresholds requires a dataset of player-seasons with the relevant counts (e.g., for K%, every player&rsquo;s strikeouts and PAs). The split-half procedure: for each player with at least 2n PAs, compute their stat on the first n and the second n separately, then correlate across all players. The Spearman-Brown adjustment converts the half-sample reliability to the full-sample reliability we report.</p>
+    <p>The split-half correlation is already the reliability of a sample that size, so it gives n* directly; no further adjustment is needed. The sample below first builds a league where we know the right answer, then checks that the function finds it.</p>
 
 <pre class="code"><span class="kw">import</span> numpy <span class="kw">as</span> np
 <span class="kw">from</span> scipy.stats <span class="kw">import</span> pearsonr
 
-<span class="kw">def</span> <span class="fn">stabilization_threshold</span>(rates_first_half, rates_second_half):
-    <span class="str">&quot;&quot;&quot;
-    Given a stat computed on first-half and second-half samples for many
-    players (each pair derived from the same player), compute n* = the
-    sample size at which reliability equals 0.5.
+<span class="kw">def</span> <span class="fn">stabilization_threshold</span>(first_half, second_half, n_per_half):
+    <span class="str">&quot;&quot;&quot;Split-half reliability -&gt; the sample size where a stat is half signal.
 
-    Inputs are arrays of equal length, one per player.
+    first_half, second_half: one rate per player, from odd and even PAs.
+    n_per_half: how many PAs each half holds.
     &quot;&quot;&quot;</span>
-    <span class="com"># Pearson correlation across players, halves vs halves</span>
-    r_half, _ = pearsonr(rates_first_half, rates_second_half)
+    r, _ = pearsonr(first_half, second_half)      <span class="com"># reliability of an n_per_half sample</span>
+    n_star = n_per_half * (<span class="num">1</span> - r) / r             <span class="com"># reliability 0.5: half signal, half luck</span>
+    n_70 = n_star * <span class="num">0.7</span> / <span class="num">0.3</span>                     <span class="com"># reliability 0.7: the published convention</span>
+    <span class="kw">return</span> r, n_star, n_70
 
-    <span class="com"># Spearman-Brown: rho_full = 2*r_half / (1 + r_half)</span>
-    rho_full = (<span class="num">2</span> * r_half) / (<span class="num">1</span> + r_half)
-
-    <span class="com"># Half-sample size n; assume each player contributed n attempts per half</span>
-    n_per_half = <span class="fn">len</span>(rates_first_half[<span class="num">0</span>])  <span class="com"># or known from data</span>
-
-    <span class="com"># Solve rho = n / (n + n*) for n*</span>
-    n_star = n_per_half * (<span class="num">1</span> / rho_full - <span class="num">1</span>)
-
-    <span class="kw">return</span> n_star
-
-
-<span class="com"># Example invocation (with synthetic data structure):</span>
-<span class="com"># first_halves = [player1_first_n_PAs_K_rate, player2_first_n_PAs_K_rate, ...]</span>
-<span class="com"># second_halves = [player1_second_n_PAs_K_rate, ...]</span>
-<span class="com"># n_star = stabilization_threshold(first_halves, second_halves)</span>
-<span class="com"># print(f"Stabilization threshold n*: {n_star:.0f}")</span>
+<span class="com"># Check it on a league where we know the answer: 400 hitters,</span>
+<span class="com"># true strikeout rates around .22 (spread .055), 150 PA in each half.</span>
+rng = np.random.default_rng(<span class="num">7</span>)
+talent = np.clip(rng.normal(<span class="num">0.22</span>, <span class="num">0.055</span>, <span class="num">400</span>), <span class="num">0.02</span>, <span class="num">0.6</span>)
+n = <span class="num">150</span>
+odd = rng.binomial(n, talent) / n
+even = rng.binomial(n, talent) / n
+r, n_star, n_70 = <span class="fn">stabilization_threshold</span>(odd, even, n)
+true_n_star = (<span class="num">0.22</span> * <span class="num">0.78</span>) / <span class="num">0.055</span>**<span class="num">2</span>            <span class="com"># luck variance / talent variance</span>
+<span class="fn">print</span>(<span class="str">f"split-half r {r:.2f}; n* {n_star:.0f} PA (true {true_n_star:.0f}); 0.7 point {n_70:.0f} PA"</span>)
+<span class="com"># split-half r 0.72; n* 57 PA (true 57); 0.7 point 133 PA</span>
 </pre>
 
-    <div class="snapshot-note">Snapshot from this issue's analysis. The published thresholds in the article come from primary research by Russell Carleton (Baseball Prospectus) and Pizza Cutter; we report widely-cited values rather than recomputing from scratch. A from-scratch recomputation script is on the &ldquo;eventually&rdquo; list; not yet committed.</div>
+    <div class="snapshot-note">The thresholds in Issue #32 are published values, not ours: the baseball numbers are Russell Carleton&rsquo;s (Baseball Prospectus; he also wrote as &ldquo;Pizza Cutter&rdquo;), collected in <a href="https://library.fangraphs.com/principles/sample-size/" target="_blank" rel="noopener">FanGraphs&rsquo; sample-size library</a>. We have not recomputed them from raw data; the code above shows the method and proves it on a league where the answer is known.</div>
 
-    <p><strong>To run it on your own dataset</strong>: pull a season&rsquo;s worth of player counts for the stat in question, split each player&rsquo;s sample in half (even-odd or first-second works equally well), compute the rate for each half, and pass the two arrays into the function above. The Spearman-Brown adjustment is critical &mdash; raw split-half correlation underestimates full-sample reliability.</p>
+    <p><strong>To run it on real data</strong>: take every hitter with enough plate appearances, split each one&rsquo;s season into odd and even plate appearances (a first-half/second-half split mixes in aging, injuries and slumps), compute the rate on each half, and pass the two arrays in. Use a fixed number of plate appearances per half for everyone.</p>
 
     <h3 style="font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--steel);margin-top:1.4rem;margin-bottom:.5rem">Caveats and known limitations</h3>
     <ul style="margin:.3rem 0 .6rem 1.4rem;font-size:.92rem">
-      <li>Spearman-Brown assumes the two halves are exchangeable and the underlying process is stationary across them. Player aging, injury, and approach-change all violate this; the n* estimate is an approximation.</li>
-      <li>The 0.5 reliability threshold is conventional but arbitrary. Some analysts use 0.7; n* would be larger under that bar.</li>
-      <li>The thresholds in the table are pooled across player types. Elite hitters and replacement-level hitters have different stabilization curves; the table represents the league average.</li>
-      <li>Counting stats (HR, RBI, runs scored) don&rsquo;t have stabilization thresholds in the same sense &mdash; they&rsquo;re cumulative. The framework only applies to rate stats.</li>
+      <li>The formula assumes every plate appearance is an equal, independent look at the same talent. Aging, injuries and changes of approach break that; treat n* as an approximation.</li>
+      <li>The cutoff is a convention. The published thresholds use 0.7; the point where a player&rsquo;s own number and the league average get equal weight is 0.5, which comes much sooner (3/7 of the way).</li>
+      <li>The thresholds are pooled across all hitters. A league with a wider spread of talent settles faster.</li>
+      <li>Counting stats (HR, RBI, runs) have no threshold in this sense; the framework applies to rates.</li>
     </ul>"""
 }
 
@@ -756,6 +751,10 @@ def main():
         path = os.path.join(out, p["filename"])
         with open(path, "w", encoding="utf-8") as f:
             f.write(SHELL.format(**p))
+        # Every page carries the emblem; stamp it here so a rebuild never drops it.
+        import subprocess
+        subprocess.run([sys.executable, os.path.join(REPO, "scripts", "add_emblem.py"), path],
+                       check=True, capture_output=True)
         print(f"wrote {path}")
 
 

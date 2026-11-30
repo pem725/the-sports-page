@@ -1,0 +1,234 @@
+<!-- DEEPER DIVE for Issue #1 -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deeper Dive — How We Modeled Skenes' Recovery — The Sports Page</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Roboto+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1a1208;--cream:#f5f0e8;--aged:#e0d8c5;--rust:#b83a1e;--steel:#2c4a6e;--gold:#c9962a;--muted:#6b5e4a;--div:#c8b99a;--card:#ede5d2;--green:#2a6e3f;--code-bg:#1a2330}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--aged);color:var(--ink);font-family:'Libre Baskerville',Georgia,serif;font-size:16px;line-height:1.72;padding:1.5rem 1rem 3rem}
+.masthead{max-width:820px;margin:0 auto;text-align:center;border-top:4px solid var(--steel);padding:.5rem 0 0}
+.kicker{font-family:'Roboto Mono',monospace;font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--steel);font-weight:600}
+.title{font-family:'Playfair Display',serif;font-size:clamp(2rem,5vw,3.2rem);font-weight:700;line-height:1.1;letter-spacing:.04em;text-transform:uppercase;margin:.1rem 0}
+.tagline{font-family:'Playfair Display',serif;font-style:italic;font-size:.95rem;color:var(--muted);margin:.2rem 0 .4rem}
+.datebar{display:flex;justify-content:space-between;font-family:'Roboto Mono',monospace;font-size:.65rem;color:var(--muted);letter-spacing:.1em;border-top:1px solid var(--steel);border-bottom:3px double var(--steel);padding:.3rem 0;margin-top:.3rem}
+.paper{max-width:820px;margin:.8rem auto 0;background:var(--cream);padding:2.5rem 3rem 2.8rem;box-shadow:0 6px 40px rgba(0,0,0,.2);border:1px solid var(--div)}
+@media(max-width:600px){.paper{padding:1.6rem 1.4rem}}
+.hed{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,4.5vw,2.6rem);font-weight:900;line-height:1.15;margin-bottom:.4rem}
+.hed em{color:var(--steel);font-style:italic}
+.deck{font-family:'Libre Baskerville',serif;font-style:italic;font-size:1.05rem;color:var(--muted);border-left:3px solid var(--steel);padding-left:.9rem;margin:.8rem 0 1.2rem;line-height:1.5}
+.byline{font-family:'Roboto Mono',monospace;font-size:.68rem;letter-spacing:.1em;color:var(--muted);text-transform:uppercase;margin-bottom:1.4rem}
+.toc{background:var(--card);border:1px solid var(--div);padding:1rem 1.2rem;margin:1.2rem 0;font-family:'Roboto Mono',monospace;font-size:.78rem}
+.toc strong{color:var(--steel);letter-spacing:.1em;text-transform:uppercase;font-size:.7rem;display:block;margin-bottom:.5rem}
+.toc a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--div)}
+.toc a:hover{border-bottom-color:var(--steel)}
+.toc-sep{color:var(--muted);margin:0 .35rem}
+.back-link{font-family:'Roboto Mono',monospace;font-size:.7rem;letter-spacing:.08em}
+.back-link a{color:var(--rust);text-decoration:none;border-bottom:1px solid rgba(184,58,30,.3)}
+.tier{margin:2.4rem 0 1.5rem;padding-top:1.5rem;border-top:3px double var(--steel)}
+.tier-kicker{font-family:'Roboto Mono',monospace;font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--steel);font-weight:600;margin-bottom:.3rem}
+.tier-hed{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:900;line-height:1.2;margin-bottom:.6rem}
+.tier-hed em{color:var(--steel);font-style:italic}
+p{margin-bottom:.9rem}
+.callout{background:var(--card);border-left:4px solid var(--gold);padding:.9rem 1.1rem;margin:1.2rem 0;font-size:.92rem;line-height:1.65}
+.callout strong{color:var(--rust)}
+table.def{width:100%;border-collapse:collapse;font-size:.88rem;margin:1rem 0}
+table.def th{font-family:'Roboto Mono',monospace;font-size:.63rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);border-bottom:2px solid var(--steel);padding:.4rem .6rem;text-align:left;background:var(--card)}
+table.def td{padding:.55rem .6rem;border-bottom:1px solid var(--div);vertical-align:top}
+table.def tr:last-child td{border-bottom:none}
+table.def .lab{font-family:'Roboto Mono',monospace;font-size:.74rem;color:var(--steel);font-weight:600;width:80px;white-space:nowrap}
+.math-block{font-family:'Roboto Mono',monospace;background:var(--steel);color:#dce8f5;padding:1rem 1.2rem;font-size:.82rem;line-height:1.85;margin:1rem 0;white-space:pre-wrap;overflow-x:auto}
+.math-block .accent{color:var(--gold);font-weight:600}
+pre.code{background:var(--code-bg);color:#e0e8f5;padding:1.2rem 1.4rem;font-family:'Roboto Mono',monospace;font-size:.78rem;line-height:1.65;overflow-x:auto;margin:1rem 0;border-left:4px solid var(--steel)}
+pre.code .kw{color:#ff8b6b}
+pre.code .str{color:#a8e0c8}
+pre.code .num{color:#c9b890}
+pre.code .com{color:#7d8a9c;font-style:italic}
+pre.code .fn{color:#88c8ff}
+.snapshot-note{font-family:'Roboto Mono',monospace;font-size:.66rem;color:var(--muted);letter-spacing:.05em;margin-top:-.5rem;margin-bottom:1.2rem;padding:.5rem .8rem;background:var(--card);border-left:3px solid var(--gold);font-style:italic}
+.snapshot-note a{color:var(--steel)}
+.worked-example{background:#fff;border:1px solid var(--div);padding:1rem 1.2rem;margin:1rem 0;font-size:.92rem}
+.worked-example h4{font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:700;color:var(--rust);margin-bottom:.5rem}
+.worked-example .step{margin-left:1.2rem;margin-bottom:.4rem}
+.worked-example .verdict{font-family:'Roboto Mono',monospace;font-size:.78rem;color:var(--rust);font-weight:600;letter-spacing:.05em;margin-top:.6rem}
+.footer{border-top:3px double var(--steel);padding-top:.7rem;margin-top:2.5rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.3rem;font-family:'Roboto Mono',monospace;font-size:.63rem;color:var(--muted);letter-spacing:.07em}
+.skip-link{position:absolute;top:-40px;left:0;background:var(--ink);color:var(--cream);padding:.5rem 1rem;z-index:100;font-family:"Roboto Mono",monospace;font-size:.75rem;transition:top .2s}.skip-link:focus{top:0}
+hr{border:none;border-top:1px solid var(--div);margin:1.5rem 0}
+</style>
+<script data-goatcounter="https://thesportspage.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "7992ee8f5e134982b2c06f6268da0670"}'></script>
+</head>
+<body>
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<div class="masthead">
+  <div class="kicker">Deeper Dive &middot; Methodology Supplement</div>
+  <div class="title"><a href="../index.html" style="color:inherit;text-decoration:none"><style>@media(max-width:520px){img[data-emblem]{display:block!important;height:1.25em!important;margin:0 auto .2rem!important}}</style><img data-emblem src="https://thesportspage.net/assets/logo-badge.png" srcset="https://thesportspage.net/assets/logo-badge.png 1x, https://thesportspage.net/assets/logo-badge@2x.png 2x" alt="" width="40" height="40" style="display:inline-block;height:1.05em;width:auto;vertical-align:-.17em;margin-right:.28em;border:none">The Sports Page</a></div>
+  <div class="tagline">Where the math lives</div>
+  <div class="datebar">
+    <span>Supplement to Issue No. 1</span>
+    <span>Skenes' Recovery Model</span>
+    <span>For readers who want the math</span>
+  </div>
+</div>
+
+<nav style="max-width:820px;margin:.4rem auto 0" class="back-link" aria-label="Page navigation">
+  <a href="../index.html">&larr; Back to Archive</a> &middot;
+  <a href="001-skenes-era.html">Read the original article &rarr;</a>
+</nav>
+
+<div id="main-content" class="paper">
+
+  <h1 class="hed">How We Modeled <em>Skenes' Recovery</em></h1>
+
+  <div class="deck">
+    The companion piece to Issue #1, &ldquo;The Night Paul Skenes Posted a 67.5 ERA.&rdquo; Three sections walk you from &ldquo;why does a small denominator wreck a rate stat&rdquo; through the Gamma-Poisson conjugate update through the Python that runs 200,000 simulated futures.
+  </div>
+
+  <div class="byline">Methodology Supplement &middot; Issue #1 &middot; Originally published March 27, 2026</div>
+
+  <div class="toc" role="navigation" aria-label="Sections of this supplement">
+    <strong>Three sections, jump to your level</strong>
+    <a href="#the-idea">The Idea</a>
+    <span class="toc-sep">&middot;</span>
+    <a href="#the-math">The Math</a>
+    <span class="toc-sep">&middot;</span>
+    <a href="#the-code">The Code</a>
+  </div>
+
+  <section id="the-idea" class="tier" aria-labelledby="the-idea-hed">
+    <div class="tier-kicker">The Idea</div>
+    <h2 id="the-idea-hed" class="tier-hed">Why <em>five earned runs</em> in two-thirds of an inning is a math problem</h2>
+
+    <p>ERA is a rate stat: earned runs allowed per nine innings pitched. Like all rate stats, it&rsquo;s a ratio &mdash; a fraction with two parts that interact in dramatic ways when one of them gets small.</p>
+
+    <p>Open the season with five earned runs in two-thirds of an inning, and your ERA is 67.5. The number is real arithmetic; it just lives in a region where the ratio is so unstable that any single event can move it enormously. The same five earned runs spread across nine full innings would make for an awful start, but a 5.00 ERA &mdash; a number you encounter all the time. The same five runs spread over a full season&rsquo;s 200 innings makes a 0.23 ERA, far below any full season on record. The runs are identical. The denominator is doing the work.</p>
+
+    <div class="callout">
+      <strong>How this is commonly misread.</strong> &ldquo;Skenes has a 67.5 ERA&rdquo; on Opening Day reads as a season-killing crisis. It isn&rsquo;t. It&rsquo;s a single bad event whose effect is amplified by an extremely small denominator. By the time he&rsquo;s thrown 80 innings, those five runs are diluted into a normal early-season sample. The headline number is true and it&rsquo;s misleading at the same time.</p>
+    </div>
+
+    <p>The deeper question is the recovery question: <em>how many starts will it take to bring the ERA back to a target value?</em> That requires more than a denominator argument. It requires a model of what Skenes&rsquo; rate of giving up earned runs actually is &mdash; updated with all his prior career evidence plus the Opening Day disaster &mdash; and a way to simulate the future starts that follow. That&rsquo;s the Bayesian piece, and it&rsquo;s where the Gamma-Poisson conjugate prior earns its keep.</p>
+  </section>
+
+  <section id="the-math" class="tier" aria-labelledby="the-math-hed">
+    <div class="tier-kicker">The Math</div>
+    <h2 id="the-math-hed" class="tier-hed">The <em>Gamma-Poisson</em> conjugate update, in three steps</h2>
+
+    <p>Treat earned runs as Poisson events: each inning is an independent trial with some unknown rate &lambda; (earned runs per inning). Skenes&rsquo; career has 70 ER over 320&#8532; IP coming into 2026; that&rsquo;s about 0.22 ER per inning, a career ERA of 1.96 (MLB Stats API; Issue #1 printed 71 and 324, which gives the same ERA). The Bayesian framing says: we don&rsquo;t know &lambda; precisely; we have a distribution of plausible values, and that distribution updates as we observe new data.</p>
+
+    <p>The Gamma distribution is the conjugate prior for a Poisson rate. That means if our prior belief about &lambda; is Gamma(&alpha;, &beta;) and we then observe k events in T trials, the posterior is also Gamma &mdash; specifically Gamma(&alpha; + k, &beta; + T). Conjugacy keeps the math closed-form. No MCMC, no numerical integration; just two additions.</p>
+
+    <div class="math-block"><span class="accent">Prior:</span>     &lambda; ~ Gamma(&alpha;, &beta;)
+<span class="accent">Observe:</span>   k earned runs in T innings
+<span class="accent">Posterior:</span> &lambda; ~ Gamma(&alpha; + k, &beta; + T)</div>
+
+    <p>For Skenes, we use a weakly informative prior of Gamma(0.1, 0.1) and let his career data dominate. Adding the career numbers and then adding the Opening Day disaster:</p>
+
+    <div class="math-block"><span class="accent">Prior:</span>             &lambda; ~ Gamma(0.1, 0.1)
+<span class="accent">After career:</span>     &lambda; ~ Gamma(0.1 + 70, 0.1 + 320.67)
+                              = Gamma(70.1, 320.77)
+<span class="accent">After Opening Day:</span> &lambda; ~ Gamma(70.1 + 5, 320.77 + 0.667)
+                              = Gamma(75.1, 321.43)
+<span class="accent">Posterior mean:</span>    75.1 / 321.43 = 0.23 ER/inning
+<span class="accent">Posterior ERA:</span>     0.234 &times; 9 = <span class="accent">2.10</span></div>
+
+    <p>The Opening Day disaster moved the posterior mean from 1.97 to 2.10 &mdash; a meaningful but not catastrophic shift. And it leaves the best guess at his true rate above the target, which is why recovery needs luck as well as skill. The point estimate isn&rsquo;t the interesting answer, though. The interesting answer is the distribution of trajectories: starting from his new career line of 75 ER over 321&#8531; IP, drawing future starts from the posterior, when does the running ERA cross the 1.97 target (his career ERA before Opening Day, used in the article as a recovery target)?</p>
+
+    <div class="worked-example">
+      <h4>Worked example: the recovery deficit</h4>
+      <p>To recover to a target ERA, the deficit (the runs above what the target would have allowed) must be erased.</p>
+      <div class="step"><strong>Deficit:</strong> 9 &times; career_ER &minus; target_ERA &times; career_IP &nbsp;=&nbsp; 9 &times; 75 &minus; 1.97 &times; 321.33 &nbsp;=&nbsp; 675 &minus; 633 &nbsp;=&nbsp; <strong>about 42 deficit units</strong></div>
+      <div class="step"><strong>Per-start contribution to recovery:</strong> if a future start goes 6.5 IP and gives up 2 ER (a 2.77 ERA for the day), it contributes 1.97 &times; 6.5 &minus; 9 &times; 2 &nbsp;=&nbsp; 12.8 &minus; 18 &nbsp;=&nbsp; &minus;5.2 (a solid start that still makes the deficit bigger)</div>
+      <div class="step"><strong>Average future start at 1.97 ERA exactly:</strong> contributes 0 &mdash; the deficit never closes. Recovery requires pitching <em>better</em> than the target, not equal to it.</div>
+      <div class="verdict">This is the key insight: average performance locks the career ERA above target forever.</div>
+    </div>
+
+    <div class="worked-example">
+      <h4>What actually happened</h4>
+      <div class="step">Skenes got his career ERA back to 1.97 on May 12 against Colorado, eight scoreless innings in his eighth start after Opening Day. The model put that between its 10th-percentile mark (7 starts) and its 25th (11 starts): a fast recovery, but well inside the range.</div>
+      <div class="step">One correction to the issue itself: it said there was &ldquo;a 34% probability he never returns to 1.97 this season.&rdquo; The model says the reverse. About 34 in 100 simulated seasons get back within 32 starts; about 66 do not. He was one of the 34.</div>
+      <div class="verdict">Career line from the MLB Stats API game log. He finished 2026 at a 3.82 ERA, so the 1.97 did not hold; the model only ever asked whether he would get back to it.</div>
+    </div>
+  </section>
+
+  <section id="the-code" class="tier" aria-labelledby="the-code-hed">
+    <div class="tier-kicker">The Code</div>
+    <h2 id="the-code-hed" class="tier-hed">200,000 simulated seasons, in <em>thirty lines</em></h2>
+
+    <p>The recovery model runs Monte Carlo simulations from the posterior. Each iteration draws a candidate &lambda; from the Gamma posterior, then simulates start-by-start until either the running career ERA crosses the target (recovery) or 162 starts pass &mdash; about five seasons of work. About half the paths recover inside that window, and only about a third inside one 32-start season. The article&rsquo;s recovery table gives percentiles among the paths that recover.</p>
+
+<pre class="code"><span class="kw">import</span> numpy <span class="kw">as</span> np
+
+<span class="com"># Career state before Opening Day disaster</span>
+prior_ip = <span class="num">320.667</span>
+prior_er = <span class="num">70</span>
+target_era = <span class="num">1.97</span>          <span class="com"># Skenes' career ERA before this start</span>
+
+<span class="com"># Post-disaster cumulative</span>
+bad_ip, bad_er = <span class="num">0.667</span>, <span class="num">5</span>
+cur_ip = prior_ip + bad_ip
+cur_er = prior_er + bad_er
+
+<span class="com"># Gamma-Poisson posterior parameters (alpha=shape, beta=rate)</span>
+alpha = <span class="num">0.1</span> + cur_er
+beta = <span class="num">0.1</span> + cur_ip
+
+N_SIM = <span class="num">200_000</span>
+ip_mu, ip_sigma = <span class="num">6.5</span>, <span class="num">1.2</span>     <span class="com"># MLB SP per-start IP distribution</span>
+
+starts_needed = np.full(N_SIM, <span class="num">162</span>, dtype=<span class="kw">int</span>)
+
+<span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(N_SIM):
+    <span class="com"># Draw a candidate true rate from the posterior</span>
+    lam = np.random.gamma(shape=alpha, scale=<span class="num">1.0</span>/beta)
+    er, ip = cur_er + <span class="num">0.0</span>, cur_ip + <span class="num">0.0</span>
+
+    <span class="kw">for</span> s <span class="kw">in</span> <span class="fn">range</span>(<span class="num">1</span>, <span class="num">163</span>):
+        ip_s = <span class="fn">float</span>(np.clip(np.random.normal(ip_mu, ip_sigma), <span class="num">1.0</span>, <span class="num">9.0</span>))
+        er_s = <span class="fn">int</span>(np.random.poisson(lam * ip_s))
+        er += er_s
+        ip += ip_s
+        <span class="kw">if</span> er * <span class="num">9.0</span> / ip &lt;= target_era:
+            starts_needed[i] = s
+            <span class="kw">break</span>
+
+recovered = starts_needed[starts_needed &lt; <span class="num">162</span>]
+<span class="fn">print</span>(<span class="str">f"P(recover within 162 starts): {len(recovered)/N_SIM:.0%}"</span>)   <span class="com"># about 51%</span>
+<span class="fn">print</span>(<span class="str">f"P(recover within 32 starts): {(starts_needed &lt;= 32).mean():.0%}"</span>)   <span class="com"># about 34%</span>
+<span class="kw">for</span> p <span class="kw">in</span> [<span class="num">10</span>, <span class="num">25</span>, <span class="num">50</span>, <span class="num">75</span>, <span class="num">90</span>]:
+    <span class="fn">print</span>(<span class="str">f"  {p}th pct: {int(np.percentile(recovered, p))} starts"</span>)
+</pre>
+
+    <div class="snapshot-note">Snapshot from this issue's analysis. The canonical version of this Bayesian recovery template lives in the <a href="https://github.com/pem725/the-sports-page/blob/main/SKILL.md">sports-stat-storyteller skill</a> and is reused in the Sunday Edition prediction scorecards. Each use adapts the prior parameters to the player.</div>
+
+    <p><strong>To run it on a different pitcher</strong>: replace the four constants at the top &mdash; <span style="font-family:'Roboto Mono',monospace;font-size:.85em;background:var(--card);padding:.1em .35em">prior_ip, prior_er, target_era, (bad_ip, bad_er)</span> &mdash; with that pitcher&rsquo;s career numbers and the bad event you&rsquo;re recovering from. The model is sport-general for any rate stat with a Poisson-like generative process.</p>
+
+    <h3 style="font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--steel);margin-top:1.4rem;margin-bottom:.5rem">Caveats and known limitations</h3>
+    <ul style="margin:.3rem 0 .6rem 1.4rem;font-size:.92rem">
+      <li>The Gamma(0.1, 0.1) prior is weakly informative. The career data dominates within a few hundred innings, but the prior matters for very early-career pitchers.</li>
+      <li>Per-start innings sampled from N(6.5, 1.2). Skenes actually averaged about 5.9 innings a start in 2025; using that shifts the median by about two starts.</li>
+      <li>The Poisson assumption (independent runs per inning) is approximate. Real games cluster &mdash; runs come in bunches via crooked-number innings. We have not tested how much this clustering widens the spread; treat the percentiles as somewhat too narrow.</li>
+      <li>The target ERA is a recovery threshold, not a prediction. Skenes might end the season above it; the simulations describe the probability of reaching it within a 162-start window.</li>
+    </ul>
+  </section>
+
+  <hr>
+
+  <p style="text-align:center;font-family:'Libre Baskerville',serif;font-style:italic;color:var(--muted);margin-top:1.5rem">
+    Read the article that uses this analysis: <a href="001-skenes-era.html" style="color:var(--rust)">The Night Paul Skenes Posted a 67.5 ERA &rarr;</a>
+  </p>
+
+  <div class="footer">
+    <span>The Sports Page &middot; Deeper Dive</span>
+    <span>Methodology Supplement to Issue No. 1</span>
+    <span>Reproducibility receipts on every methodology piece</span>
+  </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,212 @@
+<!-- DEEPER DIVE for Issue #7 -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deeper Dive — How We Modeled Soto's Calf — The Sports Page</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Roboto+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1a1208;--cream:#f5f0e8;--aged:#e0d8c5;--rust:#b83a1e;--steel:#2c4a6e;--gold:#c9962a;--muted:#6b5e4a;--div:#c8b99a;--card:#ede5d2;--green:#2a6e3f;--code-bg:#1a2330}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--aged);color:var(--ink);font-family:'Libre Baskerville',Georgia,serif;font-size:16px;line-height:1.72;padding:1.5rem 1rem 3rem}
+.masthead{max-width:820px;margin:0 auto;text-align:center;border-top:4px solid var(--steel);padding:.5rem 0 0}
+.kicker{font-family:'Roboto Mono',monospace;font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--steel);font-weight:600}
+.title{font-family:'Playfair Display',serif;font-size:clamp(2rem,5vw,3.2rem);font-weight:700;line-height:1.1;letter-spacing:.04em;text-transform:uppercase;margin:.1rem 0}
+.tagline{font-family:'Playfair Display',serif;font-style:italic;font-size:.95rem;color:var(--muted);margin:.2rem 0 .4rem}
+.datebar{display:flex;justify-content:space-between;font-family:'Roboto Mono',monospace;font-size:.65rem;color:var(--muted);letter-spacing:.1em;border-top:1px solid var(--steel);border-bottom:3px double var(--steel);padding:.3rem 0;margin-top:.3rem}
+.paper{max-width:820px;margin:.8rem auto 0;background:var(--cream);padding:2.5rem 3rem 2.8rem;box-shadow:0 6px 40px rgba(0,0,0,.2);border:1px solid var(--div)}
+@media(max-width:600px){.paper{padding:1.6rem 1.4rem}}
+.hed{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,4.5vw,2.6rem);font-weight:900;line-height:1.15;margin-bottom:.4rem}
+.hed em{color:var(--steel);font-style:italic}
+.deck{font-family:'Libre Baskerville',serif;font-style:italic;font-size:1.05rem;color:var(--muted);border-left:3px solid var(--steel);padding-left:.9rem;margin:.8rem 0 1.2rem;line-height:1.5}
+.byline{font-family:'Roboto Mono',monospace;font-size:.68rem;letter-spacing:.1em;color:var(--muted);text-transform:uppercase;margin-bottom:1.4rem}
+.toc{background:var(--card);border:1px solid var(--div);padding:1rem 1.2rem;margin:1.2rem 0;font-family:'Roboto Mono',monospace;font-size:.78rem}
+.toc strong{color:var(--steel);letter-spacing:.1em;text-transform:uppercase;font-size:.7rem;display:block;margin-bottom:.5rem}
+.toc a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--div)}
+.toc a:hover{border-bottom-color:var(--steel)}
+.toc-sep{color:var(--muted);margin:0 .35rem}
+.back-link{font-family:'Roboto Mono',monospace;font-size:.7rem;letter-spacing:.08em}
+.back-link a{color:var(--rust);text-decoration:none;border-bottom:1px solid rgba(184,58,30,.3)}
+.tier{margin:2.4rem 0 1.5rem;padding-top:1.5rem;border-top:3px double var(--steel)}
+.tier-kicker{font-family:'Roboto Mono',monospace;font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--steel);font-weight:600;margin-bottom:.3rem}
+.tier-hed{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:900;line-height:1.2;margin-bottom:.6rem}
+.tier-hed em{color:var(--steel);font-style:italic}
+p{margin-bottom:.9rem}
+.callout{background:var(--card);border-left:4px solid var(--gold);padding:.9rem 1.1rem;margin:1.2rem 0;font-size:.92rem;line-height:1.65}
+.callout strong{color:var(--rust)}
+table.def{width:100%;border-collapse:collapse;font-size:.88rem;margin:1rem 0}
+table.def th{font-family:'Roboto Mono',monospace;font-size:.63rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);border-bottom:2px solid var(--steel);padding:.4rem .6rem;text-align:left;background:var(--card)}
+table.def td{padding:.55rem .6rem;border-bottom:1px solid var(--div);vertical-align:top}
+table.def tr:last-child td{border-bottom:none}
+table.def .lab{font-family:'Roboto Mono',monospace;font-size:.74rem;color:var(--steel);font-weight:600;width:80px;white-space:nowrap}
+.math-block{font-family:'Roboto Mono',monospace;background:var(--steel);color:#dce8f5;padding:1rem 1.2rem;font-size:.82rem;line-height:1.85;margin:1rem 0;white-space:pre-wrap;overflow-x:auto}
+.math-block .accent{color:var(--gold);font-weight:600}
+pre.code{background:var(--code-bg);color:#e0e8f5;padding:1.2rem 1.4rem;font-family:'Roboto Mono',monospace;font-size:.78rem;line-height:1.65;overflow-x:auto;margin:1rem 0;border-left:4px solid var(--steel)}
+pre.code .kw{color:#ff8b6b}
+pre.code .str{color:#a8e0c8}
+pre.code .num{color:#c9b890}
+pre.code .com{color:#7d8a9c;font-style:italic}
+pre.code .fn{color:#88c8ff}
+.snapshot-note{font-family:'Roboto Mono',monospace;font-size:.66rem;color:var(--muted);letter-spacing:.05em;margin-top:-.5rem;margin-bottom:1.2rem;padding:.5rem .8rem;background:var(--card);border-left:3px solid var(--gold);font-style:italic}
+.snapshot-note a{color:var(--steel)}
+.worked-example{background:#fff;border:1px solid var(--div);padding:1rem 1.2rem;margin:1rem 0;font-size:.92rem}
+.worked-example h4{font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:700;color:var(--rust);margin-bottom:.5rem}
+.worked-example .step{margin-left:1.2rem;margin-bottom:.4rem}
+.worked-example .verdict{font-family:'Roboto Mono',monospace;font-size:.78rem;color:var(--rust);font-weight:600;letter-spacing:.05em;margin-top:.6rem}
+.footer{border-top:3px double var(--steel);padding-top:.7rem;margin-top:2.5rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.3rem;font-family:'Roboto Mono',monospace;font-size:.63rem;color:var(--muted);letter-spacing:.07em}
+.skip-link{position:absolute;top:-40px;left:0;background:var(--ink);color:var(--cream);padding:.5rem 1rem;z-index:100;font-family:"Roboto Mono",monospace;font-size:.75rem;transition:top .2s}.skip-link:focus{top:0}
+hr{border:none;border-top:1px solid var(--div);margin:1.5rem 0}
+</style>
+<script data-goatcounter="https://thesportspage.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "7992ee8f5e134982b2c06f6268da0670"}'></script>
+</head>
+<body>
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<div class="masthead">
+  <div class="kicker">Deeper Dive &middot; Methodology Supplement</div>
+  <div class="title"><a href="../index.html" style="color:inherit;text-decoration:none"><style>@media(max-width:520px){img[data-emblem]{display:block!important;height:1.25em!important;margin:0 auto .2rem!important}}</style><img data-emblem src="https://thesportspage.net/assets/logo-badge.png" srcset="https://thesportspage.net/assets/logo-badge.png 1x, https://thesportspage.net/assets/logo-badge@2x.png 2x" alt="" width="40" height="40" style="display:inline-block;height:1.05em;width:auto;vertical-align:-.17em;margin-right:.28em;border:none">The Sports Page</a></div>
+  <div class="tagline">Where the math lives</div>
+  <div class="datebar">
+    <span>Supplement to Issue No. 7</span>
+    <span>Injury Severity Model</span>
+    <span>For readers who want the math</span>
+  </div>
+</div>
+
+<nav style="max-width:820px;margin:.4rem auto 0" class="back-link" aria-label="Page navigation">
+  <a href="../index.html">&larr; Back to Archive</a> &middot;
+  <a href="010-soto-calf.html">Read the original article &rarr;</a>
+</nav>
+
+<div id="main-content" class="paper">
+
+  <h1 class="hed">How We Modeled <em>Soto&rsquo;s Calf</em></h1>
+
+  <div class="deck">
+    The companion piece to Issue #7, &ldquo;The $765 Million Calf.&rdquo; The night it ran, the MRI was still pending. A four-scenario prior and 200,000 simulated recoveries put the chance he would miss 10 or more games at 54 in 100. He missed 15. Here is how the number was built, and what one outcome can and cannot tell you about it.
+  </div>
+
+  <div class="byline">Methodology Supplement &middot; Issue #7 &middot; Originally published April 4, 2026</div>
+
+  <div class="toc" role="navigation" aria-label="Sections of this supplement">
+    <strong>Three sections, jump to your level</strong>
+    <a href="#the-idea">The Idea</a>
+    <span class="toc-sep">&middot;</span>
+    <a href="#the-math">The Math</a>
+    <span class="toc-sep">&middot;</span>
+    <a href="#the-code">The Code</a>
+  </div>
+
+  <section id="the-idea" class="tier" aria-labelledby="the-idea-hed">
+    <div class="tier-kicker">The Idea</div>
+    <h2 id="the-idea-hed" class="tier-hed">When the MRI is pending, <em>&ldquo;how long?&rdquo;</em> has several answers at once</h2>
+
+    <p>Soto felt his calf tighten running first to third in the Mets&rsquo; eighth game. When Issue #7 went out, nobody knew how bad it was: the MRI had not come back and he was not on the injured list. So the honest forecast is not one number of days. It is several possible injuries, each with its own length, weighted by how often calf tightness turns out to be each one.</p>
+
+    <p>That is a <strong>prior over scenarios</strong>. Day-to-day tightness that clears in a few days; a 10-day IL stint; a longer strain; a bad one. Each scenario gets a probability and a range of days. Then you simulate: pick a scenario by its probability, pick a length inside its range, turn days into games, and repeat 200,000 times. What comes out is a whole distribution of games missed, and any question you like can be read off it.</p>
+
+    <div class="callout">
+      <strong>How this is commonly misread.</strong> &ldquo;54% he misses 10 games&rdquo; sounds like a coin flip with a lean. It is really two very different futures glued together: about 40 in 100 he misses almost nothing, and in most of the rest he misses two weeks or more. The average (about 13 games) describes almost nobody. When a forecast is lumpy, read the lumps, not the average.
+    </div>
+
+    <p>The 10-game line was the issue&rsquo;s headline question because it separates &ldquo;a scare&rdquo; from &ldquo;a real absence&rdquo;. A 10-day IL stint alone usually crosses it.</p>
+  </section>
+
+  <section id="the-math" class="tier" aria-labelledby="the-math-hed">
+    <div class="tier-kicker">The Math</div>
+    <h2 id="the-math-hed" class="tier-hed">Four scenarios, a range for each, and <em>days turned into games</em></h2>
+
+    <p>The prior the issue printed, for calf tightness in position players:</p>
+
+    <table class="def">
+      <thead><tr><th>Scenario</th><th>Days out</th><th>Prior</th></tr></thead>
+      <tbody>
+        <tr><td class="lab">Day-to-day</td><td>1&ndash;3</td><td>40%</td></tr>
+        <tr><td class="lab">10-day IL</td><td>10&ndash;18</td><td>35%</td></tr>
+        <tr><td class="lab">Extended</td><td>20&ndash;40</td><td>20%</td></tr>
+        <tr><td class="lab">Worst case</td><td>40&ndash;60</td><td>5%</td></tr>
+      </tbody>
+    </table>
+
+    <p>Two modeling choices turn that table into games. First, inside each range every length is equally likely. Second, days become games at about <strong>0.89 games per day</strong>, because teams get off days. The issue did not print that rate; its own scenario table (about 11 games for 10&ndash;15 days, about 33 for 30&ndash;45) implies close to it, and 0.89 reproduces every number the issue printed.</p>
+
+    <div class="math-block"><span class="accent">Expected games missed:</span>  each scenario&rsquo;s middle length &times; 0.89, weighted by its prior  &asymp; <span class="accent">13</span>
+<span class="accent">P(misses 10+ games):</span>     most of the 10-day IL range + all of extended + worst case  &asymp; <span class="accent">54%</span>
+<span class="accent">P(misses under 5):</span>        the day-to-day scenario  &asymp; <span class="accent">40%</span></div>
+
+    <p>Notice where the 54% comes from. Nearly all of it is the 60 in 100 chance that this is a real strain. The 40% chance of nothing much is what holds it near the middle. If you had known that night he was headed to the IL, the same model would have said about 90 in 100.</p>
+
+    <div class="worked-example">
+      <h4>Worked example: how the forecast landed</h4>
+      <div class="step"><strong>What happened:</strong> the MRI found a right calf strain. The Mets put him on the 10-day IL on April 6, backdated to April 4, and activated him April 22. He missed <strong>15 games</strong> over 18 days (MLB Stats API transactions and schedule; ESPN agrees on the games).</div>
+      <div class="step"><strong>Where that sits:</strong> 18 days is the top edge of the 10-day IL scenario, and 15 games is past the 10-game line.</div>
+      <div class="step"><strong>Was it a hit?</strong> The forecast gave the 10-or-more side 54 in 100, and that side came true. The single most likely scenario, day-to-day at 40 in 100, did not.</div>
+      <div class="verdict">A hit on the more likely side, which is all one outcome can show. Whether &ldquo;54 in 100&rdquo; was the right size takes dozens of forecasts like it; that is what the picks ledger and the Sunday scorecards are for.</div>
+    </div>
+  </section>
+
+  <section id="the-code" class="tier" aria-labelledby="the-code-hed">
+    <div class="tier-kicker">The Code</div>
+    <h2 id="the-code-hed" class="tier-hed">200,000 recoveries in <em>twenty lines</em></h2>
+
+    <p>The whole model is a weighted draw of scenarios, a uniform draw of days inside each, and one multiplication. Vectorized with NumPy it runs in well under a second.</p>
+
+<pre class="code"><span class="kw">import</span> numpy <span class="kw">as</span> np
+
+<span class="com"># The issue's prior: calf tightness in position players</span>
+scenarios = [  <span class="com"># (name, probability, shortest days, longest days)</span>
+    (<span class="str">"day-to-day"</span>, <span class="num">0.40</span>,  <span class="num">1</span>,  <span class="num">3</span>),
+    (<span class="str">"10-day IL"</span>,  <span class="num">0.35</span>, <span class="num">10</span>, <span class="num">18</span>),
+    (<span class="str">"extended"</span>,   <span class="num">0.20</span>, <span class="num">20</span>, <span class="num">40</span>),
+    (<span class="str">"worst case"</span>, <span class="num">0.05</span>, <span class="num">40</span>, <span class="num">60</span>),
+]
+GAMES_PER_DAY = <span class="num">0.89</span>   <span class="com"># off days; reproduces the issue's figures</span>
+N = <span class="num">200_000</span>
+
+rng = np.random.default_rng(<span class="num">7</span>)
+probs = [s[<span class="num">1</span>] <span class="kw">for</span> s <span class="kw">in</span> scenarios]
+lo = np.array([s[<span class="num">2</span>] <span class="kw">for</span> s <span class="kw">in</span> scenarios])
+hi = np.array([s[<span class="num">3</span>] <span class="kw">for</span> s <span class="kw">in</span> scenarios])
+
+pick = rng.choice(<span class="fn">len</span>(scenarios), size=N, p=probs)   <span class="com"># which injury is it?</span>
+days = rng.uniform(lo[pick], hi[pick])                 <span class="com"># how long, within that scenario</span>
+games = days * GAMES_PER_DAY
+
+<span class="fn">print</span>(<span class="str">f"expected games missed: {games.mean():.1f}"</span>)      <span class="com"># about 12.6</span>
+<span class="fn">print</span>(<span class="str">f"median games missed:   {np.median(games):.1f}"</span>)  <span class="com"># about 10.9</span>
+<span class="fn">print</span>(<span class="str">f"P(under 5 games):  {(games &lt; 5).mean():.0%}"</span>)     <span class="com"># about 40%</span>
+<span class="fn">print</span>(<span class="str">f"P(10+ games):      {(games &gt;= 10).mean():.0%}"</span>)   <span class="com"># about 54%</span>
+<span class="fn">print</span>(<span class="str">f"P(30+ games):      {(games &gt;= 30).mean():.0%}"</span>)   <span class="com"># about 11%</span>
+</pre>
+
+    <div class="snapshot-note">This reproduces the issue&rsquo;s printed figures (12.6 expected, 10.9 median, 39.9%, 54.4% and 11.1%) to within a few tenths. The original run was not saved, and its days-to-games rate was not printed; 0.89 is the rate that matches.</div>
+
+    <p><strong>To run it on another injury</strong>: replace the four scenarios with that injury&rsquo;s, and set GAMES_PER_DAY for the sport. Then update when news arrives: once he is on the IL, set the day-to-day scenario to zero and renormalize the rest.</p>
+
+    <h3 style="font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--steel);margin-top:1.4rem;margin-bottom:.5rem">Caveats and known limitations</h3>
+    <ul style="margin:.3rem 0 .6rem 1.4rem;font-size:.92rem">
+      <li>The scenario probabilities are judgment informed by how calf tightness usually goes, not a fitted base rate. That is the weakest link, and the place to spend effort next time.</li>
+      <li>Every length inside a range is treated as equally likely. Real recoveries bunch near the short end of each range.</li>
+      <li>One fixed games-per-day rate ignores the actual schedule. For Soto it was close: 15 games in 18 days is 0.83.</li>
+      <li>No reaggravation. A strain that comes back is a new injury, not a longer stay; Soto&rsquo;s did not come back.</li>
+    </ul>
+  </section>
+
+  <hr>
+
+  <p style="text-align:center;font-family:'Libre Baskerville',serif;font-style:italic;color:var(--muted);margin-top:1.5rem">
+    Read the article that uses this analysis: <a href="010-soto-calf.html" style="color:var(--rust)">The $765 Million Calf &rarr;</a>
+  </p>
+
+  <div class="footer">
+    <span>The Sports Page &middot; Deeper Dive</span>
+    <span>Methodology Supplement to Issue No. 7</span>
+    <span>Reproducibility receipts on every methodology piece</span>
+  </div>
+
+</div>
+
+</body>
+</html>

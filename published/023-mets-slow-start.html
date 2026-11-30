@@ -49,6 +49,7 @@ table.rec .worse .mono{color:var(--rust)}
 .footer{border-top:3px double var(--ink);padding-top:.7rem;margin-top:2rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.3rem;font-family:'Roboto Mono',monospace;font-size:.63rem;color:var(--muted);letter-spacing:.07em}
 hr{border:none;border-top:1px solid var(--div);margin:1.5rem 0}
 .skip-link{position:absolute;top:-40px;left:0;background:var(--ink);color:var(--cream);padding:.5rem 1rem;z-index:100;font-family:"Roboto Mono",monospace;font-size:.75rem;transition:top .2s}.skip-link:focus{top:0}
+.correction{border:2px solid var(--rust);background:#ede5d2;padding:.9rem 1.1rem;margin:0 0 1.4rem}
 </style>
 <script>
 /* Collapse the GitHub Pages path namespace into the custom domain's. Half of all
@@ -90,6 +91,11 @@ window.goatcounter = { path: function (p) {
 <h1 class="hed">The 2026 Mets Are 7-14. The Math Is <em>Unhappy</em>, Not Final.</h1>
 <div class="deck">Twenty-one games in. An eleven-game losing streak. The worst start the team has produced since 1983. What the historical base rate says about where this ends.</div>
 <div class="byline">By The Professor &middot; The Sports Page &middot; Small-Sample Baseball</div>
+<div class="correction" data-scorecheck="skip" style="font-size:.92rem;line-height:1.6">
+<p style="font-family:'Roboto Mono',monospace;font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--rust);font-weight:600;margin:0 0 .35rem">Correction, November 2026</p>
+<p style="margin:0 0 .5rem"><strong>We were wrong about the Mets, and the mistake was ours, not the model&rsquo;s.</strong> This issue projected 80&ndash;82 wins, with a range of 70 to 89. To get there we multiplied the updated win rate (.49) by all 162 games. But 21 of those games were already played, and the Mets had won only 7 of them. Done right, it is 7 wins already banked plus .49 of the 141 games left: about <strong>76 wins</strong>, with a range of roughly 63 to 89. The Mets finished <strong>74&ndash;88</strong>. The honest arithmetic would have landed within two wins.</p>
+<p style="margin:0">Three smaller errors. The losing streak was ten games at 7&ndash;14, not eleven; it reached eleven the next day and twelve before it ended on April 22. The issue ran April 23 with numbers through April 18, when the Mets were already 8&ndash;16. And the footer named a Beta(43, 43) prior; the model used Beta(83, 79), as the box below says. Game records are from the MLB Stats API and ESPN. The text below is left as printed. We found this while finishing the <a href="023-mets-slow-start-deeper.html">Deeper Dive</a> on this model.</p>
+</div>
 <div class="stat-row">
   <div class="sc"><div class="v bad">7-14</div><div class="l">Through 21 Games</div></div>
   <div class="sc"><div class="v now">11</div><div class="l">Consecutive Losses</div></div>
@@ -160,6 +166,11 @@ Projected final record (at mean):  80 &ndash; 82</div>
     btn.disabled=false;btn.textContent='Send';
   });
   </script>
+
+<div id="deeper" style="border:2px solid var(--steel);background:var(--card);padding:1.2rem 1.6rem;margin:1.5rem 0">
+    <div style="font-family:'Roboto Mono',monospace;font-size:.65rem;letter-spacing:.18em;text-transform:uppercase;color:var(--steel);font-weight:600;margin-bottom:.4rem">Want to go deeper?</div>
+    <p style="font-size:.95rem;line-height:1.6;margin-bottom:0">This issue&rsquo;s <a href="https://thesportspage.net/published/023-mets-slow-start-deeper.html" style="color:var(--steel);font-weight:600;border-bottom:2px solid var(--steel)">methodology supplement &rarr;</a> walks the Beta-Binomial update from the idea to the Python, and shows the arithmetic slip behind this issue&rsquo;s 80&ndash;82 projection.</p>
+  </div>
 
 <div class="footer">
   <span>The Sports Page &middot; Vol. I, No. 26</span>

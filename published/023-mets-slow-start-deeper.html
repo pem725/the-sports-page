@@ -1,0 +1,234 @@
+<!-- DEEPER DIVE for Issue #26 -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deeper Dive — How We Updated the Mets' Win Total After 21 Games — The Sports Page</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Roboto+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1a1208;--cream:#f5f0e8;--aged:#e0d8c5;--rust:#b83a1e;--steel:#2c4a6e;--gold:#c9962a;--muted:#6b5e4a;--div:#c8b99a;--card:#ede5d2;--green:#2a6e3f;--code-bg:#1a2330}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--aged);color:var(--ink);font-family:'Libre Baskerville',Georgia,serif;font-size:16px;line-height:1.72;padding:1.5rem 1rem 3rem}
+.masthead{max-width:820px;margin:0 auto;text-align:center;border-top:4px solid var(--steel);padding:.5rem 0 0}
+.kicker{font-family:'Roboto Mono',monospace;font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--steel);font-weight:600}
+.title{font-family:'Playfair Display',serif;font-size:clamp(2rem,5vw,3.2rem);font-weight:700;line-height:1.1;letter-spacing:.04em;text-transform:uppercase;margin:.1rem 0}
+.tagline{font-family:'Playfair Display',serif;font-style:italic;font-size:.95rem;color:var(--muted);margin:.2rem 0 .4rem}
+.datebar{display:flex;justify-content:space-between;font-family:'Roboto Mono',monospace;font-size:.65rem;color:var(--muted);letter-spacing:.1em;border-top:1px solid var(--steel);border-bottom:3px double var(--steel);padding:.3rem 0;margin-top:.3rem}
+.paper{max-width:820px;margin:.8rem auto 0;background:var(--cream);padding:2.5rem 3rem 2.8rem;box-shadow:0 6px 40px rgba(0,0,0,.2);border:1px solid var(--div)}
+@media(max-width:600px){.paper{padding:1.6rem 1.4rem}}
+.hed{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,4.5vw,2.6rem);font-weight:900;line-height:1.15;margin-bottom:.4rem}
+.hed em{color:var(--steel);font-style:italic}
+.deck{font-family:'Libre Baskerville',serif;font-style:italic;font-size:1.05rem;color:var(--muted);border-left:3px solid var(--steel);padding-left:.9rem;margin:.8rem 0 1.2rem;line-height:1.5}
+.byline{font-family:'Roboto Mono',monospace;font-size:.68rem;letter-spacing:.1em;color:var(--muted);text-transform:uppercase;margin-bottom:1.4rem}
+.toc{background:var(--card);border:1px solid var(--div);padding:1rem 1.2rem;margin:1.2rem 0;font-family:'Roboto Mono',monospace;font-size:.78rem}
+.toc strong{color:var(--steel);letter-spacing:.1em;text-transform:uppercase;font-size:.7rem;display:block;margin-bottom:.5rem}
+.toc a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--div)}
+.toc a:hover{border-bottom-color:var(--steel)}
+.toc-sep{color:var(--muted);margin:0 .35rem}
+.back-link{font-family:'Roboto Mono',monospace;font-size:.7rem;letter-spacing:.08em}
+.back-link a{color:var(--rust);text-decoration:none;border-bottom:1px solid rgba(184,58,30,.3)}
+.tier{margin:2.4rem 0 1.5rem;padding-top:1.5rem;border-top:3px double var(--steel)}
+.tier-kicker{font-family:'Roboto Mono',monospace;font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--steel);font-weight:600;margin-bottom:.3rem}
+.tier-hed{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:900;line-height:1.2;margin-bottom:.6rem}
+.tier-hed em{color:var(--steel);font-style:italic}
+p{margin-bottom:.9rem}
+.callout{background:var(--card);border-left:4px solid var(--gold);padding:.9rem 1.1rem;margin:1.2rem 0;font-size:.92rem;line-height:1.65}
+.callout strong{color:var(--rust)}
+table.def{width:100%;border-collapse:collapse;font-size:.88rem;margin:1rem 0}
+table.def th{font-family:'Roboto Mono',monospace;font-size:.63rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);border-bottom:2px solid var(--steel);padding:.4rem .6rem;text-align:left;background:var(--card)}
+table.def td{padding:.55rem .6rem;border-bottom:1px solid var(--div);vertical-align:top}
+table.def tr:last-child td{border-bottom:none}
+table.def .lab{font-family:'Roboto Mono',monospace;font-size:.74rem;color:var(--steel);font-weight:600;width:80px;white-space:nowrap}
+.math-block{font-family:'Roboto Mono',monospace;background:var(--steel);color:#dce8f5;padding:1rem 1.2rem;font-size:.82rem;line-height:1.85;margin:1rem 0;white-space:pre-wrap;overflow-x:auto}
+.math-block .accent{color:var(--gold);font-weight:600}
+pre.code{background:var(--code-bg);color:#e0e8f5;padding:1.2rem 1.4rem;font-family:'Roboto Mono',monospace;font-size:.78rem;line-height:1.65;overflow-x:auto;margin:1rem 0;border-left:4px solid var(--steel)}
+pre.code .kw{color:#ff8b6b}
+pre.code .str{color:#a8e0c8}
+pre.code .num{color:#c9b890}
+pre.code .com{color:#7d8a9c;font-style:italic}
+pre.code .fn{color:#88c8ff}
+.snapshot-note{font-family:'Roboto Mono',monospace;font-size:.66rem;color:var(--muted);letter-spacing:.05em;margin-top:-.5rem;margin-bottom:1.2rem;padding:.5rem .8rem;background:var(--card);border-left:3px solid var(--gold);font-style:italic}
+.snapshot-note a{color:var(--steel)}
+.worked-example{background:#fff;border:1px solid var(--div);padding:1rem 1.2rem;margin:1rem 0;font-size:.92rem}
+.worked-example h4{font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:700;color:var(--rust);margin-bottom:.5rem}
+.worked-example .step{margin-left:1.2rem;margin-bottom:.4rem}
+.worked-example .verdict{font-family:'Roboto Mono',monospace;font-size:.78rem;color:var(--rust);font-weight:600;letter-spacing:.05em;margin-top:.6rem}
+.footer{border-top:3px double var(--steel);padding-top:.7rem;margin-top:2.5rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.3rem;font-family:'Roboto Mono',monospace;font-size:.63rem;color:var(--muted);letter-spacing:.07em}
+.skip-link{position:absolute;top:-40px;left:0;background:var(--ink);color:var(--cream);padding:.5rem 1rem;z-index:100;font-family:"Roboto Mono",monospace;font-size:.75rem;transition:top .2s}.skip-link:focus{top:0}
+hr{border:none;border-top:1px solid var(--div);margin:1.5rem 0}
+</style>
+<script data-goatcounter="https://thesportspage.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "7992ee8f5e134982b2c06f6268da0670"}'></script>
+</head>
+<body>
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<div class="masthead">
+  <div class="kicker">Deeper Dive &middot; Methodology Supplement</div>
+  <div class="title"><a href="../index.html" style="color:inherit;text-decoration:none"><style>@media(max-width:520px){img[data-emblem]{display:block!important;height:1.25em!important;margin:0 auto .2rem!important}}</style><img data-emblem src="https://thesportspage.net/assets/logo-badge.png" srcset="https://thesportspage.net/assets/logo-badge.png 1x, https://thesportspage.net/assets/logo-badge@2x.png 2x" alt="" width="40" height="40" style="display:inline-block;height:1.05em;width:auto;vertical-align:-.17em;margin-right:.28em;border:none">The Sports Page</a></div>
+  <div class="tagline">Where the math lives</div>
+  <div class="datebar">
+    <span>Supplement to Issue No. 26</span>
+    <span>Beta-Binomial Season Posterior</span>
+    <span>For readers who want the math</span>
+  </div>
+</div>
+
+<nav style="max-width:820px;margin:.4rem auto 0" class="back-link" aria-label="Page navigation">
+  <a href="../index.html">&larr; Back to Archive</a> &middot;
+  <a href="023-mets-slow-start.html">Read the original article &rarr;</a>
+</nav>
+
+<div id="main-content" class="paper">
+
+  <h1 class="hed">How We Updated the <em>Mets&rsquo; Win Total</em> After 21 Games</h1>
+
+  <div class="deck">
+    The companion piece to Issue #26, &ldquo;The 2026 Mets Are 7-14.&rdquo; Beta-Binomial Bayesian inference, walked from the conjugate intuition through the closed-form posterior to the Python. It also shows the arithmetic slip that put 80-82 in the issue when the model said about 76.
+  </div>
+
+  <div class="byline">Methodology Supplement &middot; Issue #26 &middot; Originally published April 23, 2026</div>
+
+  <div class="toc" role="navigation" aria-label="Sections of this supplement">
+    <strong>Three sections, jump to your level</strong>
+    <a href="#the-idea">The Idea</a>
+    <span class="toc-sep">&middot;</span>
+    <a href="#the-math">The Math</a>
+    <span class="toc-sep">&middot;</span>
+    <a href="#the-code">The Code</a>
+  </div>
+
+  <section id="the-idea" class="tier" aria-labelledby="the-idea-hed">
+    <div class="tier-kicker">The Idea</div>
+    <h2 id="the-idea-hed" class="tier-hed">A bad start <em>shifts the posterior</em>, but doesn&rsquo;t replace it</h2>
+
+    <p>The intuition: a baseball team has some &ldquo;true&rdquo; win probability per game &mdash; the rate at which they would win across many games against a representative schedule. We don&rsquo;t know this rate exactly. We have an estimate from preseason projections (PECOTA, ZiPS, FanGraphs Steamer): 83 wins out of 162, or about .512. Then they play 21 games and win 7 of them. The .333 actual is much worse than the .512 prior. How should that update our belief about the team&rsquo;s true rate?</p>
+
+    <p>The wrong answer: replace the prior entirely with the observed data. .333 win rate &times; 162 = 54 wins. That extrapolation treats 21 games as definitive, which they&rsquo;re not.</p>
+
+    <p>The right answer: combine the prior and the data, weighted by their respective sample sizes. The Beta-Binomial conjugate model does this in closed form. The prior carries the equivalent of, say, 162 trials of evidence (the projection). The 21 actual games carry 21 trials. The posterior is a weighted average.</p>
+
+    <div class="callout">
+      <strong>How this is commonly misread.</strong> &ldquo;The Mets are on pace for 54 wins&rdquo; is a number every announcer says when a team starts 7-14. It&rsquo;s not wrong arithmetic; it&rsquo;s wrong inference. Pace assumes the current rate is the true rate. Bayesian inference asks &ldquo;what does the current rate plus everything we knew before tell us about the true rate?&rdquo; The answer for the Mets wasn&rsquo;t 54 wins. It was about 76, with a wide range. (The issue printed 80-82; the math section below shows the slip. The Mets finished 74-88.)</p>
+    </div>
+
+    <p>The piece&rsquo;s key claim &mdash; &ldquo;the math is unhappy, not final&rdquo; &mdash; is exactly the Bayesian posterior&rsquo;s shape. The bad start moves the central estimate about seven wins below the preseason projection, but it doesn&rsquo;t collapse to 54. The data isn&rsquo;t enough yet to override 162 games of accumulated projection evidence.</p>
+  </section>
+
+  <section id="the-math" class="tier" aria-labelledby="the-math-hed">
+    <div class="tier-kicker">The Math</div>
+    <h2 id="the-math-hed" class="tier-hed">Beta-Binomial: <em>two parameters, two additions, done</em></h2>
+
+    <p>If our prior belief about the win probability p is Beta(&alpha;, &beta;), and we then observe k wins in n games, the posterior is also Beta &mdash; specifically Beta(&alpha; + k, &beta; + n &minus; k). Like the Gamma-Poisson model, conjugacy means closed-form math; no MCMC needed.</p>
+
+    <div class="math-block"><span class="accent">Prior:</span>     p ~ Beta(&alpha;, &beta;)
+<span class="accent">Observe:</span>   k wins in n games
+<span class="accent">Posterior:</span> p ~ Beta(&alpha; + k, &beta; + n &minus; k)</div>
+
+    <p>For the 2026 Mets, we encode the preseason 83-win projection as Beta(83, 79). The shape parameters represent &ldquo;effective trials&rdquo;: 83 prior wins and 79 prior losses. The Beta(83, 79) prior has a mean of 83/162 = 0.512 and a moderate spread &mdash; reasonable confidence in the projection but not certainty.</p>
+
+    <p>After observing 7 wins in 21 games, the posterior is:</p>
+
+    <div class="math-block"><span class="accent">Prior:</span>          p ~ Beta(83, 79)
+<span class="accent">Observed:</span>       7 wins, 14 losses
+<span class="accent">Posterior:</span>      p ~ Beta(83 + 7, 79 + 14)
+                  = Beta(90, 93)
+<span class="accent">Posterior mean:</span>  90 / 183 = <span class="accent">.49</span></div>
+
+    <p>Now the step the issue got wrong. Notice what the posterior describes: the rate for games <em>not yet played</em>. Twenty-one games were already in the books, and the Mets had won 7 of them. Those wins are banked; they do not get re-estimated.</p>
+
+    <div class="math-block"><span class="accent">Wrong (as printed):</span>  162 &times; .49 = <span class="accent">80</span>   <span style="color:var(--muted)">counts the 21 played games again</span>
+<span class="accent">Right:</span>               7 banked + 141 &times; .49 = <span class="accent">76 wins</span></div>
+
+    <p>Hold onto where the seven lost wins went, from the preseason 83 to 76. About four were already gone: the projection expected roughly 11 wins in the first 21 games, and the Mets got 7. Only about three come from the model lowering its belief about the games ahead. The bad start costs you mostly through the games it already lost.</p>
+
+    <p>Then the range. There are two kinds of uncertainty, and you should add both. We are unsure of the true rate, and even a known rate produces lucky and unlucky stretches over 141 games:</p>
+
+    <div class="math-block"><span class="accent">Rate uncertainty only:</span>  7 + 141 &times; Beta(90, 93) 5th&ndash;95th pct  = <span class="accent">68 to 85</span>
+<span class="accent">Rate + game-to-game luck:</span>  7 + BetaBinomial(141, 90, 93) 5th&ndash;95th = <span class="accent">63 to 89</span></div>
+
+    <p>The second range is the honest one for a final record, because the season still has to be played. The Mets finished 74-88: two wins under the central estimate, well inside the range. The printed 80-82 was six wins too high, and none of that error came from the model.</p>
+
+    <div class="worked-example">
+      <h4>Worked example: how the streak-ending shifted the posterior</h4>
+      <p data-scorecheck="skip">The losing streak reached twelve games before the Mets beat Minnesota 3-2 on April 22 and 10-8 on April 23 (MLB Stats API and ESPN). Four more games in (a loss on April 19, a loss on April 21, then the two wins), the Mets stood at 9-16 after 25 games:</p>
+      <div class="step"><strong>New posterior:</strong> Beta(83+9, 79+16) = Beta(92, 95), mean .49</div>
+      <div class="step"><strong>New projection:</strong> 9 banked + 137 &times; .49 = <strong>about 76 wins</strong></div>
+      <div class="step"><strong>Change:</strong> under a tenth of a win. Four games is small next to a posterior worth 187 games of evidence, so the streak ending barely moved the estimate.</div>
+      <div class="verdict">As <a href="sunday-003.html">Sunday Edition No. 003</a> put it: &ldquo;The math wasn&rsquo;t actually saying that. It was saying &lsquo;wait.&rsquo; The streak ending is what wait looks like.&rdquo;</div>
+    </div>
+  </section>
+
+  <section id="the-code" class="tier" aria-labelledby="the-code-hed">
+    <div class="tier-kicker">The Code</div>
+    <h2 id="the-code-hed" class="tier-hed">Beta-Binomial in <em>fifteen lines</em></h2>
+
+    <p>The Beta-Binomial model is small enough that scipy&rsquo;s Beta distribution does all the work. We use scipy.stats.beta for the percent-point function (inverse CDF) to get credible intervals.</p>
+
+<pre class="code"><span class="kw">from</span> scipy.stats <span class="kw">import</span> beta
+
+<span class="com"># Preseason projection encoded as Beta prior</span>
+<span class="com"># Beta(83, 79) -> mean 83/162 = 0.512 (the 83-win projection)</span>
+prior_alpha = <span class="num">83</span>
+prior_beta = <span class="num">79</span>
+
+<span class="com"># Observed through April 18 (21 games)</span>
+wins_observed = <span class="num">7</span>
+losses_observed = <span class="num">14</span>
+games_remaining = <span class="num">162</span> - (wins_observed + losses_observed)
+
+<span class="com"># Posterior parameters (closed-form Beta-Binomial conjugate update)</span>
+post_alpha = prior_alpha + wins_observed
+post_beta = prior_beta + losses_observed
+
+<span class="com"># Central estimate</span>
+posterior_mean_p = post_alpha / (post_alpha + post_beta)
+projected_total_wins = wins_observed + posterior_mean_p * games_remaining
+
+<span class="fn">print</span>(<span class="str">f"Posterior mean p: {posterior_mean_p:.4f}"</span>)
+<span class="fn">print</span>(<span class="str">f"Projected total wins: {projected_total_wins:.1f}"</span>)
+
+<span class="com"># 90% credible interval (5th and 95th percentiles of remaining wins)</span>
+p_lower = beta.ppf(<span class="num">0.05</span>, post_alpha, post_beta)
+p_upper = beta.ppf(<span class="num">0.95</span>, post_alpha, post_beta)
+ci_low = wins_observed + p_lower * games_remaining
+ci_high = wins_observed + p_upper * games_remaining
+<span class="fn">print</span>(<span class="str">f"90% CI, rate only: [{ci_low:.0f}, {ci_high:.0f}]"</span>)   <span class="com"># [68, 85]</span>
+
+<span class="com"># Add game-to-game luck: wins in the remaining games are Beta-Binomial</span>
+<span class="kw">from</span> scipy.stats <span class="kw">import</span> betabinom
+lo = wins_observed + betabinom.ppf(<span class="num">0.05</span>, games_remaining, post_alpha, post_beta)
+hi = wins_observed + betabinom.ppf(<span class="num">0.95</span>, games_remaining, post_alpha, post_beta)
+<span class="fn">print</span>(<span class="str">f"90% range, final record: [{lo:.0f}, {hi:.0f}]"</span>)   <span class="com"># [63, 89]</span>
+</pre>
+
+    <div class="snapshot-note">Snapshot from this issue's analysis. The Beta-Binomial template is reused across every season-projection piece (Issues #4, #18, #26). Lives inline rather than in a dedicated script because each piece needs its own preseason prior.</div>
+
+    <p><strong>To run it on a different team or sport</strong>: change <span style="font-family:'Roboto Mono',monospace;font-size:.85em;background:var(--card);padding:.1em .35em">prior_alpha</span> and <span style="font-family:'Roboto Mono',monospace;font-size:.85em;background:var(--card);padding:.1em .35em">prior_beta</span> to encode that team&rsquo;s preseason projection (multiply expected wins and losses by however many &ldquo;effective trials&rdquo; you want the prior to weigh, typically a full season). Then plug in observed wins/losses and games_remaining.</p>
+
+    <h3 style="font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--steel);margin-top:1.4rem;margin-bottom:.5rem">Caveats and known limitations</h3>
+    <ul style="margin:.3rem 0 .6rem 1.4rem;font-size:.92rem">
+      <li>Treats every game as an independent trial with the same win probability. Real schedules are strength-of-opponent variable; this model averages over that.</li>
+      <li>Ignores injuries that change the team&rsquo;s true rate mid-season. A Lindor calf injury halfway through doesn&rsquo;t feature in the posterior; an extension of this model would condition on roster state.</li>
+      <li>The preseason projection is itself a model output (PECOTA / ZiPS / Steamer), not ground truth. We treat it as the prior, but it has its own uncertainty.</li>
+      <li>The 162-trial weighting of the prior is a judgment call. A weaker prior (say 50 trials) would let observed data swing the posterior more aggressively.</li>
+    </ul>
+  </section>
+
+  <hr>
+
+  <p style="text-align:center;font-family:'Libre Baskerville',serif;font-style:italic;color:var(--muted);margin-top:1.5rem">
+    Read the article that uses this analysis: <a href="023-mets-slow-start.html" style="color:var(--rust)">The 2026 Mets Are 7-14 &rarr;</a>
+  </p>
+
+  <div class="footer">
+    <span>The Sports Page &middot; Deeper Dive</span>
+    <span>Methodology Supplement to Issue No. 26</span>
+    <span>Reproducibility receipts on every methodology piece</span>
+  </div>
+
+</div>
+
+</body>
+</html>

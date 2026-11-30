@@ -1,0 +1,243 @@
+<!-- DEEPER DIVE for Issue #24 -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deeper Dive — How We Found the S&P 500 / Mets Spurious Correlation — The Sports Page</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Roboto+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1a1208;--cream:#f5f0e8;--aged:#e0d8c5;--rust:#b83a1e;--steel:#2c4a6e;--gold:#c9962a;--muted:#6b5e4a;--div:#c8b99a;--card:#ede5d2;--green:#2a6e3f;--code-bg:#1a2330}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--aged);color:var(--ink);font-family:'Libre Baskerville',Georgia,serif;font-size:16px;line-height:1.72;padding:1.5rem 1rem 3rem}
+.masthead{max-width:820px;margin:0 auto;text-align:center;border-top:4px solid var(--steel);padding:.5rem 0 0}
+.kicker{font-family:'Roboto Mono',monospace;font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--steel);font-weight:600}
+.title{font-family:'Playfair Display',serif;font-size:clamp(2rem,5vw,3.2rem);font-weight:700;line-height:1.1;letter-spacing:.04em;text-transform:uppercase;margin:.1rem 0}
+.tagline{font-family:'Playfair Display',serif;font-style:italic;font-size:.95rem;color:var(--muted);margin:.2rem 0 .4rem}
+.datebar{display:flex;justify-content:space-between;font-family:'Roboto Mono',monospace;font-size:.65rem;color:var(--muted);letter-spacing:.1em;border-top:1px solid var(--steel);border-bottom:3px double var(--steel);padding:.3rem 0;margin-top:.3rem}
+.paper{max-width:820px;margin:.8rem auto 0;background:var(--cream);padding:2.5rem 3rem 2.8rem;box-shadow:0 6px 40px rgba(0,0,0,.2);border:1px solid var(--div)}
+@media(max-width:600px){.paper{padding:1.6rem 1.4rem}}
+.hed{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,4.5vw,2.6rem);font-weight:900;line-height:1.15;margin-bottom:.4rem}
+.hed em{color:var(--steel);font-style:italic}
+.deck{font-family:'Libre Baskerville',serif;font-style:italic;font-size:1.05rem;color:var(--muted);border-left:3px solid var(--steel);padding-left:.9rem;margin:.8rem 0 1.2rem;line-height:1.5}
+.byline{font-family:'Roboto Mono',monospace;font-size:.68rem;letter-spacing:.1em;color:var(--muted);text-transform:uppercase;margin-bottom:1.4rem}
+.toc{background:var(--card);border:1px solid var(--div);padding:1rem 1.2rem;margin:1.2rem 0;font-family:'Roboto Mono',monospace;font-size:.78rem}
+.toc strong{color:var(--steel);letter-spacing:.1em;text-transform:uppercase;font-size:.7rem;display:block;margin-bottom:.5rem}
+.toc a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--div)}
+.toc a:hover{border-bottom-color:var(--steel)}
+.toc-sep{color:var(--muted);margin:0 .35rem}
+.back-link{font-family:'Roboto Mono',monospace;font-size:.7rem;letter-spacing:.08em}
+.back-link a{color:var(--rust);text-decoration:none;border-bottom:1px solid rgba(184,58,30,.3)}
+.tier{margin:2.4rem 0 1.5rem;padding-top:1.5rem;border-top:3px double var(--steel)}
+.tier-kicker{font-family:'Roboto Mono',monospace;font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--steel);font-weight:600;margin-bottom:.3rem}
+.tier-hed{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:900;line-height:1.2;margin-bottom:.6rem}
+.tier-hed em{color:var(--steel);font-style:italic}
+p{margin-bottom:.9rem}
+.callout{background:var(--card);border-left:4px solid var(--gold);padding:.9rem 1.1rem;margin:1.2rem 0;font-size:.92rem;line-height:1.65}
+.callout strong{color:var(--rust)}
+table.def{width:100%;border-collapse:collapse;font-size:.88rem;margin:1rem 0}
+table.def th{font-family:'Roboto Mono',monospace;font-size:.63rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);border-bottom:2px solid var(--steel);padding:.4rem .6rem;text-align:left;background:var(--card)}
+table.def td{padding:.55rem .6rem;border-bottom:1px solid var(--div);vertical-align:top}
+table.def tr:last-child td{border-bottom:none}
+table.def .lab{font-family:'Roboto Mono',monospace;font-size:.74rem;color:var(--steel);font-weight:600;width:80px;white-space:nowrap}
+.math-block{font-family:'Roboto Mono',monospace;background:var(--steel);color:#dce8f5;padding:1rem 1.2rem;font-size:.82rem;line-height:1.85;margin:1rem 0;white-space:pre-wrap;overflow-x:auto}
+.math-block .accent{color:var(--gold);font-weight:600}
+pre.code{background:var(--code-bg);color:#e0e8f5;padding:1.2rem 1.4rem;font-family:'Roboto Mono',monospace;font-size:.78rem;line-height:1.65;overflow-x:auto;margin:1rem 0;border-left:4px solid var(--steel)}
+pre.code .kw{color:#ff8b6b}
+pre.code .str{color:#a8e0c8}
+pre.code .num{color:#c9b890}
+pre.code .com{color:#7d8a9c;font-style:italic}
+pre.code .fn{color:#88c8ff}
+.snapshot-note{font-family:'Roboto Mono',monospace;font-size:.66rem;color:var(--muted);letter-spacing:.05em;margin-top:-.5rem;margin-bottom:1.2rem;padding:.5rem .8rem;background:var(--card);border-left:3px solid var(--gold);font-style:italic}
+.snapshot-note a{color:var(--steel)}
+.worked-example{background:#fff;border:1px solid var(--div);padding:1rem 1.2rem;margin:1rem 0;font-size:.92rem}
+.worked-example h4{font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:700;color:var(--rust);margin-bottom:.5rem}
+.worked-example .step{margin-left:1.2rem;margin-bottom:.4rem}
+.worked-example .verdict{font-family:'Roboto Mono',monospace;font-size:.78rem;color:var(--rust);font-weight:600;letter-spacing:.05em;margin-top:.6rem}
+.footer{border-top:3px double var(--steel);padding-top:.7rem;margin-top:2.5rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.3rem;font-family:'Roboto Mono',monospace;font-size:.63rem;color:var(--muted);letter-spacing:.07em}
+.skip-link{position:absolute;top:-40px;left:0;background:var(--ink);color:var(--cream);padding:.5rem 1rem;z-index:100;font-family:"Roboto Mono",monospace;font-size:.75rem;transition:top .2s}.skip-link:focus{top:0}
+hr{border:none;border-top:1px solid var(--div);margin:1.5rem 0}
+</style>
+<script data-goatcounter="https://thesportspage.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "7992ee8f5e134982b2c06f6268da0670"}'></script>
+</head>
+<body>
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<div class="masthead">
+  <div class="kicker">Deeper Dive &middot; Methodology Supplement</div>
+  <div class="title"><a href="../index.html" style="color:inherit;text-decoration:none"><style>@media(max-width:520px){img[data-emblem]{display:block!important;height:1.25em!important;margin:0 auto .2rem!important}}</style><img data-emblem src="https://thesportspage.net/assets/logo-badge.png" srcset="https://thesportspage.net/assets/logo-badge.png 1x, https://thesportspage.net/assets/logo-badge@2x.png 2x" alt="" width="40" height="40" style="display:inline-block;height:1.05em;width:auto;vertical-align:-.17em;margin-right:.28em;border:none">The Sports Page</a></div>
+  <div class="tagline">Where the math lives</div>
+  <div class="datebar">
+    <span>Supplement to Issue No. 24</span>
+    <span>The Phi-Coefficient Search</span>
+    <span>For readers who want the math</span>
+  </div>
+</div>
+
+<nav style="max-width:820px;margin:.4rem auto 0" class="back-link" aria-label="Page navigation">
+  <a href="../index.html">&larr; Back to Archive</a> &middot;
+  <a href="019-spurious-correlation.html">Read the original article &rarr;</a>
+</nav>
+
+<div id="main-content" class="paper">
+
+  <h1 class="hed">How We Found the <em>S&amp;P 500 / Mets</em> Spurious Correlation</h1>
+
+  <div class="deck">
+    The companion piece to Issue #24, &ldquo;Want to Know If the Mets Lost? Check the S&amp;P 500.&rdquo; The article is a joke. The method behind it is serious: a phi coefficient for six teams&rsquo; win-loss records against the market&rsquo;s daily direction, with the strongest one reported. A free lesson in why the best of several searches always looks better than it is.
+  </div>
+
+  <div class="byline">Methodology Supplement &middot; Issue #24 &middot; Originally published April 21, 2026</div>
+
+  <div class="toc" role="navigation" aria-label="Sections of this supplement">
+    <strong>Three sections, jump to your level</strong>
+    <a href="#the-idea">The Idea</a>
+    <span class="toc-sep">&middot;</span>
+    <a href="#the-math">The Math</a>
+    <span class="toc-sep">&middot;</span>
+    <a href="#the-code">The Code</a>
+  </div>
+
+  <section id="the-idea" class="tier" aria-labelledby="the-idea-hed">
+    <div class="tier-kicker">The Idea</div>
+    <h2 id="the-idea-hed" class="tier-hed">Why <em>any two yes-or-no records</em> can look like a relationship</h2>
+
+    <p>Take any two yes-or-no records over the same days &mdash; coin flips, the market up or down, a team&rsquo;s wins and losses &mdash; and one number, the phi coefficient, measures how closely one tracks the other. Phi runs from &minus;1 (always opposite) through 0 (unrelated) to +1 (always together). Over 13 days, two records that have nothing to do with each other still wander off zero: a typical miss is about 0.29 either way.</p>
+
+    <p>Now test several teams and report the strongest. The best of six is not a typical draw; it is the most extreme one you found. That is the multiple-comparisons trap, and it is the engine behind every &ldquo;Bears win, market falls&rdquo; column you have ever read.</p>
+
+    <div class="callout">
+      <strong>How this is commonly misread.</strong> Spurious correlations get told as cute coincidences. The real story is the search. Test enough candidates and something always looks &ldquo;significant&rdquo;: test 30 teams at the usual 5% bar and you get at least one false alarm about 79 times in 100. The phi is real arithmetic. The implied cause is not.
+    </div>
+
+    <p>Issue #24 is a joke piece, but the joke does real teaching work. It said plainly that we tested six teams against the S&amp;P 500 over the same 16 trading days and reported the strongest. Most columns like it hide the search. We named it.</p>
+  </section>
+
+  <section id="the-math" class="tier" aria-labelledby="the-math-hed">
+    <div class="tier-kicker">The Math</div>
+    <h2 id="the-math-hed" class="tier-hed">The phi coefficient and <em>why running it six times finds something</em></h2>
+
+    <p>For two yes-or-no records (X, Y) over n days, build the 2&times;2 table:</p>
+
+    <table class="def">
+      <thead><tr><th></th><th>Y = 1</th><th>Y = 0</th><th>Row sum</th></tr></thead>
+      <tbody>
+        <tr><td class="lab">X = 1</td><td>a</td><td>b</td><td>a+b</td></tr>
+        <tr><td class="lab">X = 0</td><td>c</td><td>d</td><td>c+d</td></tr>
+        <tr><td class="lab">Col sum</td><td>a+c</td><td>b+d</td><td>n</td></tr>
+      </tbody>
+    </table>
+
+    <p>The phi coefficient is:</p>
+
+    <div class="math-block"><span class="accent">&phi;</span> = (ad &minus; bc) / sqrt((a+b)(c+d)(a+c)(b+d))</div>
+
+    <p>It is the ordinary correlation between two 0/1 variables. When the two are unrelated, its spread is about 1/sqrt(n). For the Mets&rsquo; 13 matched days, that is about 0.28; simulation of the actual setup gives 0.29.</p>
+
+    <p>Now run it for six teams against the S&amp;P 500 over the 16 trading days from March 26 to April 17 (12 or 13 game days per team) and keep the largest, whatever its sign. Simulating six teams with no connection to the market at all:</p>
+
+    <div class="math-block">Largest |&phi;| of 6 unrelated teams, on average  &asymp; <span class="accent">0.47</span>
+Chance the largest reaches 0.57 or more        &asymp; <span class="accent">23 in 100</span></div>
+
+    <p>So even with no real relationship anywhere, a search like ours turns up a phi as strong as the Mets&rsquo; almost one time in four. The right reading of &ldquo;phi = &minus;0.57, best of six&rdquo; is &ldquo;the most extreme result of a small search&rdquo;, not &ldquo;a connection.&rdquo;</p>
+
+    <div class="worked-example">
+      <h4>Worked example: the actual Mets vs. S&amp;P run</h4>
+      <p>Over the 16 trading days from March 26 to April 17, the Mets played on 13. They went 3&ndash;10 on those days; the S&amp;P 500 rose on 10 of them and fell on 3.</p>
+      <table class="def" style="margin-top:.4rem">
+        <tbody>
+          <tr><td></td><td><strong>S&amp;P up</strong></td><td><strong>S&amp;P down</strong></td></tr>
+          <tr><td><strong>Mets win</strong></td><td>1 (a)</td><td>2 (b)</td></tr>
+          <tr><td><strong>Mets loss</strong></td><td>9 (c)</td><td>1 (d)</td></tr>
+        </tbody>
+      </table>
+      <div class="step" style="margin-top:.5rem"><strong>Phi:</strong> (1&times;1 &minus; 2&times;9) / sqrt((1+2)(9+1)(1+9)(2+1)) &nbsp;=&nbsp; &minus;17 / sqrt(900) &nbsp;=&nbsp; &minus;17 / 30 &nbsp;=&nbsp; <strong>&minus;0.57</strong></div>
+      <div class="step"><strong>Was this the largest of the six?</strong> Yes. The next was the Braves at &minus;0.30.</div>
+      <div class="step"><strong>One more catch.</strong> The issue called this &ldquo;p &lt; 0.05&rdquo;, from a chi-square test. That test needs about five days expected in every cell; the Mets-win, market-down cell expects fewer than one. Fisher&rsquo;s exact test, made for tables this small, gives p = 0.11.</div>
+      <div class="verdict">A phi of &minus;0.57 looks impressive. Across six teams, pure noise gets that far about 23 times in 100, and the exact test does not clear the 5% bar. We found nothing like a market signal.</div>
+    </div>
+  </section>
+
+  <section id="the-code" class="tier" aria-labelledby="the-code-hed">
+    <div class="tier-kicker">The Code</div>
+    <h2 id="the-code-hed" class="tier-hed">Phi across six teams, and <em>what noise would do</em></h2>
+
+    <p>The full script, <a href="https://github.com/pem725/the-sports-page/blob/main/scripts/spurious-correlation.py">scripts/spurious-correlation.py</a>, holds each day&rsquo;s market direction and each team&rsquo;s result, keyed by date, and keeps only the days that have both. This sample runs on that data, adds the exact test, and simulates what an unrelated team would produce.</p>
+
+<pre class="code"><span class="kw">import</span> importlib.util, math, io, contextlib
+<span class="kw">import</span> numpy <span class="kw">as</span> np
+<span class="kw">from</span> scipy.stats <span class="kw">import</span> fisher_exact
+
+<span class="com"># Load the issue's data (dates -> 1/0) without printing its report</span>
+spec = importlib.util.spec_from_file_location(<span class="str">"sc"</span>, <span class="str">"scripts/spurious-correlation.py"</span>)
+sc = importlib.util.module_from_spec(spec)
+<span class="kw">with</span> contextlib.redirect_stdout(io.StringIO()):
+    spec.loader.exec_module(sc)
+
+<span class="kw">def</span> <span class="fn">table</span>(team, market):
+    days = <span class="fn">sorted</span>(<span class="fn">set</span>(team) &amp; <span class="fn">set</span>(market))       <span class="com"># game days the market was open</span>
+    a = <span class="fn">sum</span>(team[d] == <span class="num">1</span> <span class="kw">and</span> market[d] == <span class="num">1</span> <span class="kw">for</span> d <span class="kw">in</span> days)
+    b = <span class="fn">sum</span>(team[d] == <span class="num">1</span> <span class="kw">and</span> market[d] == <span class="num">0</span> <span class="kw">for</span> d <span class="kw">in</span> days)
+    c = <span class="fn">sum</span>(team[d] == <span class="num">0</span> <span class="kw">and</span> market[d] == <span class="num">1</span> <span class="kw">for</span> d <span class="kw">in</span> days)
+    d_ = <span class="fn">sum</span>(team[d] == <span class="num">0</span> <span class="kw">and</span> market[d] == <span class="num">0</span> <span class="kw">for</span> d <span class="kw">in</span> days)
+    <span class="kw">return</span> a, b, c, d_
+
+<span class="kw">def</span> <span class="fn">phi</span>(a, b, c, d):
+    den = math.sqrt((a+b) * (c+d) * (a+c) * (b+d))
+    <span class="kw">return</span> (a*d - b*c) / den <span class="kw">if</span> den <span class="kw">else</span> <span class="num">0.0</span>
+
+<span class="kw">for</span> name, games <span class="kw">in</span> sc.teams.items():
+    a, b, c, d = <span class="fn">table</span>(games, sc.sp500)
+    p = fisher_exact([[a, b], [c, d]])[<span class="num">1</span>]
+    <span class="fn">print</span>(<span class="str">f"{name:22s} phi {phi(a, b, c, d):+.2f}   exact p {p:.2f}"</span>)
+<span class="com"># New York Mets  phi -0.57  exact p 0.11 ... next largest: Braves -0.30</span>
+
+<span class="com"># What six unrelated teams produce: coin-flip results on 13 days, market up 10 of 13</span>
+rng = np.random.default_rng(<span class="num">1</span>)
+mkt = [<span class="num">1</span>] * <span class="num">10</span> + [<span class="num">0</span>] * <span class="num">3</span>
+best = []
+<span class="kw">for</span> _ <span class="kw">in</span> <span class="fn">range</span>(<span class="num">20_000</span>):
+    sims = []
+    <span class="kw">for</span> _ <span class="kw">in</span> <span class="fn">range</span>(<span class="num">6</span>):
+        x = rng.integers(<span class="num">0</span>, <span class="num">2</span>, <span class="num">13</span>)
+        a = <span class="fn">sum</span>(xi == <span class="num">1</span> <span class="kw">and</span> m == <span class="num">1</span> <span class="kw">for</span> xi, m <span class="kw">in</span> <span class="fn">zip</span>(x, mkt))
+        b = <span class="fn">sum</span>(xi == <span class="num">1</span> <span class="kw">and</span> m == <span class="num">0</span> <span class="kw">for</span> xi, m <span class="kw">in</span> <span class="fn">zip</span>(x, mkt))
+        c = <span class="fn">sum</span>(xi == <span class="num">0</span> <span class="kw">and</span> m == <span class="num">1</span> <span class="kw">for</span> xi, m <span class="kw">in</span> <span class="fn">zip</span>(x, mkt))
+        d = <span class="fn">sum</span>(xi == <span class="num">0</span> <span class="kw">and</span> m == <span class="num">0</span> <span class="kw">for</span> xi, m <span class="kw">in</span> <span class="fn">zip</span>(x, mkt))
+        sims.append(<span class="fn">abs</span>(<span class="fn">phi</span>(a, b, c, d)))
+    best.append(<span class="fn">max</span>(sims))
+best = np.array(best)
+<span class="fn">print</span>(<span class="str">f"average best |phi|: {best.mean():.2f}"</span>)            <span class="com"># about 0.47</span>
+<span class="fn">print</span>(<span class="str">f"best reaches 0.57: {(best &gt;= 0.567).mean():.0%}"</span>)  <span class="com"># about 23%</span>
+</pre>
+
+    <div class="snapshot-note">The data lives in <a href="https://github.com/pem725/the-sports-page/blob/main/scripts/spurious-correlation.py">scripts/spurious-correlation.py</a>: six teams&rsquo; game-by-game results and the S&amp;P 500&rsquo;s daily direction, March 26 to April 17, 2026. Run this from the repository&rsquo;s top folder.</div>
+
+    <p><strong>To run it on a different pair of records</strong>: swap in any two yes-or-no records keyed by date. Then be honest, like the article was, about how many candidates you tested &mdash; and run the noise simulation with that many.</p>
+
+    <h3 style="font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--steel);margin-top:1.4rem;margin-bottom:.5rem">Caveats and known limitations</h3>
+    <ul style="margin:.3rem 0 .6rem 1.4rem;font-size:.92rem">
+      <li>Six teams is a small search, and teams that play each other have linked results, so the six comparisons are not fully independent. Test all 30 and at least one false alarm at the 5% bar becomes close to certain.</li>
+      <li>Thirteen days is short. Longer windows shrink what chance alone produces (the spread falls like 1/sqrt(n)).</li>
+      <li>Trading days &ne; baseball days. We kept only dates with both a market close and a game: weekends, Good Friday and off days drop out, leaving 12 or 13 days per team.</li>
+      <li>The article&rsquo;s thesis is the joke. The method is real.</li>
+    </ul>
+  </section>
+
+  <hr>
+
+  <p style="text-align:center;font-family:'Libre Baskerville',serif;font-style:italic;color:var(--muted);margin-top:1.5rem">
+    Read the article that uses this analysis: <a href="019-spurious-correlation.html" style="color:var(--rust)">Want to Know If the Mets Lost? Check the S&P 500. &rarr;</a>
+  </p>
+
+  <div class="footer">
+    <span>The Sports Page &middot; Deeper Dive</span>
+    <span>Methodology Supplement to Issue No. 24</span>
+    <span>Reproducibility receipts on every methodology piece</span>
+  </div>
+
+</div>
+
+</body>
+</html>
