@@ -51,6 +51,13 @@ permissions:
 jobs:
   publish:
     runs-on: ubuntu-latest
+    # The paper's day is Eastern. Without this the runner is on UTC, and on
+    # 2026-11-30 a Monday cron delayed 13 hours fired at 7:13pm ET, which is
+    # already Tuesday in UTC: the double-publish guard saw no Tuesday issue and
+    # published Tuesday's piece Monday evening, two issues five hours apart.
+    # TZ makes date.today() and git log --since agree with the reader's calendar.
+    env:
+      TZ: America/New_York
 
     steps:
       - name: Report scheduling lateness

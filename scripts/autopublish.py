@@ -220,7 +220,20 @@ def already_published_today(today):
         f'--grep="^Publish Issue #" --pretty=format:%H',
         check=False,
     )
-    return bool(result.stdout.strip())
+    if result.stdout.strip():
+        return True
+    # Also ask the archive: if the newest entry already carries today's date,
+    # today's issue exists even if its commit landed "yesterday". On 2026-11-30
+    # a cron 13 hours late published Tuesday's issue (dated December 1) at
+    # 7:13pm Monday ET; without this, Tuesday's runs would publish a second one.
+    try:
+        index = open("index.html", encoding="utf-8").read()
+        m = re.search(r'class="issue-date">([^<]+)<', index)
+        if m and m.group(1).strip() == today.strftime("%B %-d, %Y"):
+            return True
+    except OSError:
+        pass
+    return False
 
 
 # ---------------------------------------------------------------------------
