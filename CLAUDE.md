@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What This Is
 
-**The Sports Page** — a daily sports statistics newsletter at https://thesportspage.net/. Each issue takes one strange, extreme, or counterintuitive stat and explains what it actually means. Goal: 255 issues remaining of 500
+**The Sports Page** — a daily sports statistics newsletter at https://thesportspage.net/. Each issue takes one strange, extreme, or counterintuitive stat and explains what it actually means. Goal: 254 issues remaining of 500
 
 ## Repository Structure
 
@@ -1543,9 +1543,9 @@ Editorial broadsheet aesthetic (aged newsprint, NOT tech blog):
 
 ## Current State (update this when publishing)
 
-Published: 245 issues (#1-245)
-Queue: 11 articles ready (088-sorsby-supplemental-bet, 104-payroll-explosion-arms-race, 206-rivalry-leverage, 214-yard-gap, 216-what-repeats-hitters, 217-what-repeats-quarterbacks, 218-what-repeats-pitchers, 219-what-repeats-pass-rush, 220-what-repeats-receivers, 222-one-tool, _TEMPLATE)
+Published: 246 issues (#1-246)
+Queue: 10 articles ready (088-sorsby-supplemental-bet, 104-payroll-explosion-arms-race, 206-rivalry-leverage, 216-what-repeats-hitters, 217-what-repeats-quarterbacks, 218-what-repeats-pitchers, 219-what-repeats-pass-rush, 220-what-repeats-receivers, 222-one-tool, _TEMPLATE)
 Concept primers: 27 published (latest: concepts/nomothetic-vs-idiographic.html, Concept No. 27)
 Reserve: 2 evergreen pieces (incl. sunday-recap-template.html)
-Goal: 255 issues remaining of 500
-Last published: Issue #245 — "90 of 92 Backs Were Worse in the Pros. The Best Fell Hardest." (215-henderson.html) on November 30, 2026
+Goal: 254 issues remaining of 500
+Last published: Issue #246 — "Same 4.4 Yards a Carry. Not the Same Carry." (214-yard-gap.html) on December 1, 2026
