@@ -143,6 +143,22 @@ def write_file(path, content):
 # Step 0: Day-of-week gate
 # ---------------------------------------------------------------------------
 
+# Nothing goes out before 4:30am Eastern on a scheduled run. GitHub cron is
+# in UTC and ignores daylight saving, so the 06:07 UTC slot that meant 2:07am
+# in summer means 1:07am in winter. All November the crons ran hours late and
+# hid it; on 2026-12-02 one fired on time and published #247 at 1:08am. The
+# runner keeps Eastern time (TZ in the workflow), so this check moves with DST
+# and the crons never need retuning. A manual dispatch (the editor's nudge)
+# is never held.
+EARLIEST_ET = datetime.time(4, 30)
+
+
+def too_early(now=None):
+    now = now or datetime.datetime.now()
+    return (os.environ.get("GITHUB_EVENT_NAME") == "schedule"
+            and now.time() < EARLIEST_ET)
+
+
 def check_day():
     today = datetime.date.today()
     if today.weekday() == 6:  # Sunday = 6
@@ -707,6 +723,11 @@ def main():
     # Step 0: Day check
     today = check_day()
     print(f"Date: {today.strftime('%A, %B %-d, %Y')}")
+
+    if too_early():
+        print(f"Scheduled run at {datetime.datetime.now():%H:%M} ET, before "
+              f"{EARLIEST_ET:%H:%M}. A later slot will publish. Skipping.")
+        sys.exit(0)
 
     # Step 0.5: Idempotency guard — bail if another runner already published today
     if already_published_today(today):

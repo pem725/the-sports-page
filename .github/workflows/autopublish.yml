@@ -22,16 +22,21 @@ on:
     #   4:30 AM ET → delayed avg ~6:00 AM ET (2nd backup)
     #   5:30 AM ET → delayed avg ~7:00 AM ET (3rd backup — final safety)
     #
-    # During EST (Nov–Mar), subtract one hour from each ET time. Still fine.
+    # During EST (Nov–Mar), subtract one hour. NOT fine on its own: see below.
     # Minutes deliberately ODD and off the hour. GitHub's docs warn that :00 and
     # :30 are the most congested slots, and every one of ours sat on them.
     # Editing this file also re-registers the schedule, which is GitHub's own
     # advice for workflows stuck on a stale/delayed schedule.
-    - cron: '7 6 * * 1-6'    # 06:07 UTC - 2:07 AM EDT - earliest
-    - cron: '23 7 * * 1-6'   # 07:23 UTC - 3:23 AM EDT
-    - cron: '41 8 * * 1-6'   # 08:41 UTC - 4:41 AM EDT
-    - cron: '13 10 * * 1-6'  # 10:13 UTC - 6:13 AM EDT
-    - cron: '29 11 * * 1-6'  # 11:29 UTC - 7:29 AM EDT - last resort
+    # 2026-12-02: the times below are UTC and do not move with daylight saving.
+    # scripts/autopublish.py now refuses a scheduled run before 4:30am ET, so an
+    # early slot that fires on time simply exits and a delayed one publishes.
+    #                          EDT (summer)   EST (winter)
+    - cron: '7 6 * * 1-6'    # 2:07 held    1:07 held     (catches late firings)
+    - cron: '23 7 * * 1-6'   # 3:23 held    2:23 held
+    - cron: '41 8 * * 1-6'   # 4:41         3:41 held
+    - cron: '37 9 * * 1-6'   # 5:37         4:37          winter's first live slot
+    - cron: '13 10 * * 1-6'  # 6:13         5:13
+    - cron: '29 11 * * 1-6'  # 7:29         6:29          last resort
 
   # Manual trigger from GitHub UI (Actions tab → Run workflow)
   workflow_dispatch:
