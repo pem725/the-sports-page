@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What This Is
 
-**The Sports Page** — a daily sports statistics newsletter at https://thesportspage.net/. Each issue takes one strange, extreme, or counterintuitive stat and explains what it actually means. Goal: 254 issues remaining of 500
+**The Sports Page** — a daily sports statistics newsletter at https://thesportspage.net/. Each issue takes one strange, extreme, or counterintuitive stat and explains what it actually means. Goal: 253 issues remaining of 500
 
 ## Repository Structure
 
@@ -1543,9 +1543,9 @@ Editorial broadsheet aesthetic (aged newsprint, NOT tech blog):
 
 ## Current State (update this when publishing)
 
-Published: 246 issues (#1-246)
-Queue: 10 articles ready (088-sorsby-supplemental-bet, 104-payroll-explosion-arms-race, 206-rivalry-leverage, 216-what-repeats-hitters, 217-what-repeats-quarterbacks, 218-what-repeats-pitchers, 219-what-repeats-pass-rush, 220-what-repeats-receivers, 222-one-tool, _TEMPLATE)
+Published: 247 issues (#1-247)
+Queue: 9 articles ready (088-sorsby-supplemental-bet, 104-payroll-explosion-arms-race, 206-rivalry-leverage, 217-what-repeats-quarterbacks, 218-what-repeats-pitchers, 219-what-repeats-pass-rush, 220-what-repeats-receivers, 222-one-tool, _TEMPLATE)
 Concept primers: 27 published (latest: concepts/nomothetic-vs-idiographic.html, Concept No. 27)
 Reserve: 2 evergreen pieces (incl. sunday-recap-template.html)
-Goal: 254 issues remaining of 500
-Last published: Issue #246 — "Same 4.4 Yards a Carry. Not the Same Carry." (214-yard-gap.html) on December 1, 2026
+Goal: 253 issues remaining of 500
+Last published: Issue #247 — "Speed Comes Back Every Year. Half a Batting Average Does Not." (216-what-repeats-hitters.html) on December 2, 2026
