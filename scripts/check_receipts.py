@@ -66,6 +66,10 @@ def meta(text):
         if ":" in line:
             k, v = line.split(":", 1)
             out[k.strip()] = v.strip()
+    if "receipt" not in out:                       # a published page keeps only this line
+        r = re.search(r"<!--\s*receipt:\s*(\S+)\s*-->", text)
+        if r:
+            out["receipt"] = r.group(1)
     return out
 
 

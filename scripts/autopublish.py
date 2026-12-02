@@ -581,7 +581,13 @@ def update_article(content, issue_num, today):
         )
 
     # Remove the PUBLISH-META comment from the published file (cleanup)
+    receipt = parse_meta(content).get("receipt")
     content = re.sub(r'<!--\s*PUBLISH-META\s*\n.*?\n\s*-->\s*\n?', '', content, flags=re.DOTALL)
+    # Keep the receipt line, though. Stripping it orphaned every receipt the day
+    # its piece went out (build_script_index.py called 214-216 strays on
+    # 2026-12-02). It sits in <head>, which the feed and the email never copy.
+    if receipt and "<!-- receipt:" not in content:
+        content = content.replace("</head>", f"<!-- receipt: {receipt} -->\n</head>", 1)
 
     # ---- Milestone-only: silly label + Almanac block ----
     # Non-milestone issues skip all three injections and ship plain.
