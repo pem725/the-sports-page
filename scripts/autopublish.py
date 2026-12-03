@@ -943,6 +943,12 @@ def main():
     # feed.xml drives the Buttondown email send — a silent failure here means
     # subscribers simply never receive the issue.
     run_soft("python3 scripts/generate_rss.py", "RSS feed refresh", expect_file="feed.xml")
+    # The feed promise (scripts/check_feed.py): every item already sent keeps its
+    # GUID, link, pubDate and title. If the rebuild broke that, put the old feed
+    # back: a missed email for today costs less than re-mailing the archive.
+    if not run_soft("python3 scripts/check_feed.py", "Feed promise (sent items unchanged)"):
+        run("git checkout HEAD -- feed.xml", check=False)
+        print("feed.xml restored from HEAD; today's issue is live on the site but not in the feed")
 
     # Step 11: Commit and push
     deeper_arg = f' "published/{deeper_filename}"' if deeper_published else ""

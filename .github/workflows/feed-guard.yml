@@ -1,0 +1,21 @@
+name: Feed promise
+
+# Every push that touches feed.xml is checked against the commit before it: an item
+# subscribers already received must keep its GUID, link, pubDate and title, or
+# Buttondown may mail it again. Runs after the push, so it alerts rather than blocks;
+# the publisher runs the same check before it commits. See scripts/check_feed.py and
+# tracking/tqm-overhaul.md (rule 4).
+on:
+  push:
+    branches: [main]
+    paths: [feed.xml]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Sent items unchanged
+        run: python3 scripts/check_feed.py --base "${{ github.event.before }}"
