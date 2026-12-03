@@ -40,6 +40,25 @@ out["skenes_recover_pct"] = 100 * (done > 0).mean()      # about 34
 t = est.phi_test(1, 2, 9, 1)
 out["spurious_phi"] = t["phi"]                            # -0.57
 out["spurious_p_exact"] = t["p_exact"]                    # 0.11
+out["spurious_days"] = 1 + 2 + 9 + 1                      # 13 days in the table
+out["spurious_min_expected"] = t["min_expected"]          # 0.69: a cell expecting under one day
+# Best of six unrelated teams, all against the SAME market days (16 trading days,
+# up on 10 of the Mets' 13). Teams played 12 or 13 of them: three of each here.
+# The answer swings with that one day (about 16 in 100 at 13, 23 at 12, the 23 the
+# Deeper Dive printed), which is the small-sample lesson itself; the piece says
+# "about one in five" and is held to the nearest 10 by data-round.
+rng = np.random.default_rng(250)
+S = 40_000
+up = rng.random((S, 16)) < 10 / 13
+best = np.zeros(S)
+for team in range(6):
+    days = up[:, :12 if team < 3 else 13]
+    win = rng.random(days.shape) < 0.5
+    a_ = (win & days).sum(1); b_ = (win & ~days).sum(1); c_ = (~win & days).sum(1); d_ = (~win & ~days).sum(1)
+    den = np.sqrt((a_ + b_) * (c_ + d_) * (a_ + c_) * (b_ + d_))
+    phi = np.where(den > 0, (a_ * d_ - b_ * c_) / np.where(den > 0, den, 1), 0.0)
+    best = np.maximum(best, np.abs(phi))
+out["spurious_best6_pct"] = 100 * (best >= 0.57).mean()
 
 # Issue #32 -- batting average "stabilizes" at 910 AB at reliability 0.7
 out["ba_n70"] = 910

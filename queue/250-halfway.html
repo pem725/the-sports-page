@@ -1,0 +1,260 @@
+<!-- PUBLISH-META
+topic: Methods
+decay: dated
+tags: Methods, Halfway, Corrections, Reader's Defense
+receipt: scripts/receipts/250-halfway.py
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Sports Page — Halfway to 500. Here Are Four Numbers We Got Wrong.</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Roboto+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink:    #1a1208;
+  --cream:  #f5f0e8;
+  --aged:   #e0d8c5;
+  --rust:   #b83a1e;
+  --steel:  #2c4a6e;
+  --gold:   #c9962a;
+  --muted:  #6b5e4a;
+  --div:    #c8b99a;
+  --card:   #ede5d2;
+  --green:  #2a6e3f;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--aged);color:var(--ink);font-family:'Libre Baskerville',Georgia,serif;font-size:16px;line-height:1.72;padding:1.5rem 1rem 3rem}
+
+.masthead{max-width:820px;margin:0 auto;text-align:center;border-top:4px solid var(--ink);padding:.5rem 0 0}
+.kicker{font-family:'Roboto Mono',monospace;font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.title{font-family:'Playfair Display',serif;font-size:clamp(2rem,5vw,3.2rem);font-weight:700;line-height:1.1;letter-spacing:.04em;text-transform:uppercase;margin:.1rem 0}
+.tagline{font-family:'Playfair Display',serif;font-style:italic;font-size:.95rem;color:var(--muted);margin:.2rem 0 .4rem}
+.datebar{display:flex;justify-content:space-between;font-family:'Roboto Mono',monospace;font-size:.65rem;color:var(--muted);letter-spacing:.1em;border-top:1px solid var(--ink);border-bottom:3px double var(--ink);padding:.3rem 0;margin-top:.3rem}
+
+.paper{max-width:820px;margin:.8rem auto 0;background:var(--cream);padding:2.5rem 3rem 2.8rem;box-shadow:0 6px 40px rgba(0,0,0,.2);border:1px solid var(--div)}
+@media(max-width:600px){.paper{padding:1.6rem 1.4rem}}
+
+.hed{font-family:'Playfair Display',serif;font-size:clamp(2rem,5vw,3.1rem);font-weight:900;line-height:1.12;margin-bottom:.4rem}
+.hed em{color:var(--rust);font-style:italic}
+.deck{font-family:'Libre Baskerville',serif;font-style:italic;font-size:1.1rem;color:var(--muted);border-left:3px solid var(--rust);padding-left:.9rem;margin:.8rem 0 1.2rem;line-height:1.5}
+.byline{font-family:'Roboto Mono',monospace;font-size:.68rem;letter-spacing:.1em;color:var(--muted);text-transform:uppercase;margin-bottom:1.4rem}
+
+.stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--div);border:1px solid var(--div);margin:0 0 1.8rem}
+@media(max-width:460px){.stat-row{grid-template-columns:1fr 1fr}}
+.sc{background:var(--card);padding:1rem .8rem;text-align:center}
+.sc .v{font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:900;line-height:1}
+.sc .v.bad{color:var(--rust)}.sc .v.now{color:var(--steel)}.sc .v.good{color:var(--green)}
+.sc .l{font-family:'Roboto Mono',monospace;font-size:.63rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:.25rem}
+
+.sh{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;border-bottom:2px solid var(--rust);padding-bottom:.2rem;margin:2rem 0 1rem}
+
+.pull{border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);padding:.9rem 0;margin:1.8rem 0;text-align:center}
+.pull p{font-family:'Playfair Display',serif;font-size:1.35rem;font-weight:700;font-style:italic;color:var(--steel);line-height:1.45}
+.pull cite{font-family:'Roboto Mono',monospace;font-size:.65rem;color:var(--muted);letter-spacing:.1em;display:block;margin-top:.5rem}
+
+p{margin-bottom:1rem}
+p:last-child{margin-bottom:0}
+
+.footer{border-top:3px double var(--ink);padding-top:.7rem;margin-top:2rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.3rem;font-family:'Roboto Mono',monospace;font-size:.63rem;color:var(--muted);letter-spacing:.07em}
+hr{border:none;border-top:1px solid var(--div);margin:1.5rem 0}
+.skip-link{position:absolute;top:-40px;left:0;background:var(--ink);color:var(--cream);padding:.5rem 1rem;z-index:100;font-family:"Roboto Mono",monospace;font-size:.75rem;transition:top .2s}.skip-link:focus{top:0}
+
+/* Concept-primer (i) component — see /concepts/ */
+.cc{position:relative;display:inline-block;white-space:nowrap}
+.cc-i{display:inline-flex;align-items:center;justify-content:center;width:1.05em;height:1.05em;margin-left:.2em;border-radius:50%;border:1.4px solid var(--gold);background:transparent;color:var(--gold);font-family:'Playfair Display',serif;font-size:.7em;font-weight:700;font-style:italic;text-decoration:none;line-height:1;cursor:help;vertical-align:.18em;transition:background .15s,color .15s}
+.cc-i::before{content:"i"}
+.cc-i:hover,.cc-i:focus{background:var(--gold);color:var(--cream);outline:none}
+.cc[data-preview]:hover::after,.cc[data-preview]:focus-within::after{content:attr(data-preview);position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);background:var(--ink);color:var(--cream);font-family:'Roboto Mono',monospace;font-style:normal;font-weight:400;font-size:.72rem;line-height:1.55;letter-spacing:.02em;padding:.65rem .85rem;border-radius:3px;box-shadow:0 4px 14px rgba(0,0,0,.25);width:min(280px,calc(100vw - 2rem));white-space:normal;text-align:left;z-index:50;pointer-events:none}
+@media(max-width:520px){.cc[data-preview]:hover::after{left:0;transform:none}}
+.watch{border:2px solid var(--steel);background:var(--card);padding:1.1rem 1.4rem;margin:2rem 0 0}
+.watch-label{font-family:'Roboto Mono',monospace;font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:var(--steel);font-weight:600;margin-bottom:.6rem}
+.w-yday{font-size:.86rem !important;line-height:1.6;background:var(--cream);border-left:3px solid var(--gold);padding:.5rem .7rem;margin:0 0 .8rem !important}
+.w-ylab{font-family:'Roboto Mono',monospace;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-right:.4rem}
+.w-row{border-top:1px solid var(--div);padding:.55rem 0}
+.w-row:first-of-type{border-top:none;padding-top:0}
+.w-sport{font-family:'Roboto Mono',monospace;font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;color:var(--rust);font-weight:600}
+.w-game{font-size:1rem;line-height:1.4;margin:.1rem 0 .2rem}
+.w-time{font-family:'Roboto Mono',monospace;font-size:.7rem;color:var(--muted);margin-left:.5rem}
+.w-why{font-size:.86rem;line-height:1.6;color:var(--ink)}
+.watch-note{font-size:.74rem;color:var(--muted);line-height:1.55;border-top:1px solid var(--div);padding-top:.5rem;margin:.7rem 0 0 !important}
+.box{background:var(--ink);color:#c8b99a;padding:1.4rem 1.6rem;margin:1.8rem 0}
+.box h3{font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:700;color:var(--cream);margin-bottom:.7rem}
+.box p{font-size:.9rem;line-height:1.65;margin-bottom:.7rem}
+.box p:last-child{margin-bottom:0}
+.chart{width:100%;height:auto;display:block}
+
+.hed-glyph{display:inline-flex;align-items:center;vertical-align:-0.08em;margin-right:.44rem}
+.hed-glyph svg{width:.66em;height:.51em}
+</style>
+<!-- Open Graph + Twitter Card -->
+<meta property="og:title" content="Halfway to 500. Here Are Four Numbers We Got Wrong.">
+<meta property="og:description" content="A daily statistics newsletter — one strange number, explained.">
+<meta property="og:url" content="https://thesportspage.net/published/250-halfway.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="The Sports Page">
+<meta property="og:image" content="https://thesportspage.net/assets/og/250-halfway.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Halfway to 500. Here Are Four Numbers We Got Wrong.">
+<meta name="twitter:description" content="A daily statistics newsletter — one strange number, explained.">
+<meta name="twitter:image" content="https://thesportspage.net/assets/og/250-halfway.png">
+<script>
+/* Collapse the GitHub Pages path namespace into the custom domain's. Half of all
+   recorded traffic arrived as /the-sports-page/... because the site answers on
+   both pem725.github.io/the-sports-page and thesportspage.net, and GoatCounter
+   counted them as different pages. Also folds /index.html into /. */
+window.goatcounter = { path: function (p) {
+  return (p.replace(/^\/the-sports-page/, '').replace(/\/index\.html$/, '/')) || '/';
+} };
+</script>
+<script data-goatcounter="https://thesportspage.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "7992ee8f5e134982b2c06f6268da0670"}'></script>
+
+</head>
+<body>
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<!-- MASTHEAD -->
+<div class="masthead">
+  <div class="kicker">Issue No. 250 &middot; Halfway to 500, 2026</div>
+  <div class="title"><a href="https://thesportspage.net/" style="color:inherit;text-decoration:none"><style>@media(max-width:520px){img[data-emblem]{display:block!important;height:1.25em!important;margin:0 auto .2rem!important}}</style><img data-emblem src="https://thesportspage.net/assets/logo-badge.png" srcset="https://thesportspage.net/assets/logo-badge.png 1x, https://thesportspage.net/assets/logo-badge@2x.png 2x" alt="" width="40" height="40" style="display:inline-block;height:1.05em;width:auto;vertical-align:-.17em;margin-right:.28em;border:none">The Sports Page</a></div>
+  <div class="tagline">Making the numbers mean something since the first pitch</div>
+  <div class="datebar">
+    <span>Vol. I, No. 250</span>
+    <span>December 5, 2026</span>
+    <span>Free and Family-Friendly</span>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav style="max-width:820px;margin:.4rem auto 0;font-family:'Roboto Mono',monospace;font-size:.7rem;letter-spacing:.08em"><a href="https://thesportspage.net/" style="color:var(--rust);text-decoration:none;border-bottom:1px solid rgba(184,58,30,.3)">&larr; Back to Archive</a></nav>
+
+<!-- PAPER -->
+<div id="main-content" class="paper">
+
+  <h1 class="hed"><span class="hed-glyph" style="color:var(--muted)" title="Methods"><svg class="tg" width="26" height="20" viewBox="0 0 26 20" aria-hidden="true"><path d="M13 3v13M6 16h14" stroke="currentColor" stroke-width="1.6"/><path d="M6.2 6.4h13.6" stroke="currentColor" stroke-width="1.5"/><path d="M6.9 6.6 4.2 11.4h5.4Z" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round"/><path d="M19.1 6.6 16.4 11.4h5.4Z" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round"/></svg></span>Halfway to 500. <em>Here Are Four Numbers We Got Wrong.</em></h1>
+
+  <div class="deck">
+    Two hundred fifty issues in, we re-ran our own math and found four mistakes. The worst: we told you the Mets would win 80 to 82 games. Our own code said <span data-claim="mets_projected_wins">76</span>, and they won <span data-claim="mets_final_wins">74</span>. Each mistake teaches a question you can ask of any number.
+  </div>
+
+  <div class="byline">By The Sports Page &middot; Issue No. 250, halfway</div>
+
+  <div class="stat-row">
+    <div class="sc"><div class="v bad">4</div><div class="l">Numbers we printed wrong</div></div>
+    <div class="sc"><div class="v now">6</div><div class="l">Questions they taught us</div></div>
+    <div class="sc"><div class="v good">2</div><div class="l">Checks that now run every day</div></div>
+  </div>
+
+  <p>Here is the question for a halfway issue. If a paper that checks numbers for a living can get four of them wrong, how do <em>you</em> catch a bad number? You ask it six questions. Each one below comes from a mistake we made, in print, under our own name.</p>
+
+  <p>You might expect a paper to hide this. Our editor likes to point to Warren Buffett, who names his own mistakes in his yearly letters to shareholders. You get better by admitting them, and you admit them by being honest. So here they are.</p>
+
+  <h2 class="sh">1. Who re-ran it?</h2>
+
+  <p>In April, after a 7&ndash;14 start, we said the Mets were headed for 80 to 82 wins. Our own code said <span data-claim="mets_projected_wins">76</span>. Nobody checked the sentence against the code. The Mets won <span data-claim="mets_final_wins">74</span>.</p>
+
+  <p>A number isn&rsquo;t finished when someone computes it. It&rsquo;s finished when someone checks that the words say what the math said. <strong>Ask: did anybody reproduce this, or is it a first draft?</strong></p>
+
+  <figure style="margin:1.6rem 0">
+    <svg class="chart" viewBox="0 0 640 250" role="img" aria-label="Mets 2026 wins: we printed 80 to 82; done right the projection was 76 with a 90 percent range of 63 to 89; they won 74" font-family="'Roboto Mono',monospace">
+<rect width="640" height="250" fill="#f5f0e8"/>
+<line x1="71" y1="40" x2="71" y2="200" stroke="#c8b99a"/><text x="71" y="218" font-size="11" fill="#6b5e4a" text-anchor="middle">60</text>
+<line x1="149" y1="40" x2="149" y2="200" stroke="#c8b99a"/><text x="149" y="218" font-size="11" fill="#6b5e4a" text-anchor="middle">65</text>
+<line x1="227" y1="40" x2="227" y2="200" stroke="#c8b99a"/><text x="227" y="218" font-size="11" fill="#6b5e4a" text-anchor="middle">70</text>
+<line x1="304" y1="40" x2="304" y2="200" stroke="#c8b99a"/><text x="304" y="218" font-size="11" fill="#6b5e4a" text-anchor="middle">75</text>
+<line x1="382" y1="40" x2="382" y2="200" stroke="#c8b99a"/><text x="382" y="218" font-size="11" fill="#6b5e4a" text-anchor="middle">80</text>
+<line x1="460" y1="40" x2="460" y2="200" stroke="#c8b99a"/><text x="460" y="218" font-size="11" fill="#6b5e4a" text-anchor="middle">85</text>
+<line x1="538" y1="40" x2="538" y2="200" stroke="#c8b99a"/><text x="538" y="218" font-size="11" fill="#6b5e4a" text-anchor="middle">90</text>
+<text x="320" y="240" font-size="11" fill="#6b5e4a" text-anchor="middle">Mets wins in 2026, after a 7-14 start</text>
+<rect x="382.2" y="61" width="31.1" height="18" fill="#b83a1e"/>
+<text x="421.3" y="74" font-size="12" fill="#b83a1e" font-weight="600">what we printed: 80 to 82</text>
+<line x1="117.8" y1="125" x2="522.2" y2="125" stroke="#2c4a6e" stroke-width="3"/>
+<line x1="117.8" y1="118" x2="117.8" y2="132" stroke="#2c4a6e" stroke-width="3"/>
+<line x1="522.2" y1="118" x2="522.2" y2="132" stroke="#2c4a6e" stroke-width="3"/>
+<circle cx="325.4" cy="125" r="7" fill="#2c4a6e"/>
+<text x="325.4" y="111" font-size="12" fill="#2c4a6e" font-weight="600" text-anchor="middle">done right: about 76, 90% range 63 to 89</text>
+<path d="M288.9 167 L296.9 175 L288.9 183 L280.9 175 Z" fill="#1a1208"/>
+<text x="302.9" y="179" font-size="12" fill="#1a1208" font-weight="600">what happened: 74</text>
+</svg>
+
+    <figcaption style="font-family:'Roboto Mono',monospace;font-size:.7rem;color:var(--muted);margin-top:.5rem">The red bar is what we printed. The blue dot is the projection done right, with the range that should hold the final total 90 times in 100. The black diamond is what happened. Read more in <a href="https://thesportspage.net/published/023-mets-slow-start.html">Issue #26</a> and its correction.</figcaption>
+  </figure>
+
+  <h2 class="sh">2. Is it counting the past twice?</h2>
+
+  <p>Same mistake, from the inside. We multiplied the win rate by all 162 games. But 21 games were already played and 7 already won. Those wins were in the bank. The right sum is banked wins plus a rate times the games <em>left</em>. That gives <span data-claim="mets_projected_wins">76</span>. Our way counted April twice.</p>
+
+  <p>Every &ldquo;on pace for&rdquo; graphic is one step from this mistake. The past is fixed; only the future is uncertain. <strong>Ask: is this forecast re-counting something that already happened?</strong></p>
+
+  <h2 class="sh">3. Can you say it back as a full sentence?</h2>
+
+  <p>Our very first issue, <a href="https://thesportspage.net/published/001-skenes-era.html">Issue #1</a>, said 34 seasons in 100 Paul Skenes would <em>never</em> get his ERA back to 1.97. The model said the opposite: in <span data-claim="skenes_recover_pct">34</span> seasons in 100, he <em>did</em>. Right number, wrong sentence. He did it in his eighth start.</p>
+
+  <p>A chance is only as good as the outcome it&rsquo;s tied to. Flip the outcome and the number means the reverse. <strong>Ask: 34 in 100 of what, doing what?</strong> Read it aloud with its noun and its verb.</p>
+
+  <h2 class="sh">4. The best of how many tries?</h2>
+
+  <p>In <a href="https://thesportspage.net/published/019-spurious-correlation.html">Issue #24</a>, a joke about the stock market, we called the Mets &ldquo;statistically significant&rdquo;: they lost when the S&amp;P 500 rose. We had tested six teams and shown you the strongest. Six teams with no link to the market at all throw up a result that strong about <span data-claim="spurious_best6_pct" data-round="10">20</span> times in 100. That&rsquo;s one in five.</p>
+
+  <p>Whoever shows you one striking result has usually looked at many. You see the winner, not the search. <strong>Ask: how many things did they check before this one?</strong></p>
+
+  <h2 class="sh">5. Out of how many?</h2>
+
+  <p>That same Mets &ldquo;finding&rdquo; rested on <span data-claim="spurious_days">13</span> days. One corner of the table expected less than one day. The test we used isn&rsquo;t trusted on a table that small. The right test gives p = <span data-claim="spurious_p_exact">0.11</span>, nowhere near the usual bar of 0.05.</p>
+
+  <p>A big effect from a small sample is the most common way to be fooled, and the most fun. <strong>Ask: out of how many?</strong> The top and the bottom of the fraction, every time.</p>
+
+  <h2 class="sh">6. Against what yardstick?</h2>
+
+  <p>Our card on when stats settle down, <a href="https://thesportspage.net/published/026-stabilization-thresholds.html">Issue #32</a>, said batting average is &ldquo;half skill, half luck&rdquo; at <span data-claim="ba_n70">910</span> at-bats. That number uses a stricter bar: about 70% skill. Half and half comes at about <span data-claim="ba_n_half" data-round="10">390</span> at-bats.</p>
+
+  <p>&ldquo;Settles at 910&rdquo; sounds like a law of nature. It&rsquo;s a bar somebody picked. Two people can quote different numbers and both be right. <strong>Ask: measured how, and against what bar?</strong></p>
+
+  <h2 class="sh">What we changed</h2>
+
+  <p>Two checks now run every morning before an issue goes out.</p>
+
+  <p><strong>Receipts.</strong> Every estimate in a piece names the code that made it. The publisher runs that code again and compares. If the words and the code disagree, the issue does not go out. Run on our four mistakes, it flags every one of their numbers. Its limit, plainly: it checks the number, not the sentence. Question 3 still needs a person.</p>
+
+  <p><strong>Known answers.</strong> Before we trust a method, it has to find a truth we planted in made-up data. Its 90-in-100 ranges have to hold the truth about 90 times in 100. The old Mets method fails that test, and so does the old card&rsquo;s math.</p>
+
+  <p>Every number in this issue was run again by its receipt before it went out.</p>
+
+  <h2 class="sh">What to take home</h2>
+
+  <p>Six questions, for any number you meet this weekend: Who re-ran it? Is it counting the past twice? Can you say it back as a full sentence? The best of how many tries? Out of how many? Against what bar?</p>
+
+  <p>You will hear plenty of numbers today. Most of them deserve one of these questions. Halfway is a good time to check the instruments.</p>
+
+  <p style="font-size:.8rem;color:var(--muted)">Methods: each corrected number is recomputed from the estimators our known-answer tests prove. The Mets projection uses an 83-win preseason prior and the 7&ndash;14 start. The best-of-six chance simulates six teams with no link to the market over the same 16 trading days. It ranges from about 16 to 23 in 100, depending on whether a team played 12 days or 13. Each issue linked above carries a correction box and a Deeper Dive with the full math.</p>
+
+  <!-- ASK BLOCK -- keep this in every issue. Reader questions are the best input we get. -->
+  <div style="border-top:1px solid var(--div);border-bottom:1px solid var(--div);padding:.9rem 0;margin:2rem 0 0;text-align:center">
+    <p style="font-family:'Roboto Mono',monospace;font-size:.68rem;letter-spacing:.06em;color:var(--muted);margin:0">
+      Argued about something you could not settle?
+      <a href="mailto:ideas@thesportspage.net?subject=The+Sports+Page+%E2%80%94+A+Reader+Asks&body=Here+is+something+I+have+argued+about+and+cannot+settle%3A%0A%0A%0A%0AWhy+it+bugs+me%3A%0A%0A%0A%0A%E2%80%94+" style="color:var(--rust);text-decoration:none;border-bottom:1px solid rgba(184,58,30,.35)">Send it to us</a>
+      &middot;
+      <a href="https://thesportspage.net/ask.html" style="color:var(--steel);text-decoration:none">what makes a good question</a>
+    </p>
+  </div>
+
+  <!-- FOOTER -->
+  <!-- WATCH_BLOCK -->
+  <div class="footer">
+    <span>The Sports Page</span>
+    <span>Vol. I, No. 250 &middot; December 5, 2026</span>
+    <span>One Question Per Issue, Answered With Numbers.</span>
+  </div>
+  <div style="text-align:center;font-family:'Roboto Mono',monospace;font-size:.58rem;color:var(--muted);letter-spacing:.08em;margin-top:.8rem">Licensed under <a href="https://thesportspage.net/license.html" style="color:var(--rust);text-decoration:none;border-bottom:1px solid rgba(184,58,30,.3)">The Sports Page License</a> &middot; Borrow it, give it back better &middot; Non-commercial, attribution required</div>
+  <div style="text-align:center;font-family:'Roboto Mono',monospace;font-size:.58rem;color:var(--muted);letter-spacing:.08em;margin-top:.25rem"><a href="https://thesportspage.net/commercial-gain-quiz.html" style="color:var(--rust);text-decoration:none;border-bottom:1px solid rgba(184,58,30,.3)">Not sure what counts as commercial? Take the 2-minute quiz &rarr;</a></div>
+
+</div>
+
+<!-- SHARE SECTION will be injected here at publish time -->
+
+</body>
+</html>
