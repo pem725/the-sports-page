@@ -132,6 +132,23 @@ The same morning a human push landed mid-run and the bot's push was rejected thr
 `push_with_retry` now rebases onto origin on a non-fast-forward and retries, and fails
 loudly only if the rebase conflicts.
 
+**Our own trigger, from 2026-12-03 (the editor approved it; the overhaul plan is
+`tracking/tqm-overhaul.md`).** `scripts/publish_trigger.py --fire` runs from cron on the
+Omen at **4:31** and on the AI box at **4:41** (a no-op if the Omen got there). It never
+fires before 4:30 ET or on Sunday, while a run is going, or once today's issue is live.
+`--report` puts a desktop notice on the Omen at 5:05 and 7:00; at 7:00 `--alarm` also
+opens a `publish-failure` issue if nothing is live. The AI box keeps a standalone copy at
+`~/bin/publish_trigger.py` (re-copy it with scp after editing) and dispatches with
+`GITHUB_DISPATCH_TOKEN` (fine-grained, this repo's Actions only). This is the standing
+nudge; an ad-hoc dispatch at any other time is still the editor's call. Same day it was
+built, GitHub's 6:29 slot fired at 7:36.
+
+**The feed promise is a check.** `scripts/check_feed.py` fails if any item already sent
+changed its GUID, link, pubDate or title; the publisher restores the old feed rather than
+ship one that fails, and `feed-guard.yml` checks every push that touches feed.xml. A
+deliberate headline change on a live issue: `check_feed.py --allow GUID`, and say why in
+the commit.
+
 **Reader-facing impact:** Buttondown polls the RSS feed, so a late publish is a
 late *email*. That is the part subscribers notice.
 
