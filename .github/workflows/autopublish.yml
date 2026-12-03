@@ -66,6 +66,11 @@ jobs:
 
     steps:
       - name: Report scheduling lateness
+        # Information only: it must never stop a publish. On 2026-12-03 all three
+        # runs died here because "[ $LATE -gt 120 ] && echo" was the step's last
+        # command, so a run under two hours late exited 1. Months of runs over two
+        # hours late had hidden it.
+        continue-on-error: true
         run: |
           echo "event: ${{ github.event_name }}   slot: ${{ github.event.schedule }}"
           echo "now:   $(date -u '+%Y-%m-%d %H:%M') UTC"
@@ -76,7 +81,7 @@ jobs:
             [ $DUE -gt $NOW ] && DUE=$((DUE-86400))
             LATE=$(( (NOW-DUE)/60 ))
             echo "scheduled ${HR}:${MI} UTC, ran $(date -u +%H:%M) UTC -> ${LATE} minutes late"
-            [ $LATE -gt 120 ] && echo "::warning::scheduled run was ${LATE} minutes late"
+            if [ $LATE -gt 120 ]; then echo "::warning::scheduled run was ${LATE} minutes late"; fi
           fi
 
       - name: Checkout repo
