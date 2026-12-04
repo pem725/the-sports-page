@@ -164,6 +164,6 @@ Checked before publishing by `check_receipts.py`. See CLAUDE.md, "No number with
 | `receipts/220-what-repeats-receivers.py` | queue/220-what-repeats-receivers.html |
 | `receipts/221-judges-scorecard-3.py` | published/221-judges-scorecard-3.html |
 | `receipts/222-one-tool.py` | queue/222-one-tool.html |
-| `receipts/250-halfway.py` | in drafting: tracking/250-halfway-rules.md |
+| `receipts/250-halfway.py` | queue/250-halfway.html |
 | `receipts/_baseball_repeats.py` | helper for 216-what-repeats-hitters.py, 218-what-repeats-pitchers.py |
 | `receipts/_pairs.py` | helper for 217-what-repeats-quarterbacks.py, 219-what-repeats-pass-rush.py, 220-what-repeats-receivers.py |
