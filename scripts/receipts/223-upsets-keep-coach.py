@@ -112,4 +112,28 @@ d = next(r for r in panel if r["school"] == "UConn" and r["year"] == 2015)
 h = next(g for g in games if g["season"] == 2015 and {g["a"], g["b"]} == {"UConn", "Houston"})
 out.update(uconn_w=round(d["wpct"] * 12), uconn_upsets=d["upsets"], uconn_kept=int(d["kept"]),
            uconn_next_w=round(d["next12"]), houston_chance=100 * (h["p"] if h["a"] == "UConn" else 1 - h["p"]))
+
+# the 2026 case: Cincinnati under Scott Satterfield. The same Elo carried forward into the
+# 2026 season from data/ypp-cfb-games.json (committed daily by ypp_ratings.py; ESPN home/away).
+r26 = collections.defaultdict(lambda: 1500.0, {t: 1500 + (v - 1500) * U.CARRY for t, v in U.elo_games()[1].items()})
+cin = dict(w=0, l=0, ups=0, tt=None)
+wk26 = json.load(open(REPO / "data/ypp-cfb-games.json"))["weeks"]
+for wk in sorted(wk26, key=int):
+    for _gid, sides in wk26[wk]:
+        H = next((s for s in sides if s[2] == "home"), sides[0]); A = next(s for s in sides if s is not H)
+        ph = 1 / (1 + 10 ** (-(r26[H[1]] + U.HOME - r26[A[1]]) / 400))
+        if H[5] == A[5]:
+            continue
+        for me, op, pf, pg, pp in ((H[1], A[1], H[5], A[5], ph), (A[1], H[1], A[5], H[5], 1 - ph)):
+            if me == "Cincinnati":
+                cin["w" if pf > pg else "l"] += 1
+                if pf > pg and pp < U.UPSET_P:
+                    cin["ups"] += 1
+                if op == "Texas Tech":
+                    cin["tt"] = 100 * pp
+        y = 1.0 if H[5] > A[5] else 0.0
+        wd = (r26[H[1]] + U.HOME - r26[A[1]]) if y else (r26[A[1]] - r26[H[1]] - U.HOME)
+        dd = U.K * math.log(abs(H[5] - A[5]) + 1) * 2.2 / (wd * 0.001 + 2.2) * (y - ph)
+        r26[H[1]] += dd; r26[A[1]] -= dd
+out.update(cincy_w=cin["w"], cincy_l=cin["l"], cincy_upsets=cin["ups"], cincy_tt_chance=cin["tt"])
 print(json.dumps(out))
