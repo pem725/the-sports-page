@@ -274,12 +274,27 @@ and those lines are pulled toward the group's line by how little data each has).
 Read his own expository papers before writing; quote nothing from memory.
 
 **A first ladder (one rung per issue, each on a real case from repo data):**
+0. Anscombe's quartet first: four data sets with the same averages, spreads,
+   correlation and fitted line, and four completely different pictures. Plot first,
+   always; a summary number alone hides the shape. (Build it on real sports data:
+   find four real team or player series that share their summaries.)
 1. A rate is a count over a count: always print both (numerator, denominator).
 2. Averages lie when groups differ in size (Simpson's paradox, a real sports case).
 3. A line through points: what a slope says, and what it does not.
 4. Many small samples: why the extremes are always the smallest groups.
 5. Shrinkage: pulling a noisy average toward the group (we already do this; name it).
 6. One line per team, pulled toward the league's line: that is a hierarchical model.
+
+**The editor's point, and the series' spine (2026-12-05):** the simple version must
+always be available. Rogosa showed growth / random-coefficient models can be done
+step by step in a basic package (the editor recalls Minitab, in a spreadsheet layout):
+fit one line per unit, then study those lines. Likely source: Rogosa & Saner (1995),
+*Journal of Educational and Behavioral Statistics*, on longitudinal examples with
+random coefficient models; **confirm the citation and what it shows before printing
+it.** Show every rung in a spreadsheet and in free code (our receipts are Python),
+and say plainly: you do not need an expensive package for this. Then say where it
+honestly gets hard: hidden paths (confounders, mediators) you must correct for.
+That is the last rung, not the first.
 
 **Done looks like:** a series plan in `tracking/`, each rung paired with a concept
 primer, and the existing primers (stabilization, regression to the mean) linked in
