@@ -138,9 +138,9 @@ hr{border:none;border-top:1px solid var(--div);margin:1.5rem 0}
     <p>Now run it for six teams against the S&amp;P 500 over the 16 trading days from March 26 to April 17 (12 or 13 game days per team) and keep the largest, whatever its sign. Simulating six teams with no connection to the market at all:</p>
 
     <div class="math-block">Largest |&phi;| of 6 unrelated teams, on average  &asymp; <span class="accent">0.47</span>
-Chance the largest reaches 0.57 or more        &asymp; <span class="accent">23 in 100</span></div>
+Chance the largest reaches 0.57 or more        &asymp; <span class="accent">20 in 100</span> (16 to 23, as a team played 12 game days or 13)</div>
 
-    <p>So even with no real relationship anywhere, a search like ours turns up a phi as strong as the Mets&rsquo; almost one time in four. The right reading of &ldquo;phi = &minus;0.57, best of six&rdquo; is &ldquo;the most extreme result of a small search&rdquo;, not &ldquo;a connection.&rdquo;</p>
+    <p>So even with no real relationship anywhere, a search like ours turns up a phi as strong as the Mets&rsquo; about one time in five. (Corrected 2026-12-05: this said &ldquo;23 in 100&rdquo; and &ldquo;almost one time in four,&rdquo; the top of the range; Issue #250 gives the full range.) The right reading of &ldquo;phi = &minus;0.57, best of six&rdquo; is &ldquo;the most extreme result of a small search&rdquo;, not &ldquo;a connection.&rdquo;</p>
 
     <div class="worked-example">
       <h4>Worked example: the actual Mets vs. S&amp;P run</h4>
@@ -163,7 +163,7 @@ Chance the largest reaches 0.57 or more        &asymp; <span class="accent">23 i
     <div class="tier-kicker">The Code</div>
     <h2 id="the-code-hed" class="tier-hed">Phi across six teams, and <em>what noise would do</em></h2>
 
-    <p>The full script, <a href="https://github.com/pem725/the-sports-page/blob/main/scripts/spurious-correlation.py">scripts/spurious-correlation.py</a>, holds each day&rsquo;s market direction and each team&rsquo;s result, keyed by date, and keeps only the days that have both. This sample runs on that data, adds the exact test, and simulates what an unrelated team would produce.</p>
+    <p>The full script, <a href="https://github.com/pem725/the-sports-page/blob/main/scripts/spurious-correlation.py" target="_blank" rel="noopener">scripts/spurious-correlation.py</a>, holds each day&rsquo;s market direction and each team&rsquo;s result, keyed by date, and keeps only the days that have both. This sample runs on that data, adds the exact test, and simulates what an unrelated team would produce.</p>
 
 <pre class="code"><span class="kw">import</span> importlib.util, math, io, contextlib
 <span class="kw">import</span> numpy <span class="kw">as</span> np
@@ -212,7 +212,7 @@ best = np.array(best)
 <span class="fn">print</span>(<span class="str">f"best reaches 0.57: {(best &gt;= 0.567).mean():.0%}"</span>)  <span class="com"># about 23%</span>
 </pre>
 
-    <div class="snapshot-note">The data lives in <a href="https://github.com/pem725/the-sports-page/blob/main/scripts/spurious-correlation.py">scripts/spurious-correlation.py</a>: six teams&rsquo; game-by-game results and the S&amp;P 500&rsquo;s daily direction, March 26 to April 17, 2026. Run this from the repository&rsquo;s top folder.</div>
+    <div class="snapshot-note">The data lives in <a href="https://github.com/pem725/the-sports-page/blob/main/scripts/spurious-correlation.py" target="_blank" rel="noopener">scripts/spurious-correlation.py</a>: six teams&rsquo; game-by-game results and the S&amp;P 500&rsquo;s daily direction, March 26 to April 17, 2026. Run this from the repository&rsquo;s top folder.</div>
 
     <p><strong>To run it on a different pair of records</strong>: swap in any two yes-or-no records keyed by date. Then be honest, like the article was, about how many candidates you tested &mdash; and run the noise simulation with that many.</p>
 

@@ -203,7 +203,7 @@ recovered = starts_needed[starts_needed &lt; <span class="num">162</span>]
     <span class="fn">print</span>(<span class="str">f"  {p}th pct: {int(np.percentile(recovered, p))} starts"</span>)
 </pre>
 
-    <div class="snapshot-note">Snapshot from this issue's analysis. The canonical version of this Bayesian recovery template lives in the <a href="https://github.com/pem725/the-sports-page/blob/main/SKILL.md">sports-stat-storyteller skill</a> and is reused in the Sunday Edition prediction scorecards. Each use adapts the prior parameters to the player.</div>
+    <div class="snapshot-note">Snapshot from this issue's analysis. The canonical version of this Bayesian recovery template lives in the <a href="https://github.com/pem725/the-sports-page/blob/main/SKILL.md" target="_blank" rel="noopener">sports-stat-storyteller skill</a> and is reused in the Sunday Edition prediction scorecards. Each use adapts the prior parameters to the player.</div>
 
     <p><strong>To run it on a different pitcher</strong>: replace the four constants at the top &mdash; <span style="font-family:'Roboto Mono',monospace;font-size:.85em;background:var(--card);padding:.1em .35em">prior_ip, prior_er, target_era, (bad_ip, bad_er)</span> &mdash; with that pitcher&rsquo;s career numbers and the bad event you&rsquo;re recovering from. The model is sport-general for any rate stat with a Poisson-like generative process.</p>
 

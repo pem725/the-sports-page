@@ -194,7 +194,7 @@ P(<span class="accent">bad start</span> | <span class="accent">playoffs</span>) 
 
     <p>Below is a self-contained Python script that takes a CSV of historical seasons (one row per team-season, with columns for the early-season record and a binary playoffs indicator) and computes both conditional probabilities &mdash; the one we want and its inverse &mdash; alongside the underlying base rates. It is short on purpose. The whole point of conditional probability is that the arithmetic is trivial; the discipline is in asking the question correctly.</p>
 
-    <div class="snapshot-note">Snapshot: this listing is illustrative. The production script that generated the numbers in the article lives at <a href="../scripts/conditional-probability.py">scripts/conditional-probability.py</a> in the repo and ingests the same CSV format.</div>
+    <div class="snapshot-note">Snapshot: this listing shows the method and reads the same CSV format. The one-off script that produced the article&rsquo;s numbers was never saved to the repo, so this listing is the record of how they were made. (Corrected 2026-12-05: this note used to link to that script.)</div>
 
 <pre class="code"><span class="com"># conditional-probability.py — compute P(playoffs | start) and its inverse</span>
 <span class="kw">import</span> csv

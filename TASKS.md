@@ -261,6 +261,34 @@ help" is a publishable result in this paper.
 
 ---
 
+## C2. The teaching ladder: from arithmetic to hierarchical models (editor, 2026-12-05)
+
+**The question.** Can a reader who starts with plain arithmetic walk, one issue at a
+time, all the way to hierarchical (multilevel) models, and see why each step matters?
+The editor: *"making it easy to read is what gets the reader to the hard part."* #250
+is the proof of shape: simple sentences, hard ideas.
+
+**The model to follow.** David Rogosa's teaching of growth and hierarchical models:
+he showed that the idea is simple (each team, player or school gets its own line,
+and those lines are pulled toward the group's line by how little data each has).
+Read his own expository papers before writing; quote nothing from memory.
+
+**A first ladder (one rung per issue, each on a real case from repo data):**
+1. A rate is a count over a count: always print both (numerator, denominator).
+2. Averages lie when groups differ in size (Simpson's paradox, a real sports case).
+3. A line through points: what a slope says, and what it does not.
+4. Many small samples: why the extremes are always the smallest groups.
+5. Shrinkage: pulling a noisy average toward the group (we already do this; name it).
+6. One line per team, pulled toward the league's line: that is a hierarchical model.
+
+**Done looks like:** a series plan in `tracking/`, each rung paired with a concept
+primer, and the existing primers (stabilization, regression to the mean) linked in
+rather than rewritten.
+
+**The trap.** Do not let "simple" become "schematic". Every rung uses a real case
+computed from data we hold (the real-cases rule), and the hard idea is stated, not
+hinted at. Never cite the editor's own publications.
+
 ## F. For Codex — the heavy, parallel, mechanical work
 
 These are chosen because they are large, well-specified, and need patience rather
