@@ -56,6 +56,9 @@ ROLES = {
     "build_deeper_dives.py": ("tool", "Build the five Deeper Dive supplements (Issues #1, #7, #24, #26, #32)"),
     "regen_qr.sh": ("tool", "Regenerate assets/qr-code.png with its UTM tag"),
     "build_script_index.py": ("tool", "This index"),
+    "fetch_marathon_depth.py": ("bank", "Marathon depth 2001-2026 from World Athletics lists; the front-got-faster piece (TASKS)"),
+    "marathon_middle.py": ("bank", "Berlin finisher counts since 1974 and 2005-13 medians; the middle-got-slower piece (TASKS)"),
+    "marathon_us_middle.py": ("bank", "Ten US marathons 2000-19 (Zenodo, CC-BY): middle slower, top 1% faster (TASKS)"),
 }
 
 
