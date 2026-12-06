@@ -1,0 +1,250 @@
+<!-- DEEPER DIVE for 223-upsets-keep-coach (Try It Yourself) -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deeper Dive — Move the Line. Watch Which Finding Survives. — The Sports Page</title>
+<meta name="description" content="Drag the line that defines an upset and watch which of our coach findings survives.">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Roboto+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1a1208;--cream:#f5f0e8;--aged:#e0d8c5;--rust:#b83a1e;--steel:#2c4a6e;--gold:#c9962a;--muted:#6b5e4a;--div:#c8b99a;--card:#ede5d2;--green:#2a6e3f;--code-bg:#1a2330}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--aged);color:var(--ink);font-family:'Libre Baskerville',Georgia,serif;font-size:16px;line-height:1.72;padding:1.5rem 1rem 3rem}
+.masthead{max-width:820px;margin:0 auto;text-align:center;border-top:4px solid var(--steel);padding:.5rem 0 0}
+.kicker{font-family:'Roboto Mono',monospace;font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--steel);font-weight:600}
+.title{font-family:'Playfair Display',serif;font-size:clamp(2rem,5vw,3.2rem);font-weight:700;line-height:1.1;letter-spacing:.04em;text-transform:uppercase;margin:.1rem 0}
+.tagline{font-family:'Playfair Display',serif;font-style:italic;font-size:.95rem;color:var(--muted);margin:.2rem 0 .4rem}
+.datebar{display:flex;justify-content:space-between;font-family:'Roboto Mono',monospace;font-size:.65rem;color:var(--muted);letter-spacing:.1em;border-top:1px solid var(--steel);border-bottom:3px double var(--steel);padding:.3rem 0;margin-top:.3rem}
+.paper{max-width:820px;margin:.8rem auto 0;background:var(--cream);padding:2.5rem 3rem 2.8rem;box-shadow:0 6px 40px rgba(0,0,0,.2);border:1px solid var(--div)}
+@media(max-width:600px){.paper{padding:1.6rem 1.4rem}}
+.hed{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,4.5vw,2.6rem);font-weight:900;line-height:1.15;margin-bottom:.4rem}
+.hed em{color:var(--steel);font-style:italic}
+.deck{font-family:'Libre Baskerville',serif;font-style:italic;font-size:1.05rem;color:var(--muted);border-left:3px solid var(--steel);padding-left:.9rem;margin:.8rem 0 1.2rem;line-height:1.5}
+.byline{font-family:'Roboto Mono',monospace;font-size:.68rem;letter-spacing:.1em;color:var(--muted);text-transform:uppercase;margin-bottom:1.4rem}
+.toc{background:var(--card);border:1px solid var(--div);padding:1rem 1.2rem;margin:1.2rem 0;font-family:'Roboto Mono',monospace;font-size:.78rem}
+.toc strong{color:var(--steel);letter-spacing:.1em;text-transform:uppercase;font-size:.7rem;display:block;margin-bottom:.5rem}
+.toc a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--div)}
+.toc a:hover{border-bottom-color:var(--steel)}
+.toc-sep{color:var(--muted);margin:0 .35rem}
+.back-link{font-family:'Roboto Mono',monospace;font-size:.7rem;letter-spacing:.08em}
+.back-link a{color:var(--rust);text-decoration:none;border-bottom:1px solid rgba(184,58,30,.3)}
+.tier{margin:2.4rem 0 1.5rem;padding-top:1.5rem;border-top:3px double var(--steel)}
+.tier-kicker{font-family:'Roboto Mono',monospace;font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--steel);font-weight:600;margin-bottom:.3rem}
+.tier-hed{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:900;line-height:1.2;margin-bottom:.6rem}
+.tier-hed em{color:var(--steel);font-style:italic}
+p{margin-bottom:.9rem}
+.callout{background:var(--card);border-left:4px solid var(--gold);padding:.9rem 1.1rem;margin:1.2rem 0;font-size:.92rem;line-height:1.65}
+.callout strong{color:var(--rust)}
+table.def{width:100%;border-collapse:collapse;font-size:.88rem;margin:1rem 0}
+table.def th{font-family:'Roboto Mono',monospace;font-size:.63rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);border-bottom:2px solid var(--steel);padding:.4rem .6rem;text-align:left;background:var(--card)}
+table.def td{padding:.55rem .6rem;border-bottom:1px solid var(--div);vertical-align:top}
+table.def tr:last-child td{border-bottom:none}
+table.def .lab{font-family:'Roboto Mono',monospace;font-size:.74rem;color:var(--steel);font-weight:600;width:80px;white-space:nowrap}
+.math-block{font-family:'Roboto Mono',monospace;background:var(--steel);color:#dce8f5;padding:1rem 1.2rem;font-size:.82rem;line-height:1.85;margin:1rem 0;white-space:pre-wrap;overflow-x:auto}
+.math-block .accent{color:var(--gold);font-weight:600}
+pre.code{background:var(--code-bg);color:#e0e8f5;padding:1.2rem 1.4rem;font-family:'Roboto Mono',monospace;font-size:.78rem;line-height:1.65;overflow-x:auto;margin:1rem 0;border-left:4px solid var(--steel)}
+pre.code .kw{color:#ff8b6b}
+pre.code .str{color:#a8e0c8}
+pre.code .num{color:#c9b890}
+pre.code .com{color:#7d8a9c;font-style:italic}
+pre.code .fn{color:#88c8ff}
+.snapshot-note{font-family:'Roboto Mono',monospace;font-size:.66rem;color:var(--muted);letter-spacing:.05em;margin-top:-.5rem;margin-bottom:1.2rem;padding:.5rem .8rem;background:var(--card);border-left:3px solid var(--gold);font-style:italic}
+.snapshot-note a{color:var(--steel)}
+.worked-example{background:#fff;border:1px solid var(--div);padding:1rem 1.2rem;margin:1rem 0;font-size:.92rem}
+.worked-example h4{font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:700;color:var(--rust);margin-bottom:.5rem}
+.worked-example .step{margin-left:1.2rem;margin-bottom:.4rem}
+.worked-example .verdict{font-family:'Roboto Mono',monospace;font-size:.78rem;color:var(--rust);font-weight:600;letter-spacing:.05em;margin-top:.6rem}
+.footer{border-top:3px double var(--steel);padding-top:.7rem;margin-top:2.5rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.3rem;font-family:'Roboto Mono',monospace;font-size:.63rem;color:var(--muted);letter-spacing:.07em}
+.skip-link{position:absolute;top:-40px;left:0;background:var(--ink);color:var(--cream);padding:.5rem 1rem;z-index:100;font-family:"Roboto Mono",monospace;font-size:.75rem;transition:top .2s}.skip-link:focus{top:0}
+hr{border:none;border-top:1px solid var(--div);margin:1.5rem 0}
+.cut-panel{background:#fff;border:1px solid var(--div);padding:1.2rem 1.3rem 1rem;margin:1.4rem 0}
+.cut-label{display:block;font-family:'Playfair Display',serif;font-weight:700;font-size:1.15rem;line-height:1.3;margin-bottom:.6rem}
+.cut-label output{color:var(--rust);font-family:'Roboto Mono',monospace;font-size:1.3rem}
+#cut{width:100%;accent-color:var(--rust);height:2.2rem;cursor:pointer;touch-action:pan-y}
+.cut-scale{display:flex;justify-content:space-between;font-family:'Roboto Mono',monospace;font-size:.62rem;color:var(--muted);margin-top:-.2rem}
+.cut-help{font-family:'Roboto Mono',monospace;font-size:.66rem;color:var(--muted);margin:.4rem 0 .8rem}
+.live{background:var(--card);border-left:4px solid var(--rust);padding:.7rem .9rem;font-size:.95rem;line-height:1.55;min-height:5.2em}
+.chart-hed{font-family:'Playfair Display',serif;font-size:1.1rem;margin:1.2rem 0 .2rem}
+.chart-sub{font-size:.82rem;color:var(--muted);line-height:1.5;margin-bottom:.3rem}
+.chart{width:100%;height:auto;display:block}
+.chart .ax{font-family:'Roboto Mono',monospace;font-size:12px;fill:var(--muted)}
+.chart .lab{font-family:'Roboto Mono',monospace;font-size:13px;fill:var(--ink)}
+.chart .lab.on{fill:var(--rust);font-weight:600}
+.chart .val{font-family:'Roboto Mono',monospace;font-size:15px;font-weight:600;fill:var(--ink)}
+@media(max-width:600px){.cut-scale span:nth-child(2){display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script data-goatcounter="https://thesportspage.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<div class="masthead">
+  <div class="kicker">Deeper Dive &middot; Try It Yourself</div>
+  <div class="title"><a href="../index.html" style="color:inherit;text-decoration:none"><style>@media(max-width:520px){img[data-emblem]{display:block!important;height:1.25em!important;margin:0 auto .2rem!important}}</style><img data-emblem src="https://thesportspage.net/assets/logo-badge.png" srcset="https://thesportspage.net/assets/logo-badge.png 1x, https://thesportspage.net/assets/logo-badge@2x.png 2x" alt="" width="40" height="40" style="display:inline-block;height:1.05em;width:auto;vertical-align:-.17em;margin-right:.28em;border:none">The Sports Page</a></div>
+  <div class="tagline">Where the math lives</div>
+  <div class="datebar">
+    <span>Supplement to &ldquo;One Upset Buys a Coach a Year&rdquo;</span>
+    <span>Move the line</span>
+    <span>For readers who want to push back</span>
+  </div>
+</div>
+
+<nav style="max-width:820px;margin:.4rem auto 0" class="back-link" aria-label="Page navigation">
+  <a href="../index.html">&larr; Back to Archive</a> &middot;
+  <a href="223-upsets-keep-coach.html">Read the original article &rarr;</a>
+</nav>
+
+<div id="main-content" class="paper">
+
+  <h1 class="hed">Move the Line. <em>Watch Which Finding Survives.</em></h1>
+
+  <div class="deck">
+    Our coach piece called a win an <strong>upset</strong> when our ratings gave it less than 30 chances in 100. That line was our choice, and you are entitled to a different one. Drag it below. One of the piece&rsquo;s two findings holds wherever you put the line. The other one only holds for real shocks.
+  </div>
+
+  <div class="byline">Deeper Dive &middot; College football coaches, 2006&ndash;2024 &middot; December 2026</div>
+
+  <p><strong>The question:</strong> if we had drawn the line somewhere else, would we have told you something different?</p>
+
+  <p>Here is why it matters. Almost every finding you read rests on a definition somebody picked: what counts as a &ldquo;bad season,&rdquo; a &ldquo;clutch&rdquo; hit, an &ldquo;upset.&rdquo; Most writers pick one and never tell you. We think you should be able to move it yourself.</p>
+
+  <p><strong>Here is the surprising part.</strong> You would expect two findings from the same seasons to stand or fall together. They do not. One survives every line you can draw; the other is true only for real shocks.</p>
+
+  <div class="cut-panel" id="cut-panel">
+    <label for="cut" class="cut-label">An upset is a win our ratings gave less than <output id="cut-out" for="cut">30</output> chances in 100</label>
+    <input type="range" id="cut" min="10" max="50" step="5" value="30" aria-describedby="cut-help">
+    <div class="cut-scale" aria-hidden="true"><span>10: only real shocks</span><span>30: our line</span><span>50: any win as the underdog</span></div>
+    <p id="cut-help" class="cut-help">Drag, or use the arrow keys. Every number below is re-run at the line you choose.</p>
+
+    <p class="live" id="live" aria-live="polite"></p>
+
+    <h3 class="chart-hed">Finding 1: does an upset save a coach&rsquo;s job?</h3>
+    <p class="chart-sub">Out of 100 coaches who go 6&ndash;6, how many are let go, by upsets that season. Bars show our best estimate; whiskers show the range we would expect 95 times in 100.</p>
+    <svg class="chart" id="chart-letgo" viewBox="0 0 640 280" role="img" aria-labelledby="letgo-desc"><desc id="letgo-desc"></desc></svg>
+
+    <h3 class="chart-hed">Finding 2: does an upset make next season better?</h3>
+    <p class="chart-sub">Extra wins next season (out of 12) for each upset this season, with the team&rsquo;s strength held fixed. The bold line is your choice; the faint ones are every other line, so you can see whether it moves.</p>
+    <svg class="chart" id="chart-next" viewBox="0 0 640 230" role="img" aria-labelledby="next-desc"><desc id="next-desc"></desc></svg>
+  </div>
+
+  <noscript><p class="callout">This page needs JavaScript for the slider. At our line (30 in 100): a 6&ndash;6 coach with no upsets is let go about 12 times in 100, and with three upsets about 5. Each upset changes next season by about &minus;0.07 wins, which is nothing.</p></noscript>
+
+  <h2 class="tier-hed">What the slider shows</h2>
+
+  <p><strong>Finding 2 does not care where you draw the line.</strong> At every setting, an upset changes next season by less than a tenth of a win, and the range always sits on or near zero. Beating a team you &ldquo;shouldn&rsquo;t&rdquo; tells you nothing about next fall that the team&rsquo;s strength did not already tell you. That finding is <em>robust</em>: you cannot break it by moving the line.</p>
+
+  <p><strong>Finding 1 does care.</strong> Keep the line at 30 or tighter and three upsets cut a 6&ndash;6 coach&rsquo;s chance of being let go sharply, to about half or less. (At 10 and 15 the whiskers get long, because few coaches beat three real long shots in one year.) Loosen it to 35 or above and the gap shrinks to a point or two. Notice what that means. A loose line counts wins over teams that were nearly even, and nobody&rsquo;s athletic director is moved by those. Only a genuine shock buys a coach another year.</p>
+
+  <h2 class="tier-hed sh">What to take home</h2>
+
+  <div class="callout">When a finding rests on a line somebody drew, ask two questions. Where was the line? And does the answer move when you move it? Statisticians call this a <strong>sensitivity analysis</strong>. You just ran one.</div>
+
+  <h2 class="tier-hed">How we did it</h2>
+
+  <p>Every number comes from the same data and models as the original piece, re-run once for each line from 10 to 50 in 5-point steps. The pregame chances come from our own rating of every college game since 2005, and each game&rsquo;s chance uses only results from before kickoff. A coach-season counts when one coach ran the team all year (2006&ndash;2024, ten or more games). Coaches who left for another job are set aside, because they were not let go. Finding 1 holds the record and the preseason rating fixed; Finding 2 holds the end-of-season rating fixed. The 95-in-100 ranges come from resampling coach-seasons 400 times.</p>
+
+  <p class="snapshot-note">Code: <a href="https://github.com/pem725/the-sports-page/blob/main/scripts/build_upset_cutoff.py" target="_blank" rel="noopener">scripts/build_upset_cutoff.py</a> (this page&rsquo;s numbers) and <a href="https://github.com/pem725/the-sports-page/blob/main/scripts/receipts/223-upsets-keep-coach.py" target="_blank" rel="noopener">the original piece&rsquo;s receipt</a>. At 30 in 100 the two agree.</p>
+
+  <hr>
+
+  <p style="text-align:center;font-style:italic;color:var(--muted);margin-top:1.5rem">
+    Read the article this supplements: <a href="223-upsets-keep-coach.html" style="color:var(--rust)">One Upset Buys a Coach a Year. It Buys His Team Nothing. &rarr;</a>
+  </p>
+
+  <div class="footer">
+    <span>The Sports Page &middot; Deeper Dive</span>
+    <span>Try It Yourself</span>
+    <span>Every number re-run at the line you choose</span>
+  </div>
+
+</div>
+
+<script>
+const D = /*UPSET_DATA*/{"cuts":[{"cut":10,"upsets_per_season":0.07,"seasons_with_upset":6.3,"letgo":[10.8,8.0,5.9,4.3],"letgo_ci":[[9.3,12.2],[4.1,11.6],[1.5,12.7],[0.6,13.8]],"next_per_upset":-0.08,"next_per_upset_ci":[-0.39,0.23],"seasons":2064},{"cut":15,"upsets_per_season":0.17,"seasons_with_upset":15.7,"letgo":[11.1,9.4,7.8,6.6],"letgo_ci":[[9.5,13.0],[6.7,11.9],[3.9,12.7],[2.2,14.2]],"next_per_upset":0.07,"next_per_upset_ci":[-0.15,0.29],"seasons":2064},{"cut":20,"upsets_per_season":0.31,"seasons_with_upset":25.4,"letgo":[11.1,8.7,6.7,5.1],"letgo_ci":[[9.2,13.1],[6.6,10.6],[4.0,9.7],[2.3,9.1]],"next_per_upset":-0.09,"next_per_upset_ci":[-0.26,0.06],"seasons":2064},{"cut":25,"upsets_per_season":0.46,"seasons_with_upset":36.1,"letgo":[11.6,8.2,5.8,4.1],"letgo_ci":[[9.5,13.8],[6.4,10.0],[3.6,8.1],[2.0,7.0]],"next_per_upset":-0.07,"next_per_upset_ci":[-0.21,0.05],"seasons":2064},{"cut":30,"upsets_per_season":0.66,"seasons_with_upset":47.5,"letgo":[12.1,9.0,6.7,4.9],"letgo_ci":[[9.9,14.8],[7.2,11.0],[4.5,8.9],[2.7,7.6]],"next_per_upset":-0.07,"next_per_upset_ci":[-0.17,0.03],"seasons":2064},{"cut":35,"upsets_per_season":0.87,"seasons_with_upset":57.0,"letgo":[11.6,10.5,9.5,8.5],"letgo_ci":[[9.1,14.4],[8.5,12.5],[6.8,12.2],[5.3,12.3]],"next_per_upset":-0.08,"next_per_upset_ci":[-0.17,0.01],"seasons":2064},{"cut":40,"upsets_per_season":1.09,"seasons_with_upset":66.3,"letgo":[11.7,10.7,9.7,8.8],"letgo_ci":[[9.2,14.8],[8.7,12.8],[7.3,12.2],[5.8,12.1]],"next_per_upset":-0.08,"next_per_upset_ci":[-0.17,0.01],"seasons":2064},{"cut":45,"upsets_per_season":1.35,"seasons_with_upset":73.9,"letgo":[11.5,10.6,9.8,9.1],"letgo_ci":[[8.7,14.8],[8.5,12.9],[7.5,12.2],[6.3,12.0]],"next_per_upset":-0.07,"next_per_upset_ci":[-0.15,0.01],"seasons":2064},{"cut":50,"upsets_per_season":1.63,"seasons_with_upset":81.6,"letgo":[12.0,11.5,11.0,10.5],"letgo_ci":[[9.1,15.7],[9.0,14.0],[8.5,13.5],[7.7,13.8]],"next_per_upset":-0.07,"next_per_upset_ci":[-0.15,-0.01],"seasons":2064}],"method":"Issue 223 calls a win an upset when our Elo gave it under 30 in 100. That line is a\nchoice. This re-runs the piece's two models at every cutoff from 10 to 50 in 100, so\nthe reader can drag the line and see whether the finding survives:","draws":400}/*END_UPSET_DATA*/;
+(function () {
+  const NS = "http://www.w3.org/2000/svg";
+  const cut = document.getElementById("cut"), out = document.getElementById("cut-out"), live = document.getElementById("live");
+  const A = document.getElementById("chart-letgo"), B = document.getElementById("chart-next");
+  const css = getComputedStyle(document.documentElement);
+  const C = { ink: css.getPropertyValue("--ink").trim(), steel: css.getPropertyValue("--steel").trim(), rust: css.getPropertyValue("--rust").trim(),
+              muted: css.getPropertyValue("--muted").trim(), div: css.getPropertyValue("--div").trim(), gold: css.getPropertyValue("--gold").trim() };
+  const el = (n, a, t) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); if (t != null) e.textContent = t; return e; };
+  const clear = s => { [...s.childNodes].forEach(c => { if (c.tagName !== "desc") s.removeChild(c); }); };
+  const r = v => Math.round(v);
+
+  // Lay each chart out for the width it is shown at, so text stays readable on a phone
+  // instead of a 640-wide drawing shrunk to fit (fonts are in viewBox units).
+  const W = () => Math.max(320, Math.min(640, Math.round(A.getBoundingClientRect().width || 640)));
+  function drawLetgo(c) {
+    clear(A);
+    const w = W(); A.setAttribute("viewBox", `0 0 ${w} 280`);
+    const L = 40, R = w - 8, T = 20, Bm = 236, ymax = 20, y = v => Bm - (Math.min(v, ymax) / ymax) * (Bm - T);
+    for (let g = 0; g <= ymax; g += 5) {
+      A.appendChild(el("line", { x1: L, x2: R, y1: y(g), y2: y(g), stroke: C.div, "stroke-width": g ? 0.6 : 1.2 }));
+      A.appendChild(el("text", { x: L - 8, y: y(g) + 4, "text-anchor": "end", class: "ax" }, g));
+    }
+    const bw = Math.min(88, (R - L) / 4 * 0.62), gap = (R - L - 4 * bw) / 4;
+    c.letgo.forEach((v, u) => {
+      const x = L + gap / 2 + u * (bw + gap), lo = c.letgo_ci[u][0], hi = c.letgo_ci[u][1];
+      A.appendChild(el("rect", { x, y: y(v), width: bw, height: Bm - y(v), fill: u ? C.steel : C.muted, opacity: u ? 0.88 : 0.55 }));
+      const cx = x + bw / 2;
+      A.appendChild(el("line", { x1: cx, x2: cx, y1: y(lo), y2: y(hi), stroke: C.ink, "stroke-width": 1.4 }));
+      [lo, hi].forEach(w => A.appendChild(el("line", { x1: cx - 7, x2: cx + 7, y1: y(w), y2: y(w), stroke: C.ink, "stroke-width": 1.4 })));
+      A.appendChild(el("text", { x: cx, y: Math.min(y(hi), y(v)) - 7, "text-anchor": "middle", class: "val" }, r(v)));
+      A.appendChild(el("text", { x: cx, y: Bm + 20, "text-anchor": "middle", class: "lab" }, w < 480 ? String(u) : (u === 1 ? "1 upset" : u + " upsets")));
+    });
+    A.appendChild(el("text", { x: L, y: 12, class: "ax" }, "let go, per 100"));
+    if (w < 480) A.appendChild(el("text", { x: (L + R) / 2, y: Bm + 40, "text-anchor": "middle", class: "ax" }, "upsets that season"));
+    A.querySelector("desc").textContent = `At ${c.cut} in 100: let go per 100 coaches after a 6-6 season: ` +
+      c.letgo.map((v, u) => `${u} upsets ${r(v)}`).join(", ") + ".";
+  }
+
+  function drawNext(c) {
+    clear(B);
+    const w = W(), rowH = w < 480 ? 22 : 18, top = 30;
+    B.setAttribute("viewBox", `0 0 ${w} ${top + rowH * 9 + 30}`);
+    const L = 34, R = w - 14, mid = (L + R) / 2, x = v => mid + (v / 0.5) * (R - mid);
+    B.appendChild(el("line", { x1: mid, x2: mid, y1: top - 14, y2: top + rowH * 9 + 4, stroke: C.ink, "stroke-width": 1.2 }));
+    [-0.4, -0.2, 0.2, 0.4].forEach(t => {
+      B.appendChild(el("line", { x1: x(t), x2: x(t), y1: top - 10, y2: top + rowH * 9, stroke: C.div, "stroke-width": 0.6 }));
+      B.appendChild(el("text", { x: x(t), y: top + rowH * 9 + 18, "text-anchor": "middle", class: "ax" }, (t > 0 ? "+" : "−") + Math.abs(t).toFixed(1)));
+    });
+    B.appendChild(el("text", { x: mid, y: top + rowH * 9 + 18, "text-anchor": "middle", class: "ax" }, "0"));
+    B.appendChild(el("text", { x: L, y: 14, class: "ax" }, w < 480 ? "← fewer wins" : "← fewer wins next year"));
+    B.appendChild(el("text", { x: R, y: 14, "text-anchor": "end", class: "ax" }, w < 480 ? "more wins →" : "more wins next year →"));
+    D.cuts.forEach((k, i) => {
+      const yy = top + i * rowH + 6, on = k.cut === c.cut, [lo, hi] = k.next_per_upset_ci;
+      B.appendChild(el("line", { x1: x(lo), x2: x(hi), y1: yy, y2: yy, stroke: on ? C.rust : C.muted, "stroke-width": on ? 3 : 1.2, opacity: on ? 1 : 0.45 }));
+      B.appendChild(el("circle", { cx: x(k.next_per_upset), cy: yy, r: on ? 6 : 3.5, fill: on ? C.rust : C.muted, opacity: on ? 1 : 0.5 }));
+      B.appendChild(el("text", { x: L - 6, y: yy + 4, "text-anchor": "end", class: on ? "lab on" : "ax" }, k.cut));
+    });
+    const s = c.next_per_upset;
+    B.querySelector("desc").textContent = `At ${c.cut} in 100, each upset changes next season by ${s.toFixed(2)} wins out of 12 ` +
+      `(range ${c.next_per_upset_ci[0].toFixed(2)} to ${c.next_per_upset_ci[1].toFixed(2)}).`;
+  }
+
+  function sentence(c) {
+    const drop = c.letgo[0] - c.letgo[3];
+    const wide = c.letgo_ci[3][1] - c.letgo_ci[3][0] > 10;
+    const verdict = (drop >= 4 ? "Three upsets help a lot." : drop >= 2.5 ? "Three upsets help a little." : "Three upsets barely help.") +
+      (wide ? " (Few coaches pull off three upsets this rare, so the whiskers are long.)" : "");
+    live.innerHTML = `<strong>At ${c.cut} in 100:</strong> ${r(c.seasons_with_upset)} of every 100 team-seasons include at least one upset. ` +
+      `A 6&ndash;6 coach with none is let go about ${r(c.letgo[0])} times in 100; with three, about ${r(c.letgo[3])}. ${verdict} ` +
+      `Next season, each upset is worth ${c.next_per_upset > 0 ? "+" : "&minus;"}${Math.abs(c.next_per_upset).toFixed(2)} wins: nothing.`;
+  }
+
+  function render() {
+    const v = +cut.value, c = D.cuts.find(k => k.cut === v);
+    out.textContent = v;
+    cut.setAttribute("aria-valuetext", v + " chances in 100");
+    drawLetgo(c); drawNext(c); sentence(c);
+  }
+  cut.addEventListener("input", render);
+  let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(render, 150); });
+  render();
+})();
+</script>
+</body>
+</html>
