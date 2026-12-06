@@ -64,7 +64,8 @@ hr{border:none;border-top:1px solid var(--div);margin:1.5rem 0}
 #cut{width:100%;accent-color:var(--rust);height:2.2rem;cursor:pointer;touch-action:pan-y}
 .cut-scale{display:flex;justify-content:space-between;font-family:'Roboto Mono',monospace;font-size:.62rem;color:var(--muted);margin-top:-.2rem}
 .cut-help{font-family:'Roboto Mono',monospace;font-size:.66rem;color:var(--muted);margin:.4rem 0 .8rem}
-.live{background:var(--card);border-left:4px solid var(--rust);padding:.7rem .9rem;font-size:.95rem;line-height:1.55;min-height:5.2em}
+.live .aub{display:block;margin-top:.4rem;font-size:.85rem;color:var(--steel)}
+.live{background:var(--card);border-left:4px solid var(--rust);padding:.7rem .9rem;font-size:.95rem;line-height:1.55;min-height:7.4em}
 .chart-hed{font-family:'Playfair Display',serif;font-size:1.1rem;margin:1.2rem 0 .2rem}
 .chart-sub{font-size:.82rem;color:var(--muted);line-height:1.5;margin-bottom:.3rem}
 .chart{width:100%;height:auto;display:block}
@@ -105,6 +106,14 @@ hr{border:none;border-top:1px solid var(--div);margin:1.5rem 0}
   </div>
 
   <div class="byline">Deeper Dive &middot; College football coaches, 2006&ndash;2024 &middot; December 2026</div>
+
+  <h2 class="tier-hed">Where this came from</h2>
+
+  <p>Start with Auburn. Alex Golesh is in his first season there. On Oct. 17 his team won at Georgia, 27&ndash;24, when our rating gave Auburn about <span data-aub="Georgia">3</span> chances in 100. On Nov. 28 it won at Alabama, 30&ndash;23, at about <span data-aub="Alabama">13</span> in 100. Two signature wins over the two programs Auburn fans most want to beat. Auburn finished 8&ndash;4.</p>
+
+  <p>So what happens next year? Every fan base asks that after a win like these, and baseball asks it too. The Mets went 89&ndash;73 in 2024, then made a playoff run all the way to the National League Championship Series that had the whole city believing. In 2025 they went 83&ndash;79 and missed the playoffs.</p>
+
+  <p>Our <a href="223-upsets-keep-coach.html">coach piece</a> measured that question across 19 seasons of college football, and the answer split in two. Wins like Golesh&rsquo;s do seem to buy a coach time. They tell you almost nothing about next season. But both answers rest on what we agreed to call an upset, and that is where you come in.</p>
 
   <p><strong>The question:</strong> if we had drawn the line somewhere else, would we have told you something different?</p>
 
@@ -162,7 +171,7 @@ hr{border:none;border-top:1px solid var(--div);margin:1.5rem 0}
 </div>
 
 <script>
-const D = /*UPSET_DATA*/{"cuts":[{"cut":10,"upsets_per_season":0.07,"seasons_with_upset":6.3,"letgo":[10.8,8.0,5.9,4.3],"letgo_ci":[[9.3,12.2],[4.1,11.6],[1.5,12.7],[0.6,13.8]],"next_per_upset":-0.08,"next_per_upset_ci":[-0.39,0.23],"seasons":2064},{"cut":15,"upsets_per_season":0.17,"seasons_with_upset":15.7,"letgo":[11.1,9.4,7.8,6.6],"letgo_ci":[[9.5,13.0],[6.7,11.9],[3.9,12.7],[2.2,14.2]],"next_per_upset":0.07,"next_per_upset_ci":[-0.15,0.29],"seasons":2064},{"cut":20,"upsets_per_season":0.31,"seasons_with_upset":25.4,"letgo":[11.1,8.7,6.7,5.1],"letgo_ci":[[9.2,13.1],[6.6,10.6],[4.0,9.7],[2.3,9.1]],"next_per_upset":-0.09,"next_per_upset_ci":[-0.26,0.06],"seasons":2064},{"cut":25,"upsets_per_season":0.46,"seasons_with_upset":36.1,"letgo":[11.6,8.2,5.8,4.1],"letgo_ci":[[9.5,13.8],[6.4,10.0],[3.6,8.1],[2.0,7.0]],"next_per_upset":-0.07,"next_per_upset_ci":[-0.21,0.05],"seasons":2064},{"cut":30,"upsets_per_season":0.66,"seasons_with_upset":47.5,"letgo":[12.1,9.0,6.7,4.9],"letgo_ci":[[9.9,14.8],[7.2,11.0],[4.5,8.9],[2.7,7.6]],"next_per_upset":-0.07,"next_per_upset_ci":[-0.17,0.03],"seasons":2064},{"cut":35,"upsets_per_season":0.87,"seasons_with_upset":57.0,"letgo":[11.6,10.5,9.5,8.5],"letgo_ci":[[9.1,14.4],[8.5,12.5],[6.8,12.2],[5.3,12.3]],"next_per_upset":-0.08,"next_per_upset_ci":[-0.17,0.01],"seasons":2064},{"cut":40,"upsets_per_season":1.09,"seasons_with_upset":66.3,"letgo":[11.7,10.7,9.7,8.8],"letgo_ci":[[9.2,14.8],[8.7,12.8],[7.3,12.2],[5.8,12.1]],"next_per_upset":-0.08,"next_per_upset_ci":[-0.17,0.01],"seasons":2064},{"cut":45,"upsets_per_season":1.35,"seasons_with_upset":73.9,"letgo":[11.5,10.6,9.8,9.1],"letgo_ci":[[8.7,14.8],[8.5,12.9],[7.5,12.2],[6.3,12.0]],"next_per_upset":-0.07,"next_per_upset_ci":[-0.15,0.01],"seasons":2064},{"cut":50,"upsets_per_season":1.63,"seasons_with_upset":81.6,"letgo":[12.0,11.5,11.0,10.5],"letgo_ci":[[9.1,15.7],[9.0,14.0],[8.5,13.5],[7.7,13.8]],"next_per_upset":-0.07,"next_per_upset_ci":[-0.15,-0.01],"seasons":2064}],"method":"Issue 223 calls a win an upset when our Elo gave it under 30 in 100. That line is a\nchoice. This re-runs the piece's two models at every cutoff from 10 to 50 in 100, so\nthe reader can drag the line and see whether the finding survives:","draws":400}/*END_UPSET_DATA*/;
+const D = /*UPSET_DATA*/{"cuts":[{"cut":10,"upsets_per_season":0.07,"seasons_with_upset":6.3,"letgo":[10.8,8.0,5.9,4.3],"letgo_ci":[[9.3,12.2],[4.1,11.6],[1.5,12.7],[0.6,13.8]],"next_per_upset":-0.08,"next_per_upset_ci":[-0.39,0.23],"seasons":2064},{"cut":15,"upsets_per_season":0.17,"seasons_with_upset":15.7,"letgo":[11.1,9.4,7.8,6.6],"letgo_ci":[[9.5,13.0],[6.7,11.9],[3.9,12.7],[2.2,14.2]],"next_per_upset":0.07,"next_per_upset_ci":[-0.15,0.29],"seasons":2064},{"cut":20,"upsets_per_season":0.31,"seasons_with_upset":25.4,"letgo":[11.1,8.7,6.7,5.1],"letgo_ci":[[9.2,13.1],[6.6,10.6],[4.0,9.7],[2.3,9.1]],"next_per_upset":-0.09,"next_per_upset_ci":[-0.26,0.06],"seasons":2064},{"cut":25,"upsets_per_season":0.46,"seasons_with_upset":36.1,"letgo":[11.6,8.2,5.8,4.1],"letgo_ci":[[9.5,13.8],[6.4,10.0],[3.6,8.1],[2.0,7.0]],"next_per_upset":-0.07,"next_per_upset_ci":[-0.21,0.05],"seasons":2064},{"cut":30,"upsets_per_season":0.66,"seasons_with_upset":47.5,"letgo":[12.1,9.0,6.7,4.9],"letgo_ci":[[9.9,14.8],[7.2,11.0],[4.5,8.9],[2.7,7.6]],"next_per_upset":-0.07,"next_per_upset_ci":[-0.17,0.03],"seasons":2064},{"cut":35,"upsets_per_season":0.87,"seasons_with_upset":57.0,"letgo":[11.6,10.5,9.5,8.5],"letgo_ci":[[9.1,14.4],[8.5,12.5],[6.8,12.2],[5.3,12.3]],"next_per_upset":-0.08,"next_per_upset_ci":[-0.17,0.01],"seasons":2064},{"cut":40,"upsets_per_season":1.09,"seasons_with_upset":66.3,"letgo":[11.7,10.7,9.7,8.8],"letgo_ci":[[9.2,14.8],[8.7,12.8],[7.3,12.2],[5.8,12.1]],"next_per_upset":-0.08,"next_per_upset_ci":[-0.17,0.01],"seasons":2064},{"cut":45,"upsets_per_season":1.35,"seasons_with_upset":73.9,"letgo":[11.5,10.6,9.8,9.1],"letgo_ci":[[8.7,14.8],[8.5,12.9],[7.5,12.2],[6.3,12.0]],"next_per_upset":-0.07,"next_per_upset_ci":[-0.15,0.01],"seasons":2064},{"cut":50,"upsets_per_season":1.63,"seasons_with_upset":81.6,"letgo":[12.0,11.5,11.0,10.5],"letgo_ci":[[9.1,15.7],[9.0,14.0],[8.5,13.5],[7.7,13.8]],"next_per_upset":-0.07,"next_per_upset_ci":[-0.15,-0.01],"seasons":2064}],"method":"Issue 223 calls a win an upset when our Elo gave it under 30 in 100. That line is a\nchoice. This re-runs the piece's two models at every cutoff from 10 to 50 in 100, so\nthe reader can drag the line and see whether the finding survives:","draws":400,"auburn":[{"opp":"Baylor","score":"17-16","chance":63.4},{"opp":"Southern Miss","score":"43-8","chance":78.4},{"opp":"Vanderbilt","score":"21-15","chance":17.7},{"opp":"Georgia","score":"27-24","chance":3.3},{"opp":"Arkansas","score":"26-23","chance":71.4},{"opp":"Mississippi State","score":"41-9","chance":50.6},{"opp":"Samford","score":"59-17","chance":94.0},{"opp":"Alabama","score":"30-23","chance":13.0}]}/*END_UPSET_DATA*/;
 (function () {
   const NS = "http://www.w3.org/2000/svg";
   const cut = document.getElementById("cut"), out = document.getElementById("cut-out"), live = document.getElementById("live");
@@ -232,7 +241,9 @@ const D = /*UPSET_DATA*/{"cuts":[{"cut":10,"upsets_per_season":0.07,"seasons_wit
       (wide ? " (Few coaches pull off three upsets this rare, so the whiskers are long.)" : "");
     live.innerHTML = `<strong>At ${c.cut} in 100:</strong> ${r(c.seasons_with_upset)} of every 100 team-seasons include at least one upset. ` +
       `A 6&ndash;6 coach with none is let go about ${r(c.letgo[0])} times in 100; with three, about ${r(c.letgo[3])}. ${verdict} ` +
-      `Next season, each upset is worth ${c.next_per_upset > 0 ? "+" : "&minus;"}${Math.abs(c.next_per_upset).toFixed(2)} wins: nothing.`;
+      `Next season, each upset is worth ${c.next_per_upset > 0 ? "+" : "&minus;"}${Math.abs(c.next_per_upset).toFixed(2)} wins: nothing.` +
+      (() => { const u = D.auburn.filter(g => g.chance < c.cut);
+               return ` <br><span class="aub">Auburn&rsquo;s 2026 at this line: ${u.length ? u.length + (u.length === 1 ? " upset (" : " upsets (") + u.map(g => g.opp + ", " + Math.round(g.chance) + " in 100").join("; ") + ")" : "no upsets"}.</span>`; })();
   }
 
   function render() {

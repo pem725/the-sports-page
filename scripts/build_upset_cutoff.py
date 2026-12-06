@@ -98,6 +98,28 @@ for cut in CUTS:
           f"{out['cuts'][-1]['letgo'][3]}  next wins per upset {cb[3]:+.2f}  "
           f"seasons with an upset {out['cuts'][-1]['seasons_with_upset']}%")
 
+# The opening case (editor, 2026-12-06): Auburn's 2026 wins under first-year coach Alex
+# Golesh, each with the pregame chance from the SAME Elo, carried into 2026 exactly as the
+# Issue 223 receipt does for Cincinnati (data/ypp-cfb-games.json; ESPN home/away).
+r26 = collections.defaultdict(lambda: 1500.0, {t: 1500 + (v - 1500) * U.CARRY for t, v in U.elo_games()[1].items()})
+aub = []
+wk26 = json.load(open(REPO / "data/ypp-cfb-games.json"))["weeks"]
+for wk in sorted(wk26, key=int):
+    for _gid, sides in wk26[wk]:
+        H = next((s for s in sides if s[2] == "home"), sides[0]); A_ = next(s for s in sides if s is not H)
+        ph = 1 / (1 + 10 ** (-(r26[H[1]] + U.HOME - r26[A_[1]]) / 400))
+        if H[5] == A_[5]:
+            continue
+        for me, op, pf, pg, pp in ((H, A_, H[5], A_[5], ph), (A_, H, A_[5], H[5], 1 - ph)):
+            if me[1] == "Auburn" and pf > pg:
+                aub.append(dict(opp=op[1], score=f"{pf}-{pg}", chance=round(100 * pp, 1)))
+        y = 1.0 if H[5] > A_[5] else 0.0
+        wd = (r26[H[1]] + U.HOME - r26[A_[1]]) if y else (r26[A_[1]] - r26[H[1]] - U.HOME)
+        r26[H[1]] += U.K * math.log(abs(H[5] - A_[5]) + 1) * 2.2 / (wd * 0.001 + 2.2) * (y - ph)
+        r26[A_[1]] -= U.K * math.log(abs(H[5] - A_[5]) + 1) * 2.2 / (wd * 0.001 + 2.2) * (y - ph)
+out["auburn"] = aub
+print("Auburn 2026 wins:", ", ".join(f"{g['opp']} {g['chance']:.0f}" for g in aub))
+
 (REPO / "data/upset-cutoff.json").write_text(json.dumps(out, indent=1))
 print("wrote data/upset-cutoff.json")
 
@@ -112,5 +134,9 @@ if page.exists():
                      html, count=1, flags=re.S)
     if n != 1:
         raise SystemExit(f"{page.name}: data markers not found")
+    # printed chances in the prose: <span data-aub="Georgia">3</span>
+    for g in aub:
+        new = re.sub(rf'(<span data-aub="{re.escape(g["opp"])}">)[^<]*(</span>)',
+                     lambda m: f"{m.group(1)}{g['chance']:.0f}{m.group(2)}", new)
     page.write_text(new)
     print(f"injected into {page.relative_to(REPO)}")
