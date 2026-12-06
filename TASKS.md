@@ -462,3 +462,8 @@ Probably a lot. If something here is wrong, or a better question suggests itself
 while working on one of these, **write the better question down here rather than
 quietly substituting it.** The value of this file is that it is honest about what
 is not done.
+
+## Snapshot freezer: a 0.0 spread is stored as if it were a real line (found 2026-12-06)
+- **Question:** `snapshot_ratings.py` averaged CFBD lines on Thu 12/3 and stored `UCLA @ Indiana: 0.0`; the books closed Indiana -14. A placeholder got scored as a pick'em, and `brier_scorecard.py` counts it.
+- **Done looks like:** the freezer records which providers it averaged and refuses (or flags) a 0.0 when the opener is missing or the providers disagree; the Brier scorecard skips flagged lines. Re-check the season's 551 games for other 0.0 lines and say in the next Sunday Edition if the season gap moves.
+- **Trap:** a true pick'em is also 0. Do not drop every zero; compare against spreadOpen and the moneylines.

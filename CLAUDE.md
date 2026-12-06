@@ -435,6 +435,11 @@ have computed NNN = 035, found no draft, and built a second edition from web sea
    PUBLISH-META: `python3 scripts/add_topic_glyph.py --topic CFB queue/sunday-NNN.html`
    (CFB in football season; the sport of the lead otherwise). Copy the same
    `<span class="hed-glyph">` into the index.html entry. Every Sunday lacked one until 2026-11-30.
+   **And its own share links**: the template's share buttons point at the template itself
+   (a 404) with its example headline, and No. 034 went out that way. Run
+   `python3 -c "import sys; sys.path.insert(0,'scripts'); from inject_share import inject_into; inject_into('queue/sunday-NNN.html')"`,
+   then put the real `og:description` back (it falls back to the generic line).
+   `sunday_ready.py` refuses a page whose share links still name the template (2026-12-06).
 
 8. **Move the file**:
    ```

@@ -195,14 +195,21 @@ def main():
     if week is None:
         raise SystemExit("no completed weeks yet")
     sat = saturday(week)
-    nfl = nfl_today(datetime.date.fromisoformat(a.date) if a.date else None)
-    cfb_html, watch_html = blocks(sat, nfl)
+    try:
+        nfl = nfl_today(datetime.date.fromisoformat(a.date) if a.date else None)
+    except Exception as e:                    # ESPN refuses some networks (403); the college
+        print(f"  NFL card unavailable ({type(e).__name__}: {e}); "  # recap must not die with it
+              "NFL block left as its marker -- fill it from a primary feed or leave it out")
+        nfl = None
+    cfb_html, watch_html = blocks(sat, nfl or [])
 
     if a.inject:
         p = pathlib.Path(a.inject)
         t = p.read_text()
-        for marker, html in (("<!-- CFB_RECAP_BLOCK -->", cfb_html),
-                             ("<!-- NFL_WATCH_BLOCK -->", watch_html)):
+        pairs = [("<!-- CFB_RECAP_BLOCK -->", cfb_html)]
+        if nfl is not None:
+            pairs.append(("<!-- NFL_WATCH_BLOCK -->", watch_html))
+        for marker, html in pairs:
             if marker not in t:
                 print(f"  marker {marker} not present; skipped")
                 continue
@@ -218,8 +225,8 @@ def main():
         line = f", line {g['line']}" if g["line"] else ""
         print(f"    {g['winner'][:22]:<23}beat {g['loser'][:20]:<21}"
               f"{g['ws']}-{g['ls']:<4} 1 in {1/g['p']:.0f}{line}")
-    print(f"\n  NFL today, closest first ({len(nfl)} games with a line):\n")
-    for g in nfl[:6]:
+    print(f"\n  NFL today, closest first ({len(nfl or [])} games with a line):\n")
+    for g in (nfl or [])[:6]:
         print(f"    {g['away']:>4} at {g['home']:<5}{g['fav']} by {g['spread']:<5.1f}"
               f"{g['p_fav']*100:>5.0f}%   {g['kick']}")
     print("\n  --- HTML blocks ---\n")

@@ -21,6 +21,12 @@ CHECKS = [
     (r"\{\{[A-Z_]+\}\}", "template placeholder"),
     (r"<!--\s*DRAFT\b", "marked DRAFT"),
     (r"<!--\s*READERSHIP_BLOCK\s*-->", "readership block not injected"),
+    # Added 2026-12-06: the template's share buttons point at the template itself
+    # (published/sunday-recap-template.html, a 404) with its example headline, and
+    # No. 034 went out that way. Fix: python3 -c "import sys; sys.path.insert(0,
+    # 'scripts'); from inject_share import inject_into; inject_into('queue/sunday-NNN.html')"
+    (r"sunday-recap-template\.html", "share links still point at the template"),
+    (r"Two%20Weeks%2C%20Ten%20Issues", "share text is the template's example headline"),
 ]
 
 
