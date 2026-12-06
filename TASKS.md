@@ -467,3 +467,7 @@ is not done.
 - **Question:** `snapshot_ratings.py` averaged CFBD lines on Thu 12/3 and stored `UCLA @ Indiana: 0.0`; the books closed Indiana -14. A placeholder got scored as a pick'em, and `brier_scorecard.py` counts it.
 - **Done looks like:** the freezer records which providers it averaged and refuses (or flags) a 0.0 when the opener is missing or the providers disagree; the Brier scorecard skips flagged lines. Re-check the season's 551 games for other 0.0 lines and say in the next Sunday Edition if the season gap moves.
 - **Trap:** a true pick'em is also 0. Do not drop every zero; compare against spreadOpen and the moneylines.
+
+## check_scores.py: rematches and a silent ESPN outage (found 2026-12-06)
+- Georgia Southern beat Louisiana Tech 41-3 (Nov 28) and 41-17 (Sun Belt title, Fri Dec 4). The checker matched 41-17 to the first game and called it WRONG; the title game was missing because ESPN's scoreboard 403s from the workstation and `espn_day()` returns [] on any error. Sunday 035 marks those two rows `data-scorecheck="skip"` (confirmed by CFBD, the Sun Belt's release and the AP).
+- **Done looks like:** a failed day is reported ("ESPN unreachable for 12-04: N games unchecked"), never treated as "no games"; with two meetings in the window, match the one whose score fits before calling WRONG; fall back to CFBD as first feed when ESPN refuses.
