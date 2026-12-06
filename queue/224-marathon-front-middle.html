@@ -1,0 +1,270 @@
+<!-- PUBLISH-META
+topic: Methods
+decay: keeps
+receipt: scripts/receipts/224-marathon-front-middle.py
+tags: Methods, Marathon, Averages
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Sports Page — Marathons Under 2:10: 42 in 2001. This Year, 547.</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Roboto+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink:    #1a1208;
+  --cream:  #f5f0e8;
+  --aged:   #e0d8c5;
+  --rust:   #b83a1e;
+  --steel:  #2c4a6e;
+  --gold:   #c9962a;
+  --muted:  #6b5e4a;
+  --div:    #c8b99a;
+  --card:   #ede5d2;
+  --green:  #2a6e3f;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--aged);color:var(--ink);font-family:'Libre Baskerville',Georgia,serif;font-size:16px;line-height:1.72;padding:1.5rem 1rem 3rem}
+
+.masthead{max-width:820px;margin:0 auto;text-align:center;border-top:4px solid var(--ink);padding:.5rem 0 0}
+.kicker{font-family:'Roboto Mono',monospace;font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.title{font-family:'Playfair Display',serif;font-size:clamp(2rem,5vw,3.2rem);font-weight:700;line-height:1.1;letter-spacing:.04em;text-transform:uppercase;margin:.1rem 0}
+.tagline{font-family:'Playfair Display',serif;font-style:italic;font-size:.95rem;color:var(--muted);margin:.2rem 0 .4rem}
+.datebar{display:flex;justify-content:space-between;font-family:'Roboto Mono',monospace;font-size:.65rem;color:var(--muted);letter-spacing:.1em;border-top:1px solid var(--ink);border-bottom:3px double var(--ink);padding:.3rem 0;margin-top:.3rem}
+
+.paper{max-width:820px;margin:.8rem auto 0;background:var(--cream);padding:2.5rem 3rem 2.8rem;box-shadow:0 6px 40px rgba(0,0,0,.2);border:1px solid var(--div)}
+@media(max-width:600px){.paper{padding:1.6rem 1.4rem}}
+
+.hed{font-family:'Playfair Display',serif;font-size:clamp(2rem,5vw,3.1rem);font-weight:900;line-height:1.12;margin-bottom:.4rem}
+.hed em{color:var(--rust);font-style:italic}
+.deck{font-family:'Libre Baskerville',serif;font-style:italic;font-size:1.1rem;color:var(--muted);border-left:3px solid var(--rust);padding-left:.9rem;margin:.8rem 0 1.2rem;line-height:1.5}
+.byline{font-family:'Roboto Mono',monospace;font-size:.68rem;letter-spacing:.1em;color:var(--muted);text-transform:uppercase;margin-bottom:1.4rem}
+
+.stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--div);border:1px solid var(--div);margin:0 0 1.8rem}
+@media(max-width:460px){.stat-row{grid-template-columns:1fr 1fr}}
+.sc{background:var(--card);padding:1rem .8rem;text-align:center}
+.sc .v{font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:900;line-height:1}
+.sc .v.bad{color:var(--rust)}.sc .v.now{color:var(--steel)}.sc .v.good{color:var(--green)}
+.sc .l{font-family:'Roboto Mono',monospace;font-size:.63rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:.25rem}
+
+.sh{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;border-bottom:2px solid var(--rust);padding-bottom:.2rem;margin:2rem 0 1rem}
+
+.pull{border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);padding:.9rem 0;margin:1.8rem 0;text-align:center}
+.pull p{font-family:'Playfair Display',serif;font-size:1.35rem;font-weight:700;font-style:italic;color:var(--steel);line-height:1.45}
+.pull cite{font-family:'Roboto Mono',monospace;font-size:.65rem;color:var(--muted);letter-spacing:.1em;display:block;margin-top:.5rem}
+
+p{margin-bottom:1rem}
+p:last-child{margin-bottom:0}
+
+.footer{border-top:3px double var(--ink);padding-top:.7rem;margin-top:2rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.3rem;font-family:'Roboto Mono',monospace;font-size:.63rem;color:var(--muted);letter-spacing:.07em}
+hr{border:none;border-top:1px solid var(--div);margin:1.5rem 0}
+.skip-link{position:absolute;top:-40px;left:0;background:var(--ink);color:var(--cream);padding:.5rem 1rem;z-index:100;font-family:"Roboto Mono",monospace;font-size:.75rem;transition:top .2s}.skip-link:focus{top:0}
+
+/* Concept-primer (i) component — see /concepts/ */
+.cc{position:relative;display:inline-block;white-space:nowrap}
+.cc-i{display:inline-flex;align-items:center;justify-content:center;width:1.05em;height:1.05em;margin-left:.2em;border-radius:50%;border:1.4px solid var(--gold);background:transparent;color:var(--gold);font-family:'Playfair Display',serif;font-size:.7em;font-weight:700;font-style:italic;text-decoration:none;line-height:1;cursor:help;vertical-align:.18em;transition:background .15s,color .15s}
+.cc-i::before{content:"i"}
+.cc-i:hover,.cc-i:focus{background:var(--gold);color:var(--cream);outline:none}
+.cc[data-preview]:hover::after,.cc[data-preview]:focus-within::after{content:attr(data-preview);position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);background:var(--ink);color:var(--cream);font-family:'Roboto Mono',monospace;font-style:normal;font-weight:400;font-size:.72rem;line-height:1.55;letter-spacing:.02em;padding:.65rem .85rem;border-radius:3px;box-shadow:0 4px 14px rgba(0,0,0,.25);width:min(280px,calc(100vw - 2rem));white-space:normal;text-align:left;z-index:50;pointer-events:none}
+@media(max-width:520px){.cc[data-preview]:hover::after{left:0;transform:none}}
+.watch{border:2px solid var(--steel);background:var(--card);padding:1.1rem 1.4rem;margin:2rem 0 0}
+.watch-label{font-family:'Roboto Mono',monospace;font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:var(--steel);font-weight:600;margin-bottom:.6rem}
+.w-yday{font-size:.86rem !important;line-height:1.6;background:var(--cream);border-left:3px solid var(--gold);padding:.5rem .7rem;margin:0 0 .8rem !important}
+.w-ylab{font-family:'Roboto Mono',monospace;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-right:.4rem}
+.w-row{border-top:1px solid var(--div);padding:.55rem 0}
+.w-row:first-of-type{border-top:none;padding-top:0}
+.w-sport{font-family:'Roboto Mono',monospace;font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;color:var(--rust);font-weight:600}
+.w-game{font-size:1rem;line-height:1.4;margin:.1rem 0 .2rem}
+.w-time{font-family:'Roboto Mono',monospace;font-size:.7rem;color:var(--muted);margin-left:.5rem}
+.w-why{font-size:.86rem;line-height:1.6;color:var(--ink)}
+.watch-note{font-size:.74rem;color:var(--muted);line-height:1.55;border-top:1px solid var(--div);padding-top:.5rem;margin:.7rem 0 0 !important}
+.box{background:var(--ink);color:#c8b99a;padding:1.4rem 1.6rem;margin:1.8rem 0}
+.box h3{font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:700;color:var(--cream);margin-bottom:.7rem}
+.box p{font-size:.9rem;line-height:1.65;margin-bottom:.7rem}
+.box p:last-child{margin-bottom:0}
+.chart{width:100%;height:auto;display:block}
+
+.hed-glyph{display:inline-flex;align-items:center;vertical-align:-0.08em;margin-right:.44rem}
+.hed-glyph svg{width:.66em;height:.51em}
+</style>
+<!-- Open Graph + Twitter Card -->
+<meta property="og:title" content="Marathons Under 2:10: 42 in 2001. This Year, 547.">
+<meta property="og:description" content="A daily statistics newsletter — one strange number, explained.">
+<meta property="og:url" content="https://thesportspage.net/published/224-marathon-front-middle.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="The Sports Page">
+<meta property="og:image" content="https://thesportspage.net/assets/og/224-marathon-front-middle.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Marathons Under 2:10: 42 in 2001. This Year, 547.">
+<meta name="twitter:description" content="A daily statistics newsletter — one strange number, explained.">
+<meta name="twitter:image" content="https://thesportspage.net/assets/og/224-marathon-front-middle.png">
+<script>
+/* Collapse the GitHub Pages path namespace into the custom domain's. Half of all
+   recorded traffic arrived as /the-sports-page/... because the site answers on
+   both pem725.github.io/the-sports-page and thesportspage.net, and GoatCounter
+   counted them as different pages. Also folds /index.html into /. */
+window.goatcounter = { path: function (p) {
+  return (p.replace(/^\/the-sports-page/, '').replace(/\/index\.html$/, '/')) || '/';
+} };
+</script>
+<script data-goatcounter="https://thesportspage.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "7992ee8f5e134982b2c06f6268da0670"}'></script>
+
+</head>
+<body>
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<!-- MASTHEAD -->
+<div class="masthead">
+  <div class="kicker">The Professor &middot; Methods, 2026</div>
+  <div class="title"><a href="https://thesportspage.net/" style="color:inherit;text-decoration:none"><style>@media(max-width:520px){img[data-emblem]{display:block!important;height:1.25em!important;margin:0 auto .2rem!important}}</style><img data-emblem src="https://thesportspage.net/assets/logo-badge.png" srcset="https://thesportspage.net/assets/logo-badge.png 1x, https://thesportspage.net/assets/logo-badge@2x.png 2x" alt="" width="40" height="40" style="display:inline-block;height:1.05em;width:auto;vertical-align:-.17em;margin-right:.28em;border:none">The Sports Page</a></div>
+  <div class="tagline">Making the numbers mean something since the first pitch</div>
+  <div class="datebar">
+    <span>Vol. I, No. TODO_NN</span>
+    <span>TODO_DATE</span>
+    <span>Free and Family-Friendly</span>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav style="max-width:820px;margin:.4rem auto 0;font-family:'Roboto Mono',monospace;font-size:.7rem;letter-spacing:.08em"><a href="https://thesportspage.net/" style="color:var(--rust);text-decoration:none;border-bottom:1px solid rgba(184,58,30,.3)">&larr; Back to Archive</a></nav>
+
+<!-- PAPER -->
+<div id="main-content" class="paper">
+
+  <h1 class="hed"><span class="hed-glyph" style="color:var(--muted)" title="Methods"><svg class="tg" width="26" height="20" viewBox="0 0 26 20" aria-hidden="true"><path d="M13 3v13M6 16h14" stroke="currentColor" stroke-width="1.6"/><path d="M6.2 6.4h13.6" stroke="currentColor" stroke-width="1.5"/><path d="M6.9 6.6 4.2 11.4h5.4Z" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round"/><path d="M19.1 6.6 16.4 11.4h5.4Z" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round"/></svg></span>Marathons Under 2:10: 42 in 2001. <em>This Year, 547.</em></h1>
+
+  <div class="deck">
+    The fastest marathoners left everyone behind. In 2001, <span data-claim="sub210_2001">42</span> marathons anywhere in the world were run under 2:10. This year, <span data-claim="sub210_2026">547</span>. But in ten big American marathons, the runner in the middle of the pack got slower, not faster. Both are true at once, and the reason is the most useful idea in statistics: an average is a picture of a crowd, and the crowd changed.
+  </div>
+
+  <div class="byline">By The Sports Page &middot; The Professor &middot; Lesson: an average describes a crowd</div>
+
+  <div class="stat-row">
+    <div class="sc"><div class="v bad"><span data-claim="sub205_2026">54</span></div><div class="l">Men Under 2:05 This Year (2001: <span data-claim="sub205_2001">0</span>)</div></div>
+    <div class="sc"><div class="v now"><span data-claim="w220_2026">51</span></div><div class="l">Women Under 2:20 This Year (2001: <span data-claim="w220_2001">2</span>)</div></div>
+    <div class="sc"><div class="v good"><span data-claim="men_middle_slower">9</span> of 10</div><div class="l">Big US Races Where the Middle Man Got Slower</div></div>
+  </div>
+
+  <p><strong>The question:</strong> if the best marathoners keep getting faster, why do the average finishing times look slower?</p>
+
+  <p><strong>The answer, with its number:</strong> because those are two different crowds. Count every marathon in the world run under 2:10 by a man. In 2001 there were <span data-claim="sub210_2001">42</span>. In 2025 there were <span data-claim="sub210_2025">484</span>, about <span data-claim="sub210_growth" data-round="1">12</span> times as many. Now look at <span data-claim="us_finishers_m" data-round="0.1">3.3</span> million finishers of ten big American marathons from 2000 to 2019. In <span data-claim="men_middle_slower">9</span> of the 10 races, the man in the exact middle finished slower at the end than at the start.</p>
+
+  <p><strong>Here is the surprising part.</strong> You would expect the sport to rise together, the way a tide lifts every boat. It did not. The front pulled away from the middle. And you will be able to spot this pattern far from running: any time someone tells you an average went up or down, you will ask who joined the crowd.</p>
+
+  <h2 class="sh">The front: a gold rush</h2>
+
+  <figure style="margin:1.2rem 0">
+<svg class="chart" viewBox="0 0 640 300" role="img" aria-label="Marathons run under 2:10 by men worldwide each year, 2001 to 2026: 42 in 2001, 149 in 2016, 484 in 2025 and 547 so far in 2026.">
+<line x1="46" x2="632" y1="250.0" y2="250.0" stroke="#c8b99a" stroke-width="1.2"/>
+<text x="40" y="254.0" text-anchor="end" font-family="'Roboto Mono',monospace" font-size="17" fill="#6b5e4a">0</text>
+<line x1="46" x2="632" y1="194.5" y2="194.5" stroke="#c8b99a" stroke-width="0.6"/>
+<text x="40" y="198.5" text-anchor="end" font-family="'Roboto Mono',monospace" font-size="17" fill="#6b5e4a">150</text>
+<line x1="46" x2="632" y1="139.0" y2="139.0" stroke="#c8b99a" stroke-width="0.6"/>
+<text x="40" y="143.0" text-anchor="end" font-family="'Roboto Mono',monospace" font-size="17" fill="#6b5e4a">300</text>
+<line x1="46" x2="632" y1="83.5" y2="83.5" stroke="#c8b99a" stroke-width="0.6"/>
+<text x="40" y="87.5" text-anchor="end" font-family="'Roboto Mono',monospace" font-size="17" fill="#6b5e4a">450</text>
+<line x1="46" x2="632" y1="28.0" y2="28.0" stroke="#c8b99a" stroke-width="0.6"/>
+<text x="40" y="32.0" text-anchor="end" font-family="'Roboto Mono',monospace" font-size="17" fill="#6b5e4a">600</text>
+<rect x="48.7" y="234.5" width="17.1" height="15.5" fill="#2c4a6e" opacity=".88"/>
+<text x="57.3" y="267" text-anchor="middle" font-family="'Roboto Mono',monospace" font-size="17" fill="#6b5e4a">'01</text>
+<rect x="71.2" y="227.4" width="17.1" height="22.6" fill="#2c4a6e" opacity=".88"/>
+<rect x="93.8" y="214.1" width="17.1" height="35.9" fill="#2c4a6e" opacity=".88"/>
+<rect x="116.3" y="228.2" width="17.1" height="21.8" fill="#2c4a6e" opacity=".88"/>
+<rect x="138.9" y="229.3" width="17.1" height="20.7" fill="#2c4a6e" opacity=".88"/>
+<rect x="161.4" y="228.2" width="17.1" height="21.8" fill="#2c4a6e" opacity=".88"/>
+<text x="170.0" y="267" text-anchor="middle" font-family="'Roboto Mono',monospace" font-size="17" fill="#6b5e4a">'06</text>
+<rect x="183.9" y="220.4" width="17.1" height="29.6" fill="#2c4a6e" opacity=".88"/>
+<rect x="206.5" y="212.3" width="17.1" height="37.7" fill="#2c4a6e" opacity=".88"/>
+<rect x="229.0" y="204.9" width="17.1" height="45.1" fill="#2c4a6e" opacity=".88"/>
+<rect x="251.6" y="195.2" width="17.1" height="54.8" fill="#2c4a6e" opacity=".88"/>
+<rect x="274.1" y="192.3" width="17.1" height="57.7" fill="#2c4a6e" opacity=".88"/>
+<text x="282.7" y="267" text-anchor="middle" font-family="'Roboto Mono',monospace" font-size="17" fill="#6b5e4a">'11</text>
+<rect x="296.6" y="168.6" width="17.1" height="81.4" fill="#2c4a6e" opacity=".88"/>
+<rect x="319.2" y="180.1" width="17.1" height="69.9" fill="#2c4a6e" opacity=".88"/>
+<rect x="341.7" y="180.8" width="17.1" height="69.2" fill="#2c4a6e" opacity=".88"/>
+<rect x="364.2" y="186.4" width="17.1" height="63.6" fill="#2c4a6e" opacity=".88"/>
+<rect x="386.8" y="194.9" width="17.1" height="55.1" fill="#2c4a6e" opacity=".88"/>
+<text x="395.3" y="267" text-anchor="middle" font-family="'Roboto Mono',monospace" font-size="17" fill="#6b5e4a">'16</text>
+<rect x="409.3" y="183.0" width="17.1" height="67.0" fill="#2c4a6e" opacity=".88"/>
+<rect x="431.9" y="172.3" width="17.1" height="77.7" fill="#2c4a6e" opacity=".88"/>
+<rect x="454.4" y="143.4" width="17.1" height="106.6" fill="#2c4a6e" opacity=".88"/>
+<rect x="476.9" y="189.3" width="17.1" height="60.7" fill="#2c4a6e" opacity=".88"/>
+<rect x="499.5" y="159.4" width="17.1" height="90.6" fill="#2c4a6e" opacity=".88"/>
+<text x="508.0" y="267" text-anchor="middle" font-family="'Roboto Mono',monospace" font-size="17" fill="#6b5e4a">'21</text>
+<rect x="522.0" y="109.4" width="17.1" height="140.6" fill="#2c4a6e" opacity=".88"/>
+<rect x="544.6" y="90.5" width="17.1" height="159.5" fill="#2c4a6e" opacity=".88"/>
+<rect x="567.1" y="72.4" width="17.1" height="177.6" fill="#2c4a6e" opacity=".88"/>
+<rect x="589.6" y="70.9" width="17.1" height="179.1" fill="#2c4a6e" opacity=".88"/>
+<rect x="612.2" y="47.6" width="17.1" height="202.4" fill="#b83a1e" opacity=".88"/>
+<text x="620.7" y="267" text-anchor="middle" font-family="'Roboto Mono',monospace" font-size="17" fill="#6b5e4a">'26*</text>
+<text x="57.3" y="228.5" text-anchor="middle" font-family="'Roboto Mono',monospace" font-size="19" font-weight="600" fill="#1a1208">42</text>
+<text x="395.3" y="188.9" text-anchor="middle" font-family="'Roboto Mono',monospace" font-size="19" font-weight="600" fill="#1a1208">149</text>
+<text x="598.2" y="64.9" text-anchor="middle" font-family="'Roboto Mono',monospace" font-size="19" font-weight="600" fill="#1a1208">484</text>
+<text x="620.7" y="41.6" text-anchor="middle" font-family="'Roboto Mono',monospace" font-size="19" font-weight="600" fill="#1a1208">547</text>
+<text x="46" y="14" font-family="'Roboto Mono',monospace" font-size="17" fill="#6b5e4a">marathons under 2:10, men, worldwide</text>
+<text x="632" y="14" text-anchor="end" font-family="'Roboto Mono',monospace" font-size="17" fill="#6b5e4a">* 2026 through Dec. 6</text>
+</svg>
+    <figcaption style="font-family:'Roboto Mono',monospace;font-size:.7rem;color:var(--muted);margin-top:.4rem">Every men&rsquo;s marathon under 2:10 on World Athletics&rsquo; yearly lists. 2020 dips because most races were canceled.</figcaption>
+  </figure>
+
+  <p>Notice the shape. It is not a smooth climb. It sits around 150 to 180 a year through the 2010s, jumps in 2019, falls when races stopped in 2020, then takes off. Men under 2:05 went from <span data-claim="sub205_2001">0</span> to <span data-claim="sub205_2026">54</span> this year. Women under 2:20 went from <span data-claim="w220_2001">2</span> to <span data-claim="w220_2026">51</span>. Americans count too: in 2001 just <span data-claim="usa215_2001">1</span> American man broke 2:15. This year <span data-claim="usa215_2026">61</span> have.</p>
+
+  <p>The jumps line up with new racing shoes, and with better training and fueling. Lining up is not proof, and we will not pretend it is. Part of the rise is also better record-keeping, since today&rsquo;s lists miss fewer races.</p>
+
+  <h2 class="sh">The middle: a bigger, slower crowd</h2>
+
+  <p>Now take the same ten races and compare the first three years (2000&ndash;02) with the last three (2017&ndash;19). Using three years keeps one hot race day from deciding anything.</p>
+
+  <table style="width:100%;border-collapse:collapse;font-size:.9rem;margin:1rem 0">
+    <thead><tr style="font-family:'Roboto Mono',monospace;font-size:.66rem;text-transform:uppercase;color:var(--muted);border-bottom:2px solid var(--steel)"><th style="text-align:left;padding:.3rem">Ten races pooled</th><th style="padding:.3rem">The middle finisher</th><th style="padding:.3rem">The top 1 in 100</th></tr></thead>
+    <tbody>
+      <tr style="border-bottom:1px solid var(--div)"><td style="padding:.4rem">Men</td><td style="text-align:center"><span data-claim="men_median_change">7.7</span> minutes slower</td><td style="text-align:center"><span data-claim="men_top1_gain">4.5</span> minutes faster</td></tr>
+      <tr><td style="padding:.4rem">Women</td><td style="text-align:center"><span data-claim="women_median_change">4.7</span> minutes slower</td><td style="text-align:center"><span data-claim="women_top1_gain">6.8</span> minutes faster</td></tr>
+    </tbody>
+  </table>
+
+  <p>Race by race it holds up. The middle finisher got slower in <span data-claim="men_middle_slower">9</span> of 10 races for men and <span data-claim="women_middle_slower">8</span> of 10 for women. The top 1 in 100 got faster in <span data-claim="men_top1_faster">7</span> and <span data-claim="women_top1_faster">6</span>. Nobody got worse at running. More people run marathons now, for more reasons, and many of them are out there to finish, not to race. Berlin had <span data-claim="berlin_1974">244</span> finishers in 1974 and <span data-claim="berlin_2019">43,987</span> in 2019.</p>
+
+  <div class="pull">
+    <p>The time did not change. The world around it did.</p>
+    <cite>&mdash; The Sports Page</cite>
+  </div>
+
+  <p><strong>Try it with your own time.</strong> A man&rsquo;s 2:12 had <span data-claim="ahead212_2001">144</span> faster marathons ahead of it in 2001 and <span data-claim="ahead212_2026">884</span> this year. A man&rsquo;s 5:00 beat <span data-claim="beat500_2000">25</span> of every 100 finishers in those big races in 2000 and <span data-claim="beat500_2019">31</span> in 2019. <a href="https://thesportspage.net/published/marathon-rank.html">Type in any time and see where it would have ranked, every year</a>.</p>
+
+  <h2 class="sh">What to take home</h2>
+
+  <p>An average is a portrait of whoever showed up. When the crowd changes, the average moves even if nobody in it got better or worse. So before you read anything into a rising or falling average (test scores, wait times, marathon times), ask the question that comes first: who joined, and who left?</p>
+
+  <p style="font-size:.8rem;color:var(--muted)">Methods: the front comes from World Athletics&rsquo; yearly marathon lists, every performance, 2001 through Dec. 6, 2026; we read each year down to 2:15:00 (men) and 2:30:00 (women). The middle comes from 3.3 million finishers of Chicago, New York, Marine Corps, Twin Cities, Houston, Philadelphia, Los Angeles, Honolulu, California International and Grandma&rsquo;s, 2000&ndash;2019: &ldquo;Marathon Data 2000&ndash;2019,&rdquo; Colorado School of Mines, <a href="https://zenodo.org/records/6959864" target="_blank" rel="noopener">Zenodo</a>, licensed <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Berlin counts from the race&rsquo;s official records. Counts were checked against Toni Reavis&rsquo;s published tallies. Code: scripts/fetch_marathon_depth.py, marathon_us_middle.py and build_marathon_rank.py.</p>
+
+  <!-- ASK BLOCK -- keep this in every issue. Reader questions are the best input we get. -->
+  <div style="border-top:1px solid var(--div);border-bottom:1px solid var(--div);padding:.9rem 0;margin:2rem 0 0;text-align:center">
+    <p style="font-family:'Roboto Mono',monospace;font-size:.68rem;letter-spacing:.06em;color:var(--muted);margin:0">
+      Argued about something you could not settle?
+      <a href="mailto:ideas@thesportspage.net?subject=The+Sports+Page+%E2%80%94+A+Reader+Asks&body=Here+is+something+I+have+argued+about+and+cannot+settle%3A%0A%0A%0A%0AWhy+it+bugs+me%3A%0A%0A%0A%0A%E2%80%94+" style="color:var(--rust);text-decoration:none;border-bottom:1px solid rgba(184,58,30,.35)">Send it to us</a>
+      &middot;
+      <a href="https://thesportspage.net/ask.html" style="color:var(--steel);text-decoration:none">what makes a good question</a>
+    </p>
+  </div>
+
+  <!-- FOOTER -->
+  <!-- WATCH_BLOCK -->
+  <div class="footer">
+    <span>The Sports Page</span>
+    <span>Vol. I, No. TODO_NN &middot; TODO_DATE</span>
+    <span>One Question Per Issue, Answered With Numbers.</span>
+  </div>
+  <div style="text-align:center;font-family:'Roboto Mono',monospace;font-size:.58rem;color:var(--muted);letter-spacing:.08em;margin-top:.8rem">Licensed under <a href="https://thesportspage.net/license.html" style="color:var(--rust);text-decoration:none;border-bottom:1px solid rgba(184,58,30,.3)">The Sports Page License</a> &middot; Borrow it, give it back better &middot; Non-commercial, attribution required</div>
+  <div style="text-align:center;font-family:'Roboto Mono',monospace;font-size:.58rem;color:var(--muted);letter-spacing:.08em;margin-top:.25rem"><a href="https://thesportspage.net/commercial-gain-quiz.html" style="color:var(--rust);text-decoration:none;border-bottom:1px solid rgba(184,58,30,.3)">Not sure what counts as commercial? Take the 2-minute quiz &rarr;</a></div>
+
+</div>
+
+<!-- SHARE SECTION will be injected here at publish time -->
+
+</body>
+</html>
