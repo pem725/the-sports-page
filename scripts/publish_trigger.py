@@ -22,6 +22,8 @@ token limited to this repo's Actions (the AI box). It never prints the token.
 Safe to fire twice: it does nothing when today's issue is live or a publish run is
 already going, it never fires before 4:30am ET or on a Sunday, and the publisher's
 own once-a-day guard is behind all of that.
+
+A network failure is retried: 4 tries, a minute apart (added 2026-12-07).
 """
 import datetime
 import json
@@ -30,6 +32,7 @@ import re
 import shutil
 import subprocess
 import sys
+import time
 import urllib.request
 
 REPO = "pem725/the-sports-page"
@@ -53,6 +56,10 @@ def notify(msg):
         subprocess.run(["notify-send", "The Sports Page", msg], env=env, timeout=10, check=False)
 
 
+class NoCredentials(Exception):
+    """Not a network failure, so never retried."""
+
+
 def api(path, method="GET", body=None):
     """GitHub REST: through gh when it is installed and logged in, else with the token."""
     if shutil.which("gh"):
@@ -66,7 +73,7 @@ def api(path, method="GET", body=None):
         return json.loads(p.stdout) if p.stdout.strip() else {}
     tok = os.environ.get("GITHUB_DISPATCH_TOKEN")
     if not tok:
-        raise RuntimeError("no gh and no GITHUB_DISPATCH_TOKEN; cannot reach GitHub")
+        raise NoCredentials("no gh and no GITHUB_DISPATCH_TOKEN; cannot reach GitHub")
     req = urllib.request.Request(f"https://api.github.com/{path.lstrip('/')}", method=method,
                                  data=json.dumps(body).encode() if body else None,
                                  headers={"Authorization": f"Bearer {tok}",
@@ -78,7 +85,23 @@ def api(path, method="GET", body=None):
 
 
 def todays_issue(today):
-    """(number, headline) if index.html on main already lists an issue dated today."""
+    """(number, headline) if today's issue is already on main.
+
+    First asks the API for a "Publish Issue #N" commit made since midnight ET. The API is
+    not cached. raw.githubusercontent.com is: on 2026-12-07 it still served Sunday's index
+    10+ minutes after Issue #252 landed, so it alone would have reported "not live"."""
+    day = datetime.datetime.combine(today, datetime.time(0, 0)).astimezone(datetime.timezone.utc)
+    iso = lambda d: d.strftime("%Y-%m-%dT%H:%M:%SZ")
+    try:
+        commits = api(f"/repos/{REPO}/commits?sha=main&per_page=20"
+                      f"&since={iso(day)}&until={iso(day + datetime.timedelta(days=1))}")
+    except (OSError, RuntimeError) as e:   # e.g. 403: the AI box's token reads Actions only
+        print(f"commit check unavailable ({type(e).__name__}); using index.html")
+        commits = []
+    for c in commits:
+        m = re.match(r"Publish Issue #(\d+): (.*)", c["commit"]["message"])
+        if m:
+            return int(m.group(1)), m.group(2).splitlines()[0]
     url = f"https://raw.githubusercontent.com/{REPO}/main/index.html"
     with urllib.request.urlopen(urllib.request.Request(url, headers={"Cache-Control": "no-cache"}),
                                 timeout=60) as r:
@@ -130,14 +153,33 @@ def report(alarm):
                        check=False, timeout=60)
 
 
+TRIES, WAIT = 4, 60     # 2026-12-07: the Omen fired at 4:31 before its network was up
+#                         ("Temporary failure in name resolution") and gave up. Retrying the
+#                         WHOLE step is safe: fire() re-checks "already live" and "run going"
+#                         every time, so a dispatch that landed but lost its reply is never
+#                         sent twice.
+
+
+def with_retries(step):
+    for n in range(1, TRIES + 1):
+        try:
+            return step()
+        except (OSError, RuntimeError, subprocess.TimeoutExpired) as e:   # URLError is an OSError
+            if n == TRIES:
+                raise
+            print(f"attempt {n} of {TRIES} failed ({type(e).__name__}: {str(e)[:120]}); "
+                  f"retrying in {WAIT}s")
+            time.sleep(WAIT)
+
+
 if __name__ == "__main__":
     try:
         if "--fire" in sys.argv:
-            fire()
+            with_retries(fire)
         elif "--report" in sys.argv:
-            report("--alarm" in sys.argv)
+            with_retries(lambda: report("--alarm" in sys.argv))
         else:
             print(__doc__)
     except Exception as e:                      # a trigger that dies quietly is the bug we are fixing
-        notify(f"publish trigger error: {type(e).__name__}: {e}"[:200])
+        notify(f"publish trigger error after {TRIES} tries: {type(e).__name__}: {e}"[:200])
         sys.exit(1)
