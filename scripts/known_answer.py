@@ -158,10 +158,34 @@ def test_auc(rng):
           f"auc {low:.2f} when the positives hold the lowest scores")
 
 
+def test_normal_update(rng):
+    # Plant an effect drawn from the prior, observe it through noise: the posterior
+    # interval must hold the planted effect about as often as it claims.
+    hits = 0
+    for _ in range(4000):
+        truth = rng.normal(0, 3)
+        obs = rng.normal(truth, 5.8)
+        r = est.normal_update(0, 3, obs, 5.8, level=0.90)
+        hits += r["lo"] <= truth <= r["hi"]
+    check("normal update: 90% posterior range holds the planted effect ~90%",
+          covers(hits / 4000), f"coverage {hits / 4000:.1%}")
+    r = est.normal_update(0, 3, -6.75, 5.8)
+    check("normal update: weights by precision (data weight 9/(9+33.6))",
+          abs(r["data_weight"] - 9 / (9 + 5.8 ** 2)) < 1e-9, f"weight {r['data_weight']:.3f}")
+
+
+def test_wins_at_most(rng):
+    probs = [0.44, 0.46, 0.23, 0.21, 0.68, 0.54, 0.64, 0.68]
+    sim = (rng.random((200000, 8)) < probs).sum(1)
+    exact = est.wins_at_most(probs, 1)
+    check("wins at most: matches simulation", abs(exact - (sim <= 1).mean()) < 0.004,
+          f"exact {exact:.4f} vs sim {(sim <= 1).mean():.4f}")
+
+
 def main():
     rng = np.random.default_rng(20261130)
     for t in (test_season_projection, test_gamma_poisson, test_stabilization, test_phi,
-              test_repeat_rate, test_auc):
+              test_repeat_rate, test_auc, test_normal_update, test_wins_at_most):
         t(rng)
     bad = [r for r in RESULTS if not r[1]]
     print(f"known-answer tests: {len(RESULTS) - len(bad)} of {len(RESULTS)} passed")

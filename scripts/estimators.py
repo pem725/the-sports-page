@@ -171,3 +171,30 @@ def auc(scores, labels):
     r = stats.rankdata(s)
     n1 = y.sum(); n0 = (~y).sum()
     return float((r[y].sum() - n1 * (n1 + 1) / 2) / (n1 * n0))
+
+
+# ---------------------------------------------------------------------------
+# Updating a belief: normal prior, normal data (the bye-week piece)
+# ---------------------------------------------------------------------------
+def normal_update(prior_mean, prior_sd, data_mean, data_se, level=0.95):
+    """Posterior for an effect when the prior and the data are both normal.
+
+    Each source is weighted by its precision (1 / sd squared), so a tight prior
+    barely moves for a noisy sample and a loose one follows the data. Returns the
+    posterior mean and sd, the interval, and the share of the weight the data got.
+    """
+    wp, wd = 1 / prior_sd ** 2, 1 / data_se ** 2
+    mean = (wp * prior_mean + wd * data_mean) / (wp + wd)
+    sd = math.sqrt(1 / (wp + wd))
+    q = stats.norm.ppf(0.5 + level / 2)
+    return {"mean": mean, "sd": sd, "lo": mean - q * sd, "hi": mean + q * sd,
+            "data_weight": wd / (wp + wd)}
+
+
+def wins_at_most(probs, k):
+    """Chance of k or fewer wins from games with these separate win chances
+    (the Poisson-binomial), by exact convolution."""
+    dist = np.array([1.0])
+    for p in probs:
+        dist = np.convolve(dist, [1 - p, p])
+    return float(dist[:k + 1].sum())
