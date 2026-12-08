@@ -31,6 +31,9 @@ OUT = SCRIPTS / "INDEX.md"
 # tool:    run by hand when needed.
 # bank:    analysis with no published piece yet; a story waiting to be written.
 ROLES = {
+    "fetch_cfp_byes.py": ("tool", "College playoff bye teams' first games and lines -> data/cfp-bye-games.json (Issue 227)"),
+    "cfp_paths.py": ("library", "All 2,048 college playoff brackets: conditional, joint and marginal chances (Issue 228)"),
+    "build_cfp_paths_page.py": ("tool", "Builds cfp-paths.html, the bracket machine, from the frozen snapshot"),
     "nfl_draft_dataset.py": ("receipt", "Issues on the Jets draft series (published/031-033)"),
     "render_issue_audio.py": ("tool", "Turn a published issue into a podcast MP3 (Piper TTS)"),
     "bometer_fetch.py": ("bank", "The Bometer: built, calibrated, found nothing to measure. A confession piece waiting"),

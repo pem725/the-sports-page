@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Sports Page &mdash; The Bracket Machine</title>
+<meta name="description" content="All 2,048 ways the College Football Playoff can go. Lock in a winner and watch every other chance move.">
+<meta property="og:title" content="The Bracket Machine: All 2,048 Ways the Playoff Can Go">
+<meta property="og:description" content="Lock in a winner and watch every other chance move. Conditional, joint and marginal probability, done by counting.">
+<meta property="og:url" content="https://thesportspage.net/cfp-paths.html">
+<meta property="og:type" content="website">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Roboto+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1a1208;--cream:#f5f0e8;--aged:#e0d8c5;--rust:#b83a1e;--steel:#2c4a6e;--gold:#c9962a;--muted:#6b5e4a;--div:#c8b99a;--card:#ede5d2}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--aged);color:var(--ink);font-family:'Libre Baskerville',Georgia,serif;font-size:16px;line-height:1.7;padding:1.5rem 1rem 3rem}
+.masthead{max-width:980px;margin:0 auto;text-align:center;border-top:4px solid var(--ink);padding:.5rem 0 0}
+.kicker{font-family:'Roboto Mono',monospace;font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.title{font-family:'Playfair Display',serif;font-size:clamp(1.6rem,4vw,2.6rem);font-weight:700;letter-spacing:.04em;text-transform:uppercase;margin:.1rem 0}
+.title a{color:inherit;text-decoration:none}
+.datebar{display:flex;justify-content:space-between;font-family:'Roboto Mono',monospace;font-size:.65rem;color:var(--muted);letter-spacing:.1em;border-top:1px solid var(--ink);border-bottom:3px double var(--ink);padding:.3rem 0;margin-top:.3rem}
+.paper{max-width:980px;margin:.8rem auto 0;background:var(--cream);padding:2rem 2.2rem 2.4rem;box-shadow:0 6px 40px rgba(0,0,0,.2);border:1px solid var(--div)}
+@media(max-width:600px){.paper{padding:1.2rem .8rem}}
+h1{font-family:'Playfair Display',serif;font-size:clamp(1.7rem,4vw,2.4rem);font-weight:900;line-height:1.12;margin-bottom:.4rem}
+h2{font-family:'Playfair Display',serif;font-size:1.25rem;font-weight:900;margin:1.4rem 0 .4rem}
+.deck{font-style:italic;font-size:1rem;color:var(--muted);border-left:3px solid var(--rust);padding-left:.9rem;margin:.6rem 0 1.2rem;line-height:1.5}
+.chips{display:flex;gap:.3rem;flex-wrap:wrap;margin:.3rem 0 .8rem;font-family:'Roboto Mono',monospace;font-size:.68rem}
+.chips button,.btn{font:inherit;font-family:'Roboto Mono',monospace;font-size:.68rem;letter-spacing:.06em;padding:.3rem .6rem;border:1px solid var(--div);background:var(--card);color:var(--ink);cursor:pointer}
+.chips button[aria-pressed="true"]{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.chips .lab{color:var(--muted);align-self:center;margin-right:.2rem;text-transform:uppercase;letter-spacing:.12em}
+.status{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.6rem;margin:.4rem 0 1rem}
+.status div{background:#fffdf7;border:1px solid var(--div);padding:.5rem .7rem}
+.status b{display:block;font-family:'Roboto Mono',monospace;font-size:1.5rem;font-weight:600;color:var(--steel);line-height:1.2}
+.status span{font-size:.75rem;color:var(--muted);line-height:1.3;display:block}
+.bracket{display:grid;grid-template-columns:repeat(4,1fr);gap:.6rem;align-items:stretch}
+.col{display:flex;flex-direction:column}
+@media(max-width:760px){.bracket{grid-template-columns:1fr}}
+.col h3{font-family:'Roboto Mono',monospace;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:.3rem}
+.col .games{display:flex;flex-direction:column;justify-content:space-around;gap:.6rem;flex:1}
+.game{background:#fffdf7;border:1px solid var(--div);padding:.3rem .4rem}
+.game .gl{font-family:'Roboto Mono',monospace;font-size:.56rem;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.tm{display:grid;grid-template-columns:1fr 3.2rem;align-items:center;gap:.3rem;font-size:.78rem;line-height:1.25;padding:.18rem .25rem;cursor:pointer;border:1px solid transparent;position:relative}
+.tm:hover{border-color:var(--div)}
+.tm .bg{position:absolute;left:0;top:0;bottom:0;background:rgba(44,74,110,.13);z-index:0}
+.tm span,.tm em{position:relative;z-index:1}
+.tm em{font-style:normal;font-family:'Roboto Mono',monospace;font-size:.72rem;text-align:right}
+.tm.locked{border-color:var(--rust);background:rgba(184,58,30,.08)}
+.tm.locked span::before{content:"\2713  ";color:var(--rust);font-weight:700}
+.tm.dead{opacity:.32;cursor:default}
+.tm.dead:hover{border-color:transparent}
+.sd{font-family:'Roboto Mono',monospace;font-size:.62rem;color:var(--muted)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
+.row{display:grid;grid-template-columns:9.5rem 1fr 3.4rem;align-items:center;gap:.4rem;font-size:.8rem;margin:.12rem 0}
+.row .b{height:10px;background:var(--card);position:relative}
+.row .b i{position:absolute;left:0;top:0;bottom:0;background:var(--rust)}
+.row em{font-style:normal;font-family:'Roboto Mono',monospace;font-size:.72rem;text-align:right}
+.how{border-top:1px solid var(--div);margin-top:1.6rem;padding-top:.9rem;font-size:.9rem}
+.how p{margin:.5rem 0}
+.note{font-family:'Roboto Mono',monospace;font-size:.68rem;color:var(--muted)}
+a{color:var(--steel)}
+.footer{border-top:3px double var(--ink);padding-top:.7rem;margin-top:2rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.3rem;font-family:'Roboto Mono',monospace;font-size:.63rem;color:var(--muted);letter-spacing:.07em}
+</style>
+<script src="assets/sitenav.js" defer></script>
+<script>
+/* Collapse the GitHub Pages path namespace into the custom domain's. Half of all
+   recorded traffic arrived as /the-sports-page/... because the site answers on
+   both pem725.github.io/the-sports-page and thesportspage.net, and GoatCounter
+   counted them as different pages. Also folds /index.html into /. */
+window.goatcounter = { path: function (p) {
+  return (p.replace(/^\/the-sports-page/, '').replace(/\/index\.html$/, '/')) || '/';
+} };
+</script>
+<script data-goatcounter="https://thesportspage.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "7992ee8f5e134982b2c06f6268da0670"}'></script>
+
+</head>
+<body>
+<div class="masthead">
+  <div class="kicker">College Football &middot; Probability &middot; Plainly</div>
+  <div class="title"><a href="https://thesportspage.net/"><style>@media(max-width:520px){img[data-emblem]{display:block!important;height:1.25em!important;margin:0 auto .2rem!important}}</style><img data-emblem src="https://thesportspage.net/assets/logo-badge.png" srcset="https://thesportspage.net/assets/logo-badge.png 1x, https://thesportspage.net/assets/logo-badge@2x.png 2x" alt="" width="40" height="40" style="display:inline-block;height:1.05em;width:auto;vertical-align:-.17em;margin-right:.28em;border:none">The Sports Page</a></div>
+  <div class="datebar"><span>The Bracket Machine</span><span>ratings frozen 2026-12-08</span></div>
+</div>
+<div class="paper">
+  <h1>All 2,048 Ways the Playoff Can Go</h1>
+  <p class="deck">Eleven games, two outcomes each. Every number below is computed from all 2,048 brackets at once. Click a team to lock it in as a winner: every bracket that disagrees drops out, and every other chance moves. That&rsquo;s conditional probability, done by counting.</p>
+
+  <div class="chips" id="model" role="group" aria-label="Which rating sets the game chances">
+    <span class="lab">Rating</span>
+    <button data-m="sp" aria-pressed="true">SP+, honest</button><button data-m="ypp" aria-pressed="false">Yards per play, honest</button><button data-m="naive" aria-pressed="false">Yards per play, face value</button>
+    <button class="btn" id="best" style="margin-left:auto">Show the likeliest bracket</button><button class="btn" id="reset">Clear all picks</button>
+  </div>
+
+  <div class="status">
+    <div><b id="alive">2,048</b><span>brackets still possible, of 2,048</span></div>
+    <div><b id="joint">100 in 100</b><span id="jointlab">chance of everything you&rsquo;ve locked in (a joint chance)</span></div>
+    <div><b id="top">&nbsp;</b><span>the likeliest complete bracket still possible</span></div>
+  </div>
+
+  <div class="bracket" id="bracket"></div>
+
+  <div class="two">
+    <div><h2>Who wins it all</h2><div id="champs"></div></div>
+    <div><h2>Every possible title game</h2><div id="finals"></div><button class="btn" id="more" style="margin-top:.4rem">Show all 36</button></div>
+  </div>
+
+  <div class="how">
+    <h2>How it works</h2>
+    <p><strong>Conditional chance:</strong> the chance one team beats another, <em>if</em> they meet. It comes from a rating gap turned into a predicted margin, then into a chance with a normal curve. That&rsquo;s the number on each team in a first-round box.</p>
+    <p><strong>Joint chance:</strong> the chance of several things all happening. A full bracket&rsquo;s joint chance is its eleven conditional chances multiplied together. The top box shows the joint chance of the picks you&rsquo;ve locked in.</p>
+    <p><strong>Marginal chance:</strong> the chance a team gets somewhere by any route. Add up the joint chance of every bracket that takes it there. Every number in a later-round box is a marginal chance, and after you lock picks, a conditional one: the chance given what you&rsquo;ve locked.</p>
+    <p><strong>Share it:</strong> the address bar keeps your picks, so the link you copy opens your bracket.</p>
+    <p><strong>Heads in a row</strong> puts a chance on a coin: 1 in 8 is three heads straight, 1 in 256 is eight.</p>
+    <p><strong>Why three ratings?</strong> A rating built from games already played fits them too well. &ldquo;Honest&rdquo; shrinks each rating by how much it lost when we froze it each week and asked about the next. &ldquo;Face value&rdquo; skips that, so you can see what overconfidence looks like: the favorites swell and the long shots vanish. The full story is in <a href="https://thesportspage.net/published/228-bracket-paths.html">the issue</a>.</p>
+    <p class="note">Seeds from the committee&rsquo;s December 6 bracket. First round on the higher seed&rsquo;s campus (2.5 points), later rounds neutral. SP+ from CollegeFootballData; adjusted yards per play is our own rating. Ratings frozen 2026-12-08 and not updated. Code: scripts/cfp_paths.py and scripts/build_cfp_paths_page.py.</p>
+  </div>
+
+  <div class="footer"><span>The Sports Page &middot; one question per issue, answered with numbers</span><a href="https://thesportspage.net/">thesportspage.net</a></div>
+</div>
+<script>
+(function(){
+var D = {"seeds": ["Georgia", "Utah", "Notre Dame", "Wake Forest", "Texas", "Tennessee", "Miami", "BYU", "Indiana", "Texas Tech", "Iowa", "Boise State"], "frozen": "2026-12-08", "home": 2.5, "sp": [36, 23.8, 25.4, 25.4, 23, 23.7, 24.7, 20.5, 22.9, 21.1, 20.3, 14.7], "ypp": [3.6647620281740174, 2.4770251001240315, 3.4173418482757523, 3.406751603497044, 2.601125854627125, 2.0494917285340786, 3.027936566424988, 2.6331773554184275, 2.8964059524981085, 2.068845527240538, 2.00317201005803, 0.8606146284699823], "models": {"sp": ["sp", 0.8022477202196617, 15.167850797891205], "ypp": ["ypp", 6.531569849531406, 16.473885919534922], "naive": ["ypp", 10.400427893245805, 14.221196199953672]}};
+var S = D.seeds, N = S.length;
+function Phi(x){ // Abramowitz-Stegun erf, plenty for display
+  var t = 1/(1+0.3275911*Math.abs(x)/Math.SQRT2), y = 1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-x*x/2);
+  return x >= 0 ? 0.5*(1+y) : 0.5*(1-y); }
+// games: [label, a, b, home]  a/b are seed numbers (1-12) or {g: game index}
+var G = [["First round",5,12,1],["First round",6,11,1],["First round",7,10,1],["First round",8,9,1],
+         ["Quarterfinal",1,{g:3},0],["Quarterfinal",4,{g:0},0],["Quarterfinal",3,{g:1},0],["Quarterfinal",2,{g:2},0],
+         ["Semifinal",{g:4},{g:5},0],["Semifinal",{g:7},{g:6},0],["Title game",{g:8},{g:9},0]];
+var COLS = [["First round",[3,0,2,1]],["Quarterfinals",[4,5,7,6]],["Semifinals",[8,9]],["Title game",[10]]];
+var model = "sp", locks = {}, B = [], showAll = false;
+function pwin(a, b, home){ var m = D.models[model], r = D[m[0]];
+  return Phi((m[1]*(r[a]-r[b]) + D.home*home)/m[2]); }
+function build(){ B = [];
+  for (var bits = 0; bits < 2048; bits++){
+    var w = [], p = 1;
+    for (var g = 0; g < 11; g++){
+      var a = typeof G[g][1] === "number" ? G[g][1]-1 : w[G[g][1].g];
+      var b = typeof G[g][2] === "number" ? G[g][2]-1 : w[G[g][2].g];
+      var pa = pwin(a, b, G[g][3]), bit = (bits >> (10-g)) & 1;
+      p *= bit ? 1-pa : pa; w.push(bit ? b : a); }
+    B.push({w:w, p:p}); } }
+function live(){ return B.filter(function(x){ for (var g in locks) if (x.w[g] !== locks[g]) return false; return true; }); }
+function fmt(v){ var c = 100*v; if (c >= 99.5) return c >= 99.95 ? "100" : c.toFixed(1); if (c >= 10) return c.toFixed(0); if (c >= 1) return c.toFixed(1); if (c >= 0.1) return c.toFixed(2); return c > 0 ? "<0.1" : "0"; }
+function oneIn(v){ var n = 1/v; return n < 10 ? n.toFixed(1) : n < 1000 ? Math.round(n).toString() : Math.round(n).toLocaleString(); }
+function heads(v){ return Math.round(-Math.log(v)/Math.LN2); }
+function saveUrl(){ var k = Object.keys(locks).map(function(g){ return g + "-" + (locks[g]+1); }).join(".");
+  var q = (model !== "sp" ? "m=" + model : "") + (k ? (model !== "sp" ? "&" : "") + "picks=" + k : "");
+  try { history.replaceState(null, "", location.pathname + (q ? "?" + q : "")); } catch (e) {} }
+function render(){
+  saveUrl();
+  var L = live(), tot = L.reduce(function(s,x){ return s+x.p; }, 0), nl = Object.keys(locks).length;
+  document.getElementById("alive").textContent = L.length.toLocaleString();
+  document.getElementById("joint").textContent = nl ? "1 in " + oneIn(tot) : "all of it";
+  document.getElementById("jointlab").textContent = nl ? "chance of the " + nl + " pick" + (nl>1?"s":"") + " you’ve locked, all together (a joint chance): as rare as " + heads(tot) + " heads in a row" : "lock a pick to see its joint chance";
+  var best = L.reduce(function(m,x){ return x.p > m.p ? x : m; }, L[0]);
+  document.getElementById("top").textContent = "1 in " + oneIn(best.p) + (nl ? " (1 in " + oneIn(best.p/tot) + " given your picks)" : "");
+  var html = "";
+  COLS.forEach(function(col){
+    html += '<div class="col"><h3>' + col[0] + '</h3><div class="games">';
+    col[1].forEach(function(g){
+      var share = {}; L.forEach(function(x){ share[x.w[g]] = (share[x.w[g]]||0) + x.p; });
+      var cand = [];
+      B.forEach(function(x){ if (cand.indexOf(x.w[g]) < 0) cand.push(x.w[g]); });
+      cand.sort(function(a,b){ return a-b; });
+      html += '<div class="game"><div class="gl">' + G[g][0] + (G[g][3] ? ", on campus" : "") + '</div>';
+      cand.forEach(function(t){
+        var v = (share[t]||0)/tot, cls = locks[g] === t ? "tm locked" : v === 0 ? "tm dead" : "tm";
+        html += '<div class="' + cls + '" data-g="' + g + '" data-t="' + t + '" role="button" tabindex="0"><i class="bg" style="width:' + (100*v).toFixed(1) + '%"></i><span><span class="sd">' + (t+1) + '</span> ' + S[t] + '</span><em>' + fmt(v) + '</em></div>'; });
+      html += '</div>'; });
+    html += '</div></div>'; });
+  document.getElementById("bracket").innerHTML = html;
+  var ch = {}, fi = {};
+  L.forEach(function(x){ ch[x.w[10]] = (ch[x.w[10]]||0) + x.p; var k = S[x.w[8]] + " vs. " + S[x.w[9]]; fi[k] = (fi[k]||0) + x.p; });
+  var cs = S.map(function(_,i){ return [i,(ch[i]||0)/tot]; }).sort(function(a,b){ return b[1]-a[1]; });
+  var mx = cs[0][1];
+  document.getElementById("champs").innerHTML = cs.map(function(c){
+    return '<div class="row"><span>' + S[c[0]] + '</span><span class="b"><i style="width:' + (100*c[1]/mx).toFixed(1) + '%"></i></span><em>' + fmt(c[1]) + '</em></div>'; }).join("") +
+    '<p class="note">chance in 100</p>';
+  var fs = Object.keys(fi).map(function(k){ return [k, fi[k]/tot]; }).sort(function(a,b){ return b[1]-a[1]; });
+  var mf = fs.length ? fs[0][1] : 1, show = showAll ? fs : fs.slice(0, 12);
+  document.getElementById("finals").innerHTML = show.map(function(f){
+    return '<div class="row" style="grid-template-columns:12.5rem 1fr 3.4rem"><span>' + f[0] + '</span><span class="b"><i style="width:' + (100*f[1]/mf).toFixed(1) + '%;background:var(--steel)"></i></span><em>' + fmt(f[1]) + '</em></div>'; }).join("") +
+    '<p class="note">' + fs.length + ' title game' + (fs.length===1?"":"s") + ' still possible; chance in 100</p>';
+  document.getElementById("more").style.display = fs.length > 12 ? "" : "none";
+  document.getElementById("more").textContent = showAll ? "Show the top 12" : "Show all " + fs.length;
+}
+document.getElementById("bracket").addEventListener("click", function(e){
+  var el = e.target.closest(".tm"); if (!el || el.classList.contains("dead")) return;
+  var g = +el.dataset.g, t = +el.dataset.t;
+  if (locks[g] === t) delete locks[g]; else locks[g] = t;
+  render(); });
+document.getElementById("bracket").addEventListener("keydown", function(e){ if ((e.key === "Enter" || e.key === " ") && e.target.classList.contains("tm")){ e.preventDefault(); e.target.click(); } });
+[].forEach.call(document.querySelectorAll("#model button"), function(b){ b.addEventListener("click", function(){
+  model = b.dataset.m;
+  [].forEach.call(document.querySelectorAll("#model button"), function(x){ x.setAttribute("aria-pressed", x === b); });
+  build(); render(); }); });
+document.getElementById("reset").addEventListener("click", function(){ locks = {}; render(); });
+document.getElementById("more").addEventListener("click", function(){ showAll = !showAll; render(); });
+document.getElementById("best").addEventListener("click", function(){
+  var best = B.reduce(function(m,x){ return x.p > m.p ? x : m; }, B[0]); locks = {};
+  best.w.forEach(function(t,g){ locks[g] = t; }); render(); });
+(function(){ var q = new URLSearchParams(location.search), m = q.get("m");
+  if (m && D.models[m]) { model = m; [].forEach.call(document.querySelectorAll("#model button"), function(x){ x.setAttribute("aria-pressed", x.dataset.m === m); }); }
+  (q.get("picks") || "").split(".").forEach(function(p){ var a = p.split("-"); if (a.length === 2 && +a[0] >= 0 && +a[0] < 11 && +a[1] >= 1 && +a[1] <= 12) locks[+a[0]] = +a[1] - 1; });
+})();
+build();
+if (!live().length) locks = {};
+render();
+})();
+</script>
+</body>
+</html>

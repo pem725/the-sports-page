@@ -182,10 +182,25 @@ def test_wins_at_most(rng):
           f"exact {exact:.4f} vs sim {(sim <= 1).mean():.4f}")
 
 
+def test_cfp_paths(rng):
+    # Every game a coin flip: each bracket is 1/2048, a bye team wins it all 1 time in 8
+    # (three wins), a first-round team 1 in 16 (four), and there are exactly 36 title games.
+    import cfp_paths
+    S = cfp_paths.summarize(lambda a, b, home=0: 0.5)
+    champ = S["reach"]
+    ok = (S["n_brackets"] == 2048 and len(S["finals"]) == 36
+          and all(abs(champ[t][3] - 1 / 8) < 1e-12 for t in cfp_paths.SEEDS[:4])
+          and all(abs(champ[t][3] - 1 / 16) < 1e-12 for t in cfp_paths.SEEDS[4:])
+          and abs(S["best_bracket"] - 1 / 2048) < 1e-15)
+    check("cfp paths: coin-flip bracket gives 1/8 and 1/16 champions, 36 finals", ok,
+          f"{S['n_brackets']} brackets, {len(S['finals'])} finals")
+
+
 def main():
     rng = np.random.default_rng(20261130)
     for t in (test_season_projection, test_gamma_poisson, test_stabilization, test_phi,
-              test_repeat_rate, test_auc, test_normal_update, test_wins_at_most):
+              test_repeat_rate, test_auc, test_normal_update, test_wins_at_most,
+              test_cfp_paths):
         t(rng)
     bad = [r for r in RESULTS if not r[1]]
     print(f"known-answer tests: {len(RESULTS) - len(bad)} of {len(RESULTS)} passed")
