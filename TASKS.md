@@ -220,6 +220,38 @@ And the filter is not neutral: it removes more snaps from teams that get blown
 out, so the surviving sample is tilted toward good teams. Say so, or hold strength
 fixed.
 
+### C7. Does strength of schedule earn its weight? (editor, 2026-12-08) — FIRST PASS DONE
+**The question:** a 12-0 team that played cupcakes meets an 11-1 team that played a brutal
+schedule. How much should the schedule count? What weight does it earn, measured on games
+the ratings never saw?
+
+**Data:** `data/cfb-team-games.csv` (regular season 2005-2025, scores only) builds the
+ratings; `data/cfb-postseason-games.json` (771 rated FBS bowl and playoff games, from
+`scripts/fetch_cfb_postseason.py`, 21 CFBD calls) tests them. Bowls are neutral and mostly
+cross-conference, which is exactly where a schedule adjustment should matter.
+
+**First pass (scratch, not yet a script), postseason winners called of 771:**
+record only 402 (52%, a coin); record + schedule 405; raw scoring margin 447 (58%);
+SRS (margin + schedule, weight fixed at 1) 453 (59%). Free weights: margin 0.69, schedule
+0.85 (SE 0.17), so a point of schedule is worth about a point of your own margin, which is
+the SRS assumption. Teams with the better record but a schedule 3+ points easier: 92 wins in
+177 (a coin flip). 2012: by this crude measure Notre Dame's schedule was the TOUGHER one
+(opponents' margin +4.6 vs Alabama's +1.6); Alabama's edge was margin (+28 a game vs +16),
+SRS 31 vs 21. The story that "Alabama went through hell" does not survive the numbers; the
+story that "Alabama beat people by more" does.
+
+**Traps.** (1) Range restriction: bowls pair teams with similar records, so record looks
+weaker here than it is. Say so. (2) No home field in the regular-season file (no site
+column); add it from CFBD games before publishing. (3) FCS opponents are lumped into one
+"FCS" team, never scored as zero. (4) Ratings coefficient 0.69, not 1: the past flatters
+again (and opt-outs since ~2017; split the era). (5) R-squared is about .10: bowl margins are
+mostly noise, and the piece must say that loudly. (6) The editor's CART idea (QB stability,
+turnovers, completion %, defense) wants team-season stats: check `data/cfb-season-advanced.json`
+before any new pull, and test the tree on held-out seasons, not the ones it grew on.
+
+**Done looks like:** `scripts/receipts/NNN-schedule-weight.py`, a dark-months piece (January-
+February), and a "what a statistic means" companion on SOS itself.
+
 ### C6. Opponent adjustment — BUILT 2026-09-25, and it is nearly decoration in the NFL
 `scripts/adjust_schedule.py` solves every offense and defense at once
 (`ypp = mu + off[i] + def[j]`, alternating least squares) so each unit is credited
