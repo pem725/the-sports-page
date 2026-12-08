@@ -31,7 +31,8 @@ OUT = SCRIPTS / "INDEX.md"
 # tool:    run by hand when needed.
 # bank:    analysis with no published piece yet; a story waiting to be written.
 ROLES = {
-    "fetch_cfb_postseason.py": ("tool", "Every FBS bowl and playoff game since 2005 -> data/cfb-postseason-games.json (TASKS C7)"),
+    "fetch_cfb_games.py": ("tool", "FBS regular-season and postseason games with opponents and sites, 2005 on (TASKS C7)"),
+    "cfb_record_ratings.py": ("library", "Record, schedule, margin and SRS ratings, calibrated on 2005-25 bowls (bracket machine ladder)"),
     "fetch_cfp_byes.py": ("tool", "College playoff bye teams' first games and lines -> data/cfp-bye-games.json (Issue 227)"),
     "cfp_paths.py": ("library", "All 2,048 college playoff brackets: conditional, joint and marginal chances (Issue 228)"),
     "build_cfp_paths_page.py": ("tool", "Builds cfp-paths.html, the bracket machine, from the frozen snapshot"),

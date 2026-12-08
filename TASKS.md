@@ -227,12 +227,14 @@ the ratings never saw?
 
 **Data:** `data/cfb-team-games.csv` (regular season 2005-2025, scores only) builds the
 ratings; `data/cfb-postseason-games.json` (771 rated FBS bowl and playoff games, from
-`scripts/fetch_cfb_postseason.py`, 21 CFBD calls) tests them. Bowls are neutral and mostly
+`scripts/fetch_cfb_games.py`, 21 CFBD calls) tests them. Bowls are neutral and mostly
 cross-conference, which is exactly where a schedule adjustment should matter.
 
-**First pass (scratch, not yet a script), postseason winners called of 771:**
-record only 402 (52%, a coin); record + schedule 405; raw scoring margin 447 (58%);
-SRS (margin + schedule, weight fixed at 1) 453 (59%). Free weights: margin 0.69, schedule
+**Built 2026-12-08 as `scripts/cfb_record_ratings.py`** (regular season from
+`data/cfb-regular-games.json`, with real opponents and sites; the first pass matched games by
+mirrored scores and could mispair). Bowl and playoff winners called, of 780: record only 406
+(52%, a coin); record + schedule 413; raw scoring margin 452 (58%); SRS 460 (59%). The ladder
+now drives the bracket machine (cfp-paths.html), rating by rating. First-pass numbers: Free weights: margin 0.69, schedule
 0.85 (SE 0.17), so a point of schedule is worth about a point of your own margin, which is
 the SRS assumption. Teams with the better record but a schedule 3+ points easier: 92 wins in
 177 (a coin flip). 2012: by this crude measure Notre Dame's schedule was the TOUGHER one

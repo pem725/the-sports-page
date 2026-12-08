@@ -196,11 +196,36 @@ def test_cfp_paths(rng):
           f"{S['n_brackets']} brackets, {len(S['finals'])} finals")
 
 
+def test_record_ratings(rng):
+    # Plant team strengths and a 3-point home edge, play a lopsided schedule (weak teams meet
+    # weak teams), and require SRS to recover the strengths better than raw margin does and to
+    # find the home edge. That is the whole case for adjusting for schedule.
+    import cfb_record_ratings as R
+    hits_srs, hits_raw, homes = [], [], []
+    for _ in range(40):
+        n = 40
+        true = np.sort(rng.normal(0, 10, n))
+        games = []
+        for i in range(n):
+            for j in rng.choice(np.arange(max(0, i - 8), min(n, i + 8)), 12):
+                if i != j:
+                    m = true[i] - true[j] + 3 + rng.normal(0, 14)
+                    games.append(dict(home=f"T{i}", away=f"T{j}", hp=round(max(m, 0)) + 20, ap=round(max(-m, 0)) + 20,
+                                      neutral=False, hc="fbs", ac="fbs"))
+        r, h = R.season_ratings(games)
+        est = np.array([r[f"T{i}"]["srs"] for i in range(n)]); raw = np.array([r[f"T{i}"]["mov"] for i in range(n)])
+        hits_srs.append(np.corrcoef(est, true)[0, 1]); hits_raw.append(np.corrcoef(raw, true)[0, 1]); homes.append(h)
+    check("record ratings: SRS recovers planted strengths better than raw margin",
+          np.mean(hits_srs) > np.mean(hits_raw) + 0.05, f"r {np.mean(hits_srs):.2f} vs raw {np.mean(hits_raw):.2f}")
+    check("record ratings: finds the planted 3-point home edge", abs(np.mean(homes) - 3) < 0.6,
+          f"home {np.mean(homes):.2f}")
+
+
 def main():
     rng = np.random.default_rng(20261130)
     for t in (test_season_projection, test_gamma_poisson, test_stabilization, test_phi,
               test_repeat_rate, test_auc, test_normal_update, test_wins_at_most,
-              test_cfp_paths):
+              test_cfp_paths, test_record_ratings):
         t(rng)
     bad = [r for r in RESULTS if not r[1]]
     print(f"known-answer tests: {len(RESULTS) - len(bad)} of {len(RESULTS)} passed")

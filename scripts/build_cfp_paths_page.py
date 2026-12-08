@@ -17,11 +17,35 @@ REPO = pathlib.Path(__file__).resolve().parents[1]
 F = json.loads((REPO / "data/cfp-2026-inputs.json").read_text())
 SEEDS = ["Georgia", "Utah", "Notre Dame", "Wake Forest", "Texas", "Tennessee",
          "Miami", "BYU", "Indiana", "Texas Tech", "Iowa", "Boise State"]
-DATA = {"seeds": SEEDS, "frozen": F["frozen"], "home": 2.5,
-        "sp": [F["teams"][t]["sp"] for t in SEEDS], "ypp": [F["teams"][t]["ypp_net"] for t in SEEDS],
-        "models": {"sp": ["sp", F["calib"]["sp_out"]["slope"], F["calib"]["sp_out"]["sd"]],
-                   "ypp": ["ypp", F["calib"]["ypp_out"]["slope"], F["calib"]["ypp_out"]["sd"]],
-                   "naive": ["ypp", F["calib"]["ypp_in"]["slope"], F["calib"]["ypp_in"]["sd"]]}}
+R = F["records"]
+RC = R["calib"]
+FEAT = {"sp": [F["teams"][t]["sp"] for t in SEEDS], "ypp": [F["teams"][t]["ypp_net"] for t in SEEDS]}
+for k in ("wp", "sos", "mov", "srs"):
+    FEAT[k] = [R["teams"][t][k] for t in SEEDS]
+C = F["calib"]
+bowl = lambda m: f"called {RC[m]['right']} of {RC[m]['n']} bowl winners, 2005-25"  # noqa: E731
+MODELS = [  # key, label, what it knows, features, weights, sd, how it was tested
+    ("coin", "Coin flips", "nothing: counting only", [], [], 1, "every game a coin"),
+    ("record", "Record", "wins and losses", ["wp"], RC["record"]["coef"], RC["record"]["sd"], bowl("record")),
+    ("record_sos", "Record + schedule", "wins, losses, and how good the opponents were",
+     ["wp", "sos"], RC["record_sos"]["coef"], RC["record_sos"]["sd"], bowl("record_sos")),
+    ("margin", "Scoring margin", "points for and against", ["mov"], RC["margin"]["coef"], RC["margin"]["sd"], bowl("margin")),
+    ("srs", "Margin + schedule", "points, adjusted for opponents and home field (SRS)",
+     ["srs"], RC["srs"]["coef"], RC["srs"]["sd"], bowl("srs")),
+    ("sp", "SP+", "five factors from every play: efficiency, explosiveness, field position, finishing drives, turnovers",
+     ["sp"], [C["sp_out"]["slope"]], C["sp_out"]["sd"],
+     f"called {C['sp_out']['right']} of {C['sp_out']['n']} winners a week ahead, 2026"),
+    ("ypp", "Yards per play", "yards per snap, offense and defense, adjusted for opponents",
+     ["ypp"], [C["ypp_out"]["slope"]], C["ypp_out"]["sd"],
+     f"called {C['ypp_out']['right']} of {C['ypp_out']['n']} winners a week ahead, 2026"),
+    ("naive", "Yards per play, face value", "the same, NOT shrunk: what overconfidence looks like",
+     ["ypp"], [C["ypp_in"]["slope"]], C["ypp_in"]["sd"],
+     f"fit to its own {C['ypp_in']['n']} games: flattered"),
+]
+DATA = {"seeds": SEEDS, "frozen": F["frozen"], "home": 2.5, "feat": FEAT,
+        "order": [m[0] for m in MODELS],
+        "models": {m[0]: {"label": m[1], "knows": m[2], "f": m[3], "w": m[4], "sd": m[5], "test": m[6],
+                          "coin": m[0] == "coin"} for m in MODELS}}
 
 HTML = r"""<!DOCTYPE html>
 <html lang="en">
@@ -80,6 +104,14 @@ h2{font-family:'Playfair Display',serif;font-size:1.25rem;font-weight:900;margin
 .row .b{height:10px;background:var(--card);position:relative}
 .row .b i{position:absolute;left:0;top:0;bottom:0;background:var(--rust)}
 .row em{font-style:normal;font-family:'Roboto Mono',monospace;font-size:.72rem;text-align:right}
+.lad{width:100%;border-collapse:collapse;font-size:.78rem;margin:.4rem 0 .6rem}
+.lad th{font-family:'Roboto Mono',monospace;font-size:.6rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:left;border-bottom:1.5px solid var(--steel);padding:.3rem .4rem;font-weight:400}
+.lad td{padding:.35rem .4rem;border-bottom:1px solid var(--div);vertical-align:top;line-height:1.35}
+.lad .n{text-align:right;font-family:'Roboto Mono',monospace;white-space:nowrap}
+.lad .t{font-size:.7rem;color:var(--muted)}
+.lad tr[data-m]{cursor:pointer}
+.lad tr[data-m]:hover{background:rgba(44,74,110,.06)}
+.lad tr.on{background:rgba(184,58,30,.08)}
 .how{border-top:1px solid var(--div);margin-top:1.6rem;padding-top:.9rem;font-size:.9rem}
 .how p{margin:.5rem 0}
 .note{font-family:'Roboto Mono',monospace;font-size:.68rem;color:var(--muted)}
@@ -99,10 +131,11 @@ __MAST__  <div class="datebar"><span>The Bracket Machine</span><span>ratings fro
 
   <div class="chips" id="model" role="group" aria-label="Which rating sets the game chances">
     <span class="lab">Rating</span>
-    <button data-m="sp" aria-pressed="true">SP+, honest</button><button data-m="ypp" aria-pressed="false">Yards per play, honest</button><button data-m="naive" aria-pressed="false">Yards per play, face value</button>
+    <span id="chipset" style="display:contents"></span>
     <button class="btn" id="best" style="margin-left:auto">Show the likeliest bracket</button><button class="btn" id="reset">Clear all picks</button>
   </div>
 
+  <p class="note" id="knows" style="margin:-.3rem 0 .7rem"></p>
   <div class="status">
     <div><b id="alive">2,048</b><span>brackets still possible, of 2,048</span></div>
     <div><b id="joint">100 in 100</b><span id="jointlab">chance of everything you&rsquo;ve locked in (a joint chance)</span></div>
@@ -116,6 +149,10 @@ __MAST__  <div class="datebar"><span>The Bracket Machine</span><span>ratings fro
     <div><h2>Every possible title game</h2><div id="finals"></div><button class="btn" id="more" style="margin-top:.4rem">Show all 36</button></div>
   </div>
 
+  <h2>The same bracket, rating by rating</h2>
+  <p style="font-size:.88rem">Each row runs all 2,048 brackets with a different rating, from knowing nothing to knowing a lot. Watch the likeliest bracket get likelier, and the number of brackets you need to cover half the chance shrink, as the rating learns more. Click a row to load it above.</p>
+  <div id="ladder" style="overflow-x:auto"></div>
+
   <div class="how">
     <h2>How it works</h2>
     <p><strong>Conditional chance:</strong> the chance one team beats another, <em>if</em> they meet. It comes from a rating gap turned into a predicted margin, then into a chance with a normal curve. That&rsquo;s the number on each team in a first-round box.</p>
@@ -123,7 +160,7 @@ __MAST__  <div class="datebar"><span>The Bracket Machine</span><span>ratings fro
     <p><strong>Marginal chance:</strong> the chance a team gets somewhere by any route. Add up the joint chance of every bracket that takes it there. Every number in a later-round box is a marginal chance, and after you lock picks, a conditional one: the chance given what you&rsquo;ve locked.</p>
     <p><strong>Share it:</strong> the address bar keeps your picks, so the link you copy opens your bracket.</p>
     <p><strong>Heads in a row</strong> puts a chance on a coin: 1 in 8 is three heads straight, 1 in 256 is eight.</p>
-    <p><strong>Why three ratings?</strong> A rating built from games already played fits them too well. &ldquo;Honest&rdquo; shrinks each rating by how much it lost when we froze it each week and asked about the next. &ldquo;Face value&rdquo; skips that, so you can see what overconfidence looks like: the favorites swell and the long shots vanish. The full story is in <a href="https://thesportspage.net/published/228-bracket-paths.html">the issue</a>.</p>
+    <p><strong>Why so many ratings?</strong> To show what each piece of information buys. Record, schedule and scoring margin come from the regular season alone; each was tested on every bowl and playoff game from 2005 to 2025, games it never saw, and that test sets how far a rating gap moves the chance. Record alone barely beats a coin there. SP+ and yards per play were tested a week ahead, all season. A rating built from games already played fits them too well, so every one is shrunk by what that test found. &ldquo;Face value&rdquo; skips the shrinking, so you can see what overconfidence looks like: the favorites swell and the long shots vanish. The full story is in <a href="https://thesportspage.net/published/228-bracket-paths.html">the issue</a>.</p>
     <p class="note">Seeds from the committee&rsquo;s December 6 bracket. First round on the higher seed&rsquo;s campus (2.5 points), later rounds neutral. SP+ from CollegeFootballData; adjusted yards per play is our own rating. Ratings frozen __FROZEN__ and not updated. Code: scripts/cfp_paths.py and scripts/build_cfp_paths_page.py.</p>
   </div>
 
@@ -142,8 +179,31 @@ var G = [["First round",5,12,1],["First round",6,11,1],["First round",7,10,1],["
          ["Semifinal",{g:4},{g:5},0],["Semifinal",{g:7},{g:6},0],["Title game",{g:8},{g:9},0]];
 var COLS = [["First round",[3,0,2,1]],["Quarterfinals",[4,5,7,6]],["Semifinals",[8,9]],["Title game",[10]]];
 var model = "sp", locks = {}, B = [], showAll = false;
-function pwin(a, b, home){ var m = D.models[model], r = D[m[0]];
-  return Phi((m[1]*(r[a]-r[b]) + D.home*home)/m[2]); }
+function pwinM(mk, a, b, home){ var m = D.models[mk]; if (m.coin) return 0.5;
+  var gap = 0; for (var i = 0; i < m.f.length; i++) gap += m.w[i]*(D.feat[m.f[i]][a]-D.feat[m.f[i]][b]);
+  return Phi((gap + D.home*home)/m.sd); }
+function pwin(a, b, home){ return pwinM(model, a, b, home); }
+function enumerate(mk){ var out = [];
+  for (var bits = 0; bits < 2048; bits++){
+    var w = [], p = 1;
+    for (var g = 0; g < 11; g++){
+      var a = typeof G[g][1] === "number" ? G[g][1]-1 : w[G[g][1].g];
+      var b = typeof G[g][2] === "number" ? G[g][2]-1 : w[G[g][2].g];
+      var pa = pwinM(mk, a, b, G[g][3]), bit = (bits >> (10-g)) & 1;
+      p *= bit ? 1-pa : pa; w.push(bit ? b : a); }
+    out.push({w:w, p:p}); }
+  return out; }
+function ladder(){ var h = '<table class="lad"><thead><tr><th>Rating</th><th>What it knows</th><th>Favorite</th><th class="n">Likeliest bracket</th><th class="n">Brackets for half the chance</th><th>How it was tested</th></tr></thead><tbody>';
+  D.order.forEach(function(mk){ var E = enumerate(mk), ch = {};
+    E.forEach(function(x){ ch[x.w[10]] = (ch[x.w[10]]||0) + x.p; });
+    var fav = Object.keys(ch).sort(function(a,b){ return ch[b]-ch[a]; }), top = ch[fav[0]];
+    var tied = fav.filter(function(t){ return Math.abs(ch[t]-top) < 1e-9; });
+    var ps = E.map(function(x){ return x.p; }).sort(function(a,b){ return b-a; }), c = 0, k = 0;
+    while (c < 0.5) { c += ps[k]; k++; }
+    var m = D.models[mk];
+    h += '<tr data-m="' + mk + '"' + (mk === model ? ' class="on"' : '') + '><td><b>' + m.label + '</b></td><td>' + m.knows + '</td><td>' +
+      (tied.length > 1 ? tied.length + " tied, 1 in " + oneIn(top) + " each" : S[fav[0]] + " " + fmt(top)) + '</td><td class="n">1 in ' + oneIn(ps[0]) + '</td><td class="n">' + k.toLocaleString() + '</td><td class="t">' + m.test + '</td></tr>'; });
+  document.getElementById("ladder").innerHTML = h + '</tbody></table>'; }
 function build(){ B = [];
   for (var bits = 0; bits < 2048; bits++){
     var w = [], p = 1;
@@ -155,7 +215,7 @@ function build(){ B = [];
     B.push({w:w, p:p}); } }
 function live(){ return B.filter(function(x){ for (var g in locks) if (x.w[g] !== locks[g]) return false; return true; }); }
 function fmt(v){ var c = 100*v; if (c >= 99.5) return c >= 99.95 ? "100" : c.toFixed(1); if (c >= 10) return c.toFixed(0); if (c >= 1) return c.toFixed(1); if (c >= 0.1) return c.toFixed(2); return c > 0 ? "<0.1" : "0"; }
-function oneIn(v){ var n = 1/v; return n < 10 ? n.toFixed(1) : n < 1000 ? Math.round(n).toString() : Math.round(n).toLocaleString(); }
+function oneIn(v){ var n = 1/v; return n < 10 ? (Math.abs(n - Math.round(n)) < 0.05 ? String(Math.round(n)) : n.toFixed(1)) : n < 1000 ? Math.round(n).toString() : Math.round(n).toLocaleString(); }
 function heads(v){ return Math.round(-Math.log(v)/Math.LN2); }
 function saveUrl(){ var k = Object.keys(locks).map(function(g){ return g + "-" + (locks[g]+1); }).join(".");
   var q = (model !== "sp" ? "m=" + model : "") + (k ? (model !== "sp" ? "&" : "") + "picks=" + k : "");
@@ -204,22 +264,25 @@ document.getElementById("bracket").addEventListener("click", function(e){
   if (locks[g] === t) delete locks[g]; else locks[g] = t;
   render(); });
 document.getElementById("bracket").addEventListener("keydown", function(e){ if ((e.key === "Enter" || e.key === " ") && e.target.classList.contains("tm")){ e.preventDefault(); e.target.click(); } });
-[].forEach.call(document.querySelectorAll("#model button"), function(b){ b.addEventListener("click", function(){
-  model = b.dataset.m;
-  [].forEach.call(document.querySelectorAll("#model button"), function(x){ x.setAttribute("aria-pressed", x === b); });
-  build(); render(); }); });
+function setModel(mk){ model = mk;
+  [].forEach.call(document.querySelectorAll("#chipset button"), function(x){ x.setAttribute("aria-pressed", x.dataset.m === mk); });
+  [].forEach.call(document.querySelectorAll("#ladder tr[data-m]"), function(x){ x.className = x.dataset.m === mk ? "on" : ""; });
+  document.getElementById("knows").textContent = D.models[mk].label + ": " + D.models[mk].knows + ". " + D.models[mk].test.charAt(0).toUpperCase() + D.models[mk].test.slice(1) + ".";
+  build(); if (!live().length) locks = {}; render(); }
+document.getElementById("chipset").innerHTML = D.order.map(function(mk){ return '<button data-m="' + mk + '" aria-pressed="' + (mk === model) + '">' + D.models[mk].label + '</button>'; }).join("");
+document.getElementById("chipset").addEventListener("click", function(e){ var b = e.target.closest("button"); if (b) setModel(b.dataset.m); });
+document.getElementById("ladder").addEventListener("click", function(e){ var r = e.target.closest("tr[data-m]"); if (r) { setModel(r.dataset.m); window.scrollTo({top: document.getElementById("model").offsetTop - 60, behavior: "smooth"}); } });
 document.getElementById("reset").addEventListener("click", function(){ locks = {}; render(); });
 document.getElementById("more").addEventListener("click", function(){ showAll = !showAll; render(); });
 document.getElementById("best").addEventListener("click", function(){
   var best = B.reduce(function(m,x){ return x.p > m.p ? x : m; }, B[0]); locks = {};
   best.w.forEach(function(t,g){ locks[g] = t; }); render(); });
 (function(){ var q = new URLSearchParams(location.search), m = q.get("m");
-  if (m && D.models[m]) { model = m; [].forEach.call(document.querySelectorAll("#model button"), function(x){ x.setAttribute("aria-pressed", x.dataset.m === m); }); }
+  if (m && D.models[m]) model = m;
   (q.get("picks") || "").split(".").forEach(function(p){ var a = p.split("-"); if (a.length === 2 && +a[0] >= 0 && +a[0] < 11 && +a[1] >= 1 && +a[1] <= 12) locks[+a[0]] = +a[1] - 1; });
 })();
-build();
-if (!live().length) locks = {};
-render();
+ladder();
+setModel(model);
 })();
 </script>
 </body>

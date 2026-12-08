@@ -90,16 +90,44 @@ def freeze():
     return out
 
 
+def freeze_records():
+    """Add the standings ladder (record, schedule, margin, SRS) to the frozen snapshot,
+    calibrated on 2005-2025 bowls. Leaves the SP+ and yards-per-play entries untouched."""
+    import cfb_record_ratings as R
+    F = json.loads(FROZEN.read_text())
+    games = [g for g in R._games("regular") if g["season"] == 2026]
+    r26, h = R.season_ratings(games)
+    F["records"] = {"home_2026": h, "calib": R.calibrate(),
+                    "teams": {t: {k: r26[t][k] for k in ("wp", "sos", "mov", "srs")} for t in SEEDS}}
+    FROZEN.write_text(json.dumps(F, indent=1) + "\n")
+    return F
+
+
 # ---------------------------------------------------------------- the models
+LADDER = ["coin", "record", "record_sos", "margin", "srs", "sp", "ypp", "ypp_naive"]
+
+
 def models(F):
     T, C = F["teams"], F["calib"]
     def make(key, scale, sd):
         def p(a, b, home=0):     # P(a beats b); home = +1 when a is at home
             return Phi((scale * (T[a][key] - T[b][key]) + HOME * home) / sd)
         return p
-    return {"sp": make("sp", C["sp_out"]["slope"], C["sp_out"]["sd"]),
-            "ypp": make("ypp_net", C["ypp_out"]["slope"], C["ypp_out"]["sd"]),
-            "ypp_naive": make("ypp_net", C["ypp_in"]["slope"], C["ypp_in"]["sd"])}
+    out = {"sp": make("sp", C["sp_out"]["slope"], C["sp_out"]["sd"]),
+           "ypp": make("ypp_net", C["ypp_out"]["slope"], C["ypp_out"]["sd"]),
+           "ypp_naive": make("ypp_net", C["ypp_in"]["slope"], C["ypp_in"]["sd"])}
+    if "records" in F:
+        RT, RC = F["records"]["teams"], F["records"]["calib"]
+        out["coin"] = lambda a, b, home=0: 0.5          # counting only: every game a coin
+        def lin(m):
+            c = RC[m]
+            def p(a, b, home=0):
+                gap = sum(w * (RT[a][f] - RT[b][f]) for w, f in zip(c["coef"], c["feats"]))
+                return Phi((gap + HOME * home) / c["sd"])
+            return p
+        for m in ("record", "record_sos", "margin", "srs"):
+            out[m] = lin(m)
+    return out
 
 
 # ---------------------------------------------------------------- the bracket
@@ -147,10 +175,15 @@ def summarize(p):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--freeze", action="store_true")
+    ap.add_argument("--freeze-records", action="store_true")
     a = ap.parse_args()
     F = freeze() if a.freeze else json.loads(FROZEN.read_text())
+    if a.freeze_records:
+        F = freeze_records()
     print(json.dumps(F["calib"], indent=1))
-    for name, p in models(F).items():
+    M = models(F)
+    for name in [m for m in LADDER if m in M]:
+        p = M[name]
         S = summarize(p)
         fin = sorted(S["finals"].items(), key=lambda kv: -kv[1])
         print(f"\n== {name}: {S['n_brackets']} brackets; best {S['best_bracket']:.4f}; "
