@@ -52,4 +52,13 @@ out["sp_shrink_pct"] = 100 * (1 - cal["sp_out"]["slope"])
 for t in ("Georgia", "Notre Dame", "Wake Forest", "Utah", "Miami"):
     out[f"yppnet_{key(t)}"] = F["teams"][t]["ypp_net"]
     out[f"spr_{key(t)}"] = F["teams"][t]["sp"]
+# the ladder: what each fact buys (fit on bowls, data/cfp-2026-inputs.json "records")
+RC = F["records"]["calib"]
+out["bowl_n"] = RC["n_games"]
+for m in ("record", "record_sos", "margin", "srs"):
+    out[f"lad_{m}_fav"] = 100 * max(S[m]["reach"][t][3] for t in C.SEEDS)
+    out[f"lad_{m}_best"] = 1 / S[m]["best_bracket"]
+    out[f"lad_{m}_half"] = S[m]["brackets_for_half"]
+    out[f"lad_{m}_right"] = RC[m]["right"]
+    out[f"lad_{m}_pct"] = 100 * RC[m]["right"] / RC["n_games"]
 print(json.dumps(out))

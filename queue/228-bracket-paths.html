@@ -212,6 +212,25 @@ window.goatcounter = { path: function (p) {
   </table>
   <p class="tnote"><b>How to read it:</b> read down the champion column. Georgia is the clear favorite, and still loses more often than it wins. &ldquo;Heads in a row&rdquo; puts each title on a coin: Boise State winning it all is about as likely as flipping eight heads straight. Ratings are SP+, shrunk to match how well it predicts (more on that below).</p>
 
+  <h2 class="sh">What each fact buys</h2>
+
+  <p>How sure a bracket looks depends on what the rating knows. So start with nothing, a coin flip for every game, and add one fact at a time. Each step below was fit to <span data-claim="bowl_n">780</span> bowl games from 2005 to 2025, then run on all 2,048 brackets.</p>
+
+  <table class="tbl">
+    <thead><tr><th>The rating knows</th><th class="n">Favorite, chance in 100</th><th class="n">Likeliest bracket, 1 in</th><th class="n">Brackets for half the chance</th></tr></thead>
+    <tbody>
+      <tr><td>Nothing (coin flips)</td><td class="n">four byes, 1 in 8</td><td class="n">2,048</td><td class="n">1,024</td></tr>
+      <tr><td>Record</td><td class="n">Utah <span data-claim="lad_record_fav">15</span></td><td class="n"><span data-claim="lad_record_best" data-round="100">1,000</span></td><td class="n"><span data-claim="lad_record_half" data-round="10">820</span></td></tr>
+      <tr><td>Record and schedule</td><td class="n">Utah <span data-claim="lad_record_sos_fav">15</span></td><td class="n"><span data-claim="lad_record_sos_best" data-round="10">710</span></td><td class="n"><span data-claim="lad_record_sos_half" data-round="10">660</span></td></tr>
+      <tr><td>Scoring margin</td><td class="n">Georgia <span data-claim="lad_margin_fav">24</span></td><td class="n"><span data-claim="lad_margin_best" data-round="10">380</span></td><td class="n"><span data-claim="lad_margin_half" data-round="10">450</span></td></tr>
+      <tr><td>Margin and schedule</td><td class="n">Georgia <span data-claim="lad_srs_fav">30</span></td><td class="n"><span data-claim="lad_srs_best" data-round="100">200</span></td><td class="n"><span data-claim="lad_srs_half" data-round="10">290</span></td></tr>
+      <tr><td>SP+ (everything above, and more)</td><td class="n">Georgia <span data-claim="sp_Georgia_champ">42</span></td><td class="n"><span data-claim="best_1in" data-round="100">200</span></td><td class="n"><span data-claim="half_n" data-round="10">290</span></td></tr>
+    </tbody>
+  </table>
+  <p class="tnote"><b>How to read it:</b> read down the last column. With coin flips, half the chance is spread over 1,024 brackets. Every fact you add shrinks that pile. A record alone barely beats the coin: it called <span data-claim="lad_record_right">406</span> of <span data-claim="bowl_n">780</span> bowl winners, about <span data-claim="lad_record_pct">52</span> in 100. Margin adjusted for schedule called <span data-claim="lad_srs_right">460</span>, about <span data-claim="lad_srs_pct">59</span> in 100. Watch the favorite change, too. On record alone it&rsquo;s Utah, the only unbeaten team. Add the margin and it&rsquo;s Georgia. Play with every row on the <a href="https://thesportspage.net/cfp-paths.html">bracket machine</a>.</p>
+
+  <p>Notice what more information does and doesn&rsquo;t do. It makes the field less even. It doesn&rsquo;t make the future knowable: the best rating we have still says the likeliest bracket fails about 199 times in 200.</p>
+
   <h2 class="sh">The past flatters every rating</h2>
 
   <p>Here&rsquo;s the catch. Every rating is built from games already played. It fits those games well, partly because it learned their noise too. Ask it about a game it hasn&rsquo;t seen, and it does worse.</p>
@@ -315,7 +334,7 @@ window.goatcounter = { path: function (p) {
 
   <p>Lock in your own winners on the <a href="https://thesportspage.net/cfp-paths.html">bracket machine</a> and watch every other chance move.</p>
 
-  <p style="font-size:.8rem;color:var(--muted)">Methods: All 2,048 brackets enumerated exactly; no simulation. Seeds from the committee&rsquo;s December 6 bracket. First-round games on the higher seed&rsquo;s campus (2.5 points); later rounds neutral. A game&rsquo;s chance is a normal curve on the predicted margin. SP+ from CollegeFootballData, frozen December 8; its predicted margin is the rating gap times <span data-claim="sp_out_slope">0.80</span>, the slope that weekly frozen SP+ earned on <span data-claim="sp_out_n">551</span> later FBS games this season, with the spread left over (15.2 points). Adjusted yards per play: our own rating (offense minus defense, opponent-adjusted by ridge regression, through Week 14); honest version uses the walk-forward slope, <span data-claim="ypp_out_slope">6.5</span> points per yard; the face-value version uses the in-sample slope, <span data-claim="ypp_in_slope">10</span>. Heads in a row = log<sub>2</sub>(1 &divide; chance). Code: scripts/cfp_paths.py.</p>
+  <p style="font-size:.8rem;color:var(--muted)">Methods: All 2,048 brackets enumerated exactly; no simulation. Seeds from the committee&rsquo;s December 6 bracket. First-round games on the higher seed&rsquo;s campus (2.5 points); later rounds neutral. A game&rsquo;s chance is a normal curve on the predicted margin. SP+ from CollegeFootballData, frozen December 8; its predicted margin is the rating gap times <span data-claim="sp_out_slope">0.80</span>, the slope that weekly frozen SP+ earned on <span data-claim="sp_out_n">551</span> later FBS games this season, with the spread left over (15.2 points). Adjusted yards per play: our own rating (offense minus defense, opponent-adjusted by ridge regression, through Week 14); honest version uses the walk-forward slope, <span data-claim="ypp_out_slope">6.5</span> points per yard; the face-value version uses the in-sample slope, <span data-claim="ypp_in_slope">10</span>. Record, schedule and margin ratings: each team&rsquo;s 2026 regular season from CollegeFootballData (win share; average opponent rating; points per game; and the simple rating system, margin adjusted for opponents and home field, solved by ridge regression), each fit to the bowl margins of 780 FBS-vs-FBS bowls, 2005&ndash;2025, by least squares. Heads in a row = log<sub>2</sub>(1 &divide; chance). Code: scripts/cfp_paths.py.</p>
 
   <!-- ASK BLOCK -- keep this in every issue. Reader questions are the best input we get. -->
   <div style="border-top:1px solid var(--div);border-bottom:1px solid var(--div);padding:.9rem 0;margin:2rem 0 0;text-align:center">
