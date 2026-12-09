@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What This Is
 
-**The Sports Page** — a daily sports statistics newsletter at https://thesportspage.net/. Each issue takes one strange, extreme, or counterintuitive stat and explains what it actually means. Goal: 247 issues remaining of 500
+**The Sports Page** — a daily sports statistics newsletter at https://thesportspage.net/. Each issue takes one strange, extreme, or counterintuitive stat and explains what it actually means. Goal: 246 issues remaining of 500
 
 ## Repository Structure
 
@@ -1565,9 +1565,9 @@ Editorial broadsheet aesthetic (aged newsprint, NOT tech blog):
 
 ## Current State (update this when publishing)
 
-Published: 253 issues (#1-253)
-Queue: 8 articles ready (088-sorsby-supplemental-bet, 104-payroll-explosion-arms-race, 206-rivalry-leverage, 219-what-repeats-pass-rush, 220-what-repeats-receivers, 222-one-tool, 224-marathon-front-middle, _TEMPLATE)
+Published: 254 issues (#1-254)
+Queue: 11 articles ready (088-sorsby-supplemental-bet, 104-payroll-explosion-arms-race, 206-rivalry-leverage, 219-what-repeats-pass-rush, 220-what-repeats-receivers, 222-one-tool, 224-marathon-front-middle, 226-preseason-polls, 227-bye-curse, 228-bracket-paths, _TEMPLATE)
 Concept primers: 27 published (latest: concepts/nomothetic-vs-idiographic.html, Concept No. 27)
 Reserve: 2 evergreen pieces (incl. sunday-recap-template.html)
-Goal: 247 issues remaining of 500
-Last published: Issue #253 — "226 Strikeouts, Then 227. His ERA Dropped by Almost Half." (218-what-repeats-pitchers.html) on December 8, 2026
+Goal: 246 issues remaining of 500
+Last published: Issue #254 — "Lucky Two Years Running. Only 3 of 18 Made It Three." (225-record-lies.html) on December 9, 2026
