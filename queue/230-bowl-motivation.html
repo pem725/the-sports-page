@@ -1,0 +1,286 @@
+<!-- PUBLISH-META
+topic: CFB
+decay: dated
+tags: CFB:cfb, Bowls, Point Spread, Myth
+receipt: scripts/receipts/230-bowl-motivation.py
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Sports Page — Does Anybody Even Want to Be Here? The Point Spread Finds Out First.</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Roboto+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink:    #1a1208;
+  --cream:  #f5f0e8;
+  --aged:   #e0d8c5;
+  --rust:   #b83a1e;
+  --steel:  #2c4a6e;
+  --gold:   #c9962a;
+  --muted:  #6b5e4a;
+  --div:    #c8b99a;
+  --card:   #ede5d2;
+  --green:  #2a6e3f;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--aged);color:var(--ink);font-family:'Libre Baskerville',Georgia,serif;font-size:16px;line-height:1.72;padding:1.5rem 1rem 3rem}
+
+.masthead{max-width:820px;margin:0 auto;text-align:center;border-top:4px solid var(--ink);padding:.5rem 0 0}
+.kicker{font-family:'Roboto Mono',monospace;font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.title{font-family:'Playfair Display',serif;font-size:clamp(2rem,5vw,3.2rem);font-weight:700;line-height:1.1;letter-spacing:.04em;text-transform:uppercase;margin:.1rem 0}
+.tagline{font-family:'Playfair Display',serif;font-style:italic;font-size:.95rem;color:var(--muted);margin:.2rem 0 .4rem}
+.datebar{display:flex;justify-content:space-between;font-family:'Roboto Mono',monospace;font-size:.65rem;color:var(--muted);letter-spacing:.1em;border-top:1px solid var(--ink);border-bottom:3px double var(--ink);padding:.3rem 0;margin-top:.3rem}
+
+.paper{max-width:820px;margin:.8rem auto 0;background:var(--cream);padding:2.5rem 3rem 2.8rem;box-shadow:0 6px 40px rgba(0,0,0,.2);border:1px solid var(--div)}
+@media(max-width:600px){.paper{padding:1.6rem 1.4rem}}
+
+.hed{font-family:'Playfair Display',serif;font-size:clamp(2rem,5vw,3.1rem);font-weight:900;line-height:1.12;margin-bottom:.4rem}
+.hed em{color:var(--rust);font-style:italic}
+.deck{font-family:'Libre Baskerville',serif;font-style:italic;font-size:1.1rem;color:var(--muted);border-left:3px solid var(--rust);padding-left:.9rem;margin:.8rem 0 1.2rem;line-height:1.5}
+.byline{font-family:'Roboto Mono',monospace;font-size:.68rem;letter-spacing:.1em;color:var(--muted);text-transform:uppercase;margin-bottom:1.4rem}
+
+.stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--div);border:1px solid var(--div);margin:0 0 1.8rem}
+@media(max-width:460px){.stat-row{grid-template-columns:1fr 1fr}}
+.sc{background:var(--card);padding:1rem .8rem;text-align:center}
+.sc .v{font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:900;line-height:1}
+.sc .v.bad{color:var(--rust)}.sc .v.now{color:var(--steel)}.sc .v.good{color:var(--green)}
+.sc .l{font-family:'Roboto Mono',monospace;font-size:.63rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:.25rem}
+
+.sh{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;border-bottom:2px solid var(--rust);padding-bottom:.2rem;margin:2rem 0 1rem}
+
+.pull{border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);padding:.9rem 0;margin:1.8rem 0;text-align:center}
+.pull p{font-family:'Playfair Display',serif;font-size:1.35rem;font-weight:700;font-style:italic;color:var(--steel);line-height:1.45}
+.pull cite{font-family:'Roboto Mono',monospace;font-size:.65rem;color:var(--muted);letter-spacing:.1em;display:block;margin-top:.5rem}
+
+p{margin-bottom:1rem}
+p:last-child{margin-bottom:0}
+
+.footer{border-top:3px double var(--ink);padding-top:.7rem;margin-top:2rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.3rem;font-family:'Roboto Mono',monospace;font-size:.63rem;color:var(--muted);letter-spacing:.07em}
+hr{border:none;border-top:1px solid var(--div);margin:1.5rem 0}
+.skip-link{position:absolute;top:-40px;left:0;background:var(--ink);color:var(--cream);padding:.5rem 1rem;z-index:100;font-family:"Roboto Mono",monospace;font-size:.75rem;transition:top .2s}.skip-link:focus{top:0}
+
+/* Concept-primer (i) component — see /concepts/ */
+.cc{position:relative;display:inline-block;white-space:nowrap}
+.cc-i{display:inline-flex;align-items:center;justify-content:center;width:1.05em;height:1.05em;margin-left:.2em;border-radius:50%;border:1.4px solid var(--gold);background:transparent;color:var(--gold);font-family:'Playfair Display',serif;font-size:.7em;font-weight:700;font-style:italic;text-decoration:none;line-height:1;cursor:help;vertical-align:.18em;transition:background .15s,color .15s}
+.cc-i::before{content:"i"}
+.cc-i:hover,.cc-i:focus{background:var(--gold);color:var(--cream);outline:none}
+.cc[data-preview]:hover::after,.cc[data-preview]:focus-within::after{content:attr(data-preview);position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);background:var(--ink);color:var(--cream);font-family:'Roboto Mono',monospace;font-style:normal;font-weight:400;font-size:.72rem;line-height:1.55;letter-spacing:.02em;padding:.65rem .85rem;border-radius:3px;box-shadow:0 4px 14px rgba(0,0,0,.25);width:min(280px,calc(100vw - 2rem));white-space:normal;text-align:left;z-index:50;pointer-events:none}
+@media(max-width:520px){.cc[data-preview]:hover::after{left:0;transform:none}}
+.watch{border:2px solid var(--steel);background:var(--card);padding:1.1rem 1.4rem;margin:2rem 0 0}
+.watch-label{font-family:'Roboto Mono',monospace;font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:var(--steel);font-weight:600;margin-bottom:.6rem}
+.w-yday{font-size:.86rem !important;line-height:1.6;background:var(--cream);border-left:3px solid var(--gold);padding:.5rem .7rem;margin:0 0 .8rem !important}
+.w-ylab{font-family:'Roboto Mono',monospace;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-right:.4rem}
+.w-row{border-top:1px solid var(--div);padding:.55rem 0}
+.w-row:first-of-type{border-top:none;padding-top:0}
+.w-sport{font-family:'Roboto Mono',monospace;font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;color:var(--rust);font-weight:600}
+.w-game{font-size:1rem;line-height:1.4;margin:.1rem 0 .2rem}
+.w-time{font-family:'Roboto Mono',monospace;font-size:.7rem;color:var(--muted);margin-left:.5rem}
+.w-why{font-size:.86rem;line-height:1.6;color:var(--ink)}
+.watch-note{font-size:.74rem;color:var(--muted);line-height:1.55;border-top:1px solid var(--div);padding-top:.5rem;margin:.7rem 0 0 !important}
+.box{background:var(--ink);color:#c8b99a;padding:1.4rem 1.6rem;margin:1.8rem 0}
+.box h3{font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:700;color:var(--cream);margin-bottom:.7rem}
+.box p{font-size:.9rem;line-height:1.65;margin-bottom:.7rem}
+.box p:last-child{margin-bottom:0}
+.chart{width:100%;height:auto;display:block}
+.tbl{width:100%;border-collapse:collapse;font-size:.86rem;margin:1.2rem 0 .4rem}
+.tbl th{font-family:'Roboto Mono',monospace;font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:left;border-bottom:2px solid var(--steel);padding:.35rem .5rem}
+.tbl td{padding:.22rem .5rem;border-bottom:1px solid var(--div)}
+.tbl td.n,.tbl th.n{text-align:right;font-family:'Roboto Mono',monospace;white-space:nowrap}
+.tbl tr.grp td{font-family:'Roboto Mono',monospace;font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding-top:.8rem;border-bottom:none}
+.tnote{font-size:.84rem;color:var(--muted);line-height:1.55}
+
+.hed-glyph{display:inline-flex;align-items:center;vertical-align:-0.08em;margin-right:.44rem}
+.hed-glyph svg{width:.66em;height:.51em}
+</style>
+<!-- Open Graph + Twitter Card -->
+<meta property="og:title" content="Does Anybody Even Want to Be Here? The Point Spread Finds Out First.">
+<meta property="og:description" content="Underdogs win more bowl games, and everybody blames motivation. But bowl matchups are closer, and that alone predicts nearly all of it. Where motivation does show up is in the spread itself: bowl spreads move about twice as far as regular-season ones before kickoff.">
+<meta property="og:url" content="https://thesportspage.net/published/230-bowl-motivation.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="The Sports Page">
+<meta property="og:image" content="https://thesportspage.net/assets/og/230-bowl-motivation.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Does Anybody Even Want to Be Here? The Point Spread Finds Out First.">
+<meta name="twitter:description" content="Underdogs win more bowl games, and everybody blames motivation. But bowl matchups are closer, and that alone predicts nearly all of it. Where motivation does show up is in the spread itself: bowl spreads move about twice as far as regular-season ones before kickoff.">
+<meta name="twitter:image" content="https://thesportspage.net/assets/og/230-bowl-motivation.png">
+<script>
+/* Collapse the GitHub Pages path namespace into the custom domain's. Half of all
+   recorded traffic arrived as /the-sports-page/... because the site answers on
+   both pem725.github.io/the-sports-page and thesportspage.net, and GoatCounter
+   counted them as different pages. Also folds /index.html into /. */
+window.goatcounter = { path: function (p) {
+  return (p.replace(/^\/the-sports-page/, '').replace(/\/index\.html$/, '/')) || '/';
+} };
+</script>
+<script data-goatcounter="https://thesportspage.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "7992ee8f5e134982b2c06f6268da0670"}'></script>
+
+</head>
+<body>
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<!-- MASTHEAD -->
+<div class="masthead">
+  <div class="kicker">College Football &middot; Bowl Season</div>
+  <div class="title"><a href="https://thesportspage.net/" style="color:inherit;text-decoration:none"><style>@media(max-width:520px){img[data-emblem]{display:block!important;height:1.25em!important;margin:0 auto .2rem!important}}</style><img data-emblem src="https://thesportspage.net/assets/logo-badge.png" srcset="https://thesportspage.net/assets/logo-badge.png 1x, https://thesportspage.net/assets/logo-badge@2x.png 2x" alt="" width="40" height="40" style="display:inline-block;height:1.05em;width:auto;vertical-align:-.17em;margin-right:.28em;border:none">The Sports Page</a></div>
+  <div class="tagline">Making the numbers mean something since the first pitch</div>
+  <div class="datebar">
+    <span>Vol. I, No. TODO_NN</span>
+    <span>TODO_DATE</span>
+    <span>Free and Family-Friendly</span>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav style="max-width:820px;margin:.4rem auto 0;font-family:'Roboto Mono',monospace;font-size:.7rem;letter-spacing:.08em"><a href="https://thesportspage.net/" style="color:var(--rust);text-decoration:none;border-bottom:1px solid rgba(184,58,30,.3)">&larr; Back to Archive</a></nav>
+
+<!-- PAPER -->
+<div id="main-content" class="paper">
+
+  <h1 class="hed"><span class="hed-glyph" style="color:var(--rust)" title="CFB"><svg class="tg" width="26" height="20" viewBox="0 0 26 20" aria-hidden="true"><path d="M13 2.2 23 5.4 13 8.6 3 5.4Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><ellipse cx="13" cy="14.6" rx="8.2" ry="4.6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10.8 14.6h4.4" stroke="currentColor" stroke-width="1.5"/></svg></span>Does Anybody Even Want to Be Here? <em>The Point Spread Finds Out First.</em></h1>
+
+  <div class="deck">
+    Underdogs win <span data-claim="dog_bowl">38</span> of every 100 bowl games, against <span data-claim="dog_reg">26</span> in the regular season, and everybody says it&rsquo;s because the favorite didn&rsquo;t want to be there. But bowl matchups are closer, and that alone predicts <span data-claim="dog_bowl_exp">36</span>. Motivation does show up somewhere: in the point spread, which moves twice as far before a bowl as before a Saturday game in October. By kickoff, it&rsquo;s mostly right.
+  </div>
+
+  <div class="byline">By The Sports Page</div>
+
+  <div class="stat-row">
+    <div class="sc"><div class="v now"><span data-claim="dog_bowl">38</span> vs <span data-claim="dog_bowl_exp">36</span></div><div class="l">underdog wins per 100 bowls: what happened, and what closer matchups alone predict</div></div>
+    <div class="sc"><div class="v good"><span data-claim="fallen_won">46</span> of <span data-claim="fallen_n">79</span></div><div class="l">bowls won by preseason top-10 teams that missed the big stage; the spreads predicted <span data-claim="fallen_exp" data-round="1">45</span></div></div>
+    <div class="sc"><div class="v bad"><span data-claim="move_bowl" data-round="0.1">3.0</span> vs <span data-claim="move_reg" data-round="0.1">1.5</span></div><div class="l">points the spread moves before kickoff, bowls against regular-season games</div></div>
+  </div>
+
+  <p><strong>The question:</strong> do bowl teams that would rather be somewhere else play worse than expected?</p>
+
+  <p><strong>The answer:</strong> not by kickoff. We looked at <span data-claim="n_bowls">463</span> bowl games outside the playoff, 2013 to 2025. Teams that started the year in the top 10 and ended up in a lesser bowl won <span data-claim="fallen_won">46</span> of <span data-claim="fallen_n">79</span>. The point spreads said they&rsquo;d win about <span data-claim="fallen_exp" data-round="1">45</span>.</p>
+
+  <p><strong>Why it&rsquo;s surprising:</strong> &ldquo;they didn&rsquo;t want to be there&rdquo; is the most common thing said about bowl games, and you&rsquo;ve seen the blowouts that seem to prove it. The effect is real, but it happens before the game. The spread moves as news of who&rsquo;s skipping and who&rsquo;s sulking comes out, and by kickoff it has mostly caught up.</p>
+
+  <p><strong>What you get:</strong> a way to read a bowl spread over the next three weeks. Watch it move. A moved spread is news; a blowout is one game.</p>
+
+  <h2 class="sh">Underdogs do win more bowls</h2>
+
+  <p>Start with the number everybody notices. In the regular season, the underdog wins about <span data-claim="dog_reg">26</span> games in 100. In bowls, it wins about <span data-claim="dog_bowl">38</span> (somewhere from <span data-claim="dog_bowl_lo">33</span> to <span data-claim="dog_bowl_hi">42</span>). That gap looked like motivation to us, too.</p>
+
+  <p>Now ask how bowl games get made. Bowls pair teams with similar records, on purpose. A September game might pit a top-10 team against a school paid to come lose; a bowl almost never does. So bowl spreads are smaller, and a smaller spread means an underdog with a better shot. Feed the real bowl spreads into the same rule that fits the regular season, and it predicts <span data-claim="dog_bowl_exp">36</span> upsets in 100. The bowls produced <span data-claim="dog_bowl">38</span>. That&rsquo;s the closer matchups, almost all of it.</p>
+
+<figure style="margin:1.4rem 0">
+<svg class="chart" viewBox="0 0 640 330" role="img" aria-label="Two panels. Left: underdogs win about 26 of every 100 regular-season games and about 38 of every 100 bowl games; the closer bowl spreads alone predict about 36. Right: before kickoff the spread moves about 1.5 points in a regular-season game and about 3 points in a bowl game." font-family="'Roboto Mono',monospace">
+<rect width="640" height="330" fill="#f5f0e8"/>
+<text x="24" y="30" font-size="12.5" font-weight="700" fill="#1a1208">Underdog wins, per 100 games</text>
+<text x="24" y="46" font-size="10.5" fill="#6b5e4a">2013&#8211;2025, FBS vs FBS</text>
+<text x="24" y="78" font-size="11.5" fill="#1a1208">Regular season</text>
+<rect x="24" y="84" width="117.8" height="20" fill="#2c4a6e"/>
+<text x="147.8" y="99" font-size="12" font-weight="700" fill="#2c4a6e">26</text>
+<text x="24" y="138" font-size="11.5" fill="#1a1208">Bowls, predicted by the spreads</text>
+<rect x="24" y="144" width="165.4" height="20" fill="#c9962a"/>
+<text x="195.4" y="159" font-size="12" font-weight="700" fill="#c9962a">36</text>
+<text x="24" y="198" font-size="11.5" fill="#1a1208">Bowls, what happened</text>
+<rect x="24" y="204" width="172.9" height="20" fill="#b83a1e"/>
+<line x1="177.0" y1="214" x2="216.7" y2="214" stroke="#1a1208" stroke-width="1.4"/>
+<line x1="177.0" y1="208" x2="177.0" y2="220" stroke="#1a1208" stroke-width="1.4"/>
+<line x1="216.7" y1="208" x2="216.7" y2="220" stroke="#1a1208" stroke-width="1.4"/>
+<text x="222.7" y="219" font-size="12" font-weight="700" fill="#b83a1e">38</text>
+<line x1="24" y1="244" x2="254" y2="244" stroke="#c8b99a" stroke-width="0.8"/>
+<line x1="24.0" y1="244" x2="24.0" y2="248" stroke="#c8b99a" stroke-width="0.8"/>
+<text x="24.0" y="260" font-size="10.5" fill="#6b5e4a" text-anchor="middle">0</text>
+<line x1="70.0" y1="244" x2="70.0" y2="248" stroke="#c8b99a" stroke-width="0.8"/>
+<text x="70.0" y="260" font-size="10.5" fill="#6b5e4a" text-anchor="middle">10</text>
+<line x1="116.0" y1="244" x2="116.0" y2="248" stroke="#c8b99a" stroke-width="0.8"/>
+<text x="116.0" y="260" font-size="10.5" fill="#6b5e4a" text-anchor="middle">20</text>
+<line x1="162.0" y1="244" x2="162.0" y2="248" stroke="#c8b99a" stroke-width="0.8"/>
+<text x="162.0" y="260" font-size="10.5" fill="#6b5e4a" text-anchor="middle">30</text>
+<line x1="208.0" y1="244" x2="208.0" y2="248" stroke="#c8b99a" stroke-width="0.8"/>
+<text x="208.0" y="260" font-size="10.5" fill="#6b5e4a" text-anchor="middle">40</text>
+<line x1="254.0" y1="244" x2="254.0" y2="248" stroke="#c8b99a" stroke-width="0.8"/>
+<text x="254.0" y="260" font-size="10.5" fill="#6b5e4a" text-anchor="middle">50</text>
+<text x="352" y="30" font-size="12.5" font-weight="700" fill="#1a1208">How far the spread moves</text>
+<text x="352" y="46" font-size="10.5" fill="#6b5e4a">opening to kickoff, points, 2023&#8211;2025</text>
+<text x="352" y="78" font-size="11.5" fill="#1a1208">Regular season</text>
+<rect x="352" y="84" width="84.9" height="20" fill="#2c4a6e"/>
+<text x="442.9" y="99" font-size="12" font-weight="700" fill="#2c4a6e">1.5</text>
+<text x="352" y="138" font-size="11.5" fill="#1a1208">Bowls</text>
+<rect x="352" y="144" width="171.2" height="20" fill="#b83a1e"/>
+<line x1="497.6" y1="154" x2="549.7" y2="154" stroke="#1a1208" stroke-width="1.4"/>
+<line x1="497.6" y1="148" x2="497.6" y2="160" stroke="#1a1208" stroke-width="1.4"/>
+<line x1="549.7" y1="148" x2="549.7" y2="160" stroke="#1a1208" stroke-width="1.4"/>
+<text x="555.7" y="159" font-size="12" font-weight="700" fill="#b83a1e">3.0</text>
+<line x1="352" y1="244" x2="582" y2="244" stroke="#c8b99a" stroke-width="0.8"/>
+<line x1="352.0" y1="244" x2="352.0" y2="248" stroke="#c8b99a" stroke-width="0.8"/>
+<text x="352.0" y="260" font-size="10.5" fill="#6b5e4a" text-anchor="middle">0</text>
+<line x1="409.5" y1="244" x2="409.5" y2="248" stroke="#c8b99a" stroke-width="0.8"/>
+<text x="409.5" y="260" font-size="10.5" fill="#6b5e4a" text-anchor="middle">1</text>
+<line x1="467.0" y1="244" x2="467.0" y2="248" stroke="#c8b99a" stroke-width="0.8"/>
+<text x="467.0" y="260" font-size="10.5" fill="#6b5e4a" text-anchor="middle">2</text>
+<line x1="524.5" y1="244" x2="524.5" y2="248" stroke="#c8b99a" stroke-width="0.8"/>
+<text x="524.5" y="260" font-size="10.5" fill="#6b5e4a" text-anchor="middle">3</text>
+<line x1="582.0" y1="244" x2="582.0" y2="248" stroke="#c8b99a" stroke-width="0.8"/>
+<text x="582.0" y="260" font-size="10.5" fill="#6b5e4a" text-anchor="middle">4</text>
+<text x="320" y="292" font-size="10.5" fill="#6b5e4a" text-anchor="middle">Black whiskers: 95% ranges, resampling games. Regular-season ranges are</text>
+<text x="320" y="307" font-size="10.5" fill="#6b5e4a" text-anchor="middle">narrower than the bar ends (thousands of games), so they aren&#8217;t drawn.</text>
+</svg>
+</figure>
+
+  <p class="tnote"><b>How to read it:</b> on the left, compare the bottom two bars. The gold bar is what closer matchups alone predict; the red bar is what happened. They nearly touch, and the predicted value sits inside the range. On the right, bowl spreads move about twice as far before kickoff.</p>
+
+  <h2 class="sh">The teams that fell</h2>
+
+  <p>Next, we tried the hardest case for our answer. Take every team that started the season in the preseason top 10 and finished in a bowl outside the playoff: <span data-claim="fallen_n">79</span> of them since 2013. If any team doesn&rsquo;t want to be there, it&rsquo;s that one.</p>
+
+  <p>They won <span data-claim="fallen_won">46</span>. The spreads predicted about <span data-claim="fallen_exp" data-round="1">45</span>. On average they beat the spread by less than half a point, and the honest range runs from about <span data-claim="fallen_lo" data-round="1">-3</span> to <span data-claim="fallen_hi" data-round="1">4</span> points. That&rsquo;s no sign at all.</p>
+
+  <p>You remember the exceptions, and you should; they&rsquo;re vivid. In the 2014 Sugar Bowl, Alabama was favored by 16 and lost to Oklahoma 45&ndash;31. In the Orange Bowl after the 2023 season, Florida State, unbeaten and left out of the playoff, lost to Georgia 63&ndash;3. But for every one of those, there&rsquo;s a fallen team that showed up and won by more than expected. So we counted all of them, not just the ones we remember.</p>
+
+  <p>The favorites tell the same story. Across all <span data-claim="n_bowls">463</span> bowls, favorites beat the spread by an average of zero points (the range is <span data-claim="fav_lo" data-round="0.1">-1.5</span> to <span data-claim="fav_hi" data-round="0.1">1.4</span>). If bored favorites were a pattern, that number would be negative.</p>
+
+  <h2 class="sh">Where motivation shows up: the spread moves</h2>
+
+  <p>So where does the effect go? We found it in the spread, before the game.</p>
+
+  <p>A point spread is the crowd&rsquo;s prior: thousands of people&rsquo;s best guess at the margin, updated as they act on news. From 2023 to 2025, a regular-season spread moved about <span data-claim="move_reg" data-round="0.1">1.5</span> points between opening and kickoff. A bowl spread moved about <span data-claim="move_bowl" data-round="0.1">3.0</span> (from <span data-claim="move_bowl_lo" data-round="0.1">2.5</span> to <span data-claim="move_bowl_hi" data-round="0.1">3.4</span>). In <span data-claim="moved3_bowl" data-round="1">41</span> bowls in 100 the spread moved 3 points or more; in the regular season, <span data-claim="moved3_reg" data-round="1">14</span>. That extra movement is the news: players skipping the game for the draft, transfers, a coach leaving.</p>
+
+  <p>And the movement helps. Measured from the opening spread, bowl results missed by more than they did from the closing spread. The gain was about <span data-claim="gain_bowl" data-round="0.1">0.5</span> of a point in bowls, and about <span data-claim="gain_reg" data-round="0.1">0.1</span> in the regular season. The crowd learned more before bowls because there was more to learn.</p>
+
+  <p>Florida State shows both halves. That spread opened with the Seminoles about 14-point underdogs and moved to 23.5 as players announced they&rsquo;d sit out. The crowd saw it coming. It still didn&rsquo;t guess a 60-point loss; nobody does. The flip side came a year later. Michigan, short-handed by its own opt-outs, opened about 11-point underdogs to Alabama in the ReliaQuest Bowl and closed at 16.5. Michigan won 19&ndash;13. A moved spread is a better guess, not a sure thing.</p>
+
+  <h2 class="sh">What to watch this year</h2>
+
+  <p>Three teams that started this season in the preseason top 10 are in bowls outside the playoff: Oregon against Houston in the Alamo (Dec. 29), Ole Miss against USC in the Las Vegas Bowl (Dec. 31) and Oklahoma against Wisconsin in the Citrus (Jan. 2). As of December 10, Oregon and Oklahoma were favored by 4 points and Ole Miss by 1.5. Notice where those spreads sit the morning of each game. If one jumps by three points or more, somebody learned something. Then watch whether the game agrees. You&rsquo;ll know more than the guy on the couch next to you who&rsquo;s sure the favorite doesn&rsquo;t care.</p>
+
+  <h2 class="sh">What to take home</h2>
+
+  <p>When you hear &ldquo;they didn&rsquo;t want to be there,&rdquo; ask two questions. First, compared with what? Underdogs win more bowls because bowls are closer games, not because favorites quit. Second, did the spread already know? Usually it did; in our data, almost always. Motivation isn&rsquo;t a secret the broadcast discovers at halftime; it&rsquo;s news, and the crowd prices it in. The surprise left over after kickoff is the ordinary kind, and there&rsquo;s plenty of that.</p>
+
+  <p style="font-size:.8rem;color:var(--muted)">Methods: Closing point spreads from CollegeFootballData (the consensus line where listed, otherwise the median across providers), 2013&ndash;2025, FBS against FBS; CollegeFootballData carries no spreads before 2013. Bowl results and names from CollegeFootballData; playoff games are excluded (by note in 2024&ndash;25; earlier, each season&rsquo;s last game and each finalist&rsquo;s previous postseason game). &ldquo;Predicted by the spreads&rdquo;: a normal curve on each spread with the regular season&rsquo;s spread of misses (<span data-claim="sd_reg" data-round="1">16</span> points; bowls ran <span data-claim="sd_bowl" data-round="1">16</span>). &ldquo;Fallen&rdquo; teams: the preseason AP top 10. Opening spreads exist from 2023 (<span data-claim="n_open_bowl">109</span> bowls). Ranges are 95% intervals from resampling games, 4,000 draws. Code: research/bowls/motivation.py. This year&rsquo;s spreads are ESPN&rsquo;s, December 10.</p>
+
+  <!-- ASK BLOCK -- keep this in every issue. Reader questions are the best input we get. -->
+  <div style="border-top:1px solid var(--div);border-bottom:1px solid var(--div);padding:.9rem 0;margin:2rem 0 0;text-align:center">
+    <p style="font-family:'Roboto Mono',monospace;font-size:.68rem;letter-spacing:.06em;color:var(--muted);margin:0">
+      Argued about something you could not settle?
+      <a href="mailto:ideas@thesportspage.net?subject=The+Sports+Page+%E2%80%94+A+Reader+Asks&body=Here+is+something+I+have+argued+about+and+cannot+settle%3A%0A%0A%0A%0AWhy+it+bugs+me%3A%0A%0A%0A%0A%E2%80%94+" style="color:var(--rust);text-decoration:none;border-bottom:1px solid rgba(184,58,30,.35)">Send it to us</a>
+      &middot;
+      <a href="https://thesportspage.net/ask.html" style="color:var(--steel);text-decoration:none">what makes a good question</a>
+    </p>
+  </div>
+
+  <!-- FOOTER -->
+  <!-- WATCH_BLOCK -->
+  <div class="footer">
+    <span>The Sports Page</span>
+    <span>Vol. I, No. TODO_NN &middot; TODO_DATE</span>
+    <span>One Question Per Issue, Answered With Numbers.</span>
+  </div>
+  <div style="text-align:center;font-family:'Roboto Mono',monospace;font-size:.58rem;color:var(--muted);letter-spacing:.08em;margin-top:.8rem">Licensed under <a href="https://thesportspage.net/license.html" style="color:var(--rust);text-decoration:none;border-bottom:1px solid rgba(184,58,30,.3)">The Sports Page License</a> &middot; Borrow it, give it back better &middot; Non-commercial, attribution required</div>
+  <div style="text-align:center;font-family:'Roboto Mono',monospace;font-size:.58rem;color:var(--muted);letter-spacing:.08em;margin-top:.25rem"><a href="https://thesportspage.net/commercial-gain-quiz.html" style="color:var(--rust);text-decoration:none;border-bottom:1px solid rgba(184,58,30,.3)">Not sure what counts as commercial? Take the 2-minute quiz &rarr;</a></div>
+
+</div>
+
+<!-- SHARE SECTION will be injected here at publish time -->
+
+</body>
+</html>
