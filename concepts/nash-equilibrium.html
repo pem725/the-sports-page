@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Sports Page — Nash Equilibrium</title>
+<meta name="description" content="A primer on Nash equilibrium. In a standoff, the stable answer is often a mix: do each thing some of the time. That is why lockouts cost games, and how to spot it on third down: when a mix is right, the options pay the same.">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Roboto+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1a1208;--cream:#f5f0e8;--aged:#e0d8c5;--rust:#b83a1e;--steel:#2c4a6e;--gold:#c9962a;--muted:#6b5e4a;--div:#c8b99a;--card:#ede5d2;--green:#2a6e3f}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--aged);color:var(--ink);font-family:'Libre Baskerville',Georgia,serif;font-size:16px;line-height:1.72;padding:1.5rem 1rem 3rem}
+.masthead{max-width:760px;margin:0 auto;text-align:center;border-top:4px solid var(--ink);padding:.5rem 0 0}
+.kicker{font-family:'Roboto Mono',monospace;font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.title{font-family:'Playfair Display',serif;font-size:clamp(1.6rem,4vw,2.6rem);font-weight:700;line-height:1.1;letter-spacing:.04em;text-transform:uppercase;margin:.1rem 0}
+.tagline{font-family:'Playfair Display',serif;font-style:italic;font-size:.95rem;color:var(--muted);margin:.2rem 0 .4rem}
+.datebar{display:flex;justify-content:space-between;font-family:'Roboto Mono',monospace;font-size:.65rem;color:var(--muted);letter-spacing:.1em;border-top:1px solid var(--ink);border-bottom:3px double var(--ink);padding:.3rem 0;margin-top:.3rem}
+.paper{max-width:760px;margin:.8rem auto 0;background:var(--cream);padding:2.5rem 3rem 2.5rem;box-shadow:0 6px 40px rgba(0,0,0,.2);border:1px solid var(--div)}
+@media(max-width:600px){.paper{padding:1.6rem 1.4rem}}
+.hed{font-family:'Playfair Display',serif;font-size:clamp(2rem,5vw,3rem);font-weight:900;line-height:1.05;margin-bottom:.4rem}
+.hed em{color:var(--rust);font-style:italic}
+.deck{font-family:'Libre Baskerville',serif;font-style:italic;font-size:1.15rem;color:var(--muted);border-left:3px solid var(--rust);padding-left:.9rem;margin:.9rem 0 1.6rem;line-height:1.5}
+.tier{margin:1.8rem 0;border:1px solid var(--div);background:#fbf7ec;padding:1.6rem 1.8rem}
+.tier-label{font-family:'Roboto Mono',monospace;font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--rust);font-weight:600;margin-bottom:.6rem}
+.tier h3{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;line-height:1.2;margin-bottom:.7rem;color:var(--ink)}
+.tier p{margin-bottom:.85rem;line-height:1.7}
+.tier p:last-child{margin-bottom:0}
+.tier strong{color:var(--rust)}
+.tier.deeper{background:var(--card);border-color:var(--steel)}
+.tier.deeper .tier-label{color:var(--steel)}
+.tier.deeper h3{color:var(--steel)}
+.tier.deeper strong{color:var(--steel)}
+.tier.textbook{background:#eef2f7;border-color:var(--steel)}
+.tier.textbook .tier-label{color:var(--steel)}
+.tier.textbook h3{color:var(--steel)}
+.tier.textbook a{color:var(--steel);font-weight:700}
+.chart-wrap{background:var(--card);border:1px solid var(--div);padding:1.1rem;margin:1.6rem 0}
+.chart-label{font-family:'Roboto Mono',monospace;font-size:.66rem;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin-bottom:.5rem}
+svg.chart{width:100%;height:auto;display:block}
+p{margin-bottom:1rem}
+.examples{margin:1.6rem 0 .4rem;border-top:2px solid var(--ink);padding-top:1rem}
+.examples h4{font-family:'Roboto Mono',monospace;font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:.7rem}
+.examples ul{list-style:none;padding-left:0}
+.examples li{padding:.45rem 0;border-bottom:1px dotted var(--div);font-size:.95rem}
+.examples li:last-child{border-bottom:none}
+.examples a{color:var(--rust);text-decoration:none;border-bottom:1px solid rgba(184,58,30,.3)}
+.examples a:hover{border-bottom-style:solid}
+.footer{border-top:3px double var(--ink);padding-top:.7rem;margin-top:2rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.3rem;font-family:'Roboto Mono',monospace;font-size:.63rem;color:var(--muted);letter-spacing:.07em}
+.footer a{color:var(--rust);text-decoration:none}
+.skip-link{position:absolute;top:-40px;left:0;background:var(--ink);color:var(--cream);padding:.5rem 1rem;z-index:100;font-family:"Roboto Mono",monospace;font-size:.75rem;transition:top .2s}.skip-link:focus{top:0}
+.tbl{width:100%;border-collapse:collapse;font-size:.86rem;margin:1.2rem 0 .4rem}
+.tbl th{font-family:'Roboto Mono',monospace;font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:left;border-bottom:2px solid var(--steel);padding:.35rem .5rem}
+.tbl td{padding:.22rem .5rem;border-bottom:1px solid var(--div)}
+.tbl td.n,.tbl th.n{text-align:right;font-family:'Roboto Mono',monospace;white-space:nowrap}
+.tnote{font-size:.84rem;color:var(--muted);line-height:1.55}
+</style>
+<script>
+/* Collapse the GitHub Pages path namespace into the custom domain's. Half of all
+   recorded traffic arrived as /the-sports-page/... because the site answers on
+   both pem725.github.io/the-sports-page and thesportspage.net, and GoatCounter
+   counted them as different pages. Also folds /index.html into /. */
+window.goatcounter = { path: function (p) {
+  return (p.replace(/^\/the-sports-page/, '').replace(/\/index\.html$/, '/')) || '/';
+} };
+</script>
+<script data-goatcounter="https://thesportspage.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "7992ee8f5e134982b2c06f6268da0670"}'></script>
+
+</head>
+<body>
+<a href="#main-content" class="skip-link">Skip to main content</a>
+<div class="masthead">
+  <div class="kicker">Concept Primer No. 29 &middot; Games Between People</div>
+  <div class="title"><a href="https://thesportspage.net/" style="color:inherit;text-decoration:none"><style>@media(max-width:520px){img[data-emblem]{display:block!important;height:1.25em!important;margin:0 auto .2rem!important}}</style><img data-emblem src="https://thesportspage.net/assets/logo-badge.png" srcset="https://thesportspage.net/assets/logo-badge.png 1x, https://thesportspage.net/assets/logo-badge@2x.png 2x" alt="" width="40" height="40" style="display:inline-block;height:1.05em;width:auto;vertical-align:-.17em;margin-right:.28em;border:none">The Sports Page</a></div>
+  <div class="tagline">Making the numbers mean something since the first pitch</div>
+  <div class="datebar">
+    <span>Concept No. 29</span><span>Nash Equilibrium</span>
+    <span><a href="https://thesportspage.net/" style="color:inherit;text-decoration:none">Back to The Sports Page &rarr;</a></span>
+  </div>
+</div>
+<div id="main-content" class="paper">
+  <h1 class="hed">The Best Answer to a Standoff Is a Mix. <em>That&rsquo;s Why Lockouts Cost Games.</em></h1>
+  <div class="deck">
+    When two sides each want the other to give in, there is often no single right move. John Nash proved in 1950 that there is still a stable answer: <strong>do each thing some of the time</strong>, in just the right mix. That idea explains why owners and players lose games they both want played, and you can see its fingerprint on any NFL third down.
+  </div>
+  <div class="tier">
+    <div class="tier-label">Tier 1 &middot; The Two-Minute Version</div>
+    <h3>If you&rsquo;re predictable, you lose. So mix.</h3>
+    <p>Start with a pitcher and a hitter. If the pitcher throws a fastball every time, the hitter sits on it and crushes it. If he never throws one, the hitter sits on the curve. Any fixed plan loses. The only plan that can&rsquo;t be beaten is a mix, thrown in just the right shares.</p>
+    <p>That&rsquo;s Nash&rsquo;s idea. An <strong>equilibrium</strong> is a set of plans where nobody can do better by changing only their own. Nash showed that every game with a limited menu of moves has one, <em>if</em> players are allowed to mix. Without mixing, some games have no stable answer at all.</p>
+    <p>Now a labor fight. It&rsquo;s the game of chicken: two cars, one lane. The clean endings are &ldquo;owners swerve&rdquo; or &ldquo;players swerve,&rdquo; and neither will be the one. So the stable answer is a mix: each day, hold firm with some chance and give in with the rest. Those days of holding firm are the lost games. Nobody has to be foolish. The mix itself costs something.</p>
+    <p>Here&rsquo;s the part that surprises people. In that mix, <strong>each side&rsquo;s chance of giving in is set by the other side&rsquo;s costs</strong>, not its own. The owners will keep waiting only while the chance the players fold soon is worth a day&rsquo;s losses. So the players&rsquo; rate of folding settles right there.</p>
+  </div>
+  <div class="tier deeper">
+    <div class="tier-label">Tier 2 &middot; If You Want to Go Deeper</div>
+    <h3>The fingerprint: when the mix is right, the options pay the same.</h3>
+    <p>Why would a right mix make the options equal? Because if one paid more, you&rsquo;d use it more, and the other side would adjust, until it didn&rsquo;t. So here&rsquo;s a test you can run on real data. Find a spot where coaches mix two plays, and check whether the plays work equally often.</p>
+    <p>We took every third- and fourth-down play in the NFL from 2021 to 2025, regular season. A &ldquo;run&rdquo; is a designed run, by a back or a quarterback. A &ldquo;pass&rdquo; is every dropback, sacks and scrambles included. Converted means a first down or a touchdown with no turnover.</p>
+    <table class="tbl">
+      <thead><tr><th>Yards to go</th><th class="n">Plays</th><th class="n">Runs per 100 plays</th><th class="n">Run converts</th><th class="n">Pass converts</th><th class="n">Gap (95% range)</th></tr></thead>
+      <tbody>
+      <tr><td>1</td><td class="n">5,775</td><td class="n">74</td><td class="n">72</td><td class="n">58</td><td class="n">+14 (+11 to +17)</td></tr>
+      <tr><td>2</td><td class="n">3,510</td><td class="n">35</td><td class="n">61</td><td class="n">55</td><td class="n">+6 (+3 to +9)</td></tr>
+      <tr><td>3</td><td class="n">3,226</td><td class="n">20</td><td class="n">51</td><td class="n">50</td><td class="n">+1 (-3 to +6)</td></tr>
+      <tr><td>4-5</td><td class="n">6,203</td><td class="n">10</td><td class="n">38</td><td class="n">46</td><td class="n">-8 (-12 to -4)</td></tr>
+      <tr><td>6-9</td><td class="n">9,777</td><td class="n">6</td><td class="n">24</td><td class="n">36</td><td class="n">-12 (-16 to -9)</td></tr>
+      <tr><td>10+</td><td class="n">9,513</td><td class="n">8</td><td class="n">7</td><td class="n">20</td><td class="n">-13 (-15 to -12)</td></tr>
+      </tbody>
+    </table>
+    <p class="tnote"><b>How to read it:</b> read across each row. At 3 yards to go, coaches mix (about 20 runs in 100 plays), and the two plays work equally well: 51 in 100 against 50. That&rsquo;s Nash&rsquo;s fingerprint. At 1 yard, runs convert 72 times in 100 and passes 58, yet coaches still pass about 26 times in 100. Either they pass too often there, or a pass pays in a way this table doesn&rsquo;t count. The range is a 95% interval from resampling whole games.</p>
+    <p>Notice what the long-yardage rows say, too. On third-and-long, a run is often a quiet surrender: take the safe play, then punt. That&rsquo;s a different payoff, so equal rates aren&rsquo;t expected there. The test only works where both plays are trying to do the same thing.</p>
+    <p>That&rsquo;s the general lesson: <strong>an equilibrium is a claim about payoffs</strong>. When the payoffs you can see aren&rsquo;t equal, either somebody&rsquo;s leaving value on the table or the payoff you measured isn&rsquo;t the whole payoff. Both are worth knowing.</p>
+  </div>
+  <div class="tier textbook">
+    <div class="tier-label">Tier 3 &middot; Take It to the Textbook</div>
+    <h3>Mixed strategies, the war of attrition, and bargaining with private information.</h3>
+    <p>The formal treatment: von Neumann (1928) on minimax for two-player zero-sum games; Nash (1950, <em>PNAS</em>) on the existence of equilibrium in mixed strategies for any finite game, by a fixed-point argument; the indifference principle, under which every action played with positive probability earns the same expected payoff; Maynard Smith (1974) on the war of attrition, where the equilibrium concession rate of each player equals the rival&rsquo;s cost of delay divided by the prize; Hicks (1932) on the strike paradox, that fully informed bargainers would settle at once; Kennan and Wilson (1993) on delay as a way to learn the other side&rsquo;s private costs; Kahneman and Tversky (1979) and Tversky and Kahneman (1992) on loss aversion; and Walker and Wooders (2001) for a classic field test of mixed strategies, on tennis serves.</p>
+  </div>
+  <div class="tier examples">
+    <div class="tier-label">Where You Have Seen This</div>
+    <ul>
+      <li><strong>The 2026&ndash;27 baseball lockout</strong> &mdash; chicken between owners and players; our issue on the three clocks (fans, players, owners) is coming soon.</li>
+      <li><a href="https://thesportspage.net/published/193-lockout.html">The Last Time Owners Asked for a Cap, Nobody Won the World Series</a> (Issue #238) &mdash; the history behind this fight.</li>
+      <li><strong>Pitch calling</strong> &mdash; every count is a small mixing game between pitcher and hitter.</li>
+      <li><a href="https://thesportspage.net/concepts/signal-vs-noise.html">Signal vs. Noise</a> &mdash; a mix looks like noise from outside. That&rsquo;s the point of it.</li>
+    </ul>
+  </div>
+  <div class="footer">
+    <span>The Sports Page &middot; Concept Primer</span>
+    <span><a href="https://thesportspage.net/">&larr; Back to the Archive</a></span>
+  </div>
+</div>
+</body>
+</html>

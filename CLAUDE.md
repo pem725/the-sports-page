@@ -1567,7 +1567,7 @@ Editorial broadsheet aesthetic (aged newsprint, NOT tech blog):
 
 Published: 254 issues (#1-254)
 Queue: 11 articles ready (088-sorsby-supplemental-bet, 104-payroll-explosion-arms-race, 206-rivalry-leverage, 219-what-repeats-pass-rush, 220-what-repeats-receivers, 222-one-tool, 224-marathon-front-middle, 226-preseason-polls, 227-bye-curse, 228-bracket-paths, _TEMPLATE)
-Concept primers: 27 published (latest: concepts/nomothetic-vs-idiographic.html, Concept No. 27)
+Concept primers: 29 published (latest: concepts/nash-equilibrium.html, Concept No. 29)
 Reserve: 2 evergreen pieces (incl. sunday-recap-template.html)
 Goal: 246 issues remaining of 500
 Last published: Issue #254 — "Lucky Two Years Running. Only 3 of 18 Made It Three." (225-record-lies.html) on December 9, 2026
