@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What This Is
 
-**The Sports Page** — a daily sports statistics newsletter at https://thesportspage.net/. Each issue takes one strange, extreme, or counterintuitive stat and explains what it actually means. Goal: 245 issues remaining of 500
+**The Sports Page** — a daily sports statistics newsletter at https://thesportspage.net/. Each issue takes one strange, extreme, or counterintuitive stat and explains what it actually means. Goal: 244 issues remaining of 500
 
 ## Repository Structure
 
@@ -1565,9 +1565,9 @@ Editorial broadsheet aesthetic (aged newsprint, NOT tech blog):
 
 ## Current State (update this when publishing)
 
-Published: 255 issues (#1-255)
-Queue: 11 articles ready (088-sorsby-supplemental-bet, 104-payroll-explosion-arms-race, 206-rivalry-leverage, 219-what-repeats-pass-rush, 220-what-repeats-receivers, 222-one-tool, 224-marathon-front-middle, 226-preseason-polls, 228-bracket-paths, 229-lockout-clocks, _TEMPLATE)
+Published: 256 issues (#1-256)
+Queue: 11 articles ready (088-sorsby-supplemental-bet, 104-payroll-explosion-arms-race, 206-rivalry-leverage, 219-what-repeats-pass-rush, 220-what-repeats-receivers, 224-marathon-front-middle, 226-preseason-polls, 228-bracket-paths, 229-lockout-clocks, 230-bowl-motivation, _TEMPLATE)
 Concept primers: 29 published (latest: concepts/nash-equilibrium.html, Concept No. 29)
 Reserve: 2 evergreen pieces (incl. sunday-recap-template.html)
-Goal: 245 issues remaining of 500
-Last published: Issue #255 — "Seven of Eight Bye Teams Lost. They Should Have Won About Four." (227-bye-curse.html) on December 10, 2026
+Goal: 244 issues remaining of 500
+Last published: Issue #256 — "One Tool Would Have Cost Us 83 of Our 207 Answers." (222-one-tool.html) on December 11, 2026
