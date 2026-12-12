@@ -163,7 +163,9 @@ window.goatcounter = { path: function (p) {
 
   <p><strong>What you get:</strong> a fair way to compare a club with its city. And a first look at a tool we&rsquo;ll use all winter: bending the ruler.</p>
 
-  <p>Tim&rsquo;s case was Juan Soto and the Mets. So we took the official 2025 final payrolls for all <span data-claim="n_clubs">30</span> clubs and set each one against the people in its metro area.</p>
+  <p>Tim&rsquo;s case was Juan Soto. On opening day this year, Soto was the highest-paid player in the game at $<span data-claim="soto_2026_m" data-round="0.1">61.9</span> million, the Associated Press found, in year two of a <span data-claim="soto_years">15</span>-year, $<span data-claim="soto_contract_m" data-round="1">765</span> million deal. The whole Cleveland roster made $<span data-claim="cle_2026_m" data-round="0.1">62.3</span> million. Soto alone was about <span data-claim="soto_share_mets_2026_pct" data-round="1">18</span> of every 100 dollars the Mets spent.</p>
+
+  <p>To compare clubs, we used the official 2025 final payrolls for all <span data-claim="n_clubs">30</span> and set each one against the people in its metro area. The 2026 final figures aren&rsquo;t out yet. The opening-day numbers tell the same story: the same five clubs led the spending.</p>
 
   <h2 class="sh">Why we bent the ruler</h2>
 
@@ -315,6 +317,8 @@ window.goatcounter = { path: function (p) {
 
   <p>At the other end, the Marlins spent <span data-claim="gap_mia">62</span> percent less than a club in their city usually does, and the White Sox <span data-claim="gap_ws">58</span> percent less. Same Chicago, same fans to sell to: the Cubs sat right on the line. That&rsquo;s the cleanest test you&rsquo;ll ever get. The city was identical; the owner wasn&rsquo;t.</p>
 
+  <p>Then came October. Milwaukee, the smallest market in baseball, won the World Series. It beat Tampa Bay, a club that spends <span data-claim="gap_tb">41</span> percent less than its city predicts. Money follows people only a little; titles follow money even less.</p>
+
   <h2 class="sh">Tim&rsquo;s hard cap</h2>
 
   <p>Tim also asked what a hard cap would do, scaled to the market. So we ran it two ways. We set the cap at the middle club&rsquo;s payroll, $<span data-claim="median_payroll_m" data-round="1">166</span> million. (The average is higher, $<span data-claim="mean_payroll_m" data-round="1">177</span> million, because a few clubs spend so much.)</p>
@@ -322,6 +326,8 @@ window.goatcounter = { path: function (p) {
   <p><strong>Same cap for everybody:</strong> <span data-claim="cap_flat_over">15</span> clubs are over, and they&rsquo;d have to shed about $<span data-claim="cap_flat_shed_m" data-round="100">1,100</span> million between them.</p>
 
   <p><strong>Cap grows with the city,</strong> by the same third per doubling that payrolls show today: New York&rsquo;s cap rises to about $<span data-claim="cap_full_mets_m" data-round="10">300</span> million and San Diego&rsquo;s falls to $<span data-claim="cap_full_sd_m" data-round="1">142</span> million. Now <span data-claim="cap_full_over">18</span> clubs are over, but they&rsquo;d shed only about $<span data-claim="cap_full_shed_m" data-round="10">630</span> million.</p>
+
+  <p>And Soto? Under the flat cap, his $<span data-claim="soto_2026_m" data-round="0.1">61.9</span> million would eat <span data-claim="soto_share_flat_cap_pct" data-round="1">37</span> of every 100 dollars the Mets could spend. Under New York&rsquo;s bigger cap, about <span data-claim="soto_share_mets_cap_pct" data-round="1">21</span>. A city-scaled cap is what lets a big market keep a superstar and still field a team.</p>
 
   <p>Read that again, because you&rsquo;d expect the opposite: giving big cities more room puts <em>more</em> clubs over the cap, not fewer. The Yankees nearly get under. The Cubs and Angels do. But Milwaukee, Kansas City, Baltimore, Detroit and St. Louis, all clubs that spend beyond their size, get caught. A cap scaled to the market protects the big cities and punishes the small ones that try.</p>
 
@@ -331,7 +337,7 @@ window.goatcounter = { path: function (p) {
 
   <p>When somebody tells you a club spends big because it&rsquo;s a big market, ask: compared with what? A fair comparison asks what happens when a city doubles, not what happens when it adds a million people. By that ruler, city size explains about a third. The owner explains more. And when a fit looks great to you, check whether two dots are carrying it.</p>
 
-  <p style="font-size:.8rem;color:var(--muted)">Methods: 2025 final payrolls from the commissioner&rsquo;s office, as published by the Associated Press (40-man rosters, including prorated signing bonuses, earned incentives and buyouts). Metro populations: Census Bureau 2024 estimates for metropolitan areas; Toronto from Statistics Canada&rsquo;s 2021 census; the Athletics are placed in Sacramento, where they played in 2025. Clubs that share a market each get the whole metro, since both sell to all of it. The fit is least squares on the logs of both. Ranges are 95% intervals from resampling clubs, 4,000 draws. The cap runs set each club&rsquo;s cap at the median payroll times (its metro &divide; the median metro) raised to the fitted power. Code: research/payroll/market.py.</p>
+  <p style="font-size:.8rem;color:var(--muted)">Methods: 2025 final payrolls from the commissioner&rsquo;s office, as published by the Associated Press (40-man rosters, including prorated signing bonuses, earned incentives and buyouts). Soto&rsquo;s salary and the 2026 opening-day payrolls: the AP&rsquo;s April 2026 study. Soto&rsquo;s contract terms: Wikipedia&rsquo;s list of largest sports contracts, which cites its own news report. World Series: MLB&rsquo;s game feed. Metro populations: Census Bureau 2024 estimates for metropolitan areas; Toronto from Statistics Canada&rsquo;s 2021 census; the Athletics are placed in Sacramento, where they played in 2025. Clubs that share a market each get the whole metro, since both sell to all of it. The fit is least squares on the logs of both. Ranges are 95% intervals from resampling clubs, 4,000 draws. The cap runs set each club&rsquo;s cap at the median payroll times (its metro &divide; the median metro) raised to the fitted power. Code: research/payroll/market.py.</p>
 
   <!-- ASK BLOCK -- keep this in every issue. Reader questions are the best input we get. -->
   <div style="border-top:1px solid var(--div);border-bottom:1px solid var(--div);padding:.9rem 0;margin:2rem 0 0;text-align:center">
