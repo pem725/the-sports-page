@@ -1,0 +1,361 @@
+<!-- PUBLISH-META
+topic: MLB
+decay: slow
+tags: MLB:mlb, Payroll, Transformations, Reader Question
+receipt: scripts/receipts/231-market-payroll.py
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Sports Page — New York Is 13 Milwaukees. The Mets Spend Like Three.</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Roboto+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink:    #1a1208;
+  --cream:  #f5f0e8;
+  --aged:   #e0d8c5;
+  --rust:   #b83a1e;
+  --steel:  #2c4a6e;
+  --gold:   #c9962a;
+  --muted:  #6b5e4a;
+  --div:    #c8b99a;
+  --card:   #ede5d2;
+  --green:  #2a6e3f;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--aged);color:var(--ink);font-family:'Libre Baskerville',Georgia,serif;font-size:16px;line-height:1.72;padding:1.5rem 1rem 3rem}
+
+.masthead{max-width:820px;margin:0 auto;text-align:center;border-top:4px solid var(--ink);padding:.5rem 0 0}
+.kicker{font-family:'Roboto Mono',monospace;font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.title{font-family:'Playfair Display',serif;font-size:clamp(2rem,5vw,3.2rem);font-weight:700;line-height:1.1;letter-spacing:.04em;text-transform:uppercase;margin:.1rem 0}
+.tagline{font-family:'Playfair Display',serif;font-style:italic;font-size:.95rem;color:var(--muted);margin:.2rem 0 .4rem}
+.datebar{display:flex;justify-content:space-between;font-family:'Roboto Mono',monospace;font-size:.65rem;color:var(--muted);letter-spacing:.1em;border-top:1px solid var(--ink);border-bottom:3px double var(--ink);padding:.3rem 0;margin-top:.3rem}
+
+.paper{max-width:820px;margin:.8rem auto 0;background:var(--cream);padding:2.5rem 3rem 2.8rem;box-shadow:0 6px 40px rgba(0,0,0,.2);border:1px solid var(--div)}
+@media(max-width:600px){.paper{padding:1.6rem 1.4rem}}
+
+.hed{font-family:'Playfair Display',serif;font-size:clamp(2rem,5vw,3.1rem);font-weight:900;line-height:1.12;margin-bottom:.4rem}
+.hed em{color:var(--rust);font-style:italic}
+.deck{font-family:'Libre Baskerville',serif;font-style:italic;font-size:1.1rem;color:var(--muted);border-left:3px solid var(--rust);padding-left:.9rem;margin:.8rem 0 1.2rem;line-height:1.5}
+.byline{font-family:'Roboto Mono',monospace;font-size:.68rem;letter-spacing:.1em;color:var(--muted);text-transform:uppercase;margin-bottom:1.4rem}
+
+.stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--div);border:1px solid var(--div);margin:0 0 1.8rem}
+@media(max-width:460px){.stat-row{grid-template-columns:1fr 1fr}}
+.sc{background:var(--card);padding:1rem .8rem;text-align:center}
+.sc .v{font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:900;line-height:1}
+.sc .v.bad{color:var(--rust)}.sc .v.now{color:var(--steel)}.sc .v.good{color:var(--green)}
+.sc .l{font-family:'Roboto Mono',monospace;font-size:.63rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:.25rem}
+
+.sh{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;border-bottom:2px solid var(--rust);padding-bottom:.2rem;margin:2rem 0 1rem}
+
+.pull{border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);padding:.9rem 0;margin:1.8rem 0;text-align:center}
+.pull p{font-family:'Playfair Display',serif;font-size:1.35rem;font-weight:700;font-style:italic;color:var(--steel);line-height:1.45}
+.pull cite{font-family:'Roboto Mono',monospace;font-size:.65rem;color:var(--muted);letter-spacing:.1em;display:block;margin-top:.5rem}
+
+p{margin-bottom:1rem}
+p:last-child{margin-bottom:0}
+
+.footer{border-top:3px double var(--ink);padding-top:.7rem;margin-top:2rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.3rem;font-family:'Roboto Mono',monospace;font-size:.63rem;color:var(--muted);letter-spacing:.07em}
+hr{border:none;border-top:1px solid var(--div);margin:1.5rem 0}
+.skip-link{position:absolute;top:-40px;left:0;background:var(--ink);color:var(--cream);padding:.5rem 1rem;z-index:100;font-family:"Roboto Mono",monospace;font-size:.75rem;transition:top .2s}.skip-link:focus{top:0}
+
+/* Concept-primer (i) component — see /concepts/ */
+.cc{position:relative;display:inline-block;white-space:nowrap}
+.cc-i{display:inline-flex;align-items:center;justify-content:center;width:1.05em;height:1.05em;margin-left:.2em;border-radius:50%;border:1.4px solid var(--gold);background:transparent;color:var(--gold);font-family:'Playfair Display',serif;font-size:.7em;font-weight:700;font-style:italic;text-decoration:none;line-height:1;cursor:help;vertical-align:.18em;transition:background .15s,color .15s}
+.cc-i::before{content:"i"}
+.cc-i:hover,.cc-i:focus{background:var(--gold);color:var(--cream);outline:none}
+.cc[data-preview]:hover::after,.cc[data-preview]:focus-within::after{content:attr(data-preview);position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);background:var(--ink);color:var(--cream);font-family:'Roboto Mono',monospace;font-style:normal;font-weight:400;font-size:.72rem;line-height:1.55;letter-spacing:.02em;padding:.65rem .85rem;border-radius:3px;box-shadow:0 4px 14px rgba(0,0,0,.25);width:min(280px,calc(100vw - 2rem));white-space:normal;text-align:left;z-index:50;pointer-events:none}
+@media(max-width:520px){.cc[data-preview]:hover::after{left:0;transform:none}}
+.watch{border:2px solid var(--steel);background:var(--card);padding:1.1rem 1.4rem;margin:2rem 0 0}
+.watch-label{font-family:'Roboto Mono',monospace;font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:var(--steel);font-weight:600;margin-bottom:.6rem}
+.w-yday{font-size:.86rem !important;line-height:1.6;background:var(--cream);border-left:3px solid var(--gold);padding:.5rem .7rem;margin:0 0 .8rem !important}
+.w-ylab{font-family:'Roboto Mono',monospace;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-right:.4rem}
+.w-row{border-top:1px solid var(--div);padding:.55rem 0}
+.w-row:first-of-type{border-top:none;padding-top:0}
+.w-sport{font-family:'Roboto Mono',monospace;font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;color:var(--rust);font-weight:600}
+.w-game{font-size:1rem;line-height:1.4;margin:.1rem 0 .2rem}
+.w-time{font-family:'Roboto Mono',monospace;font-size:.7rem;color:var(--muted);margin-left:.5rem}
+.w-why{font-size:.86rem;line-height:1.6;color:var(--ink)}
+.watch-note{font-size:.74rem;color:var(--muted);line-height:1.55;border-top:1px solid var(--div);padding-top:.5rem;margin:.7rem 0 0 !important}
+.box{background:var(--ink);color:#c8b99a;padding:1.4rem 1.6rem;margin:1.8rem 0}
+.box h3{font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:700;color:var(--cream);margin-bottom:.7rem}
+.box p{font-size:.9rem;line-height:1.65;margin-bottom:.7rem}
+.box p:last-child{margin-bottom:0}
+.chart{width:100%;height:auto;display:block}
+.tbl{width:100%;border-collapse:collapse;font-size:.86rem;margin:1.2rem 0 .4rem}
+.tbl th{font-family:'Roboto Mono',monospace;font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:left;border-bottom:2px solid var(--steel);padding:.35rem .5rem}
+.tbl td{padding:.22rem .5rem;border-bottom:1px solid var(--div)}
+.tbl td.n,.tbl th.n{text-align:right;font-family:'Roboto Mono',monospace;white-space:nowrap}
+.tbl tr.grp td{font-family:'Roboto Mono',monospace;font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding-top:.8rem;border-bottom:none}
+.tnote{font-size:.84rem;color:var(--muted);line-height:1.55}
+
+.hed-glyph{display:inline-flex;align-items:center;vertical-align:-0.08em;margin-right:.44rem}
+.hed-glyph svg{width:.66em;height:.51em}
+</style>
+<!-- Open Graph + Twitter Card -->
+<meta property="og:title" content="New York Is 13 Milwaukees. The Mets Spend Like Three.">
+<meta property="og:description" content="Tim asked whether big markets buy the big contracts. Partly: double a city's size and its club's payroll rises about a third. City size explains about a third of the gap between payrolls. The rest is the owner.">
+<meta property="og:url" content="https://thesportspage.net/published/231-market-payroll.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="The Sports Page">
+<meta property="og:image" content="https://thesportspage.net/assets/og/231-market-payroll.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="New York Is 13 Milwaukees. The Mets Spend Like Three.">
+<meta name="twitter:description" content="Tim asked whether big markets buy the big contracts. Partly: double a city's size and its club's payroll rises about a third. City size explains about a third of the gap between payrolls. The rest is the owner.">
+<meta name="twitter:image" content="https://thesportspage.net/assets/og/231-market-payroll.png">
+<script>
+/* Collapse the GitHub Pages path namespace into the custom domain's. Half of all
+   recorded traffic arrived as /the-sports-page/... because the site answers on
+   both pem725.github.io/the-sports-page and thesportspage.net, and GoatCounter
+   counted them as different pages. Also folds /index.html into /. */
+window.goatcounter = { path: function (p) {
+  return (p.replace(/^\/the-sports-page/, '').replace(/\/index\.html$/, '/')) || '/';
+} };
+</script>
+<script data-goatcounter="https://thesportspage.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "7992ee8f5e134982b2c06f6268da0670"}'></script>
+
+</head>
+<body>
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<!-- MASTHEAD -->
+<div class="masthead">
+  <div class="kicker">Baseball &middot; A Reader Asks</div>
+  <div class="title"><a href="https://thesportspage.net/" style="color:inherit;text-decoration:none"><style>@media(max-width:520px){img[data-emblem]{display:block!important;height:1.25em!important;margin:0 auto .2rem!important}}</style><img data-emblem src="https://thesportspage.net/assets/logo-badge.png" srcset="https://thesportspage.net/assets/logo-badge.png 1x, https://thesportspage.net/assets/logo-badge@2x.png 2x" alt="" width="40" height="40" style="display:inline-block;height:1.05em;width:auto;vertical-align:-.17em;margin-right:.28em;border:none">The Sports Page</a></div>
+  <div class="tagline">Making the numbers mean something since the first pitch</div>
+  <div class="datebar">
+    <span>Vol. I, No. TODO_NN</span>
+    <span>TODO_DATE</span>
+    <span>Free and Family-Friendly</span>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav style="max-width:820px;margin:.4rem auto 0;font-family:'Roboto Mono',monospace;font-size:.7rem;letter-spacing:.08em"><a href="https://thesportspage.net/" style="color:var(--rust);text-decoration:none;border-bottom:1px solid rgba(184,58,30,.3)">&larr; Back to Archive</a></nav>
+
+<!-- PAPER -->
+<div id="main-content" class="paper">
+
+  <h1 class="hed"><span class="hed-glyph" style="color:var(--steel)" title="MLB"><svg class="tg" width="26" height="20" viewBox="0 0 26 20" aria-hidden="true"><circle cx="13" cy="10" r="6.8" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8.3 5.3c2.5 2.7 2.5 6.7 0 9.4M17.7 5.3c-2.5 2.7-2.5 6.7 0 9.4" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></span>New York Is 13 Milwaukees. <em>The Mets Spend Like Three.</em></h1>
+
+  <div class="deck">
+    Tim asked whether big markets buy the stars. Partly. Double a city&rsquo;s size and its club&rsquo;s payroll goes up by about a third, not double. City size explains about <span data-claim="r2_log_pct" data-round="1">37</span> in 100 of the gap between payrolls. The rest is mostly the owner: the White Sox spent $<span data-claim="ws_pay_m" data-round="1">88</span> million in the same city where the Cubs spent $<span data-claim="cubs_pay_m" data-round="1">212</span> million.
+  </div>
+
+  <div class="byline">By The Sports Page, answering Tim</div>
+
+  <div class="stat-row">
+    <div class="sc"><div class="v now"><span data-claim="ny_over_mil_metro" data-round="1">13</span>&times;</div><div class="l">people in metro New York, compared with metro Milwaukee</div></div>
+    <div class="sc"><div class="v good"><span data-claim="mets_over_mil_pay" data-round="0.1">2.7</span>&times;</div><div class="l">the Mets&rsquo; 2025 payroll, compared with the Brewers&rsquo;</div></div>
+    <div class="sc"><div class="v bad"><span data-claim="r2_log_pct" data-round="1">37</span> in 100</div><div class="l">of the gap between payrolls that city size explains</div></div>
+  </div>
+
+  <p><strong>The question:</strong> do the clubs in the biggest cities pay the most, and would a hard cap that allows for city size fix it?</p>
+
+  <p><strong>The answer:</strong> big cities pay more, but not in proportion. Metro New York holds about <span data-claim="ny_over_mil_metro" data-round="1">13</span> times as many people as metro Milwaukee. The Mets spent about <span data-claim="mets_over_mil_pay" data-round="0.1">2.7</span> times what the Brewers did. A city twice as big spends about <span data-claim="doubling_pct" data-round="1">33</span> percent more.</p>
+
+  <p><strong>Why it&rsquo;s surprising:</strong> you&rsquo;d expect the money to follow the people. It follows them only a little. The biggest overspenders are Philadelphia and San Diego, not New York.</p>
+
+  <p><strong>What you get:</strong> a fair way to compare a club with its city. And a first look at a tool we&rsquo;ll use all winter: bending the ruler.</p>
+
+  <p>Tim&rsquo;s case was Juan Soto and the Mets. So we took the official 2025 final payrolls for all <span data-claim="n_clubs">30</span> clubs and set each one against the people in its metro area.</p>
+
+  <h2 class="sh">Why we bent the ruler</h2>
+
+  <p>Look at the left panel first. Plot dollars against people, and you&rsquo;ll see the two New York clubs sit way off to the right. A straight line through that picture says each extra million people is worth about $<span data-claim="raw_slope_per_million" data-round="1">11</span> million in payroll.</p>
+
+  <p>Notice what that line assumes. A million more people would make Milwaukee about 64 percent bigger. It would make New York 5 percent bigger. The raw line says both are worth the same money. That&rsquo;s not how a business grows. Revenue grows in proportion, so the fair question is: <em>what happens when a city doubles?</em></p>
+
+  <p>That&rsquo;s what logarithms do. On the right panel, each step on either axis is a doubling. Now the clubs spread out evenly, and the line says each doubling of the city adds about a third to the payroll (somewhere from <span data-claim="doubling_lo_pct" data-round="1">17</span> to <span data-claim="doubling_hi_pct" data-round="1">47</span> percent).</p>
+
+<figure style="margin:1.4rem 0">
+<svg class="chart" viewBox="0 0 640 360" role="img" aria-label="Two scatter plots of the 30 clubs' 2025 payrolls against their metro populations. Left, on plain scales, the two New York clubs sit far to the right and the straight line runs through them. Right, on log scales where each step is a doubling, the clubs spread out evenly and the line rises about a third per doubling. Philadelphia and San Diego sit far above the line; the White Sox and Marlins far below." font-family="'Roboto Mono',monospace">
+<rect width="640" height="360" fill="#f5f0e8"/>
+<text x="56" y="22" font-size="12.5" font-weight="700" fill="#1a1208">Raw: dollars against people</text>
+<text x="56" y="38" font-size="10.5" fill="#6b5e4a">each step = the same number added</text>
+<line x1="56" y1="300.0" x2="296" y2="300.0" stroke="#d8ccb4" stroke-width="0.6"/>
+<text x="52" y="303.5" font-size="10" fill="#6b5e4a" text-anchor="end">$0M</text>
+<line x1="56" y1="232.8" x2="296" y2="232.8" stroke="#d8ccb4" stroke-width="0.6"/>
+<text x="52" y="236.3" font-size="10" fill="#6b5e4a" text-anchor="end">$100M</text>
+<line x1="56" y1="165.6" x2="296" y2="165.6" stroke="#d8ccb4" stroke-width="0.6"/>
+<text x="52" y="169.1" font-size="10" fill="#6b5e4a" text-anchor="end">$200M</text>
+<line x1="56" y1="98.3" x2="296" y2="98.3" stroke="#d8ccb4" stroke-width="0.6"/>
+<text x="52" y="101.8" font-size="10" fill="#6b5e4a" text-anchor="end">$300M</text>
+<line x1="56.0" y1="300" x2="56.0" y2="304" stroke="#6b5e4a" stroke-width="0.8"/>
+<text x="56.0" y="316" font-size="10" fill="#6b5e4a" text-anchor="middle">0M</text>
+<line x1="113.1" y1="300" x2="113.1" y2="304" stroke="#6b5e4a" stroke-width="0.8"/>
+<text x="113.1" y="316" font-size="10" fill="#6b5e4a" text-anchor="middle">5M</text>
+<line x1="170.3" y1="300" x2="170.3" y2="304" stroke="#6b5e4a" stroke-width="0.8"/>
+<text x="170.3" y="316" font-size="10" fill="#6b5e4a" text-anchor="middle">10M</text>
+<line x1="227.4" y1="300" x2="227.4" y2="304" stroke="#6b5e4a" stroke-width="0.8"/>
+<text x="227.4" y="316" font-size="10" fill="#6b5e4a" text-anchor="middle">15M</text>
+<line x1="284.6" y1="300" x2="284.6" y2="304" stroke="#6b5e4a" stroke-width="0.8"/>
+<text x="284.6" y="316" font-size="10" fill="#6b5e4a" text-anchor="middle">20M</text>
+<line x1="56" y1="300" x2="296" y2="300" stroke="#6b5e4a" stroke-width="0.8"/>
+<line x1="69.7" y1="219.7" x2="290.3" y2="72.0" stroke="#c9962a" stroke-width="2"/>
+<circle cx="115.3" cy="175.6" r="2.8" fill="#1a1208" fill-opacity="0.55"/>
+<circle cx="84.2" cy="245.6" r="2.8" fill="#1a1208" fill-opacity="0.55"/>
+<circle cx="129.3" cy="153.1" r="2.8" fill="#1a1208" fill-opacity="0.55"/>
+<circle cx="88.7" cy="188.7" r="2.8" fill="#1a1208" fill-opacity="0.55"/>
+<circle cx="113.4" cy="166.8" r="2.8" fill="#1a1208" fill-opacity="0.55"/>
+<circle cx="82.3" cy="218.4" r="2.8" fill="#1a1208" fill-opacity="0.55"/>
+<circle cx="80.8" cy="230.0" r="2.8" fill="#1a1208" fill-opacity="0.55"/>
+<circle cx="90.9" cy="213.5" r="2.8" fill="#1a1208" fill-opacity="0.55"/>
+<circle cx="106.3" cy="190.5" r="2.8" fill="#1a1208" fill-opacity="0.55"/>
+<circle cx="145.1" cy="141.1" r="2.8" fill="#1a1208" fill-opacity="0.55"/>
+<circle cx="81.8" cy="204.9" r="2.8" fill="#1a1208" fill-opacity="0.55"/>
+<circle cx="203.7" cy="160.6" r="2.8" fill="#1a1208" fill-opacity="0.55"/>
+<circle cx="98.9" cy="213.3" r="2.8" fill="#1a1208" fill-opacity="0.55"/>
+<circle cx="83.8" cy="241.4" r="2.8" fill="#1a1208" fill-opacity="0.55"/>
+<circle cx="109.1" cy="177.0" r="2.8" fill="#1a1208" fill-opacity="0.55"/>
+<circle cx="103.4" cy="187.5" r="2.8" fill="#1a1208" fill-opacity="0.55"/>
+<circle cx="88.1" cy="206.5" r="2.8" fill="#1a1208" fill-opacity="0.55"/>
+<circle cx="95.1" cy="245.7" r="2.8" fill="#1a1208" fill-opacity="0.55"/>
+<circle cx="151.4" cy="145.5" r="2.8" fill="#1a1208" fill-opacity="0.55"/>
+<circle cx="126.9" cy="129.9" r="2.8" fill="#1a1208" fill-opacity="0.55"/>
+<circle cx="129.6" cy="227.6" r="2.8" fill="#1a1208" fill-opacity="0.55"/>
+<circle cx="163.5" cy="240.9" r="3.6" fill="#2c4a6e" fill-opacity="1"/>
+<circle cx="163.5" cy="157.5" r="3.6" fill="#1a1208" fill-opacity="1"/>
+<circle cx="203.7" cy="67.9" r="3.6" fill="#b83a1e" fill-opacity="1"/>
+<circle cx="129.8" cy="253.8" r="3.6" fill="#2c4a6e" fill-opacity="1"/>
+<circle cx="74.0" cy="216.0" r="3.6" fill="#1a1208" fill-opacity="1"/>
+<circle cx="283.9" cy="70.0" r="3.6" fill="#1a1208" fill-opacity="1"/>
+<circle cx="283.9" cy="97.3" r="3.6" fill="#1a1208" fill-opacity="1"/>
+<circle cx="128.3" cy="103.8" r="3.6" fill="#b83a1e" fill-opacity="1"/>
+<circle cx="93.7" cy="153.7" r="3.6" fill="#b83a1e" fill-opacity="1"/>
+<text x="277.9" y="66.0" font-size="10.5" fill="#1a1208" text-anchor="end">Mets</text>
+<text x="277.9" y="109.3" font-size="10.5" fill="#1a1208" text-anchor="end">Yankees</text>
+<text x="134.3" y="100.8" font-size="10.5" fill="#b83a1e" text-anchor="start">Phillies</text>
+<text x="169.5" y="252.9" font-size="10.5" fill="#2c4a6e" text-anchor="start">White Sox</text>
+<text x="123.8" y="265.8" font-size="10.5" fill="#2c4a6e" text-anchor="end">Marlins</text>
+<text x="68.0" y="210.0" font-size="10.5" fill="#1a1208" text-anchor="end">Brewers</text>
+<text x="197.7" y="63.9" font-size="10.5" fill="#b83a1e" text-anchor="end">Dodgers</text>
+<text x="169.5" y="151.5" font-size="10.5" fill="#1a1208" text-anchor="start">Cubs</text>
+<text x="93.7" y="145.7" font-size="10.5" fill="#b83a1e" text-anchor="middle">Padres</text>
+<text x="386" y="22" font-size="12.5" font-weight="700" fill="#1a1208">Logs: each step a doubling</text>
+<text x="386" y="38" font-size="10.5" fill="#6b5e4a">gold band: 95% range of the line</text>
+<line x1="386" y1="289.9" x2="626" y2="289.9" stroke="#d8ccb4" stroke-width="0.6"/>
+<text x="382" y="293.4" font-size="10" fill="#6b5e4a" text-anchor="end">$60M</text>
+<line x1="386" y1="209.2" x2="626" y2="209.2" stroke="#d8ccb4" stroke-width="0.6"/>
+<text x="382" y="212.7" font-size="10" fill="#6b5e4a" text-anchor="end">$120M</text>
+<line x1="386" y1="128.5" x2="626" y2="128.5" stroke="#d8ccb4" stroke-width="0.6"/>
+<text x="382" y="132.0" font-size="10" fill="#6b5e4a" text-anchor="end">$240M</text>
+<line x1="386.0" y1="300" x2="386.0" y2="304" stroke="#6b5e4a" stroke-width="0.8"/>
+<text x="386.0" y="316" font-size="10" fill="#6b5e4a" text-anchor="middle">1.25M</text>
+<line x1="441.5" y1="300" x2="441.5" y2="304" stroke="#6b5e4a" stroke-width="0.8"/>
+<text x="441.5" y="316" font-size="10" fill="#6b5e4a" text-anchor="middle">2.5M</text>
+<line x1="497.1" y1="300" x2="497.1" y2="304" stroke="#6b5e4a" stroke-width="0.8"/>
+<text x="497.1" y="316" font-size="10" fill="#6b5e4a" text-anchor="middle">5M</text>
+<line x1="552.6" y1="300" x2="552.6" y2="304" stroke="#6b5e4a" stroke-width="0.8"/>
+<text x="552.6" y="316" font-size="10" fill="#6b5e4a" text-anchor="middle">10M</text>
+<line x1="608.1" y1="300" x2="608.1" y2="304" stroke="#6b5e4a" stroke-width="0.8"/>
+<text x="608.1" y="316" font-size="10" fill="#6b5e4a" text-anchor="middle">20M</text>
+<line x1="386" y1="300" x2="626" y2="300" stroke="#6b5e4a" stroke-width="0.8"/>
+<polygon points="395.1,211.3 400.4,209.5 405.7,207.3 411.1,204.9 416.4,202.7 421.7,200.5 427.0,198.1 432.4,195.7 437.7,193.4 443.0,191.0 448.3,188.6 453.7,186.0 459.0,183.2 464.3,180.4 469.6,177.4 475.0,174.4 480.3,171.2 485.6,168.1 490.9,164.8 496.3,161.5 501.6,158.0 506.9,154.4 512.3,150.8 517.6,147.0 522.9,143.3 528.2,139.6 533.6,135.6 538.9,131.7 544.2,127.8 549.5,123.7 554.9,119.7 560.2,115.6 565.5,111.4 570.8,107.3 576.2,103.3 581.5,99.2 586.8,95.0 592.1,90.8 597.5,86.6 602.8,82.6 608.1,78.4 608.1,149.2 602.8,150.9 597.5,152.7 592.1,154.6 586.8,156.5 581.5,158.3 576.2,160.1 570.8,162.0 565.5,163.6 560.2,165.5 554.9,167.5 549.5,169.5 544.2,171.2 538.9,173.1 533.6,175.1 528.2,177.1 522.9,179.2 517.6,181.5 512.3,183.9 506.9,186.4 501.6,188.7 496.3,191.5 490.9,194.1 485.6,196.9 480.3,199.7 475.0,202.8 469.6,206.3 464.3,209.7 459.0,213.2 453.7,216.7 448.3,220.3 443.0,224.1 437.7,227.9 432.4,231.8 427.0,235.7 421.7,239.7 416.4,243.6 411.1,247.7 405.7,251.9 400.4,255.9 395.1,259.9" fill="#c9962a" fill-opacity="0.22"/>
+<line x1="395.1" y1="235.9" x2="608.1" y2="108.2" stroke="#c9962a" stroke-width="2"/>
+<circle cx="500.0" cy="158.8" r="2.8" fill="#1a1208" fill-opacity="0.55"/>
+<circle cx="440.3" cy="255.0" r="2.8" fill="#1a1208" fill-opacity="0.55"/>
+<circle cx="517.0" cy="139.4" r="2.8" fill="#1a1208" fill-opacity="0.55"/>
+<circle cx="452.3" cy="171.7" r="2.8" fill="#1a1208" fill-opacity="0.55"/>
+<circle cx="497.5" cy="150.8" r="2.8" fill="#1a1208" fill-opacity="0.55"/>
+<circle cx="434.9" cy="207.9" r="2.8" fill="#1a1208" fill-opacity="0.55"/>
+<circle cx="430.3" cy="225.7" r="2.8" fill="#1a1208" fill-opacity="0.55"/>
+<circle cx="457.5" cy="201.0" r="2.8" fill="#1a1208" fill-opacity="0.55"/>
+<circle cx="486.8" cy="173.6" r="2.8" fill="#1a1208" fill-opacity="0.55"/>
+<circle cx="532.6" cy="130.3" r="2.8" fill="#1a1208" fill-opacity="0.55"/>
+<circle cx="433.2" cy="190.0" r="2.8" fill="#1a1208" fill-opacity="0.55"/>
+<circle cx="573.2" cy="145.5" r="2.8" fill="#1a1208" fill-opacity="0.55"/>
+<circle cx="474.2" cy="200.8" r="2.8" fill="#1a1208" fill-opacity="0.55"/>
+<circle cx="439.3" cy="246.3" r="2.8" fill="#1a1208" fill-opacity="0.55"/>
+<circle cx="491.2" cy="160.1" r="2.8" fill="#1a1208" fill-opacity="0.55"/>
+<circle cx="482.0" cy="170.5" r="2.8" fill="#1a1208" fill-opacity="0.55"/>
+<circle cx="451.0" cy="192.1" r="2.8" fill="#1a1208" fill-opacity="0.55"/>
+<circle cx="466.7" cy="255.3" r="2.8" fill="#1a1208" fill-opacity="0.55"/>
+<circle cx="538.1" cy="133.6" r="2.8" fill="#1a1208" fill-opacity="0.55"/>
+<circle cx="514.3" cy="122.4" r="2.8" fill="#1a1208" fill-opacity="0.55"/>
+<circle cx="517.3" cy="221.8" r="2.8" fill="#1a1208" fill-opacity="0.55"/>
+<circle cx="547.7" cy="245.5" r="3.6" fill="#2c4a6e" fill-opacity="1"/>
+<circle cx="547.7" cy="143.0" r="3.6" fill="#1a1208" fill-opacity="1"/>
+<circle cx="573.2" cy="86.2" r="3.6" fill="#b83a1e" fill-opacity="1"/>
+<circle cx="517.6" cy="274.0" r="3.6" fill="#2c4a6e" fill-opacity="1"/>
+<circle cx="404.5" cy="204.6" r="3.6" fill="#1a1208" fill-opacity="1"/>
+<circle cx="607.9" cy="87.3" r="3.6" fill="#1a1208" fill-opacity="1"/>
+<circle cx="607.9" cy="102.0" r="3.6" fill="#1a1208" fill-opacity="1"/>
+<circle cx="516.0" cy="105.7" r="3.6" fill="#b83a1e" fill-opacity="1"/>
+<circle cx="463.7" cy="140.0" r="3.6" fill="#b83a1e" fill-opacity="1"/>
+<text x="607.9" y="79.3" font-size="10.5" fill="#1a1208" text-anchor="middle">Mets</text>
+<text x="567.2" y="82.2" font-size="10.5" fill="#b83a1e" text-anchor="end">Dodgers</text>
+<text x="541.7" y="156.0" font-size="10.5" fill="#1a1208" text-anchor="end">Cubs</text>
+<text x="601.9" y="115.0" font-size="10.5" fill="#1a1208" text-anchor="end">Yankees</text>
+<text x="522.0" y="102.7" font-size="10.5" fill="#b83a1e" text-anchor="start">Phillies</text>
+<text x="457.7" y="136.0" font-size="10.5" fill="#b83a1e" text-anchor="end">Padres</text>
+<text x="553.7" y="249.5" font-size="10.5" fill="#2c4a6e" text-anchor="start">White Sox</text>
+<text x="523.6" y="286.0" font-size="10.5" fill="#2c4a6e" text-anchor="start">Marlins</text>
+<text x="410.5" y="208.6" font-size="10.5" fill="#1a1208" text-anchor="start">Brewers</text>
+<text x="176" y="334" font-size="10.5" fill="#6b5e4a" text-anchor="middle">metro population</text>
+<text x="506" y="334" font-size="10.5" fill="#6b5e4a" text-anchor="middle">metro population (doublings)</text>
+<text x="320" y="354" font-size="10" fill="#6b5e4a" text-anchor="middle">2025 final payrolls. Red: spend far above their city size. Blue: far below.</text>
+</svg>
+</figure>
+
+  <p class="tnote"><b>How to read it:</b> same 30 dots, two rulers. On the left, the two New York dots at the far right pin down the line. On the right, every doubling is the same width, so no two clubs own the picture. The distance above or below the gold line is how much a club spends beyond what its city predicts.</p>
+
+  <p>Here&rsquo;s the part that should bother you. The raw line scores better: it explains <span data-claim="r2_raw_pct" data-round="1">50</span> in 100 of the gap between payrolls, against <span data-claim="r2_log_pct" data-round="1">37</span> for the logs. Why not use it? Because on the raw ruler, the two New York clubs hold <span data-claim="ny_share_sxx_raw_pct" data-round="1">57</span> in 100 of all the spread in city size. Two clubs of 30 are doing most of the talking. Take them out and the raw score falls to <span data-claim="r2_raw_noNY_pct" data-round="1">33</span>. A better score can be two dots agreeing with each other.</p>
+
+  <p>So pick the ruler for the shape of the thing, not for the score. Then be honest about the score you get. Before you trust our <span data-claim="r2_log_pct" data-round="1">37</span> know that with only 30 clubs it could really be anywhere from <span data-claim="r2_log_lo_pct" data-round="1">10</span> to <span data-claim="r2_log_hi_pct" data-round="1">71</span>.</p>
+
+  <h2 class="sh">The owner is most of the story</h2>
+
+  <p>Now you can measure each club against its own city. Philadelphia spent <span data-claim="gap_phi">64</span> percent more than its metro predicts. San Diego, a city of about <span data-claim="sd_metro_m" data-round="0.1">3.3</span> million, spent <span data-claim="gap_sd">60</span> percent more. The Dodgers ran <span data-claim="gap_lad">45</span> percent over and Toronto <span data-claim="gap_tor">44</span>. The Mets came in <span data-claim="gap_mets">20</span> percent over and the Yankees just <span data-claim="gap_nyy">6</span>.</p>
+
+  <p>At the other end, the Marlins spent <span data-claim="gap_mia">62</span> percent less than a club in their city usually does, and the White Sox <span data-claim="gap_ws">58</span> percent less. Same Chicago, same fans to sell to: the Cubs sat right on the line. That&rsquo;s the cleanest test you&rsquo;ll ever get. The city was identical; the owner wasn&rsquo;t.</p>
+
+  <h2 class="sh">Tim&rsquo;s hard cap</h2>
+
+  <p>Tim also asked what a hard cap would do, scaled to the market. So we ran it two ways. We set the cap at the middle club&rsquo;s payroll, $<span data-claim="median_payroll_m" data-round="1">166</span> million. (The average is higher, $<span data-claim="mean_payroll_m" data-round="1">177</span> million, because a few clubs spend so much.)</p>
+
+  <p><strong>Same cap for everybody:</strong> <span data-claim="cap_flat_over">15</span> clubs are over, and they&rsquo;d have to shed about $<span data-claim="cap_flat_shed_m" data-round="100">1,100</span> million between them.</p>
+
+  <p><strong>Cap grows with the city,</strong> by the same third per doubling that payrolls show today: New York&rsquo;s cap rises to about $<span data-claim="cap_full_mets_m" data-round="10">300</span> million and San Diego&rsquo;s falls to $<span data-claim="cap_full_sd_m" data-round="1">142</span> million. Now <span data-claim="cap_full_over">18</span> clubs are over, but they&rsquo;d shed only about $<span data-claim="cap_full_shed_m" data-round="10">630</span> million.</p>
+
+  <p>Read that again, because you&rsquo;d expect the opposite: giving big cities more room puts <em>more</em> clubs over the cap, not fewer. The Yankees nearly get under. The Cubs and Angels do. But Milwaukee, Kansas City, Baltimore, Detroit and St. Louis, all clubs that spend beyond their size, get caught. A cap scaled to the market protects the big cities and punishes the small ones that try.</p>
+
+  <p>Tim also wanted the cap adjusted for cost of living. That&rsquo;s a different ruler: prices, not people. We&rsquo;ll run it in the next part of this series, with federal price data for each metro.</p>
+
+  <h2 class="sh">What to take home</h2>
+
+  <p>When somebody tells you a club spends big because it&rsquo;s a big market, ask: compared with what? A fair comparison asks what happens when a city doubles, not what happens when it adds a million people. By that ruler, city size explains about a third. The owner explains more. And when a fit looks great to you, check whether two dots are carrying it.</p>
+
+  <p style="font-size:.8rem;color:var(--muted)">Methods: 2025 final payrolls from the commissioner&rsquo;s office, as published by the Associated Press (40-man rosters, including prorated signing bonuses, earned incentives and buyouts). Metro populations: Census Bureau 2024 estimates for metropolitan areas; Toronto from Statistics Canada&rsquo;s 2021 census; the Athletics are placed in Sacramento, where they played in 2025. Clubs that share a market each get the whole metro, since both sell to all of it. The fit is least squares on the logs of both. Ranges are 95% intervals from resampling clubs, 4,000 draws. The cap runs set each club&rsquo;s cap at the median payroll times (its metro &divide; the median metro) raised to the fitted power. Code: research/payroll/market.py.</p>
+
+  <!-- ASK BLOCK -- keep this in every issue. Reader questions are the best input we get. -->
+  <div style="border-top:1px solid var(--div);border-bottom:1px solid var(--div);padding:.9rem 0;margin:2rem 0 0;text-align:center">
+    <p style="font-family:'Roboto Mono',monospace;font-size:.68rem;letter-spacing:.06em;color:var(--muted);margin:0">
+      Argued about something you could not settle?
+      <a href="mailto:ideas@thesportspage.net?subject=The+Sports+Page+%E2%80%94+A+Reader+Asks&body=Here+is+something+I+have+argued+about+and+cannot+settle%3A%0A%0A%0A%0AWhy+it+bugs+me%3A%0A%0A%0A%0A%E2%80%94+" style="color:var(--rust);text-decoration:none;border-bottom:1px solid rgba(184,58,30,.35)">Send it to us</a>
+      &middot;
+      <a href="https://thesportspage.net/ask.html" style="color:var(--steel);text-decoration:none">what makes a good question</a>
+    </p>
+  </div>
+
+  <!-- FOOTER -->
+  <!-- WATCH_BLOCK -->
+  <div class="footer">
+    <span>The Sports Page</span>
+    <span>Vol. I, No. TODO_NN &middot; TODO_DATE</span>
+    <span>One Question Per Issue, Answered With Numbers.</span>
+  </div>
+  <div style="text-align:center;font-family:'Roboto Mono',monospace;font-size:.58rem;color:var(--muted);letter-spacing:.08em;margin-top:.8rem">Licensed under <a href="https://thesportspage.net/license.html" style="color:var(--rust);text-decoration:none;border-bottom:1px solid rgba(184,58,30,.3)">The Sports Page License</a> &middot; Borrow it, give it back better &middot; Non-commercial, attribution required</div>
+  <div style="text-align:center;font-family:'Roboto Mono',monospace;font-size:.58rem;color:var(--muted);letter-spacing:.08em;margin-top:.25rem"><a href="https://thesportspage.net/commercial-gain-quiz.html" style="color:var(--rust);text-decoration:none;border-bottom:1px solid rgba(184,58,30,.3)">Not sure what counts as commercial? Take the 2-minute quiz &rarr;</a></div>
+
+</div>
+
+<!-- SHARE SECTION will be injected here at publish time -->
+
+</body>
+</html>
