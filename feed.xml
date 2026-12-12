@@ -8,7 +8,156 @@
     <atom:link href="https://thesportspage.net/feed.xml" rel="self" type="application/rss+xml" />
     <description>One strange sports statistic per issue, explained. Five pieces a week, with a Sunday Edition that scores our predictions against reality.</description>
     <language>en-us</language>
-    <lastBuildDate>Fri, 11 Dec 2026 09:43:50 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 12 Dec 2026 09:32:56 GMT</lastBuildDate>
+    <item>
+      <title>#257: This Playoff Can Go 2,048 Ways. The Likeliest Is 1 in 200.</title>
+      <link>https://thesportspage.net/published/228-bracket-paths.html</link>
+      <description>Eleven games, two ways each: that’s 2,048 possible brackets and only 36 possible title games. The likeliest title game, Georgia against Notre Dame, happens about 1 time in 6. Here’s how those chances are built, and why the numbers we have fit the past better than they call the future.</description>
+      <content:encoded><![CDATA[<p style="text-align:center;margin:0 0 32px;"><a href="https://thesportspage.net/published/228-bracket-paths.html" style="display:inline-block;"><img src="https://thesportspage.net/assets/og/228-bracket-paths.png" alt="This Playoff Can Go 2,048 Ways. The Likeliest Is 1 in 200." style="max-width:100%;height:auto;display:block;margin:0 auto;border:1px solid #c9962a;"></a></p><div style="max-width:640px;margin:0 auto;font-family:Georgia,'Times New Roman',serif;color:#1a1208;font-size:16px;line-height:1.6">
+
+  <h1 class="hed" style="font-family:Georgia,"Times New Roman",serif;font-size:26px;font-weight:bold;line-height:1.2;margin:0 0 8px;color:#1a1208"><span class="hed-glyph" style="color:var(--rust);font-family:Georgia,"Times New Roman",serif;font-size:26px;font-weight:bold;line-height:1.2;margin:0 0 8px;color:#1a1208" title="CFB"><svg class="tg" width="26" height="20" viewBox="0 0 26 20" aria-hidden="true"><path d="M13 2.2 23 5.4 13 8.6 3 5.4Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><ellipse cx="13" cy="14.6" rx="8.2" ry="4.6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10.8 14.6h4.4" stroke="currentColor" stroke-width="1.5"/></svg></span>This Playoff Can Go 2,048 Ways. <em>The Likeliest Is 1 in 200.</em></h1>
+
+  <div class="deck" style="font-style:italic;color:#6b5e4a;border-left:3px solid #b83a1e;padding-left:12px;margin:12px 0 18px;font-size:17px;line-height:1.5">
+    Eleven games, two ways each: that&rsquo;s <span data-claim="n_brackets">2,048</span> possible brackets and only <span data-claim="n_finals">36</span> possible title games. The likeliest title game, Georgia against Notre Dame, happens about 1 time in <span data-claim="top_final_1in" data-round="1">6</span>. Here&rsquo;s how those chances are built, and why the numbers we have fit the past better than they call the future.
+  </div>
+
+  <div class="byline" style="font-family:monospace;font-size:11px;letter-spacing:1px;color:#6b5e4a;text-transform:uppercase;margin-bottom:18px">By The Sports Page &middot; ratings frozen December 8, before the first round</div>
+
+  <div class="stat-row" style="margin:0 0 22px">
+    <div class="sc" style="border:1px solid #c8b99a;background:#ede5d2;padding:12px;text-align:center;margin-bottom:6px"><div class="v now" style="font-size:28px;font-weight:bold;line-height:1;display:block"><span data-claim="n_brackets">2,048</span></div><div class="l">complete brackets this playoff can produce</div></div>
+    <div class="sc" style="border:1px solid #c8b99a;background:#ede5d2;padding:12px;text-align:center;margin-bottom:6px"><div class="v bad" style="font-size:28px;font-weight:bold;line-height:1;display:block">1 in <span data-claim="best_1in" data-round="100">200</span></div><div class="l">the chance the likeliest bracket comes true</div></div>
+    <div class="sc" style="border:1px solid #c8b99a;background:#ede5d2;padding:12px;text-align:center;margin-bottom:6px"><div class="v good" style="font-size:28px;font-weight:bold;line-height:1;display:block"><span data-claim="sp_Georgia_champ">42</span></div><div class="l">times in 100 Georgia wins the title</div></div>
+  </div>
+
+  <p><strong>The question:</strong> how likely is any one way this playoff can go?</p>
+
+  <p><strong>The answer:</strong> not very. Even the best-rated team, Georgia, wins it all only about <span data-claim="sp_Georgia_champ">42</span> times in 100. The likeliest full bracket comes true about once in <span data-claim="best_1in" data-round="100">200</span> tries.</p>
+
+  <p><strong>Why it&rsquo;s surprising:</strong> this week brings lists of the 25 likeliest title games, each with a story attached. Those lists are good. They&rsquo;re also nearly impossible to get wrong: 25 of the <span data-claim="n_finals">36</span> games cover about <span data-claim="sp_top25">97</span> chances in 100.</p>
+
+  <p><strong>What you get:</strong> the three kinds of chance (conditional, joint and marginal) and a way to tell a number that fits the past from one that predicts. Then go play with every bracket yourself on our <a href="https://thesportspage.net/cfp-paths.html">bracket machine</a>.</p>
+
+  <h2 class="sh" style="font-size:18px;font-weight:bold;text-transform:uppercase;letter-spacing:.5px;border-bottom:2px solid #b83a1e;padding-bottom:4px;margin:28px 0 12px;color:#1a1208">First, count</h2>
+
+  <p>Counting is the easy part. There are eleven games. Each has two outcomes. So there are 2 &times; 2 &times; 2 &hellip; eleven times over: <span data-claim="n_brackets">2,048</span> complete brackets.</p>
+
+  <p>The bracket also limits what can happen. Each half holds six teams, and the halves don&rsquo;t meet until the final. So there are only 6 &times; 6 = <span data-claim="n_finals">36</span> possible title games, not the 66 pairs you&rsquo;d get from twelve teams. A top-four seed needs three wins; everyone else needs four.</p>
+
+  <p>Notice what that does to a list. If you name 25 of <span data-claim="n_finals">36</span> title games, you&rsquo;ve covered almost everything that can happen. You can&rsquo;t be wrong. You also haven&rsquo;t said much. The interesting question is how likely each one is.</p>
+
+  <h2 class="sh" style="font-size:18px;font-weight:bold;text-transform:uppercase;letter-spacing:.5px;border-bottom:2px solid #b83a1e;padding-bottom:4px;margin:28px 0 12px;color:#1a1208">Then, weigh</h2>
+
+  <p>Weighing takes three kinds of chance, and they build on each other.</p>
+
+  <p><strong>Conditional:</strong> the chance A beats B, <em>if</em> they meet. We get it from a team rating. <strong>Joint:</strong> the chance of a whole bracket, all eleven games at once. Multiply its eleven conditional chances. <strong>Marginal:</strong> the chance a team gets somewhere, by any route. Add up every bracket that takes it there.</p>
+
+  <p>Watch it work on one game. Notre Dame waits for the winner of Tennessee and Iowa.</p>
+
+  <table class="tbl">
+    <thead><tr><th>Notre Dame&rsquo;s quarterfinal</th><th class="n">Chance this is the opponent</th><th class="n">Chance Notre Dame wins, if so</th></tr></thead>
+    <tbody>
+      <tr><td>Against Tennessee</td><td class="n"><span data-claim="nd_p_tenn">63</span></td><td class="n"><span data-claim="nd_beats_tenn">54</span></td></tr>
+      <tr><td>Against Iowa</td><td class="n"><span data-claim="nd_p_iowa">37</span></td><td class="n"><span data-claim="nd_beats_iowa">61</span></td></tr>
+      <tr class="grp"><td colspan="3">Notre Dame reaches the semifinal: <span data-claim="nd_qf">56</span> in 100</td></tr>
+    </tbody>
+  </table>
+  <p class="tnote"><b>How to read it:</b> each row is a conditional chance. Weight each by how likely its opponent is, then add: .63 &times; .54 + .37 &times; .61 = .56. That&rsquo;s a marginal chance. Every number in the next table is built this way, round after round.</p>
+
+  <p>The two halves never touch until the end, so a title game is just two marginal chances multiplied. Georgia wins its half about <span data-claim="ga_top">57</span> times in 100; Notre Dame wins its half about <span data-claim="nd_bottom">30</span>. Multiply: about <span data-claim="sp_GaND">17</span> in 100.</p>
+
+  <table class="tbl">
+    <thead><tr><th>Chance in 100</th><th class="n">Semifinal</th><th class="n">Final</th><th class="n">Champion</th><th class="n">Heads in a row</th></tr></thead>
+    <tbody>
+      <tr class="grp"><td colspan="5">Had a first-round bye</td></tr>
+      <tr><td>Georgia</td><td class="n"><span data-claim="sp_Georgia_semi">78</span></td><td class="n"><span data-claim="sp_Georgia_final">57</span></td><td class="n"><span data-claim="sp_Georgia_champ">42</span></td><td class="n"><span data-claim="heads_Georgia" data-round="1">1</span></td></tr>
+      <tr><td>Notre Dame</td><td class="n"><span data-claim="sp_NotreDame_semi">56</span></td><td class="n"><span data-claim="sp_NotreDame_final">30</span></td><td class="n"><span data-claim="sp_NotreDame_champ">12</span></td><td class="n"><span data-claim="heads_NotreDame" data-round="1">3</span></td></tr>
+      <tr><td>Wake Forest</td><td class="n"><span data-claim="sp_WakeForest_semi">60</span></td><td class="n"><span data-claim="sp_WakeForest_final">21</span></td><td class="n"><span data-claim="sp_WakeForest_champ">11</span></td><td class="n"><span data-claim="heads_WakeForest" data-round="1">3</span></td></tr>
+      <tr><td>Utah</td><td class="n"><span data-claim="sp_Utah_semi">51</span></td><td class="n"><span data-claim="sp_Utah_final">25</span></td><td class="n"><span data-claim="sp_Utah_champ">9</span></td><td class="n"><span data-claim="heads_Utah" data-round="1">3</span></td></tr>
+      <tr class="grp"><td colspan="5">Play the first round</td></tr>
+      <tr><td>Miami</td><td class="n"><span data-claim="sp_Miami_semi">33</span></td><td class="n"><span data-claim="sp_Miami_final">17</span></td><td class="n"><span data-claim="sp_Miami_champ">6</span></td><td class="n"><span data-claim="heads_Miami" data-round="1">4</span></td></tr>
+      <tr><td>Tennessee</td><td class="n"><span data-claim="sp_Tennessee_semi">29</span></td><td class="n"><span data-claim="sp_Tennessee_final">15</span></td><td class="n"><span data-claim="sp_Tennessee_champ">5</span></td><td class="n"><span data-claim="heads_Tennessee" data-round="1">4</span></td></tr>
+      <tr><td>Texas</td><td class="n"><span data-claim="sp_Texas_semi">33</span></td><td class="n"><span data-claim="sp_Texas_final">10</span></td><td class="n"><span data-claim="sp_Texas_champ">5</span></td><td class="n"><span data-claim="heads_Texas" data-round="1">4</span></td></tr>
+      <tr><td>Indiana</td><td class="n"><span data-claim="sp_Indiana_semi">12</span></td><td class="n"><span data-claim="sp_Indiana_final">6</span></td><td class="n"><span data-claim="sp_Indiana_champ">3</span></td><td class="n"><span data-claim="heads_Indiana" data-round="1">5</span></td></tr>
+      <tr><td>Texas Tech</td><td class="n"><span data-claim="sp_TexasTech_semi">16</span></td><td class="n"><span data-claim="sp_TexasTech_final">7</span></td><td class="n"><span data-claim="sp_TexasTech_champ">2</span></td><td class="n"><span data-claim="heads_TexasTech" data-round="1">6</span></td></tr>
+      <tr><td>BYU</td><td class="n"><span data-claim="sp_BYU_semi">11</span></td><td class="n"><span data-claim="sp_BYU_final">5</span></td><td class="n"><span data-claim="sp_BYU_champ">2</span></td><td class="n"><span data-claim="heads_BYU" data-round="1">6</span></td></tr>
+      <tr><td>Iowa</td><td class="n"><span data-claim="sp_Iowa_semi">14</span></td><td class="n"><span data-claim="sp_Iowa_final">6</span></td><td class="n"><span data-claim="sp_Iowa_champ">2</span></td><td class="n"><span data-claim="heads_Iowa" data-round="1">6</span></td></tr>
+      <tr><td>Boise State</td><td class="n"><span data-claim="sp_BoiseState_semi">8</span></td><td class="n"><span data-claim="sp_BoiseState_final">1</span></td><td class="n"><span data-claim="sp_BoiseState_champ">0.4</span></td><td class="n"><span data-claim="heads_BoiseState" data-round="1">8</span></td></tr>
+    </tbody>
+  </table>
+  <p class="tnote"><b>How to read it:</b> read down the champion column. Georgia is the clear favorite, and still loses more often than it wins. &ldquo;Heads in a row&rdquo; puts each title on a coin: Boise State winning it all is about as likely as flipping eight heads straight. Ratings are SP+, shrunk to match how well it predicts (more on that below).</p>
+
+  <h2 class="sh" style="font-size:18px;font-weight:bold;text-transform:uppercase;letter-spacing:.5px;border-bottom:2px solid #b83a1e;padding-bottom:4px;margin:28px 0 12px;color:#1a1208">What each fact buys</h2>
+
+  <p>How sure a bracket looks depends on what the rating knows. So start with nothing, a coin flip for every game, and add one fact at a time. Each step below was fit to <span data-claim="bowl_n">780</span> bowl games from 2005 to 2025, then run on all 2,048 brackets.</p>
+
+  <table class="tbl">
+    <thead><tr><th>The rating knows</th><th class="n">Favorite, chance in 100</th><th class="n">Likeliest bracket, 1 in</th><th class="n">Brackets for half the chance</th></tr></thead>
+    <tbody>
+      <tr><td>Nothing (coin flips)</td><td class="n">four byes, 1 in 8</td><td class="n">2,048</td><td class="n">1,024</td></tr>
+      <tr><td>Record</td><td class="n">Utah <span data-claim="lad_record_fav">15</span></td><td class="n"><span data-claim="lad_record_best" data-round="100">1,000</span></td><td class="n"><span data-claim="lad_record_half" data-round="10">820</span></td></tr>
+      <tr><td>Record and schedule</td><td class="n">Utah <span data-claim="lad_record_sos_fav">15</span></td><td class="n"><span data-claim="lad_record_sos_best" data-round="10">710</span></td><td class="n"><span data-claim="lad_record_sos_half" data-round="10">660</span></td></tr>
+      <tr><td>Scoring margin</td><td class="n">Georgia <span data-claim="lad_margin_fav">24</span></td><td class="n"><span data-claim="lad_margin_best" data-round="10">380</span></td><td class="n"><span data-claim="lad_margin_half" data-round="10">450</span></td></tr>
+      <tr><td>Margin and schedule</td><td class="n">Georgia <span data-claim="lad_srs_fav">30</span></td><td class="n"><span data-claim="lad_srs_best" data-round="100">200</span></td><td class="n"><span data-claim="lad_srs_half" data-round="10">290</span></td></tr>
+      <tr><td>SP+ (everything above, and more)</td><td class="n">Georgia <span data-claim="sp_Georgia_champ">42</span></td><td class="n"><span data-claim="best_1in" data-round="100">200</span></td><td class="n"><span data-claim="half_n" data-round="10">290</span></td></tr>
+    </tbody>
+  </table>
+  <p class="tnote"><b>How to read it:</b> read down the last column. With coin flips, half the chance is spread over 1,024 brackets. Every fact you add shrinks that pile. A record alone barely beats the coin: it called <span data-claim="lad_record_right">406</span> of <span data-claim="bowl_n">780</span> bowl winners, about <span data-claim="lad_record_pct">52</span> in 100. Margin adjusted for schedule called <span data-claim="lad_srs_right">460</span>, about <span data-claim="lad_srs_pct">59</span> in 100. Watch the favorite change, too. On record alone it&rsquo;s Utah, the only unbeaten team. Add the margin and it&rsquo;s Georgia. Play with every row on the <a href="https://thesportspage.net/cfp-paths.html">bracket machine</a>.</p>
+
+  <p>Notice what more information does and doesn&rsquo;t do. It makes the field less even. It doesn&rsquo;t make the future knowable: the best rating we have still says the likeliest bracket fails about 199 times in 200.</p>
+
+  <h2 class="sh" style="font-size:18px;font-weight:bold;text-transform:uppercase;letter-spacing:.5px;border-bottom:2px solid #b83a1e;padding-bottom:4px;margin:28px 0 12px;color:#1a1208">The past flatters every rating</h2>
+
+  <p>Here&rsquo;s the catch. Every rating is built from games already played. It fits those games well, partly because it learned their noise too. Ask it about a game it hasn&rsquo;t seen, and it does worse.</p>
+
+  <p>We can measure exactly how much worse. Our adjusted yards per play rating sorts the games it was built from at a correlation of <span data-claim="ypp_in_r">0.71</span>. It called <span data-claim="ypp_in_right">555</span> of <span data-claim="ypp_in_n">774</span> winners. Freeze it each week and ask about next week, and the correlation drops to <span data-claim="ypp_out_r">0.50</span>. It called <span data-claim="ypp_out_right">366</span> of <span data-claim="ypp_out_n">559</span>.</p>
+
+  <p>So an honest forecast shrinks the rating. Yards per play has to shrink by about <span data-claim="shrink_pct">37</span> in 100 to predict well; SP+, which already shrinks itself, by about <span data-claim="sp_shrink_pct">20</span> more. Skip that step and the bracket looks far more certain than it is. The single best bracket jumps from 1 in <span data-claim="best_1in" data-round="100">200</span> to 1 in <span data-claim="best_1in_naive">75</span>. Half of all the chance fits in <span data-claim="half_n_naive">99</span> brackets instead of <span data-claim="half_n" data-round="10">290</span>.</p>
+
+<figure style="margin:1.4rem 0">
+<img src="https://thesportspage.net/assets/figures/228-bracket-paths-fig1.png" alt="The Sports Page — chart" style="width:100%;max-width:680px;height:auto;display:block;margin:0 auto;border:1px solid #c8b99a;">
+</figure>
+
+  <p>The chart shows a second lesson. Two honest ratings disagree about Georgia. SP+ gives the Bulldogs <span data-claim="sp_Georgia_champ">42</span> chances in 100. Yards per play gives <span data-claim="ypp_Georgia_champ">23</span>, and puts Notre Dame right beside them at <span data-claim="ypp_NotreDame_champ">23</span>.</p>
+
+  <p>Why? Yards per play counts how far each snap goes, for your offense and against your defense, adjusted for who you played. That&rsquo;s a lot. But it never sees a turnover, a punt that pins you deep, or a drive that stalls at the 20. By the yard, Georgia, Notre Dame and Wake Forest are nearly even. By everything else, Georgia pulls away. This season SP+ predicted better: <span data-claim="sp_out_right">395</span> of <span data-claim="sp_out_n">551</span> winners. When two good measures disagree, believe neither one all the way.</p>
+
+  <div class="pull" style="border-top:2px solid #1a1208;border-bottom:2px solid #1a1208;padding:14px 0;margin:22px 0;text-align:center">
+    <p style="font-size:19px;font-weight:bold;font-style:italic;color:#2c4a6e;line-height:1.45;margin:0">A list of almost everything can&rsquo;t be wrong. That&rsquo;s why it can&rsquo;t tell you much.</p>
+    <cite>&mdash; The Sports Page</cite>
+  </div>
+
+  <h2 class="sh" style="font-size:18px;font-weight:bold;text-transform:uppercase;letter-spacing:.5px;border-bottom:2px solid #b83a1e;padding-bottom:4px;margin:28px 0 12px;color:#1a1208">What to take home</h2>
+
+  <p>Count first, then weigh. Ask of any forecast whether it was tested on games it hadn&rsquo;t seen. And when the likeliest outcome is 1 in <span data-claim="top_final_1in" data-round="1">6</span>, the unlikely is coming; somebody&rsquo;s eight heads in a row will land one of these Januarys. So don&rsquo;t get angry at it. Enjoy it. Bart Giamatti wrote that baseball <em>is designed to break your heart</em>. So is a bracket. That&rsquo;s the fun.</p>
+
+  <p>Lock in your own winners on the <a href="https://thesportspage.net/cfp-paths.html">bracket machine</a> and watch every other chance move.</p>
+
+  <p style="font-size:.8rem;color:var(--muted)">Methods: All 2,048 brackets enumerated exactly; no simulation. Seeds from the committee&rsquo;s December 6 bracket. First-round games on the higher seed&rsquo;s campus (2.5 points); later rounds neutral. A game&rsquo;s chance is a normal curve on the predicted margin. SP+ from CollegeFootballData, frozen December 8; its predicted margin is the rating gap times <span data-claim="sp_out_slope">0.80</span>, the slope that weekly frozen SP+ earned on <span data-claim="sp_out_n">551</span> later FBS games this season, with the spread left over (15.2 points). Adjusted yards per play: our own rating (offense minus defense, opponent-adjusted by ridge regression, through Week 14); honest version uses the walk-forward slope, <span data-claim="ypp_out_slope">6.5</span> points per yard; the face-value version uses the in-sample slope, <span data-claim="ypp_in_slope">10</span>. Record, schedule and margin ratings: each team&rsquo;s 2026 regular season from CollegeFootballData (win share; average opponent rating; points per game; and the simple rating system, margin adjusted for opponents and home field, solved by ridge regression), each fit to the bowl margins of 780 FBS-vs-FBS bowls, 2005&ndash;2025, by least squares. Heads in a row = log<sub>2</sub>(1 &divide; chance). Code: scripts/cfp_paths.py.</p>
+
+  <!-- ASK BLOCK -- keep this in every issue. Reader questions are the best input we get. -->
+  <div style="border-top:1px solid var(--div);border-bottom:1px solid var(--div);padding:.9rem 0;margin:2rem 0 0;text-align:center">
+    <p style="font-family:'Roboto Mono',monospace;font-size:.68rem;letter-spacing:.06em;color:var(--muted);margin:0">
+      Argued about something you could not settle?
+      <a href="mailto:ideas@thesportspage.net?subject=The+Sports+Page+%E2%80%94+A+Reader+Asks&body=Here+is+something+I+have+argued+about+and+cannot+settle%3A%0A%0A%0A%0AWhy+it+bugs+me%3A%0A%0A%0A%0A%E2%80%94+" style="color:var(--rust);text-decoration:none;border-bottom:1px solid rgba(184,58,30,.35)">Send it to us</a>
+      &middot;
+      <a href="https://thesportspage.net/ask.html" style="color:var(--steel);text-decoration:none">what makes a good question</a>
+    </p>
+  </div>
+
+  <!-- FOOTER -->
+  
+  <div class="footer" style="border-top:3px double #1a1208;padding-top:10px;margin-top:28px;font-family:monospace;font-size:11px;color:#6b5e4a">
+    <span>The Sports Page</span>
+    <span>Vol. I, No. 257 &middot; December 12, 2026</span>
+    <span>One Question Per Issue, Answered With Numbers.</span>
+  </div>
+  <div style="text-align:center;font-family:'Roboto Mono',monospace;font-size:.58rem;color:var(--muted);letter-spacing:.08em;margin-top:.8rem">Licensed under <a href="https://thesportspage.net/license.html" style="color:var(--rust);text-decoration:none;border-bottom:1px solid rgba(184,58,30,.3)">The Sports Page License</a> &middot; Borrow it, give it back better &middot; Non-commercial, attribution required</div>
+  <div style="text-align:center;font-family:'Roboto Mono',monospace;font-size:.58rem;color:var(--muted);letter-spacing:.08em;margin-top:.25rem"><a href="https://thesportspage.net/commercial-gain-quiz.html" style="color:var(--rust);text-decoration:none;border-bottom:1px solid rgba(184,58,30,.3)">Not sure what counts as commercial? Take the 2-minute quiz &rarr;</a></div>
+
+</div>]]></content:encoded>
+      <pubDate>Sat, 12 Dec 2026 00:00:00 GMT</pubDate>
+      <guid isPermaLink="true">https://thesportspage.net/published/228-bracket-paths.html</guid>
+    </item>
     <item>
       <title>#256: One Tool Would Have Cost Us 83 of Our 207 Answers.</title>
       <link>https://thesportspage.net/published/222-one-tool.html</link>

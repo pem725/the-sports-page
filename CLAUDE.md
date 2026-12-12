@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What This Is
 
-**The Sports Page** — a daily sports statistics newsletter at https://thesportspage.net/. Each issue takes one strange, extreme, or counterintuitive stat and explains what it actually means. Goal: 244 issues remaining of 500
+**The Sports Page** — a daily sports statistics newsletter at https://thesportspage.net/. Each issue takes one strange, extreme, or counterintuitive stat and explains what it actually means. Goal: 243 issues remaining of 500
 
 ## Repository Structure
 
@@ -1565,9 +1565,9 @@ Editorial broadsheet aesthetic (aged newsprint, NOT tech blog):
 
 ## Current State (update this when publishing)
 
-Published: 256 issues (#1-256)
-Queue: 11 articles ready (088-sorsby-supplemental-bet, 104-payroll-explosion-arms-race, 206-rivalry-leverage, 219-what-repeats-pass-rush, 220-what-repeats-receivers, 224-marathon-front-middle, 226-preseason-polls, 228-bracket-paths, 229-lockout-clocks, 230-bowl-motivation, _TEMPLATE)
+Published: 257 issues (#1-257)
+Queue: 10 articles ready (088-sorsby-supplemental-bet, 104-payroll-explosion-arms-race, 206-rivalry-leverage, 219-what-repeats-pass-rush, 220-what-repeats-receivers, 224-marathon-front-middle, 226-preseason-polls, 229-lockout-clocks, 230-bowl-motivation, _TEMPLATE)
 Concept primers: 29 published (latest: concepts/nash-equilibrium.html, Concept No. 29)
 Reserve: 2 evergreen pieces (incl. sunday-recap-template.html)
-Goal: 244 issues remaining of 500
-Last published: Issue #256 — "One Tool Would Have Cost Us 83 of Our 207 Answers." (222-one-tool.html) on December 11, 2026
+Goal: 243 issues remaining of 500
+Last published: Issue #257 — "This Playoff Can Go 2,048 Ways. The Likeliest Is 1 in 200." (228-bracket-paths.html) on December 12, 2026
