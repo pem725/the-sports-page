@@ -866,6 +866,28 @@ silently falls back to the stat row. **Never put `style="width:100%"` on the cha
 either: cairosvg ignores it and the labels vanish from the card. Stack a
 cream-stroked copy of the text under the real one instead.
 
+### `payroll-markets.html` — payroll against city size, every season since 1985
+
+Built 2026-12-13 for Issue 231 (Tim's question) on the editor's ask for a year-to-year
+widget. `python3 research/payroll/history.py --write` fits log payroll on log market size
+for each season with a 95% bootstrap range; `python3 scripts/build_payroll_markets.py`
+inlines the result and computes every number the prose quotes. Three rulers: people,
+total income, income after local prices (BEA RPP, 2008 on). Inputs are committed under
+`data/payroll/` by `research/payroll/build_history_inputs.py`. **The seam:** Lahman summed
+salaries through 2016, the commissioner's year-end figures from 2020, 2017-19 missing; the
+page says so. Rebuild each December when the AP's final payrolls land.
+
+### The data-source library — `data/sources/registry.json`
+
+Set 2026-12-13: the board sends any data source they stumble on and we keep it.
+`python3 scripts/sources.py --add ID ...` logs it as a *candidate* (first names only, never
+contact details); `--fetch ID` keeps a dated private snapshot with its SHA-256 under
+`~/.local/share/sports-page/sources/`, **never in the public repo**; `--write-md`
+regenerates `tracking/data-sources.md`, the readable list; `--check` validates. A source
+becomes *vetted* once one of its numbers has been checked against a second source, and
+*in-use* once a script reads it. Record the trap you find in every source: that field is
+the point.
+
 ### NEWSINESS — the metric that picks the story
 
 `scripts/newsiness.py`, rubric in `SKILL.md` Step 0.5, candidates in
