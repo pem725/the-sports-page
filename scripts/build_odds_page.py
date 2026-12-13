@@ -570,6 +570,10 @@ def pfmt(p):
     return f"{p*100:.0f}%"
 
 
+def ordinal(n):
+    return f"{n}{'th' if 10 <= n % 100 <= 20 else {1: 'st', 2: 'nd', 3: 'rd'}.get(n % 10, 'th')}"
+
+
 def cfb_rows():
     """One row per top-25 club: rank and name left, season strip centre, numbers right.
 
@@ -604,7 +608,7 @@ def cfb_rows():
             f'<div class="cfb-row" data-t="{ti}" tabindex="0" role="button" '
             f'aria-label="Show the full schedule for {t["team"]}">'
             f'<div class="cfb-rk">{t["rank"]}</div>'
-            f'<div class="cfb-nm">{t["team"]}<span class="cfb-sub">SP+ {t["sp"]:+.1f} &middot; talent {t["talent"]:.0f} &middot; returning {rp}</span></div>'
+            f'<div class="cfb-nm">{t["team"]}<span class="cfb-sub">SP+ {t["sp"]:+.1f}{(" (" + ordinal(t["sp_rank"]) + ")") if t.get("sp_rank") else ""} &middot; talent {t["talent"]:.0f} &middot; returning {rp}</span></div>'
             f'<svg class="cfb-fig" viewBox="0 0 {W} {H}" preserveAspectRatio="none" aria-label="Game by game win probability for {t["team"]}">{bars}</svg>'
             f'<div class="cfb-st"><b>{t["proj"]:.1f}</b><span>proj wins</span></div>'
             f'<div class="cfb-st"><b>{t["ten_plus"]*100:.0f}%</b><span>10+ wins</span></div>'
@@ -794,6 +798,8 @@ def build() -> str:
         tiles.append("</div>")
     grid = "\n".join(tiles)
     cfb, cfb_method, cfb_json = cfb_rows()
+    cfb_order = (json.loads(CFB_DATA.read_text()).get("order_by", "SP+")
+                 if CFB_DATA.exists() else "SP+")
     nfl, nfl_method, nfl_json = nfl_rows()
     bracket, bracket_note = bracket_pane()
     return f"""<!DOCTYPE html>
@@ -854,11 +860,12 @@ def build() -> str:
     <div id="cfb-list">{cfb}</div>
     <div class="cfb-detail" id="cfb-detail" aria-live="polite"></div>
     <p style="font-size:.8rem;color:var(--muted);margin-top:1.2rem;line-height:1.6">
-      {cfb_method}. SP+ is a points-above-average rating, so the difference between two clubs is an
+      Clubs are listed in the order of {cfb_order}; the number in brackets after SP+ is where the
+      club ranks by SP+ among all of major college football. {cfb_method}. SP+ is a points-above-average rating, so the difference between two clubs is an
       expected margin and converts to a win probability at any gap &mdash; unlike a rank-difference
-      model, which breaks when the gap is large. Strength of schedule is the mean SP+ of the
-      opponents faced; Notre Dame&rsquo;s +3.0 against Texas&rsquo;s +13.7 is most of why their
-      unbeaten chance is so much higher despite a lower rating.
+      model, which breaks when the gap is large. A poll and SP+ answer different questions: the poll
+      ranks what a team has done; SP+ rates how well it has played, game for game, which is what
+      predicts the next one. Strength of schedule is the mean SP+ of the opponents faced.
     </p>
   </div>
 

@@ -33,6 +33,33 @@ def cfb(p):
     return json.load(urllib.request.urlopen(r, timeout=60))
 
 
+POLLS = ("Playoff Committee Rankings", "AP Top 25")
+
+
+def poll_order(sp):
+    """[(rank, team)] from the latest committee ranking, else the latest AP poll.
+
+    Postseason polls (the final AP) outrank regular-season ones. Falls back to the
+    SP+ top 25 only if the feed has no poll at all, and says so in order_by.
+    """
+    try:
+        weeks = cfb(f"/rankings?year={YEAR}")
+    except Exception as e:  # never let a missing poll stop the board
+        print("  rankings fetch failed:", e)
+        weeks = []
+    weeks.sort(key=lambda w: (w.get("seasonType") == "postseason", w.get("week", 0)), reverse=True)
+    for w in weeks:
+        polls = {p["poll"]: p["ranks"] for p in w.get("polls", [])}
+        for name in POLLS:
+            if polls.get(name):
+                rk = sorted(polls[name], key=lambda x: x["rank"])[:25]
+                label = ("the playoff committee's ranking" if "Committee" in name else "the AP poll")
+                when = "final" if w.get("seasonType") == "postseason" else f"week {w['week']}"
+                return [(x["rank"], x["school"]) for x in rk], f"{label}, {when}"
+    order = sorted(sp, key=lambda t: -sp[t])[:25]
+    return list(enumerate(order, 1)), "SP+ (no poll available)"
+
+
 def main():
     sp = {x["team"]: x["rating"] for x in cfb(f"/ratings/sp?year={YEAR}") if x.get("rating") is not None}
     talent = {x["team"]: x["talent"] for x in cfb(f"/talent?year={YEAR}")}
@@ -59,10 +86,16 @@ def main():
                 won=(None if g.get("homePoints") is None else
                      ((g["homePoints"] > g["awayPoints"]) if me == h else (g["awayPoints"] > g["homePoints"])))))
 
-    order = sorted(sp, key=lambda t: -sp[t])
+    # WHO IS ON THE BOARD, AND IN WHAT ORDER. The editor, 2026-12-13: a board
+    # sorted by SP+ put an 8-4 Ohio State fourth and Wake Forest second, which no
+    # fan recognises. The order now follows the latest poll a fan knows -- the
+    # committee's ranking once it exists, otherwise the AP -- and SP+ stays the
+    # engine underneath (it still prices every game) and is shown as its own rank.
+    sp_rank = {t: i for i, t in enumerate(sorted(sp, key=lambda t: -sp[t]), 1)}
+    order, order_by = poll_order(sp)
     rng = np.random.default_rng(7)
     out = []
-    for rank, team in enumerate(order[:25], 1):
+    for rank, team in order:
         gs = sorted(sched.get(team, []), key=lambda x: x["date"])
         if not gs:
             continue
@@ -80,7 +113,7 @@ def main():
         n = len(gs)
         opp_sp = [sp.get(g["opp"]) for g in gs if sp.get(g["opp"]) is not None]
         out.append(dict(
-            rank=rank, team=team, sp=round(sp[team], 1),
+            rank=rank, team=team, sp=round(sp.get(team, 0.0), 1), sp_rank=sp_rank.get(team),
             talent=round(talent.get(team, 0), 1),
             ret=(round(ret[team], 3) if ret.get(team) is not None else None),
             games=n, played=played, wins=wins_so_far,
@@ -104,8 +137,8 @@ def main():
     json.dump(dict(generated=__import__("datetime").date.today().isoformat(),
                    method=f"SP+ difference through a normal CDF, sd {SD}, home field {HFA}; "
                           f"{NSIMS:,} season simulations per club",
-                   teams=out), open(OUT, "w"), separators=(",", ":"))
-    print(f"  wrote {os.path.relpath(OUT, REPO)}  ({len(out)} clubs)")
+                   order_by=order_by, teams=out), open(OUT, "w"), separators=(",", ":"))
+    print(f"  wrote {os.path.relpath(OUT, REPO)}  ({len(out)} clubs, ordered by {order_by})")
     print(f"  {'':>3} {'team':<18}{'SP+':>7}{'proj':>7}{'10+':>7}{'unbtn':>8}{'SoS':>7}")
     for t in out[:12]:
         print(f"  {t['rank']:>3} {t['team']:<18}{t['sp']:>7.1f}{t['proj']:>7.1f}"
