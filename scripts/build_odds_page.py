@@ -103,6 +103,10 @@ font-weight:600;padding:.45rem .9rem;border:1px solid var(--div);background:var(
 gap:.5rem;align-items:center;border-bottom:1px solid var(--div);padding:.5rem 0}
 @media(max-width:760px){.cfb-row{grid-template-columns:1.8rem 1fr repeat(2,3.2rem);row-gap:.3rem}
 .cfb-fig{grid-column:1/-1;order:9} .cfb-st:nth-of-type(n+3){display:none}}
+.cfb-sort{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:.6rem 0 .2rem;font-family:'Roboto Mono',monospace;font-size:.72rem;color:var(--muted)}
+.cfb-sort button{font-family:'Roboto Mono',monospace;font-size:.72rem;color:var(--ink);background:var(--cream);border:1px solid var(--muted);border-radius:3px;padding:.45rem .7rem;min-height:36px;cursor:pointer}
+.cfb-sort button[aria-pressed="true"]{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.cfb-sortnote{font-family:'Roboto Mono',monospace;font-size:.68rem;color:var(--muted);margin:0 0 .4rem;min-height:1em}
 .cfb-rk{font-family:'Playfair Display',serif;font-size:1.25rem;font-weight:900;color:var(--muted);text-align:right}
 .cfb-nm{font-family:'Playfair Display',serif;font-size:1.02rem;font-weight:700;line-height:1.15}
 .cfb-sub{display:block;font-family:'Roboto Mono',monospace;font-size:.62rem;font-weight:400;color:var(--muted);letter-spacing:.03em;margin-top:.1rem}
@@ -532,6 +536,28 @@ function wireSchedule(listId, panelId, DATA){
   list.addEventListener('mouseleave',()=>{if(pin===null)draw(null);});
 }
 wireSchedule('cfb-list','cfb-detail',typeof CFB!=='undefined'?CFB:null);
+// Re-sort the college list by any poll, SP+ or projected wins (editor, 2026-12-13).
+// Rows keep their data-t index, so hover-to-schedule still finds the right club.
+(function(){
+  const list=document.getElementById('cfb-list'), note=document.getElementById('cfb-sortnote');
+  const bar=document.querySelector('.cfb-sort'); if(!list||!bar) return;
+  const NAME={cfp:'the playoff committee',ap:'the AP poll',coaches:'the coaches poll',sp:'SP+ (how well each club has played, game for game)',proj:'projected wins'};
+  function order(k){
+    const rows=[...list.querySelectorAll('.cfb-row')];
+    const val=r=>{const v=r.dataset[k]; return v===''?null:+v;};
+    rows.sort((a,b)=>{const x=val(a),y=val(b);
+      if(x===null&&y===null) return +a.dataset.def-+b.dataset.def;
+      if(x===null) return 1; if(y===null) return -1;
+      return k==='proj'? y-x || +a.dataset.def-+b.dataset.def : x-y;});
+    let unr=0;
+    rows.forEach((r,i)=>{list.appendChild(r); const v=val(r), rk=r.querySelector('.cfb-rk');
+      if(k==='proj') rk.textContent=i+1; else if(v===null){rk.textContent='NR'; unr++;} else rk.textContent=v;});
+    bar.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));
+    note.textContent='Ordered by '+NAME[k]+'.'+(unr?' '+(unr===1?'One of these clubs is':unr+' of these clubs are')+' outside its top 25 and sits at the bottom, marked NR.'.replace('sits',unr===1?'sits':'sit'):'')+(k==='sp'?' Numbers are each club\u2019s SP+ rank among all major programs.':'');
+  }
+  bar.addEventListener('click',e=>{const b=e.target.closest('button'); if(b) order(b.dataset.k);});
+  order('cfp');
+})();
 wireSchedule('nfl-list','nfl-detail',typeof NFLD!=='undefined'?NFLD:null);
 """
 
@@ -606,6 +632,9 @@ def cfb_rows():
         rp = "&mdash;" if t["ret"] is None else f'{t["ret"]*100:.0f}%'
         out.append(
             f'<div class="cfb-row" data-t="{ti}" tabindex="0" role="button" '
+            f'data-cfp="{t.get("polls", {}).get("cfp", "")}" data-ap="{t.get("polls", {}).get("ap", "")}" '
+            f'data-coaches="{t.get("polls", {}).get("coaches", "")}" data-sp="{t.get("sp_rank") or ""}" '
+            f'data-proj="{t["proj"]}" data-def="{t["rank"]}" '
             f'aria-label="Show the full schedule for {t["team"]}">'
             f'<div class="cfb-rk">{t["rank"]}</div>'
             f'<div class="cfb-nm">{t["team"]}<span class="cfb-sub">SP+ {t["sp"]:+.1f}{(" (" + ordinal(t["sp_rank"]) + ")") if t.get("sp_rank") else ""} &middot; talent {t["talent"]:.0f} &middot; returning {rp}</span></div>'
@@ -857,6 +886,15 @@ def build() -> str:
   <div class="pane" id="p-cfb" role="tabpanel" hidden>
     <h1 style="font-size:clamp(1.4rem,3.5vw,2rem);margin-bottom:.3rem">The Top Twenty-Five, <em>Game by Game.</em></h1>
     <div class="deck">Each strip is one club&rsquo;s season, left to right. Bar height is the chance of winning that game; green and red are results already in. A tall flat strip is a schedule that asks nothing. <strong>Hover any club</strong> &mdash; or tab to it &mdash; to read the whole schedule underneath.</div>
+    <div class="cfb-sort" role="group" aria-label="Order the clubs by">
+      <span>Order by</span>
+      <button type="button" data-k="cfp" aria-pressed="true">Committee</button>
+      <button type="button" data-k="ap" aria-pressed="false">AP</button>
+      <button type="button" data-k="coaches" aria-pressed="false">Coaches</button>
+      <button type="button" data-k="sp" aria-pressed="false">SP+</button>
+      <button type="button" data-k="proj" aria-pressed="false">Projected wins</button>
+    </div>
+    <p class="cfb-sortnote" id="cfb-sortnote"></p>
     <div id="cfb-list">{cfb}</div>
     <div class="cfb-detail" id="cfb-detail" aria-live="polite"></div>
     <p style="font-size:.8rem;color:var(--muted);margin-top:1.2rem;line-height:1.6">

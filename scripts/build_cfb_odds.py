@@ -55,9 +55,16 @@ def poll_order(sp):
                 rk = sorted(polls[name], key=lambda x: x["rank"])[:25]
                 label = ("the playoff committee's ranking" if "Committee" in name else "the AP poll")
                 when = "final" if w.get("seasonType") == "postseason" else f"week {w['week']}"
-                return [(x["rank"], x["school"]) for x in rk], f"{label}, {when}"
+                # every poll of that same week, so the board can re-sort by any of them
+                other = {}
+                for key, pname in (("cfp", "Playoff Committee Rankings"), ("ap", "AP Top 25"),
+                                   ("coaches", "Coaches Poll")):
+                    for x in polls.get(pname, []):
+                        if x["rank"] <= 25:
+                            other.setdefault(x["school"], {})[key] = x["rank"]
+                return [(x["rank"], x["school"]) for x in rk], f"{label}, {when}", other
     order = sorted(sp, key=lambda t: -sp[t])[:25]
-    return list(enumerate(order, 1)), "SP+ (no poll available)"
+    return list(enumerate(order, 1)), "SP+ (no poll available)", {}
 
 
 def main():
@@ -92,7 +99,7 @@ def main():
     # committee's ranking once it exists, otherwise the AP -- and SP+ stays the
     # engine underneath (it still prices every game) and is shown as its own rank.
     sp_rank = {t: i for i, t in enumerate(sorted(sp, key=lambda t: -sp[t]), 1)}
-    order, order_by = poll_order(sp)
+    order, order_by, poll_ranks = poll_order(sp)
     rng = np.random.default_rng(7)
     out = []
     for rank, team in order:
@@ -114,6 +121,7 @@ def main():
         opp_sp = [sp.get(g["opp"]) for g in gs if sp.get(g["opp"]) is not None]
         out.append(dict(
             rank=rank, team=team, sp=round(sp.get(team, 0.0), 1), sp_rank=sp_rank.get(team),
+            polls=poll_ranks.get(team, {}),
             talent=round(talent.get(team, 0), 1),
             ret=(round(ret[team], 3) if ret.get(team) is not None else None),
             games=n, played=played, wins=wins_so_far,
