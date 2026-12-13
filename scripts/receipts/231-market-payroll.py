@@ -35,4 +35,12 @@ out.update({"soto_2026_m": soto, "cle_2026_m": p26["Cleveland"] / 1e6, "mets_202
             "soto_share_flat_cap_pct": 100 * soto / r["median_payroll_m"],
             "soto_share_mets_cap_pct": 100 * soto / r["cap_full_mets_m"],
             "soto_contract_m": od["soto_contract_total"] / 1e6, "soto_years": od["soto_contract_years"]})
+sys.path.insert(0, str(REPO / "research/payroll"))
+import history  # noqa: E402  (season-by-season fits behind payroll-markets.html)
+hres = history.run()
+eras = history.eras(hres, "pop")
+def era_dbl(lo, hi):
+    v = [s["fits"]["pop"]["dbl"] for y, s in hres["seasons"].items() if lo <= y <= hi]
+    return sum(v) / len(v)
+out.update({"hist_early_dbl_pct": era_dbl(1985, 1994), "hist_late_dbl_pct": era_dbl(2020, 2025)})
 print(json.dumps(out))
