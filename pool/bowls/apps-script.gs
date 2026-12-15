@@ -17,10 +17,10 @@
  */
 const REVEAL = new Date('2027-01-26T12:00:00Z');   // the morning after the title game
 const PAGE = 'https://thesportspage.net/pool/bowls/';
-const FEED = 'https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard' +
+const FEED = '/apis/site/v2/sports/football/college-football/scoreboard' +
              '?seasontype=3&week=1&groups=80&limit=300';
 const LOG_HEAD = ['received', 'player', 'game_id', 'pick_team_id', 'pick_name', 'sure',
-                  'line_at_pick', 'chance_at_pick', 'kickoff'];
+                  'line_at_pick', 'chance_at_pick', 'kickoff', 'source'];
 
 function onOpen() {
   SpreadsheetApp.getUi().createMenu("Bowl Pick'em")
@@ -54,20 +54,50 @@ function players_() {
   return m;
 }
 
+// The schedule, for the kickoff lock. ESPN sometimes answers Google's servers with a web page
+// instead of data, so: try two hosts with a browser-like header, keep the last good copy in
+// Script Properties, and if ESPN is unreachable AND the game is unknown, fall back to the
+// kickoff the page sent (flagged 'page' in the Log's source column). The analysis re-checks
+// every row's received time against ESPN's real kickoff, so a late pick never counts anyway.
+const HOSTS = ['https://site.api.espn.com', 'https://site.web.api.espn.com'];
+function fetchGames_() {
+  for (const h of HOSTS) {
+    try {
+      const r = UrlFetchApp.fetch(h + FEED, {muteHttpExceptions: true,
+        headers: {'User-Agent': 'Mozilla/5.0 (compatible; SportsPagePickem/1.0)', 'Accept': 'application/json'}});
+      if (r.getResponseCode() !== 200) continue;
+      const d = JSON.parse(r.getContentText());
+      const g = {};
+      (d.events || []).forEach(e => {
+        g[e.id] = {kick: e.date, teams: e.competitions[0].competitors.map(x => String(x.team.id))};
+      });
+      if (Object.keys(g).length) return g;
+    } catch (err) { /* try the next host */ }
+  }
+  return null;
+}
+
 function games_() {
   const cache = CacheService.getScriptCache();
-  let j = cache.get('games');
-  if (!j) {
-    const d = JSON.parse(UrlFetchApp.fetch(FEED, {muteHttpExceptions: true}).getContentText());
-    const g = {};
-    (d.events || []).forEach(e => {
-      const c = e.competitions[0];
-      g[e.id] = {kick: e.date, teams: c.competitors.map(x => String(x.team.id))};
-    });
-    j = JSON.stringify(g);
+  const hit = cache.get('games');
+  if (hit) return JSON.parse(hit);
+  const props = PropertiesService.getScriptProperties();
+  const g = fetchGames_();
+  if (g) {
+    const j = JSON.stringify(g);
     cache.put('games', j, 300);
+    try { props.setProperty('games', j); } catch (err) {}
+    return g;
   }
-  return JSON.parse(j);
+  const kept = props.getProperty('games');
+  if (kept) { cache.put('games', kept, 120); return JSON.parse(kept); }
+  return {};
+}
+
+/** Run this from the editor to see whether Google can reach ESPN. */
+function testFeed() {
+  const g = fetchGames_();
+  Logger.log(g ? ('ESPN OK: ' + Object.keys(g).length + ' games') : 'ESPN unreachable from Google');
 }
 
 function latest_(rows, who) {
@@ -104,14 +134,17 @@ function doPost(e) {
     const b = JSON.parse(e.postData.contents);
     const who = players_()[b.k];
     if (!who) return json_({ok: false, error: 'unknown key'});
-    const g = games_()[b.game];
-    if (!g) return json_({ok: false, error: 'unknown game'});
+    let g = games_()[b.game], source = 'espn';
+    if (!g && b.kick && Array.isArray(b.teams)) {
+      g = {kick: String(b.kick), teams: b.teams.map(String)}; source = 'page';
+    }
+    if (!g || isNaN(new Date(g.kick))) return json_({ok: false, error: 'unknown game'});
     if (new Date() >= new Date(g.kick)) return json_({ok: false, error: 'locked'});
     if (g.teams.indexOf(String(b.pick)) < 0) return json_({ok: false, error: 'not in this game'});
     const sure = Number(b.sure);
     sheet_('Log', LOG_HEAD).appendRow([new Date(), who, String(b.game), String(b.pick),
       String(b.pickName || '').slice(0, 60), sure >= 50 && sure <= 100 ? sure : '',
-      String(b.line || '').slice(0, 30), Number(b.chance) || '', new Date(g.kick)]);
+      String(b.line || '').slice(0, 30), Number(b.chance) || '', new Date(g.kick), source]);
     return json_({ok: true, name: who});
   } finally {
     lock.releaseLock();

@@ -122,7 +122,7 @@ function render(events){
 
 function save(card, ev, pick, name, sure, stEl){
   var c = ev.competitions[0], ch = chances(c);
-  var body = {k:k, game:ev.id, pick:pick, pickName:name, sure:sure||'', line: ch?ch.line:'', chance: ch?ch.by[pick]:''};
+  var body = {k:k, game:ev.id, pick:pick, pickName:name, sure:sure||'', line: ch?ch.line:'', chance: ch?ch.by[pick]:'', kick: ev.date, teams: c.competitors.map(function(x){return String(x.team.id);})};
   if (!ENDPOINT) { stEl.className='st bad'; stEl.textContent='Saving is not switched on yet.'; return; }
   stEl.className='st'; stEl.textContent='Saving…';
   fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)})
