@@ -32,6 +32,12 @@ h2{font-family:'Playfair Display',serif;font-size:1.05rem;margin:1.6rem 0 .5rem;
 .s.on{background:var(--steel);color:#fff;border-color:var(--steel)}
 .st{font-family:'Roboto Mono',monospace;font-size:.66rem;margin-top:.4rem;color:var(--muted)}
 .st.ok{color:#2d6a3e}.st.bad{color:var(--rust)}
+.st.draft{color:var(--gold);font-weight:600}
+.g.dirty{border-color:var(--gold);box-shadow:inset 3px 0 0 var(--gold)}
+#bar{position:sticky;bottom:0;display:none;align-items:center;justify-content:space-between;gap:.8rem;background:var(--ink);color:var(--cream);padding:.7rem .9rem;margin:1rem -1.15rem 0;font-family:'Roboto Mono',monospace;font-size:.78rem}
+#bar.show{display:flex}
+#bar button{font:inherit;font-weight:600;background:var(--gold);color:var(--ink);border:none;padding:.55rem 1rem;cursor:pointer}
+#bar button:disabled{opacity:.6;cursor:default}
 .foot{font-size:.76rem;color:var(--muted);border-top:1px solid var(--div);margin-top:2.2rem;padding-top:.9rem}
 </style>
 <script src="../../assets/sitenav.js" defer></script>
@@ -44,8 +50,9 @@ h2{font-family:'Playfair Display',serif;font-size:1.05rem;margin:1.6rem 0 .5rem;
 <div class="deck">Pick the winner of every bowl, and say how sure you are. Change your mind as often as you like until kickoff. Nobody sees anyone's picks until the title game is over. Then we see who called it, and what we all tend to get wrong.</div>
 <div id="who" class="who">Loading&hellip;</div>
 <div id="games"></div>
+<div id="bar"><span id="barmsg"></span><button id="submit">Submit picks</button></div>
 <div class="foot">
-<p><b>How it works.</b> Each tap saves at once, and every change is kept, so after the season we can see how picks moved as the lines moved. A game locks at kickoff. "How sure?" is your own chance that your team wins: 50 is a coin flip, 100 is certain. It is optional, but it is what lets us check whether our 70s win about 70 in 100.</p>
+<p><b>How it works.</b> Tap your picks, then hit <b>Submit picks</b> at the bottom; nothing is sent until you do. Come back any time to change them and submit again: only the games you changed are recorded, and every change is kept, so after the season we can see how picks moved as the lines moved. A game locks at kickoff. "How sure?" is your own chance that your team wins: 50 is a coin flip, 100 is certain. It is optional, but it is what lets us check whether our 70s win about 70 in 100.</p>
 <p><b>The line, read as a chance.</b> "Favored by 7" means the crowd expects that team to win about 66 in 100. We print the chance, not the bet. Lines and kickoffs come live from ESPN.</p>
 <p><a href="https://thesportspage.net/pool/">The Pool Desk</a></p>
 </div>
@@ -60,7 +67,13 @@ var whoBox = document.getElementById('who'), box = document.getElementById('game
 var q = new URLSearchParams(location.search), k = q.get('k');
 if (k) { localStorage.setItem('tsp-bowls-k', k); history.replaceState(null, '', location.pathname); }
 k = k || localStorage.getItem('tsp-bowls-k');
-var mine = {};                 // game id -> {pick, sure}
+var mine = {};                 // game id -> {pick, pickName, sure}: what the server has
+var DKEY = 'tsp-bowls-draft-' + (k||'');
+var draft = {};                // game id -> {pick, pickName, sure}: tapped, not yet submitted
+try { draft = JSON.parse(localStorage.getItem(DKEY) || '{}') || {}; } catch (e) { draft = {}; }
+function keepDraft(){ localStorage.setItem(DKEY, JSON.stringify(draft)); }
+function cur(id){ return draft[id] || mine[id] || {}; }
+function differs(id){ var d = draft[id], m = mine[id] || {}; return !!d && (String(d.pick)!==String(m.pick||'') || String(d.sure||'')!==String(m.sure||'')); }
 
 function phi(z){var t=1/(1+.2316419*Math.abs(z)),d=.3989423*Math.exp(-z*z/2),p=d*t*(.3193815+t*(-.3565638+t*(1.781478+t*(-1.821256+t*1.330274))));return z>0?1-p:p;}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
@@ -93,11 +106,11 @@ function render(events){
       var c = e.competitions[0], st = c.status.type, started = st.state !== 'pre';
       var name = ((c.notes||[])[0]||{}).headline || e.name;
       var tbd = c.competitors.some(function(x){return !x.team.id || /TBD/i.test(x.team.displayName||'');});
-      var ch = chances(c), my = mine[e.id] || {};
+      var ch = chances(c), my = cur(e.id), dirty = !started && !tbd && differs(e.id);
       if (!started && !tbd) { open++; if (my.pick) picked++; }
       var t = new Date(e.date).toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'});
       var tv = ((c.broadcasts||[])[0]||{}).names; tv = tv ? ' &middot; '+esc(tv.join(', ')) : '';
-      html += '<div class="g'+(started?' done':'')+'" data-id="'+e.id+'"><div class="bowl">'+esc(name)+'</div>'+
+      html += '<div class="g'+(started?' done':'')+(dirty?' dirty':'')+'" data-id="'+e.id+'"><div class="bowl">'+esc(name)+'</div>'+
         '<div class="meta">'+esc(t)+tv+(ch?' &middot; '+esc(ch.line):'')+'</div><div class="teams">';
       c.competitors.slice().reverse().forEach(function(x){
         var tm = x.team, rank = x.curatedRank && x.curatedRank.current <= 25 ? '#'+x.curatedRank.current+' ' : '';
@@ -113,43 +126,95 @@ function render(events){
         SURE.forEach(function(s){ html += '<button class="s'+(my.sure==s?' on':'')+'" data-sure="'+s+'">'+s+'</button>'; });
         html += '</div>';
       }
-      html += '<div class="st">'+(tbd?'Teams not set yet.':started?(my.pick?'Your pick: '+esc(my.pickName||'')+(my.sure?' ('+my.sure+')':''):'No pick.')+' Locked.':(my.pick?'Saved.':''))+'</div></div>';
+      var mm = mine[e.id] || {};
+      html += '<div class="st'+(dirty?' draft':'')+'">'+(tbd?'Teams not set yet.':started?(mm.pick?'Your pick: '+esc(mm.pickName||'')+(mm.sure?' ('+mm.sure+')':''):'No pick.')+' Locked.':(dirty?'Not submitted yet.':(mm.pick?'Submitted.':'')))+'</div></div>';
     });
   });
   box.innerHTML = html;
   return {open: open, picked: picked};
 }
 
-function save(card, ev, pick, name, sure, stEl){
-  var c = ev.competitions[0], ch = chances(c);
-  var body = {k:k, game:ev.id, pick:pick, pickName:name, sure:sure||'', line: ch?ch.line:'', chance: ch?ch.by[pick]:'', kick: ev.date, teams: c.competitors.map(function(x){return String(x.team.id);})};
-  if (!ENDPOINT) { stEl.className='st bad'; stEl.textContent='Saving is not switched on yet.'; return; }
-  stEl.className='st'; stEl.textContent='Saving…';
-  fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)})
-    .then(function(r){return r.json();})
-    .then(function(r){
-      if (r.ok) { mine[ev.id] = {pick:pick, pickName:name, sure:sure}; stEl.className='st ok';
-        stEl.textContent='Saved '+new Date().toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'})+'.'; }
-      else { stEl.className='st bad'; stEl.textContent = r.error==='locked' ? 'Locked: this game has kicked off.' : 'Not saved ('+r.error+').'; }
-    })
-    .catch(function(){ stEl.className='st bad'; stEl.textContent='Could not reach the pick box. Try again.'; });
+var EVENTS = {}, bar = document.getElementById('bar'), barMsg = document.getElementById('barmsg'), subBtn = document.getElementById('submit');
+
+function pending(){
+  return Object.keys(draft).filter(function(id){
+    var ev = EVENTS[id]; return ev && ev.competitions[0].status.type.state === 'pre' && differs(id);
+  });
+}
+function updateBar(note){
+  var n = pending().length;
+  if (note) { barMsg.textContent = note; bar.classList.add('show'); subBtn.style.display = n ? '' : 'none'; return; }
+  subBtn.style.display = '';
+  if (n) { barMsg.textContent = n + (n===1?' change':' changes') + ' not submitted'; bar.classList.add('show'); }
+  else bar.classList.remove('show');
+}
+function markCard(id){
+  var card = box.querySelector('.g[data-id="'+id+'"]'); if (!card) return;
+  var my = cur(id), d = differs(id), st = card.querySelector('.st');
+  card.classList.toggle('dirty', d);
+  card.querySelectorAll('.t').forEach(function(x){ x.classList.toggle('on', String(x.dataset.team)===String(my.pick)); });
+  card.querySelectorAll('.s').forEach(function(x){ x.classList.toggle('on', String(x.dataset.sure)===String(my.sure)); });
+  st.className = 'st' + (d?' draft':'');
+  st.textContent = d ? 'Not submitted yet.' : (mine[id] && mine[id].pick ? 'Submitted.' : '');
 }
 
-function wire(events, counts){
-  var byId = {}; events.forEach(function(e){byId[e.id]=e;});
+function submit(){
+  var ids = pending(); if (!ids.length) return;
+  if (!ENDPOINT || !k) { updateBar('Saving is not switched on.'); return; }
+  var picks = ids.map(function(id){
+    var ev = EVENTS[id], c = ev.competitions[0], ch = chances(c), d = draft[id];
+    return {game:id, pick:d.pick, pickName:d.pickName, sure:d.sure||'', line: ch?ch.line:'', chance: ch?ch.by[d.pick]:'',
+            kick: ev.date, teams: c.competitors.map(function(x){return String(x.team.id);})};
+  });
+  subBtn.disabled = true; barMsg.textContent = 'Submitting ' + picks.length + '…';
+  fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({k:k, picks:picks})})
+    .then(function(r){return r.json();})
+    .then(function(r){
+      subBtn.disabled = false;
+      if (!r.ok) { updateBar('Not submitted (' + r.error + '). Try again.'); return; }
+      (r.saved||[]).concat(r.same||[]).forEach(function(id){ mine[id] = draft[id]; delete draft[id]; markCard(id); });
+      (r.locked||[]).forEach(function(id){ delete draft[id]; markCard(id); });
+      keepDraft();
+      var t = new Date().toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'});
+      var msg = 'Submitted ' + t + '.';
+      if ((r.locked||[]).length) msg += ' ' + r.locked.length + ' had already kicked off.';
+      if ((r.bad||[]).length) msg += ' ' + r.bad.length + ' could not be saved.';
+      updateBar(pending().length ? null : msg);
+      setTimeout(function(){ if (!pending().length) bar.classList.remove('show'); }, 6000);
+      refreshCount();
+    })
+    .catch(function(){ subBtn.disabled = false; updateBar('Could not reach the pick box. Your picks are still here; try again.'); });
+}
+
+var whoName = '';
+function refreshCount(){
+  if (!whoName) return;
+  var open = 0, picked = 0;
+  Object.keys(EVENTS).forEach(function(id){
+    var c = EVENTS[id].competitions[0];
+    if (c.status.type.state !== 'pre' || c.competitors.some(function(x){return !x.team.id || /TBD/i.test(x.team.displayName||'');})) return;
+    open++; if (mine[id] && mine[id].pick) picked++;
+  });
+  whoBox.innerHTML = 'Picking as <b>'+esc(whoName)+'</b> &middot; '+picked+' of '+open+' open games submitted. Your picks are hidden from everyone else.';
+}
+
+function wire(events){
+  events.forEach(function(e){ EVENTS[e.id] = e; });
   box.addEventListener('click', function(e){
     var b = e.target.closest('button'); if (!b || b.disabled) return;
-    var card = b.closest('.g'), ev = byId[card.dataset.id], stEl = card.querySelector('.st');
-    var my = mine[ev.id] || {};
+    var card = b.closest('.g'), id = card.dataset.id, my = cur(id);
     if (b.dataset.team) {
-      card.querySelectorAll('.t').forEach(function(x){x.classList.toggle('on', x===b);});
-      save(card, ev, b.dataset.team, b.dataset.name, my.sure, stEl);
+      draft[id] = {pick: b.dataset.team, pickName: b.dataset.name, sure: my.sure || ''};
     } else if (b.dataset.sure) {
-      if (!my.pick) { stEl.className='st bad'; stEl.textContent='Pick a team first.'; return; }
-      card.querySelectorAll('.s').forEach(function(x){x.classList.toggle('on', x===b);});
-      save(card, ev, my.pick, my.pickName, +b.dataset.sure, stEl);
-    }
+      if (!my.pick) { var st = card.querySelector('.st'); st.className='st bad'; st.textContent='Pick a team first.'; return; }
+      draft[id] = {pick: my.pick, pickName: my.pickName, sure: +b.dataset.sure};
+    } else return;
+    if (!differs(id)) delete draft[id];
+    keepDraft(); markCard(id); updateBar();
   });
+  subBtn.addEventListener('click', submit);
+  window.addEventListener('beforeunload', function(ev){ if (pending().length) { ev.preventDefault(); ev.returnValue = ''; } });
+  updateBar();
 }
 
 if (!k) { whoBox.className='who warn'; whoBox.innerHTML='Open this page from the personal link in your invite. That link is your login; keep it to yourself.'; }
@@ -161,11 +226,11 @@ Promise.all([fetch(FEED).then(function(r){return r.json();}), getMine]).then(fun
   if (me && me.ok) me.picks.forEach(function(p){ mine[p.game] = {pick:p.pick, pickName:p.pickName, sure:p.sure}; });
   var n = render(events);
   if (k) {
-    if (me && me.ok) whoBox.innerHTML = 'Picking as <b>'+esc(me.name)+'</b> &middot; '+n.picked+' of '+n.open+' open games picked. Your picks are hidden from everyone else.';
+    if (me && me.ok) { whoName = me.name; refreshCount(); }
     else if (!ENDPOINT) { whoBox.className='who warn'; whoBox.textContent='Preview: saving is not switched on yet.'; }
     else { whoBox.className='who warn'; whoBox.textContent='That link was not recognized. Ask Patrick for yours.'; }
   }
-  wire(events, n);
+  wire(events);
 }).catch(function(){ box.innerHTML='<p>Could not load the bowl schedule from ESPN. Reload in a minute.</p>'; });
 })();
 </script>

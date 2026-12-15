@@ -2,7 +2,8 @@
  * Bowl Pick'em backend: a private Google Sheet plus this Apps Script web app.
  *
  * The page (thesportspage.net/pool/bowls/) never sees anyone's picks but your own.
- *   POST {k, game, pick, pickName, sure, line, chance}  -> appends ONE row to "Log".
+ *   POST {k, picks:[{game, pick, pickName, sure, line, chance, kick, teams}]} -> appends a row
+ *        to "Log" only for games whose pick or "how sure" changed (one write per Submit).
  *        Every change is kept; the last row per person per game before kickoff is the pick.
  *   GET  ?k=KEY   -> that person's latest picks only.
  *   GET  ?all=1   -> everyone's picks, refused until REVEAL.
@@ -127,25 +128,37 @@ function doGet(e) {
   return json_({ok: true, name: who, picks: latest_(rows, who)});
 }
 
+// One request per Submit. Accepts {k, picks:[...]} (or one pick, the old shape). Under one
+// lock it reads the Log once, compares each pick with the player's latest saved row, and
+// appends ONLY the games whose team or "how sure" changed, in a single write. History stays
+// one row per real change of mind, not one per tap.
 function doPost(e) {
   const lock = LockService.getScriptLock();
-  lock.waitLock(10000);
+  lock.waitLock(20000);
   try {
     const b = JSON.parse(e.postData.contents);
     const who = players_()[b.k];
     if (!who) return json_({ok: false, error: 'unknown key'});
-    let g = games_()[b.game], source = 'espn';
-    if (!g && b.kick && Array.isArray(b.teams)) {
-      g = {kick: String(b.kick), teams: b.teams.map(String)}; source = 'page';
-    }
-    if (!g || isNaN(new Date(g.kick))) return json_({ok: false, error: 'unknown game'});
-    if (new Date() >= new Date(g.kick)) return json_({ok: false, error: 'locked'});
-    if (g.teams.indexOf(String(b.pick)) < 0) return json_({ok: false, error: 'not in this game'});
-    const sure = Number(b.sure);
-    sheet_('Log', LOG_HEAD).appendRow([new Date(), who, String(b.game), String(b.pick),
-      String(b.pickName || '').slice(0, 60), sure >= 50 && sure <= 100 ? sure : '',
-      String(b.line || '').slice(0, 30), Number(b.chance) || '', new Date(g.kick), source]);
-    return json_({ok: true, name: who});
+    const list = Array.isArray(b.picks) ? b.picks : [b];
+    const log = sheet_('Log', LOG_HEAD);
+    const prev = {};
+    latest_(log.getDataRange().getValues().slice(1), who).forEach(p => { prev[p.game] = p; });
+    const games = games_(), now = new Date(), rows = [], res = {saved: [], same: [], locked: [], bad: []};
+    list.slice(0, 100).forEach(p => {
+      const id = String(p.game || '');
+      let g = games[id], source = 'espn';
+      if (!g && p.kick && Array.isArray(p.teams)) { g = {kick: String(p.kick), teams: p.teams.map(String)}; source = 'page'; }
+      if (!g || isNaN(new Date(g.kick)) || g.teams.indexOf(String(p.pick)) < 0) { res.bad.push(id); return; }
+      if (now >= new Date(g.kick)) { res.locked.push(id); return; }
+      const sure = Number(p.sure) >= 50 && Number(p.sure) <= 100 ? Number(p.sure) : '';
+      const old = prev[id];
+      if (old && String(old.pick) === String(p.pick) && String(old.sure) === String(sure)) { res.same.push(id); return; }
+      rows.push([now, who, id, String(p.pick), String(p.pickName || '').slice(0, 60), sure,
+                 String(p.line || '').slice(0, 30), Number(p.chance) || '', new Date(g.kick), source]);
+      res.saved.push(id);
+    });
+    if (rows.length) log.getRange(log.getLastRow() + 1, 1, rows.length, rows[0].length).setValues(rows);
+    return json_(Object.assign({ok: true, name: who}, res));
   } finally {
     lock.releaseLock();
   }
