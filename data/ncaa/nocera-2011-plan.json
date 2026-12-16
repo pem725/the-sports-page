@@ -1,0 +1,9 @@
+{
+  "source_note": "Inputs for Issue 232 (grading Joe Nocera's 2011 plan to pay college athletes). Plan terms from Nocera, NYT Magazine, Dec. 30, 2011. CPI-U (CUUR0000SA0) annual averages from the BLS API, fetched 2026-12-16. Conference sizes from ESPN FBS standings, 2026 season, fetched 2026-12-16. 2011 FBS count from CollegeFootballData /teams/fbs?year=2011. Revenue-sharing cap from the House v. NCAA settlement (final approval June 6, 2025).",
+  "plan": {"football_cap": 3000000, "basketball_cap": 650000, "min_salary": 25000, "football_roster": 60, "basketball_roster": 13, "predicted_top_schools": 72, "fbs_at_time": 120},
+  "cpi_u_annual": {"2011": 224.939, "2025": 321.943},
+  "settlement_cap_2025": 20500000,
+  "power4_2026": {"Atlantic Coast Conference": 17, "Big 12 Conference": 16, "Big Ten Conference": 18, "Southeastern Conference": 16},
+  "power_independents_2026": ["Notre Dame"],
+  "fbs_2026_by_conference": {"American Conference": 14, "Atlantic Coast Conference": 17, "Big 12 Conference": 16, "Big Ten Conference": 18, "Conference USA": 10, "FBS Independents": 2, "Mid-American Conference": 13, "Mountain West Conference": 10, "Pac-12 Conference": 8, "Southeastern Conference": 16, "Sun Belt Conference": 14}
+}
