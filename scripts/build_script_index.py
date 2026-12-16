@@ -31,6 +31,7 @@ OUT = SCRIPTS / "INDEX.md"
 # tool:    run by hand when needed.
 # bank:    analysis with no published piece yet; a story waiting to be written.
 ROLES = {
+    "build_eada_panel.py": ("tool", "Dept. of Education EADA files, 2002-03 to 2024-25 -> data/eada/eada-panel.csv, one row per school per year (traps in data/eada/eada-columns.md)"),
     "fetch_cfb_games.py": ("tool", "FBS regular-season and postseason games with opponents and sites, 2005 on (TASKS C7)"),
     "cfb_record_ratings.py": ("library", "Record, schedule, margin and SRS ratings, calibrated on 2005-25 bowls (bracket machine ladder)"),
     "fetch_cfp_byes.py": ("tool", "College playoff bye teams' first games and lines -> data/cfp-bye-games.json (Issue 227)"),
