@@ -104,6 +104,18 @@
    ],
    "status": "in-use"
   },
+  "eada": {
+   "name": "Equity in Athletics Data Analysis (EADA), U.S. Dept. of Education",
+   "url": "https://ope.ed.gov/athletics/#/datafile/list",
+   "what": "Every college's athletics revenue, expenses, coaches' pay, aid and participation, by school and sport, one file per academic year",
+   "sport": "College",
+   "years": "2000-01 to 2024-25",
+   "access": "free; API at ope.ed.gov/athletics/api/dataFiles/file?fileName=...",
+   "sent_by": "Patrick",
+   "trap": "Column names and coding change across years (2002-03 uses coded A4..A27); self-reported by schools; nominal dollars; division labels change (I-A became FBS).",
+   "added": "2026-12-16",
+   "status": "candidate"
+  },
   "espn-feeds": {
    "name": "ESPN scoreboard and summary feeds",
    "url": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard",
@@ -145,6 +157,18 @@
    ],
    "status": "in-use"
   },
+  "mandel-2024-ncaa-decline": {
+   "name": "Stewart Mandel, The NCAA and its dwindling power: 10 key moments (The Athletic, Feb. 6, 2024)",
+   "url": "https://www.nytimes.com/athletic/",
+   "what": "Timeline of ten legal and enforcement turning points, 1977-2023",
+   "sport": "College",
+   "years": "1977-2024",
+   "access": "paywall",
+   "sent_by": "Patrick",
+   "trap": "Section years are the year of the triggering event, not the ruling (e.g. '1995' coaches case settled 1999; '1977' Tarkanian decided by the Supreme Court in 1988).",
+   "added": "2026-12-16",
+   "status": "candidate"
+  },
   "massey-ratings": {
    "name": "Massey Ratings composite",
    "url": "https://masseyratings.com",
@@ -171,6 +195,18 @@
    ],
    "status": "in-use"
   },
+  "ncaa-probability-pro": {
+   "name": "NCAA, Estimated probability of competing in professional athletics",
+   "url": "https://ncaaorg.s3.amazonaws.com/research/pro_beyond/",
+   "what": "HS, NCAA and draft counts by sport; % HS to NCAA and NCAA to pro, editions 2012-2026",
+   "sport": "College",
+   "years": "2012-2026",
+   "access": "free PDFs",
+   "sent_by": "Claude",
+   "trap": "% to pro = one year's draftees / (all NCAA players / 4.5); draftees only. Baseball's drop is the shorter draft; hockey changed definition in 2015; MBB 'total pro' widened 2017.",
+   "added": "2026-12-16",
+   "status": "candidate"
+  },
   "nflverse": {
    "name": "nflverse",
    "url": "https://github.com/nflverse/nflverse-data",
@@ -184,6 +220,30 @@
    ],
    "status": "in-use"
   },
+  "nocera-2011-pay-athletes": {
+   "name": "Joe Nocera, Let's Start Paying College Athletes (NYT Magazine, Dec. 30, 2011)",
+   "url": "https://www.nytimes.com/2012/01/01/magazine/lets-start-paying-college-athletes.html",
+   "what": "Five-part plan to pay football and men's basketball players, with numbers: caps, minimum salary, 6-yr scholarship, health care, players' association",
+   "sport": "College",
+   "years": "2011",
+   "access": "paywall",
+   "sent_by": "Patrick",
+   "trap": "Opinion piece; author discloses a family tie to a firm on the O'Bannon case. The plan's numbers are proposals, not data.",
+   "added": "2026-12-16",
+   "status": "candidate"
+  },
+  "propublica-990": {
+   "name": "ProPublica Nonprofit Explorer (IRS Form 990s)",
+   "url": "https://projects.propublica.org/nonprofits/",
+   "what": "Conference and NCAA tax returns; total revenue line 12 by tax year (Big Ten EIN 36-3640583)",
+   "sport": "College",
+   "years": "2011-2024 extracted; earlier scans",
+   "access": "free API",
+   "sent_by": "Claude",
+   "trap": "Fiscal years differ: Big Ten June 30, SEC and NCAA Aug 31. NCAA 990 revenue differs from its audited statement by up to 8% (investment results). Pre-2011 filings are scans only.",
+   "added": "2026-12-16",
+   "status": "candidate"
+  },
   "retrosheet": {
    "name": "Retrosheet",
    "url": "https://www.retrosheet.org",
@@ -191,6 +251,18 @@
    "years": "1871-present",
    "what": "Game logs and play-by-play for nearly every big-league game.",
    "status": "vetted"
+  },
+  "smith-2000-ncaa-history": {
+   "name": "Smith, A Brief History of the NCAA's Role in Regulating Intercollegiate Athletics (Marquette Sports Law Review 11, 2000)",
+   "url": "https://scholarship.law.marquette.edu/sportslaw/vol11/iss1/5",
+   "what": "Law-review history of NCAA regulation, 1840-1999, by a former Infractions Appeals Committee member",
+   "sport": "College",
+   "years": "1840-1999",
+   "access": "free PDF",
+   "sent_by": "Patrick",
+   "trap": "Written in 2000; secondary history that cites the author's own earlier articles for most facts. Railroad sponsor of the 1852 regatta is named differently elsewhere.",
+   "added": "2026-12-16",
+   "status": "candidate"
   },
   "statcan-cma-pop": {
    "name": "Statistics Canada population by metro area (17-10-0148-01)",
