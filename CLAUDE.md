@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What This Is
 
-**The Sports Page** — a daily sports statistics newsletter at https://thesportspage.net/. Each issue takes one strange, extreme, or counterintuitive stat and explains what it actually means. Goal: 240 issues remaining of 500
+**The Sports Page** — a daily sports statistics newsletter at https://thesportspage.net/. Each issue takes one strange, extreme, or counterintuitive stat and explains what it actually means. Goal: 239 issues remaining of 500
 
 ## Repository Structure
 
@@ -1587,9 +1587,9 @@ Editorial broadsheet aesthetic (aged newsprint, NOT tech blog):
 
 ## Current State (update this when publishing)
 
-Published: 260 issues (#1-260)
-Queue: 9 articles ready (088-sorsby-supplemental-bet, 104-payroll-explosion-arms-race, 206-rivalry-leverage, 219-what-repeats-pass-rush, 226-preseason-polls, 229-lockout-clocks, 230-bowl-motivation, 231-market-payroll, _TEMPLATE)
+Published: 261 issues (#1-261)
+Queue: 8 articles ready (088-sorsby-supplemental-bet, 104-payroll-explosion-arms-race, 206-rivalry-leverage, 226-preseason-polls, 229-lockout-clocks, 230-bowl-motivation, 231-market-payroll, _TEMPLATE)
 Concept primers: 29 published (latest: concepts/nash-equilibrium.html, Concept No. 29)
 Reserve: 2 evergreen pieces (incl. sunday-recap-template.html)
-Goal: 240 issues remaining of 500
-Last published: Issue #260 — "Marathons Under 2:10: 42 in 2001. This Year, 547." (224-marathon-front-middle.html) on December 15, 2026
+Goal: 239 issues remaining of 500
+Last published: Issue #261 — "23 Sacks in One Season. Expect Far Fewer the Next." (219-what-repeats-pass-rush.html) on December 16, 2026
