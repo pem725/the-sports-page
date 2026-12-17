@@ -14,3 +14,14 @@ the full reasoning and the exact grading rule, so neither can be edited later.
 To check after the reveal:
 
     sha256sum tracking/sports-page-lockout-forecast-2027.md
+
+## Board calls on the record (public, outside the seal)
+
+| who | call | stated | graded |
+|---|---|---|---|
+| The Sports Page | 30 in 100 that the 2027 regular season loses games | 2026-12-10 (sealed) | after Opening Night, 2027-03-24 |
+| Sean | No regular-season game before June 21, 2027 (his option 1 of 3) | 2026-12-10, by email to the board | 2027-06-21 |
+
+Sean's reason, paraphrased: neither side gives in before spring training, and once the start of
+the season is lost, both stall. Tim, Jeff and Patrick were invited to give a 0-100 number; none
+was received by 2026-12-17.
