@@ -21,7 +21,8 @@ To check after the reveal:
 |---|---|---|---|
 | The Sports Page | 30 in 100 that the 2027 regular season loses games | 2026-12-10 (sealed) | after Opening Night, 2027-03-24 |
 | Sean | No regular-season game before June 21, 2027 (his option 1 of 3) | 2026-12-10, by email to the board | 2027-06-21 |
+| Patrick (editor) | 75 in 100 that the whole 2027 regular season is lost | 2026-12-17, in conversation | when the 2027 season is played or lost |
 
 Sean's reason, paraphrased: neither side gives in before spring training, and once the start of
-the season is lost, both stall. Tim, Jeff and Patrick were invited to give a 0-100 number; none
-was received by 2026-12-17.
+the season is lost, both stall. Tim, Jeff and Patrick jr were invited to give a 0-100 number by 9pm 2026-12-17.
+Note: the editor's 75 is for losing ALL games; the paper's 30 is for losing ANY.
