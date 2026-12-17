@@ -1,0 +1,47 @@
+{
+  "source": "NCAA Research, 'Estimated probability of competing in professional athletics', current edition (data 2024-25; last updated March 2026, file re-issued Aug 2026)",
+  "url": "https://ncaaorg.s3.amazonaws.com/research/pro_beyond/RES_ProbabilityBeyondHSFiguresMethod.pdf",
+  "divisor_note": "The NCAA estimates one draft-eligible class as all participants divided by 4.5.",
+  "mbb": {
+    "draft_year": 2024,
+    "ncaa_participants": 19617,
+    "ncaa_draft_eligible": 4359,
+    "ncaa_drafted": 43,
+    "d1_draft_eligible": 1282,
+    "p4_draft_eligible": 248,
+    "p4_drafted": 20,
+    "d1_other_pro": 623,
+    "quotes": [
+      "43 / 4,359 = 1.0%",
+      "3.4% of draft-eligible Division I players were chosen in the 2024 NBA draft (43 / 1,282)",
+      "8.1% of draft-eligible players from the four Division I conferences with autonomous governance ... (20 / 248)",
+      "52.0% of the 2024 Division I draft cohort competed professionally ... ([43 + 623] / 1,282)"
+    ]
+  },
+  "football": {
+    "draft_year": 2025,
+    "ncaa_participants": 83794,
+    "ncaa_draft_eligible": 18621,
+    "ncaa_drafted": 257,
+    "d1_draft_eligible": 7764,
+    "fbs_drafted": 249, "fbs_draft_eligible": 4333,
+    "fcs_drafted": 8, "fcs_draft_eligible": 3432,
+    "p4_drafted": 223, "p4_draft_eligible": 2244,
+    "quotes": [
+      "3.3% of draft-eligible Division I athletes were chosen in the 2025 NFL draft (257 / 7,764)",
+      "5.7% of FBS players were estimated to be drafted (249 / 4,333), as compared to 0.2% of FCS players (8 / 3,432)",
+      "we estimate that 9.9% were drafted (223 / 2,244)"
+    ]
+  },
+  "mbb_d1_by_draft": [
+    {"draft": 2013, "drafted": 47, "d1_eligible": 1210},
+    {"draft": 2015, "drafted": 46, "d1_eligible": 1207},
+    {"draft": 2016, "drafted": 44, "d1_eligible": 1216},
+    {"draft": 2017, "drafted": 50, "d1_eligible": 1219},
+    {"draft": 2018, "drafted": 52, "d1_eligible": 1230},
+    {"draft": 2019, "drafted": 52, "d1_eligible": 1224},
+    {"draft": 2023, "drafted": 46, "d1_eligible": 1226},
+    {"draft": 2024, "drafted": 43, "d1_eligible": 1282}
+  ],
+  "mbb_d1_note": "Each edition prints the D-I rate in its notes. No edition covers the 2014, 2020, 2021 or 2022 drafts; the drafted count is all NCAA draftees, nearly all from D-I (the NCAA divides that count by the D-I class)."
+}
