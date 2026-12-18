@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What This Is
 
-**The Sports Page** — a daily sports statistics newsletter at https://thesportspage.net/. Each issue takes one strange, extreme, or counterintuitive stat and explains what it actually means. Goal: 238 issues remaining of 500
+**The Sports Page** — a daily sports statistics newsletter at https://thesportspage.net/. Each issue takes one strange, extreme, or counterintuitive stat and explains what it actually means. Goal: 237 issues remaining of 500
 
 ## Repository Structure
 
@@ -1587,9 +1587,9 @@ Editorial broadsheet aesthetic (aged newsprint, NOT tech blog):
 
 ## Current State (update this when publishing)
 
-Published: 262 issues (#1-262)
-Queue: 9 articles ready (088-sorsby-supplemental-bet, 104-payroll-explosion-arms-race, 206-rivalry-leverage, 226-preseason-polls, 229-lockout-clocks, 230-bowl-motivation, 231-market-payroll, 233-pay-limit-settlements, _TEMPLATE)
+Published: 263 issues (#1-263)
+Queue: 10 articles ready (088-sorsby-supplemental-bet, 104-payroll-explosion-arms-race, 206-rivalry-leverage, 226-preseason-polls, 230-bowl-motivation, 231-market-payroll, 233-pay-limit-settlements, 234-going-pro-denominator, 235-big-ten-ncaa-money, _TEMPLATE)
 Concept primers: 29 published (latest: concepts/nash-equilibrium.html, Concept No. 29)
 Reserve: 2 evergreen pieces (incl. sunday-recap-template.html)
-Goal: 238 issues remaining of 500
-Last published: Issue #262 — "In 2011 He Guessed 72 Big-Time Football Schools. Today There Are 68." (232-nocera-plan-graded.html) on December 17, 2026
+Goal: 237 issues remaining of 500
+Last published: Issue #263 — "The Fans Came Back in 2007. Most of the Strikers Never Saw It." (229-lockout-clocks.html) on December 18, 2026
