@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Game Program: Boise State at Texas</title>
+<meta name="description" content="The Sports Page game program for Boise State at Texas, College Football Playoff first round, Dec. 19, 2026: the bottom line, three things to know, the tells, and players to watch.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../assets/favicon.ico">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Roboto+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1a1208;--cream:#f5f0e8;--aged:#e0d8c5;--rust:#b83a1e;--steel:#2c4a6e;--gold:#c9962a;--muted:#6b5e4a;--h:#bf5700;--a:#0033a0;--p:#bf5700;--rule:#cfc5ad}
+*{box-sizing:border-box}
+body{margin:0;background:var(--aged);color:var(--ink);font-family:'Libre Baskerville',Georgia,serif;font-size:16px;line-height:1.6}
+.paper{max-width:900px;margin:0 auto;background:var(--cream);padding:28px 32px 40px;box-shadow:0 0 0 1px var(--rule)}
+a{color:var(--steel)}
+.cover{border:3px double var(--ink);padding:22px 18px;text-align:center}
+.kick{font-family:'Roboto Mono',monospace;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.cover h1{font-family:'Playfair Display',serif;font-weight:900;font-size:clamp(36px,7vw,60px);line-height:1.02;margin:10px 0 6px}
+.cover h1 .at{font-style:italic;font-weight:400;font-size:.6em;color:var(--muted)}
+.cover .h{color:var(--h)} .cover .a{color:var(--a)}
+.cover .sub{font-family:'Playfair Display',serif;font-style:italic;font-size:20px;margin:4px 0 14px}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);margin-top:14px}
+.facts div{padding:8px 6px;border-right:1px solid var(--rule)} .facts div:last-child{border-right:0}
+.facts b{display:block;font-family:'Roboto Mono',monospace;font-size:19px}
+.facts span{font-family:'Roboto Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.price{font-family:'Roboto Mono',monospace;font-size:12px;color:var(--muted);margin-top:8px}
+.ded{display:none;margin:16px 0 0;padding:12px 16px;border:1px solid var(--p);background:#fbf1ef;font-family:'Playfair Display',serif;font-style:italic;font-size:19px;text-align:center;color:var(--p)}
+.bluf{background:var(--ink);color:var(--cream);padding:18px 20px;margin:22px 0 8px}
+.bluf .bn{font-family:'Roboto Mono',monospace;font-size:54px;font-weight:600;line-height:1;color:var(--gold)}
+.bluf .bn small{font-size:15px;font-weight:400;color:var(--cream);margin-left:8px}
+.bluf p{margin:10px 0 0;font-size:17px}
+.split{display:flex;height:14px;margin-top:14px;font-size:0}
+.split i{display:block;height:100%}
+.splitlab{display:flex;justify-content:space-between;font-family:'Roboto Mono',monospace;font-size:12px;margin-top:4px;color:#d9cfbb}
+h2{font-family:'Playfair Display',serif;font-weight:900;font-size:30px;margin:38px 0 4px;border-bottom:2px solid var(--ink);padding-bottom:4px}
+h2 small{font-family:'Roboto Mono',monospace;font-size:12px;font-weight:400;letter-spacing:.12em;text-transform:uppercase;color:var(--rust);display:block}
+h3{font-family:'Playfair Display',serif;font-size:22px;margin:0 0 6px;line-height:1.2}
+.pt{display:grid;grid-template-columns:230px 1fr;gap:20px;padding:18px 0;border-bottom:1px solid var(--rule)}
+.pt .lab{font-family:'Roboto Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--rust)}
+.pt p{margin:6px 0}
+.pt p b{font-family:'Roboto Mono',monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.big{font-family:'Roboto Mono',monospace;font-size:46px;font-weight:600;line-height:1;color:var(--p)}
+.big small{display:block;font-size:12px;font-weight:400;color:var(--muted);margin-top:6px;line-height:1.35}
+svg text{font-family:'Roboto Mono',monospace}
+.ledger{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:14px}
+.ledger div{border:1px solid var(--ink);padding:12px;background:#fffdf7}
+.ledger b{font-family:'Roboto Mono',monospace;font-size:28px;display:block;color:var(--p);line-height:1.1}
+.ledger p{margin:6px 0 0;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin-top:14px}
+.card{border:2px solid var(--ink);background:#fffdf7;display:flex;flex-direction:column}
+.card .band{padding:6px 10px;color:#fff;font-family:'Roboto Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;display:flex;justify-content:space-between}
+.card.H .band{background:var(--h)} .card.A .band{background:var(--a)}
+.card .body{padding:10px 12px;display:flex;flex-direction:column;flex:1}
+.card .nm{font-family:'Playfair Display',serif;font-weight:900;font-size:22px;line-height:1.05}
+.card .line{font-family:'Roboto Mono',monospace;font-size:12px;margin:6px 0;color:var(--muted)}
+.card .cw{font-size:13.5px;line-height:1.45;margin-top:auto}
+.score{display:grid;grid-template-columns:110px repeat(6,1fr);border:2px solid var(--ink);margin-top:12px;font-family:'Roboto Mono',monospace}
+.score div{border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:6px 4px;text-align:center}
+.score .h{background:var(--ink);color:var(--cream);font-size:11px;letter-spacing:.1em}
+.score input{width:100%;font:inherit;font-size:18px;text-align:center;border:0;background:transparent}
+.score .tot{font-weight:600;font-size:18px}
+.live{display:block;margin:18px 0 0;padding:12px 16px;background:var(--steel);color:#fff;text-decoration:none;font-family:'Roboto Mono',monospace;font-size:14px}
+.live b{color:var(--gold)}
+.note{font-size:13px;color:var(--muted)}
+.foot{margin-top:40px;border-top:3px double var(--ink);padding-top:10px;font-size:13px;color:var(--muted)}
+.foot p{margin:6px 0}
+@media (max-width:640px){.paper{padding:16px}.facts{grid-template-columns:repeat(2,1fr)}.facts div:nth-child(2){border-right:0}.pt{grid-template-columns:1fr;gap:8px}.bluf .bn{font-size:44px}.score{grid-template-columns:70px repeat(6,1fr)}.score input{font-size:15px}}
+.alert{margin:16px 0 0;padding:12px 16px;border:2px solid var(--rust);background:#fbf1ef;font-size:14.5px}
+.alert b{font-family:'Roboto Mono',monospace;font-size:12px;letter-spacing:.06em}
+.trio{display:flex;gap:10px;align-items:flex-start}
+.trio div{flex:1;text-align:center;border-top:3px solid var(--rule);padding-top:4px}
+.trio b{display:block;font-family:'Roboto Mono',monospace;font-size:34px;font-weight:600;line-height:1.1}
+.trio span{font-family:'Roboto Mono',monospace;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.trio .w{border-color:var(--p)} .trio .w b{color:var(--p)} .trio .l b{color:#a89f8c}
+.gene{margin-top:16px;border:2px solid var(--ink);background:#fffdf7;padding:14px 16px}
+.gene h3{margin:0 0 4px}
+.tdbars{margin-top:4px}
+.tdbars .row{display:grid;grid-template-columns:120px 1fr 44px;align-items:center;gap:6px;font-family:'Roboto Mono',monospace;font-size:11px;margin:3px 0}
+.tdbars .bar{height:12px;background:var(--rule)} .tdbars .bar i{display:block;height:100%}
+.tdbars .grp{font-family:'Roboto Mono',monospace;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:8px}
+.clock{border-collapse:collapse;font-family:'Roboto Mono',monospace;font-size:14px;margin:10px 0 4px;width:100%;max-width:520px}
+.clock th{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:400;text-align:right;padding:4px 8px;border-bottom:1px solid var(--ink)}
+.clock th:first-child,.clock td:first-child{text-align:left}
+.clock td{padding:5px 8px;text-align:right;border-bottom:1px solid var(--rule)}
+.clock tr.gap td{border-bottom:2px solid var(--ink)}
+.clock td.hot{font-weight:600;color:var(--rust)}
+.tl{margin:12px 0 0;padding:0;list-style:none;border-left:3px solid var(--ink)}
+.tl li{padding:6px 0 10px 14px;position:relative}
+.tl li b{font-family:'Roboto Mono',monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--rust);display:block}
+.wrong{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.wrong div{border:2px solid var(--ink);background:#fffdf7;padding:10px 14px}
+.wrong h3{font-size:18px;margin:0 0 4px}
+.wrong ul{margin:4px 0 0 18px;padding:0;font-size:14.5px}
+@media (max-width:640px){.wrong{grid-template-columns:1fr}}
+</style>
+<script src="../assets/sitenav.js" defer></script>
+</head>
+<body>
+<div class="paper">
+
+<div class="cover">
+  <a data-emblem href="https://thesportspage.net/" style="display:block;text-align:left;border:none;text-decoration:none;margin:0 0 .5rem;line-height:0"><img src="https://thesportspage.net/assets/logo-badge.png" srcset="https://thesportspage.net/assets/logo-badge.png 1x, https://thesportspage.net/assets/logo-badge@2x.png 2x" alt="The Sports Page" width="44" height="44" style="width:44px;height:44px;border:none;display:inline-block"></a>
+  <div class="kick">The Sports Page &middot; Official Game Program &middot; College Football Playoff, First Round</div>
+  <h1><span class="a">Boise State</span> <span class="at">at</span> <span class="h">Texas</span></h1>
+  <div class="sub">Boise State can score on anybody. Texas is the one defense that may not let it.</div>
+  <div class="facts"><div><b>3:30 pm ET</b><span>TNT &middot; Sat Dec 19</span></div><div><b>11&ndash;2 &middot; 10&ndash;3</b><span>Boise State &middot; Texas</span></div><div><b>No. 12 &middot; No. 5</b><span>CFP ranking</span></div><div><b>64&deg;F</b><span>kickoff forecast, Austin</span></div></div>
+  <div class="price">Texas Memorial Stadium, Austin &middot; Texas favored by 17.5 points &rarr; about <b>87 in 100</b> Texas, by the crowd&rsquo;s line; ESPN&rsquo;s model says 86</div>
+</div>
+
+<div class="ded" id="ded"></div>
+<div class="alert"><b>INJURIES:</b> ESPN&rsquo;s college feed carries no injury report, so this program prints none. No report is not the same as nobody hurt; check the team&rsquo;s own release before kickoff.</div>
+
+<div class="bluf">
+  <div class="bn">87 <small>times in 100, Texas wins</small></div>
+  <p><b>Bottom line:</b> Texas is a big favorite, and for one reason: the best defense in the country, by our schedule-adjusted count, meets a Boise offense that has had its way with almost everyone. Boise&rsquo;s defense is the weak link. Thirteen in 100 is not zero, and halftime will tell you whether it&rsquo;s live.</p>
+  <div class="split"><i style="width:87%;background:#bf5700"></i><i style="width:13%;background:#7fa8e0"></i></div>
+  <div class="splitlab"><span>Texas 87</span><span>Boise State 13</span></div>
+</div>
+
+<h2><small>Section 1</small>Three things to know</h2>
+<div class="pt"><div><div class="lab">Strength on strength</div><div class="big">11th &middot; 1st<small>Boise State in points a game (38.0). Texas&rsquo;s defense in yards a play allowed, schedule adjusted, of 138.</small></div></div><div><h3>Boise&rsquo;s offense meets the best defense it has seen.</h3><p>Boise scores 38 a game, converts 52 of every 100 third downs (6th) and almost never lets its quarterback get sacked: 0.7 a game, 5th fewest. Texas allows 4.4 yards a play before adjusting for schedule, 6th, and 3.7 after, 1st. Colin Simmons has 10.5 sacks.</p><p><b>Why it matters:</b> sacks are the best tell we found (68 in 100 in close games). Boise&rsquo;s line against Simmons is the matchup that decides whether this is a game.</p><p><b>If you miss it:</b> watch Maddux Madsen&rsquo;s first few dropbacks. If he has time, Boise can hang around. If Simmons is in his face, it won&rsquo;t.</p></div></div><div class="pt"><div><div class="lab">Weakness on weakness</div><div class="tdbars" role="img" aria-label="Texas weaknesses: 3.5 yards a carry, 122nd; 2.9 sacks allowed a game, 125th; 1.5 turnovers a game, 111th. Boise defense: 6.3 yards a play allowed, 126th; 262 passing yards allowed a game, 133rd."><div class="grp">Rank of 138 (longer = worse)</div><div class="row"><span>TX run game</span><div class="bar"><i style="width:88%;background:#bf5700"></i></div><b>122nd</b></div><div class="row"><span>TX sacks allowed</span><div class="bar"><i style="width:91%;background:#bf5700"></i></div><b>125th</b></div><div class="row"><span>TX turnovers</span><div class="bar"><i style="width:80%;background:#bf5700"></i></div><b>111th</b></div><div class="row"><span>BSU yds/play allowed</span><div class="bar"><i style="width:91%;background:#0033a0"></i></div><b>126th</b></div><div class="row"><span>BSU pass D</span><div class="bar"><i style="width:96%;background:#0033a0"></i></div><b>133rd</b></div></div><p class="note" style="margin-top:6px">rank out of 138; a longer bar is worse</p></div><div><h3>Texas&rsquo;s offense is ordinary. Boise&rsquo;s defense is worse.</h3><p>Texas runs for 3.5 yards a carry, 122nd of 138. It gives up 2.9 sacks a game, 125th, and 1.5 turnovers, 111th. Arch Manning has 12 interceptions. But Boise&rsquo;s defense allows 6.3 yards a play, 126th, and 262 passing yards a game, 133rd.</p><p><b>Why it matters:</b> Boise&rsquo;s path is the Texas mistakes: turnovers and sacks. Boise forces just 1.0 turnover a game, though, and makes 1.9 sacks. It doesn&rsquo;t usually take what it&rsquo;s given.</p><p><b>If you miss it:</b> an early Manning interception is the single best sign of an upset. Without one, Texas can likely throw on this defense all day.</p></div></div><div class="pt"><div><div class="lab">The upset check</div><div class="big">8 of 28<small>this season, 14-point underdogs who led at halftime and went on to win. All 14-point underdogs: 17 of 332.</small></div></div><div><h3>If Boise leads at the half, it&rsquo;s a real game.</h3><p>Big underdogs almost never win: 17 of 332 this season, about 5 in 100. But the ones that led at halftime won 8 of 28, close to 3 in 10. Halftime sorts the live upsets from the dead ones.</p><p><b>Why it matters:</b> you don&rsquo;t need to watch all four quarters of a lopsided game. You need the halftime score.</p><p><b>If you miss it:</b> check the score at the half. Boise ahead: settle in. Texas up 17 or more: teams that far ahead at the half won 99 in 100 this season.</p></div></div>
+
+<h2><small>Section 2</small>How to watch: the tells</h2>
+<p><b>The clock.</b> A one-score lead (up to 8) wins about 70 times in 100 whether it&rsquo;s the first quarter or the third: it does not get safer with time. What changes the game is the second score. Two scores up after three quarters wins 93 in 100. Seventeen up at any point is over.</p>
+<table class="clock" aria-label="How often the team ahead wins, by lead and quarter">
+<tr><th>Lead</th><th>After Q1</th><th>Half</th><th>After Q3</th></tr>
+<tr><td>1&ndash;3</td><td>53</td><td>57</td><td>59</td></tr>
+<tr class="gap"><td>4&ndash;8</td><td>72</td><td>73</td><td>70</td></tr>
+<tr><td>9&ndash;16</td><td>86</td><td>84</td><td class="hot">93</td></tr>
+<tr><td>17+</td><td class="hot">98</td><td>99</td><td>99</td></tr>
+</table><p class="note">Times in 100 the team ahead went on to win, 2026 major-college games. Line: one-score leads above, two-score leads below.</p>
+<p><b>The box score.</b> In the 319 games this season decided by one score, these are the stats whose winner most often won the game. Sacks lead. Third downs are barely better than a coin flip, and the team with more passing yards usually <i>lost</i>, because teams that trail throw.</p>
+<div class="tdbars" role="img" aria-label="In games decided by one score, how often the team that won each stat won the game: sacks 68, rushing yards 64, turnovers 61, yards per play 60, third downs 53, passing yards 46."><div class="grp">Team that won this stat won the game</div><div class="row"><span>Sacks</span><div class="bar"><i style="width:68%;background:var(--ink)"></i></div><b>68%</b></div><div class="row"><span>Rush yards</span><div class="bar"><i style="width:64%;background:var(--ink)"></i></div><b>64%</b></div><div class="row"><span>Turnovers</span><div class="bar"><i style="width:61%;background:var(--ink)"></i></div><b>61%</b></div><div class="row"><span>Yards/play</span><div class="bar"><i style="width:60%;background:var(--ink)"></i></div><b>60%</b></div><div class="row"><span>3rd downs</span><div class="bar"><i style="width:53%;background:#a89f8c"></i></div><b>53%</b></div><div class="row"><span>Pass yards</span><div class="bar"><i style="width:46%;background:#a89f8c"></i></div><b>46%</b></div></div>
+<p class="note">Whole-game numbers, seen after the fact, so they partly follow the score: a team ahead runs the ball more. Read them as signs to watch, not causes.</p>
+<h3 style="margin-top:22px">This game, quarter by quarter</h3>
+<ul class="tl"><li><b>1st quarter</b>Boise&rsquo;s protection against Simmons, and any Texas turnover.</li><li><b>Halftime</b>The upset check. Boise ahead means about 3 in 10. Texas up 17 or more means it&rsquo;s over.</li><li><b>3rd quarter</b>Texas up two scores after three quarters wins 93 in 100. Boise within one score is still a game.</li><li><b>4th quarter</b>If Boise is close, watch Dylan Riley: 1,511 yards. A team that can run can protect a lead.</li></ul>
+<div class="wrong"><div><h3>Trouble for Boise State</h3><ul><li>Madsen sacked twice early; Boise allows 0.7 a game.</li><li>Dylan Riley held under 4 a carry: Texas allows 3.0.</li><li>Down 17 at any point.</li></ul></div><div><h3>Trouble for Texas</h3><ul><li>A Manning interception (12 this year).</li><li>Boise converting third downs; it converts 52 in 100.</li><li>Boise within a score at halftime.</li></ul></div></div>
+
+<h2><small>Section 3</small>The ledger</h2>
+<div class="ledger"><div><b>38.0 &middot; 25.8</b><p>Boise State&rsquo;s points scored and allowed a game. Texas: 29.2 and 17.0.</p></div><div><b>31st &middot; 117th</b><p>Boise&rsquo;s offense and defense in yards a play, schedule adjusted, of 138. Texas: 55th and 1st.</p></div><div><b>+2 &middot; &minus;2</b><p>Turnover margin: Boise took the ball 13 times and lost it 11; Texas took it 18 and lost it 20.</p></div><div><b>1,511</b><p>Dylan Riley&rsquo;s rushing yards, with 14 touchdowns.</p></div></div>
+
+<h2><small>Section 4</small>Players to know</h2>
+<p>Season totals, from ESPN&rsquo;s game page.</p>
+<div class="cards"><div class="card A"><div class="band"><span>Boise State</span><span>QB</span></div><div class="body"><div class="nm">Maddux Madsen</div><div class="line">2,847 yds &middot; 21 TD &middot; 5 INT</div><div class="cw">Five interceptions; Boise protects the ball and him.</div></div></div><div class="card A"><div class="band"><span>Boise State</span><span>RB</span></div><div class="body"><div class="nm">Dylan Riley</div><div class="line">242 car &middot; 1,511 yds &middot; 14 TD</div><div class="cw">Boise&rsquo;s engine, against a run defense that allows 3.0 a carry.</div></div></div><div class="card A"><div class="band"><span>Boise State</span><span>WR</span></div><div class="body"><div class="nm">Rasean Jones</div><div class="line">72 rec &middot; 1,150 yds &middot; 8 TD</div><div class="cw">The big play Boise needs.</div></div></div><div class="card A"><div class="band"><span>Boise State</span><span>LB</span></div><div class="body"><div class="nm">Jayden Virgin-Morgan</div><div class="line">5 sacks</div><div class="cw">Boise&rsquo;s best pass rusher against a line that allows 2.9 sacks a game.</div></div></div><div class="card H"><div class="band"><span>Texas</span><span>QB</span></div><div class="body"><div class="nm">Arch Manning</div><div class="line">2,822 yds &middot; 23 TD &middot; 12 INT</div><div class="cw">Twelve interceptions. The most likely way Texas loses.</div></div></div><div class="card H"><div class="band"><span>Texas</span><span>EDGE</span></div><div class="body"><div class="nm">Colin Simmons</div><div class="line">10.5 sacks</div><div class="cw">The matchup of the day: Simmons against a line that allows 0.7 sacks a game.</div></div></div><div class="card H"><div class="band"><span>Texas</span><span>WR</span></div><div class="body"><div class="nm">Ryan Wingo</div><div class="line">67 rec &middot; 789 yds &middot; 5 TD</div><div class="cw">Boise allows 262 passing yards a game.</div></div></div><div class="card H"><div class="band"><span>Texas</span><span>LB</span></div><div class="body"><div class="nm">Rasheem Biles</div><div class="line">100 tackles</div><div class="cw">Leads the best schedule-adjusted defense in the country.</div></div></div></div>
+
+<h2><small>Section 5</small>Your scorecard</h2>
+<p>Fill it in as you watch. It saves on this phone.</p>
+<div class="score" id="score"></div>
+
+<a class="live" href="https://thesportspage.net/game.html?lg=cfb&amp;id=401874297"><b>Live game card &rarr;</b> the crowd&rsquo;s chance, ESPN&rsquo;s model and the halftime check, updated every minute during the game.</a>
+
+<div class="foot">
+<p><b>Sources.</b> Line, ESPN&rsquo;s forecast, the weather forecast, rankings, season stats and leaders: ESPN&rsquo;s game page, Friday Dec. 18. Team rates, ranks, turnovers, sacks, third downs and scores: every game&rsquo;s box score from CollegeFootballData. The clock table: CollegeFootballData quarter-by-quarter scores for every major-college game this season with a winner. </p>
+<p><b>Method.</b> The crowd&rsquo;s chance comes from the line, with the house&rsquo;s margin taken out. ESPN&rsquo;s chance is its model on the game page. Team rates are per game against everyone played, not adjusted for schedule; ranks are out of 138 major-college teams. &ldquo;Yards a play, schedule adjusted&rdquo; is our own rating (CollegeFootballData box scores). The tells: for each stat, the share of one-score games (8 points or fewer) won by the team that had more of it (fewer, for turnovers); games where the teams tied on that stat are left out.</p>
+<p><a href="https://thesportspage.net/">The Sports Page</a> &middot; <a href="https://thesportspage.net/watch.html">What to Watch</a> &middot; <a href="https://thesportspage.net/odds.html">The Odds Board</a> &middot; <a href="https://thesportspage.net/how-to-watch.html">New to football? How to watch a game</a></p>
+</div>
+</div>
+
+<script>
+// A personal line, read from the link (?for=Name) and never stored: the program stays the same for every reader.
+(function(){
+  var p=new URLSearchParams(location.search).get('for');
+  if(!p) return;
+  p=p.replace(/[^A-Za-z .'\-]/g,'').trim().slice(0,40);
+  if(!p) return;
+  var d=document.getElementById('ded');
+  d.textContent='Made for '+p+'.';
+  d.style.display='block';
+})();
+// Scorecard, saved on this device only
+(function(){
+  var key='tsp-score-401874297', st={};
+  try{st=JSON.parse(localStorage.getItem(key))||{};}catch(e){}
+  var cols=['1','2','3','4','OT','Final'], el=document.getElementById('score'), h='<div class="h"></div>';
+  cols.forEach(function(c){h+='<div class="h">'+c+'</div>';});
+  [['Boise State','a'],['Texas','h']].forEach(function(t){
+    h+='<div style="text-align:left;font-weight:600;color:var(--'+t[1]+')">'+t[0]+'</div>';
+    for(var q=0;q<5;q++) h+='<div><input inputmode="numeric" maxlength="2" data-k="'+t[1]+q+'" value="'+(st[t[1]+q]||'')+'" aria-label="'+t[0]+' '+cols[q]+'"></div>';
+    h+='<div class="tot" id="tot-'+t[1]+'"></div>';
+  });
+  el.innerHTML=h;
+  function total(){['a','h'].forEach(function(t){var s=0,any=false;for(var q=0;q<5;q++){var v=parseInt(st[t+q],10);if(!isNaN(v)){s+=v;any=true;}}document.getElementById('tot-'+t).textContent=any?s:'';});}
+  el.addEventListener('input',function(e){var k=e.target.getAttribute('data-k');if(!k)return;st[k]=e.target.value.replace(/\D/g,'');try{localStorage.setItem(key,JSON.stringify(st));}catch(err){}total();});
+  total();
+})();
+</script>
+</body>
+</html>
