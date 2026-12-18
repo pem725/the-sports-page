@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Game Program: Indiana at BYU</title>
+<meta name="description" content="The Sports Page game program for Indiana at BYU, College Football Playoff first round, Dec. 18, 2026: the bottom line, three things to know, and players to watch.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../assets/favicon.ico">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Roboto+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1a1208;--cream:#f5f0e8;--aged:#e0d8c5;--rust:#b83a1e;--steel:#2c4a6e;--gold:#c9962a;--muted:#6b5e4a;--h:#002e5d;--a:#990000;--p:#990000;--rule:#cfc5ad}
+*{box-sizing:border-box}
+body{margin:0;background:var(--aged);color:var(--ink);font-family:'Libre Baskerville',Georgia,serif;font-size:16px;line-height:1.6}
+.paper{max-width:900px;margin:0 auto;background:var(--cream);padding:28px 32px 40px;box-shadow:0 0 0 1px var(--rule)}
+a{color:var(--steel)}
+.cover{border:3px double var(--ink);padding:22px 18px;text-align:center}
+.kick{font-family:'Roboto Mono',monospace;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.cover h1{font-family:'Playfair Display',serif;font-weight:900;font-size:clamp(36px,7vw,60px);line-height:1.02;margin:10px 0 6px}
+.cover h1 .at{font-style:italic;font-weight:400;font-size:.6em;color:var(--muted)}
+.cover .h{color:var(--h)} .cover .a{color:var(--a)}
+.cover .sub{font-family:'Playfair Display',serif;font-style:italic;font-size:20px;margin:4px 0 14px}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);margin-top:14px}
+.facts div{padding:8px 6px;border-right:1px solid var(--rule)} .facts div:last-child{border-right:0}
+.facts b{display:block;font-family:'Roboto Mono',monospace;font-size:19px}
+.facts span{font-family:'Roboto Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.price{font-family:'Roboto Mono',monospace;font-size:12px;color:var(--muted);margin-top:8px}
+.ded{display:none;margin:16px 0 0;padding:12px 16px;border:1px solid var(--p);background:#fbf1ef;font-family:'Playfair Display',serif;font-style:italic;font-size:19px;text-align:center;color:var(--p)}
+.bluf{background:var(--ink);color:var(--cream);padding:18px 20px;margin:22px 0 8px}
+.bluf .bn{font-family:'Roboto Mono',monospace;font-size:54px;font-weight:600;line-height:1;color:var(--gold)}
+.bluf .bn small{font-size:15px;font-weight:400;color:var(--cream);margin-left:8px}
+.bluf p{margin:10px 0 0;font-size:17px}
+.split{display:flex;height:14px;margin-top:14px;font-size:0}
+.split i{display:block;height:100%}
+.splitlab{display:flex;justify-content:space-between;font-family:'Roboto Mono',monospace;font-size:12px;margin-top:4px;color:#d9cfbb}
+h2{font-family:'Playfair Display',serif;font-weight:900;font-size:30px;margin:38px 0 4px;border-bottom:2px solid var(--ink);padding-bottom:4px}
+h2 small{font-family:'Roboto Mono',monospace;font-size:12px;font-weight:400;letter-spacing:.12em;text-transform:uppercase;color:var(--rust);display:block}
+h3{font-family:'Playfair Display',serif;font-size:22px;margin:0 0 6px;line-height:1.2}
+.pt{display:grid;grid-template-columns:230px 1fr;gap:20px;padding:18px 0;border-bottom:1px solid var(--rule)}
+.pt .lab{font-family:'Roboto Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--rust)}
+.pt p{margin:6px 0}
+.pt p b{font-family:'Roboto Mono',monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.big{font-family:'Roboto Mono',monospace;font-size:46px;font-weight:600;line-height:1;color:var(--p)}
+.big small{display:block;font-size:12px;font-weight:400;color:var(--muted);margin-top:6px;line-height:1.35}
+svg text{font-family:'Roboto Mono',monospace}
+.ledger{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:14px}
+.ledger div{border:1px solid var(--ink);padding:12px;background:#fffdf7}
+.ledger b{font-family:'Roboto Mono',monospace;font-size:28px;display:block;color:var(--p);line-height:1.1}
+.ledger p{margin:6px 0 0;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin-top:14px}
+.card{border:2px solid var(--ink);background:#fffdf7;display:flex;flex-direction:column}
+.card .band{padding:6px 10px;color:#fff;font-family:'Roboto Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;display:flex;justify-content:space-between}
+.card.H .band{background:var(--h)} .card.A .band{background:var(--a)}
+.card .body{padding:10px 12px;display:flex;flex-direction:column;flex:1}
+.card .nm{font-family:'Playfair Display',serif;font-weight:900;font-size:22px;line-height:1.05}
+.card .line{font-family:'Roboto Mono',monospace;font-size:12px;margin:6px 0;color:var(--muted)}
+.card .cw{font-size:13.5px;line-height:1.45;margin-top:auto}
+.score{display:grid;grid-template-columns:110px repeat(6,1fr);border:2px solid var(--ink);margin-top:12px;font-family:'Roboto Mono',monospace}
+.score div{border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:6px 4px;text-align:center}
+.score .h{background:var(--ink);color:var(--cream);font-size:11px;letter-spacing:.1em}
+.score input{width:100%;font:inherit;font-size:18px;text-align:center;border:0;background:transparent}
+.score .tot{font-weight:600;font-size:18px}
+.live{display:block;margin:18px 0 0;padding:12px 16px;background:var(--steel);color:#fff;text-decoration:none;font-family:'Roboto Mono',monospace;font-size:14px}
+.live b{color:var(--gold)}
+.note{font-size:13px;color:var(--muted)}
+.foot{margin-top:40px;border-top:3px double var(--ink);padding-top:10px;font-size:13px;color:var(--muted)}
+.foot p{margin:6px 0}
+@media (max-width:640px){.paper{padding:16px}.facts{grid-template-columns:repeat(2,1fr)}.facts div:nth-child(2){border-right:0}.pt{grid-template-columns:1fr;gap:8px}.bluf .bn{font-size:44px}.score{grid-template-columns:70px repeat(6,1fr)}.score input{font-size:15px}}
+.alert{margin:16px 0 0;padding:12px 16px;border:2px solid var(--rust);background:#fbf1ef;font-size:14.5px}
+.alert b{font-family:'Roboto Mono',monospace;font-size:12px;letter-spacing:.06em}
+.trio{display:flex;gap:10px;align-items:flex-start}
+.trio div{flex:1;text-align:center;border-top:3px solid var(--rule);padding-top:4px}
+.trio b{display:block;font-family:'Roboto Mono',monospace;font-size:34px;font-weight:600;line-height:1.1}
+.trio span{font-family:'Roboto Mono',monospace;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.trio .w{border-color:var(--p)} .trio .w b{color:var(--p)} .trio .l b{color:#a89f8c}
+.gene{margin-top:16px;border:2px solid var(--ink);background:#fffdf7;padding:14px 16px}
+.gene h3{margin:0 0 4px}
+.tdbars{margin-top:4px}
+.tdbars .row{display:grid;grid-template-columns:86px 1fr 34px;align-items:center;gap:6px;font-family:'Roboto Mono',monospace;font-size:11px;margin:3px 0}
+.tdbars .bar{height:12px;background:var(--rule)} .tdbars .bar i{display:block;height:100%}
+.tdbars .grp{font-family:'Roboto Mono',monospace;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:8px}
+</style>
+<script src="../assets/sitenav.js" defer></script>
+</head>
+<body>
+<div class="paper">
+
+<div class="cover">
+  <a data-emblem href="https://thesportspage.net/" style="display:block;text-align:left;border:none;text-decoration:none;margin:0 0 .5rem;line-height:0"><img src="https://thesportspage.net/assets/logo-badge.png" srcset="https://thesportspage.net/assets/logo-badge.png 1x, https://thesportspage.net/assets/logo-badge@2x.png 2x" alt="The Sports Page" width="44" height="44" style="width:44px;height:44px;border:none;display:inline-block"></a>
+  <div class="kick">The Sports Page &middot; Official Game Program &middot; College Football Playoff, First Round</div>
+  <h1><span class="a">Indiana</span> <span class="at">at</span> <span class="h">BYU</span></h1>
+  <div class="sub">Two teams that look alike almost everywhere. Third down is where they don&rsquo;t.</div>
+  <div class="facts"><div><b>8 pm ET</b><span>ESPN &middot; Fri Dec 18</span></div><div><b>11&ndash;2 &middot; 10&ndash;2</b><span>Indiana &middot; BYU</span></div><div><b>No. 9 &middot; No. 8</b><span>CFP ranking</span></div><div><b>38&deg;F</b><span>kickoff forecast, Provo</span></div></div>
+  <div class="price">LaVell Edwards Stadium, Provo, Utah &middot; about 4,650 feet up &middot; Indiana favored by 1.5 points &rarr; about <b>52 in 100</b> Indiana, by the crowd&rsquo;s line</div>
+</div>
+
+<div class="ded" id="ded"></div>
+<div class="alert"><b>INJURIES:</b> ESPN&rsquo;s college feed carries no injury report, so this program prints none. No report is not the same as nobody hurt; check the team&rsquo;s own release before kickoff.</div>
+
+<div class="bluf">
+  <div class="bn">52 <small>times in 100, Indiana wins</small></div>
+  <p><b>Bottom line:</b> this is a coin flip, and the forecasts can&rsquo;t even agree which side of it. The crowd&rsquo;s line has Indiana 52 in 100; ESPN&rsquo;s model has BYU 52. Both teams score about 32 a game. The real difference is third down, and it cuts both ways.</p>
+  <div class="split"><i style="width:52%;background:#990000"></i><i style="width:48%;background:#5b82b3"></i></div>
+  <div class="splitlab"><span>Indiana 52</span><span>BYU 48</span></div>
+</div>
+
+<h2><small>Section 1</small>Three things to know</h2>
+<div class="pt"><div><div class="lab">Third downs, all season</div><div class="tdbars" role="img" aria-label="Third downs. When BYU has the ball: BYU converts 52 percent, Indiana allows 30. When Indiana has the ball: Indiana converts 37 percent, BYU allows 42."><div class="grp">BYU has the ball</div><div class="row"><span>BYU converts</span><div class="bar"><i style="width:52%;background:#002e5d"></i></div><b>52%</b></div><div class="row"><span>IU allows</span><div class="bar"><i style="width:30%;background:#990000"></i></div><b>30%</b></div><div class="grp">Indiana has the ball</div><div class="row"><span>IU converts</span><div class="bar"><i style="width:37%;background:#990000"></i></div><b>37%</b></div><div class="row"><span>BYU allows</span><div class="bar"><i style="width:42%;background:#002e5d"></i></div><b>42%</b></div></div><p class="note" style="margin-top:6px">share of third downs turned into first downs</p></div><div><h3>Strength meets strength. Weakness meets weakness.</h3><p>BYU&rsquo;s offense converts 52 of every 100 third downs (80 of 155). Indiana&rsquo;s defense lets only 30 of every 100 through (59 of 194). When Indiana has the ball it&rsquo;s the reverse: Indiana converts just 37 in 100, and BYU&rsquo;s defense allows 42.</p><p><b>Why it matters:</b> almost everything else is a tie. Points a game, 31.9 to 31.7. Yards a game, 411 to 398. Third down is the one place these two teams really differ.</p><p><b>If you miss it:</b> count BYU&rsquo;s third downs in the first quarter. If BYU keeps moving the chains, Indiana&rsquo;s best unit is losing its fight.</p></div></div>
+<div class="pt"><div><div class="lab">Indiana when it loses on third down</div><div class="big">5&ndash;1<small>Indiana&rsquo;s record in games where the other team converted third downs at a better rate</small></div></div><div><h3>Indiana doesn&rsquo;t need to win third down. It needs big plays.</h3><p>Indiana lost the third-down battle in 6 of its 13 games and still won 5 of them. Charlie Becker has 1,293 receiving yards and 14 touchdowns. A 40-yard catch on second down means there is no third down at all.</p><p><b>Why it matters:</b> &ldquo;win third down, win the game&rdquo; is mostly a rule about blowouts. In all 319 major-college games this season decided by one score, the team that was better on third down won 169, about 53 in 100. That is barely better than a coin flip.</p><p><b>If you miss it:</b> you&rsquo;ll hear that BYU &ldquo;won the third-down battle.&rdquo; Check the long plays before you believe that settled it.</p></div></div>
+<div class="pt"><div><div class="lab">The halftime check</div><div class="big">82<small>of every 100 college teams ahead at the half won this season (653 of 799). Up by one score: 67 (224 of 336).</small></div></div><div><h3>At halftime, check the margin before you panic or celebrate.</h3><p>A lead at the half wins 82 times in 100. A lead of eight points or fewer wins 67 times in 100, so a one-score game at the break is still very much alive.</p><p><b>Why it matters:</b> in a game this even, a one-score halftime lead is the likeliest thing you&rsquo;ll see. Two in three, not a sure thing.</p><p><b>If you miss it:</b> if either side leads by 15 or more at the half, the game is probably decided. Anything less, keep watching.</p></div></div>
+
+<h2><small>Section 2</small>The ledger</h2>
+<div class="ledger"><div><b>+9 &middot; 0</b><p>Turnover margin. Indiana lost the ball 8 times and took it 17. BYU: 15 and 15. If third down is even, this is the next tiebreaker.</p></div><div><b>14th &middot; 10th</b><p>Indiana&rsquo;s offense and defense in yards a play, schedule adjusted, out of 138 teams: 7.0 gained, 4.1 allowed.</p></div><div><b>35th &middot; 6th</b><p>BYU&rsquo;s offense and defense on the same scale: 6.6 gained, 4.0 allowed. BYU leans on its defense; Indiana gains more per snap.</p></div><div><b>4,650 ft</b><p>Provo&rsquo;s altitude, with 38 degrees at kickoff. We have no measure of what thin, cold air does to a visiting team, so we print no number for it. Watch the fourth quarter and judge for yourself.</p></div></div>
+
+<h2><small>Section 3</small>Players to know</h2>
+<p>Season totals, from ESPN&rsquo;s game page.</p>
+<div class="cards"><div class="card A"><div class="band"><span>Indiana</span><span>QB</span></div><div class="body"><div class="nm">Josh Hoover</div><div class="line">2,380 yds &middot; 25 TD &middot; 2 INT</div><div class="cw">Two interceptions in 254 throws. Indiana has lost the ball 8 times all year.</div></div></div><div class="card A"><div class="band"><span>Indiana</span><span>WR</span></div><div class="body"><div class="nm">Charlie Becker</div><div class="line">67 rec &middot; 1,293 yds &middot; 14 TD</div><div class="cw">Nearly 100 yards a game. He is how Indiana wins without third downs.</div></div></div><div class="card A"><div class="band"><span>Indiana</span><span>RB</span></div><div class="body"><div class="nm">Lee Beebe Jr.</div><div class="line">194 car &middot; 1,012 yds &middot; 5 TD</div><div class="cw">A thousand yards on the ground. Every long run is a third down Indiana skips.</div></div></div><div class="card A"><div class="band"><span>Indiana</span><span>DL</span></div><div class="body"><div class="nm">Tobi Osunsanmi</div><div class="line">10 sacks</div><div class="cw">A sack on second down makes third down long. Long third downs are where Indiana&rsquo;s defense lives.</div></div></div><div class="card H"><div class="band"><span>BYU</span><span>QB</span></div><div class="body"><div class="nm">Bear Bachmeier</div><div class="line">2,631 yds &middot; 17 TD &middot; 8 INT</div><div class="cw">Eight interceptions. Indiana&rsquo;s defense has taken the ball away 17 times.</div></div></div><div class="card H"><div class="band"><span>BYU</span><span>WR</span></div><div class="body"><div class="nm">Legend Glasker</div><div class="line">55 rec &middot; 896 yds &middot; 7 TD</div><div class="cw">The first look on third and medium. Watch who covers him.</div></div></div><div class="card H"><div class="band"><span>BYU</span><span>RB</span></div><div class="body"><div class="nm">LJ Martin</div><div class="line">99 car &middot; 655 yds &middot; 6 TD</div><div class="cw">Short third downs are BYU&rsquo;s friend. Martin keeps them short.</div></div></div><div class="card H"><div class="band"><span>BYU</span><span>LB</span></div><div class="body"><div class="nm">Cade Uluave</div><div class="line">76 tackles</div><div class="cw">Leads BYU in tackles. Its defense allows 4.0 yards a play once the schedule is counted, sixth in the country.</div></div></div></div>
+
+<h2><small>Section 4</small>Your scorecard</h2>
+<p>Fill it in as you watch. It saves on this phone.</p>
+<div class="score" id="score"></div>
+
+<a class="live" href="https://thesportspage.net/game.html?lg=cfb&amp;id=401874295"><b>Live game card &rarr;</b> the crowd&rsquo;s chance, ESPN&rsquo;s model and the halftime check, updated every minute during the game.</a>
+
+<div class="foot">
+<p><b>Sources.</b> Line, ESPN&rsquo;s forecast, the weather forecast, rankings, season stats and leaders: ESPN&rsquo;s game page, Friday Dec. 18. Third downs, turnovers, yards and scores: every game&rsquo;s box score from CollegeFootballData. Altitude: the stadium&rsquo;s published elevation, 4,649 feet. Halftime rates: every major-college game this season through Dec. 12 with a leader at the half.</p>
+<p><b>Method.</b> The crowd&rsquo;s chance comes from the line, with the house&rsquo;s margin taken out. ESPN&rsquo;s chance is its model on the game page. &ldquo;Better on third down&rdquo; means a higher share of third downs converted in that game; ties (19 games) are left out, as are games without a winner. One-score games are those decided by eight points or fewer. Yards per play is adjusted for the schedule (CollegeFootballData box scores; rank of 138).</p>
+<p><a href="https://thesportspage.net/">The Sports Page</a> &middot; <a href="https://thesportspage.net/watch.html">What to Watch</a> &middot; <a href="https://thesportspage.net/odds.html">The Odds Board</a> &middot; <a href="https://thesportspage.net/how-to-watch.html">New to football? How to watch a game</a></p>
+</div>
+</div>
+
+<script>
+// A personal line, read from the link (?for=Name) and never stored: the program stays the same for every reader.
+(function(){
+  var p=new URLSearchParams(location.search).get('for');
+  if(!p) return;
+  p=p.replace(/[^A-Za-z .'\-]/g,'').trim().slice(0,40);
+  if(!p) return;
+  var d=document.getElementById('ded');
+  d.textContent='Made for '+p+'. Go Hoosiers.';
+  d.style.display='block';
+})();
+// Scorecard, saved on this device only
+(function(){
+  var key='tsp-score-401874295', st={};
+  try{st=JSON.parse(localStorage.getItem(key))||{};}catch(e){}
+  var cols=['1','2','3','4','OT','Final'], el=document.getElementById('score'), h='<div class="h"></div>';
+  cols.forEach(function(c){h+='<div class="h">'+c+'</div>';});
+  [['Indiana','a'],['BYU','h']].forEach(function(t){
+    h+='<div style="text-align:left;font-weight:600;color:var(--'+t[1]+')">'+t[0]+'</div>';
+    for(var q=0;q<5;q++) h+='<div><input inputmode="numeric" maxlength="2" data-k="'+t[1]+q+'" value="'+(st[t[1]+q]||'')+'" aria-label="'+t[0]+' '+cols[q]+'"></div>';
+    h+='<div class="tot" id="tot-'+t[1]+'"></div>';
+  });
+  el.innerHTML=h;
+  function total(){['a','h'].forEach(function(t){var s=0,any=false;for(var q=0;q<5;q++){var v=parseInt(st[t+q],10);if(!isNaN(v)){s+=v;any=true;}}document.getElementById('tot-'+t).textContent=any?s:'';});}
+  el.addEventListener('input',function(e){var k=e.target.getAttribute('data-k');if(!k)return;st[k]=e.target.value.replace(/\D/g,'');try{localStorage.setItem(key,JSON.stringify(st));}catch(err){}total();});
+  total();
+})();
+</script>
+</body>
+</html>
