@@ -26,7 +26,7 @@ REPO = pathlib.Path(__file__).resolve().parent.parent
 TOKEN = "7992ee8f5e134982b2c06f6268da0670"
 GC = re.compile(r'<script data-goatcounter="https://thesportspage\.goatcounter\.com/count"[^>]*></script>')
 MARKER = "static.cloudflareinsights.com/beacon.min.js"
-BEACON = ("<script defer src='https://static.cloudflareinsights.com/beacon.min.js' "
+BEACON = ("<script async src='https://static.cloudflareinsights.com/beacon.min.js' "
           "data-cf-beacon='{\"token\": \"" + TOKEN + "\"}'></script>")
 
 # The Sunday template is read-only by rule; the editor approved this one line on 2026-11-30.

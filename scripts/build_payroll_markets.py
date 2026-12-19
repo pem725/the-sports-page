@@ -76,7 +76,7 @@ svg{display:block;width:100%;height:auto;font-family:'Roboto Mono',monospace}
 .yr{cursor:pointer}
 </style>
 <script data-goatcounter="https://thesportspage.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "7992ee8f5e134982b2c06f6268da0670"}'></script>
+<script async src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "7992ee8f5e134982b2c06f6268da0670"}'></script>
 <script src="assets/sitenav.js" defer></script>
 </head>
 <body>
