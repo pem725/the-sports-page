@@ -142,7 +142,9 @@ var LEAGUE = {
   cfb: {name:'College football', sd:16.5,
         url:function(d){return 'https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?groups=80&limit=300&dates='+d;}},
   nfl: {name:'NFL', sd:13.5,
-        url:function(d){return 'https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates='+d;}},
+        // No date = ESPN's current NFL week, Thursday night through Monday night. Asking for Sunday alone
+        // dropped the Saturday games of December and the playoffs (editor, 2026-12-19).
+        url:function(d){return 'https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard'+(d?'?dates='+d:'');}},
   // Hockey: no spread fallback (the puck line is always 1.5, so it says nothing about strength).
   nhl: {name:'NHL', sd:null,
         url:function(d){return 'https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/scoreboard?dates='+d;}},
@@ -171,12 +173,12 @@ function phi(x){ var t=1/(1+0.3275911*Math.abs(x)/Math.SQRT2),
   return x>=0?(1+y)/2:(1-y)/2; }
 function implied(ml){ ml=parseFloat(ml); if(!isFinite(ml)) return null; return ml<0 ? -ml/(-ml+100) : 100/(ml+100); }
 
-// The weekend: Saturday is college, Sunday is the NFL. Hockey plays nearly every night, so its tab is tonight.
+// The weekend: Saturday is college; the NFL tab is the league's whole week (Thu-Mon). Hockey plays nearly every night, so its tab is tonight.
 function weekend(){
   var now = new Date(), d = dowET(now), off = {Sun:-1,Mon:5,Tue:4,Wed:3,Thu:2,Fri:1,Sat:0}[d];
-  var sat = new Date(now.getTime()+off*864e5), sun = new Date(sat.getTime()+864e5);
+  var sat = new Date(now.getTime()+off*864e5);
   return [{key:'sat', label:'Saturday · college', date:ymd(sat), league:'cfb'},
-          {key:'sun', label:'Sunday · NFL', date:ymd(sun), league:'nfl'},
+          {key:'sun', label:'This week · NFL', date:'', league:'nfl'},
           {key:'nhl', label:'Tonight · NHL', date:ymd(now), league:'nhl'},
           {key:'mlb', label:'Tonight · MLB', date:ymd(now), league:'mlb'}];
 }
@@ -380,7 +382,7 @@ function surprise(again){
     if(!list.length){ msg('<p><b>Every game on every board is over.</b> Rare, and a sign to go outside. Come back tomorrow.</p>'); return; }
     var g = list[spinAt % list.length]; spinAt++;
     var who = function(t){ return g.lg==='cfb' ? t.name : t.nick; };
-    var lead = {cfb:'The wheel landed on Saturday&rsquo;s college card', nfl:'The wheel landed on Sunday&rsquo;s NFL card',
+    var lead = {cfb:'The wheel landed on Saturday&rsquo;s college card', nfl:'The wheel landed on this week&rsquo;s NFL card',
                 nhl:'The wheel landed on tonight&rsquo;s hockey', mlb:'The wheel landed on tonight&rsquo;s baseball'}[g.lg];
     var fav = Math.round(100*Math.max(g.pH,1-g.pH));
     msg('<p><b>'+lead+'.</b> Best game on it: '+esc(who(g.away))+' '+(g.neutral?'vs':'at')+' '+esc(who(g.home))+'. '+

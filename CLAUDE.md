@@ -686,7 +686,8 @@ button stays as the fallback), using the same sport chips to sort.
 Added 2026-11-07 on the editor's ask (*"what to watch and when is it, what's the
 line ... organize it according to implications ... sortable"*). Every game this
 weekend with kickoff, channel, line and one line on why it matters; Saturday is
-college, Sunday the NFL.
+college; the NFL tab is the league's whole week, Thursday through Monday (it asked for Sunday
+only until 2026-12-19 and dropped the Saturday games of December and the playoffs).
 
 **It is live, not built.** The page fetches ESPN's scoreboard in the reader's
 browser (the feed sends `Access-Control-Allow-Origin: *`), so lines, kickoffs and
