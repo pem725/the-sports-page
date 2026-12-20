@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Game Program: Iowa vs. Notre Dame</title>
+<meta name="description" content="The Sports Page game program for Iowa vs. Notre Dame, College Football Playoff quarterfinal at the Cotton Bowl, Jan. 1, 2027: the bottom line, three things to know, the tells, and players to watch.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../assets/favicon.ico">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Roboto+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1a1208;--cream:#f5f0e8;--aged:#e0d8c5;--rust:#b83a1e;--steel:#2c4a6e;--gold:#c9962a;--muted:#6b5e4a;--h:#0c2340;--a:#b8860b;--p:#0c2340;--rule:#cfc5ad}
+*{box-sizing:border-box}
+body{margin:0;background:var(--aged);color:var(--ink);font-family:'Libre Baskerville',Georgia,serif;font-size:16px;line-height:1.6}
+.paper{max-width:900px;margin:0 auto;background:var(--cream);padding:28px 32px 40px;box-shadow:0 0 0 1px var(--rule)}
+a{color:var(--steel)}
+.cover{border:3px double var(--ink);padding:22px 18px;text-align:center}
+.kick{font-family:'Roboto Mono',monospace;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.cover h1{font-family:'Playfair Display',serif;font-weight:900;font-size:clamp(36px,7vw,60px);line-height:1.02;margin:10px 0 6px}
+.cover h1 .at{font-style:italic;font-weight:400;font-size:.6em;color:var(--muted)}
+.cover .h{color:var(--h)} .cover .a{color:var(--a)}
+.cover .sub{font-family:'Playfair Display',serif;font-style:italic;font-size:20px;margin:4px 0 14px}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);margin-top:14px}
+.facts div{padding:8px 6px;border-right:1px solid var(--rule)} .facts div:last-child{border-right:0}
+.facts b{display:block;font-family:'Roboto Mono',monospace;font-size:19px}
+.facts span{font-family:'Roboto Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.price{font-family:'Roboto Mono',monospace;font-size:12px;color:var(--muted);margin-top:8px}
+.ded{display:none;margin:16px 0 0;padding:12px 16px;border:1px solid var(--p);background:#fbf1ef;font-family:'Playfair Display',serif;font-style:italic;font-size:19px;text-align:center;color:var(--p)}
+.bluf{background:var(--ink);color:var(--cream);padding:18px 20px;margin:22px 0 8px}
+.bluf .bn{font-family:'Roboto Mono',monospace;font-size:54px;font-weight:600;line-height:1;color:var(--gold)}
+.bluf .bn small{font-size:15px;font-weight:400;color:var(--cream);margin-left:8px}
+.bluf p{margin:10px 0 0;font-size:17px}
+.split{display:flex;height:14px;margin-top:14px;font-size:0}
+.split i{display:block;height:100%}
+.splitlab{display:flex;justify-content:space-between;font-family:'Roboto Mono',monospace;font-size:12px;margin-top:4px;color:#d9cfbb}
+h2{font-family:'Playfair Display',serif;font-weight:900;font-size:30px;margin:38px 0 4px;border-bottom:2px solid var(--ink);padding-bottom:4px}
+h2 small{font-family:'Roboto Mono',monospace;font-size:12px;font-weight:400;letter-spacing:.12em;text-transform:uppercase;color:var(--rust);display:block}
+h3{font-family:'Playfair Display',serif;font-size:22px;margin:0 0 6px;line-height:1.2}
+.pt{display:grid;grid-template-columns:230px 1fr;gap:20px;padding:18px 0;border-bottom:1px solid var(--rule)}
+.pt .lab{font-family:'Roboto Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--rust)}
+.pt p{margin:6px 0}
+.pt p b{font-family:'Roboto Mono',monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.big{font-family:'Roboto Mono',monospace;font-size:46px;font-weight:600;line-height:1;color:var(--p)}
+.big small{display:block;font-size:12px;font-weight:400;color:var(--muted);margin-top:6px;line-height:1.35}
+svg text{font-family:'Roboto Mono',monospace}
+.ledger{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:14px}
+.ledger div{border:1px solid var(--ink);padding:12px;background:#fffdf7}
+.ledger b{font-family:'Roboto Mono',monospace;font-size:28px;display:block;color:var(--p);line-height:1.1}
+.ledger p{margin:6px 0 0;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin-top:14px}
+.card{border:2px solid var(--ink);background:#fffdf7;display:flex;flex-direction:column}
+.card .band{padding:6px 10px;color:#fff;font-family:'Roboto Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;display:flex;justify-content:space-between}
+.card.H .band{background:var(--h)} .card.A .band{background:var(--a)}
+.card .body{padding:10px 12px;display:flex;flex-direction:column;flex:1}
+.card .nm{font-family:'Playfair Display',serif;font-weight:900;font-size:22px;line-height:1.05}
+.card .line{font-family:'Roboto Mono',monospace;font-size:12px;margin:6px 0;color:var(--muted)}
+.card .cw{font-size:13.5px;line-height:1.45;margin-top:auto}
+.score{display:grid;grid-template-columns:110px repeat(6,1fr);border:2px solid var(--ink);margin-top:12px;font-family:'Roboto Mono',monospace}
+.score div{border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:6px 4px;text-align:center}
+.score .h{background:var(--ink);color:var(--cream);font-size:11px;letter-spacing:.1em}
+.score input{width:100%;font:inherit;font-size:18px;text-align:center;border:0;background:transparent}
+.score .tot{font-weight:600;font-size:18px}
+.live{display:block;margin:18px 0 0;padding:12px 16px;background:var(--steel);color:#fff;text-decoration:none;font-family:'Roboto Mono',monospace;font-size:14px}
+.live b{color:var(--gold)}
+.note{font-size:13px;color:var(--muted)}
+.foot{margin-top:40px;border-top:3px double var(--ink);padding-top:10px;font-size:13px;color:var(--muted)}
+.foot p{margin:6px 0}
+@media (max-width:640px){.paper{padding:16px}.facts{grid-template-columns:repeat(2,1fr)}.facts div:nth-child(2){border-right:0}.pt{grid-template-columns:1fr;gap:8px}.bluf .bn{font-size:44px}.score{grid-template-columns:70px repeat(6,1fr)}.score input{font-size:15px}}
+.alert{margin:16px 0 0;padding:12px 16px;border:2px solid var(--rust);background:#fbf1ef;font-size:14.5px}
+.alert b{font-family:'Roboto Mono',monospace;font-size:12px;letter-spacing:.06em}
+.trio{display:flex;gap:10px;align-items:flex-start}
+.trio div{flex:1;text-align:center;border-top:3px solid var(--rule);padding-top:4px}
+.trio b{display:block;font-family:'Roboto Mono',monospace;font-size:34px;font-weight:600;line-height:1.1}
+.trio span{font-family:'Roboto Mono',monospace;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.trio .w{border-color:var(--p)} .trio .w b{color:var(--p)} .trio .l b{color:#a89f8c}
+.gene{margin-top:16px;border:2px solid var(--ink);background:#fffdf7;padding:14px 16px}
+.gene h3{margin:0 0 4px}
+.tdbars{margin-top:4px}
+.tdbars .row{display:grid;grid-template-columns:120px 1fr 44px;align-items:center;gap:6px;font-family:'Roboto Mono',monospace;font-size:11px;margin:3px 0}
+.tdbars .bar{height:12px;background:var(--rule)} .tdbars .bar i{display:block;height:100%}
+.tdbars .grp{font-family:'Roboto Mono',monospace;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:8px}
+.clock{border-collapse:collapse;font-family:'Roboto Mono',monospace;font-size:14px;margin:10px 0 4px;width:100%;max-width:520px}
+.clock th{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:400;text-align:right;padding:4px 8px;border-bottom:1px solid var(--ink)}
+.clock th:first-child,.clock td:first-child{text-align:left}
+.clock td{padding:5px 8px;text-align:right;border-bottom:1px solid var(--rule)}
+.clock tr.gap td{border-bottom:2px solid var(--ink)}
+.clock td.hot{font-weight:600;color:var(--rust)}
+.tl{margin:12px 0 0;padding:0;list-style:none;border-left:3px solid var(--ink)}
+.tl li{padding:6px 0 10px 14px;position:relative}
+.tl li b{font-family:'Roboto Mono',monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--rust);display:block}
+.wrong{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.wrong div{border:2px solid var(--ink);background:#fffdf7;padding:10px 14px}
+.wrong h3{font-size:18px;margin:0 0 4px}
+.wrong ul{margin:4px 0 0 18px;padding:0;font-size:14.5px}
+@media (max-width:640px){.wrong{grid-template-columns:1fr}}
+</style>
+<script src="../assets/sitenav.js" defer></script>
+</head>
+<body>
+<div class="paper">
+
+<div class="cover">
+  <a data-emblem href="https://thesportspage.net/" style="display:block;text-align:left;border:none;text-decoration:none;margin:0 0 .5rem;line-height:0"><img src="https://thesportspage.net/assets/logo-badge.png" srcset="https://thesportspage.net/assets/logo-badge.png 1x, https://thesportspage.net/assets/logo-badge@2x.png 2x" alt="The Sports Page" width="44" height="44" style="width:44px;height:44px;border:none;display:inline-block"></a>
+  <div class="kick">The Sports Page &middot; Official Game Program &middot; College Football Playoff Quarterfinal &middot; Cotton Bowl</div>
+  <h1><span class="a">Iowa</span> <span class="at">vs.</span> <span class="h">Notre Dame</span></h1>
+  <div class="sub">The stingiest defense in the country meets a line that almost never gives up a sack.</div>
+  <div class="facts"><div><b>Noon ET</b><span>TNT &middot; Thu Jan 1</span></div><div><b>11&ndash;2 &middot; 11&ndash;1</b><span>Iowa &middot; Notre Dame</span></div><div><b>No. 11 &middot; No. 3</b><span>CFP ranking</span></div><div><b>Indoors</b><span>AT&amp;T Stadium, Arlington</span></div></div>
+  <div class="price">AT&amp;T Stadium, Arlington, Texas &middot; Notre Dame favored by 10.5 points &rarr; about <b>78 in 100</b> Notre Dame, by the crowd&rsquo;s line</div>
+</div>
+
+<div class="ded" id="ded"></div>
+<div class="alert"><b>INJURIES:</b> ESPN&rsquo;s college feed carries no injury report, so this program prints none. No report is not the same as nobody hurt; check the team&rsquo;s own release before kickoff.</div>
+
+<div class="bluf">
+  <div class="bn">78 <small>times in 100, Notre Dame wins</small></div>
+  <p><b>Bottom line:</b> Notre Dame is favored, about four in five. Iowa&rsquo;s defense allows fewer points than anyone&rsquo;s, but its offense can&rsquo;t throw: 12 of 24 against Tennessee. Iowa&rsquo;s way to win is the way it beat Tennessee: keep the score low, then wait for a break.</p>
+  <div class="split"><i style="width:78%;background:#0c2340"></i><i style="width:22%;background:#ffcd00"></i></div>
+  <div class="splitlab"><span>Notre Dame 78</span><span>Iowa 22</span></div>
+</div>
+
+<h2><small>Section 1</small>Three things to know</h2>
+<div class="pt"><div><div class="lab">Iowa&rsquo;s weapon, Notre Dame&rsquo;s wall</div><div class="big">5 &middot; 34<small>sacks Notre Dame&rsquo;s line has allowed in 12 games, fewest of 138; sacks Iowa&rsquo;s defense has made in 13</small></div></div><div><h3>Iowa&rsquo;s best way to stop an offense is the one thing Notre Dame doesn&rsquo;t allow.</h3><p>Iowa allows 12.7 points a game, fewest in the country, and it gets to the quarterback: 34 sacks, 24th. Notre Dame scores 39.3 a game, 7th. Its quarterbacks have been sacked 5 times all season, fewer than once every two games.</p><p><b>Why it matters:</b> in games decided by one score this season, the team with more sacks won 68 times in 100. No stat we measured did better.</p><p><b>If you miss it:</b> count Iowa&rsquo;s sacks at halftime. One is news. Two, and Iowa&rsquo;s plan is working.</p></div></div><div class="pt"><div><div class="lab">Passing yards a game</div><div class="tdbars" role="img" aria-label="Passing yards a game. Iowa gains 191, 107th of 138. Notre Dame allows 163, 5th."><div class="grp">Iowa throws</div><div class="row"><span>IOWA gains</span><div class="bar"><i style="width:55%;background:#b8860b"></i></div><b>191</b></div><div class="row"><span>ND allows</span><div class="bar"><i style="width:47%;background:#0c2340"></i></div><b>163</b></div></div><p class="note" style="margin-top:6px">passing yards a game, with rank of 138: Iowa 107th, Notre Dame 5th</p></div><div><h3>Iowa can&rsquo;t throw its way back.</h3><p>Iowa throws for 191 yards a game, 107th of 138. Against Tennessee, Hank Brown completed 12 of 24. Notre Dame allows 163 passing yards a game, 5th.</p><p><b>Why it matters:</b> a team that can&rsquo;t pass can&rsquo;t chase. Two scores up after three quarters wins 93 in 100, and Iowa scored 9 points in the second half against Tennessee.</p><p><b>If you miss it:</b> look at the score after three quarters. Notre Dame up 9 or more, and it&rsquo;s over.</p></div></div><div class="pt"><div><div class="lab">The upset check</div><div class="big">16 of 31<small>this season, underdogs of 10 to 13.5 points who led at halftime and won. All underdogs that size: 29 of 127.</small></div></div><div><h3>If Iowa leads at the half, it&rsquo;s a coin flip.</h3><p>Underdogs this size won 29 of 127 games this season, about 23 in 100. The ones that led at halftime won 16 of 31, about half.</p><p><b>Why it matters:</b> a 10-point favorite isn&rsquo;t a lock. It loses about one game in four or five, and the halftime score tells you whether this is one of them.</p><p><b>If you miss it:</b> check the halftime score. Iowa ahead: settle in, this is a real game.</p></div></div>
+
+<h2><small>Section 2</small>How to watch: the tells</h2>
+<p><b>The clock.</b> A one-score lead (up to 8) wins about 70 times in 100 whether it&rsquo;s the first quarter or the third: it does not get safer with time. What changes the game is the second score. Two scores up after three quarters wins 93 in 100. Seventeen up at any point is over.</p>
+<table class="clock" aria-label="How often the team ahead wins, by lead and quarter">
+<tr><th>Lead</th><th>After Q1</th><th>Half</th><th>After Q3</th></tr>
+<tr><td>1&ndash;3</td><td>53</td><td>57</td><td>59</td></tr>
+<tr class="gap"><td>4&ndash;8</td><td>72</td><td>73</td><td>70</td></tr>
+<tr><td>9&ndash;16</td><td>86</td><td>84</td><td class="hot">93</td></tr>
+<tr><td>17+</td><td class="hot">98</td><td>99</td><td>99</td></tr>
+</table><p class="note">Times in 100 the team ahead went on to win, 2026 major-college games. Line: one-score leads above, two-score leads below.</p>
+<p><b>The box score.</b> In the 319 games this season decided by one score, these are the stats whose winner most often won the game. Sacks lead. Third downs are barely better than a coin flip, and the team with more passing yards usually <i>lost</i>, because teams that trail throw.</p>
+<div class="tdbars" role="img" aria-label="In games decided by one score, how often the team that won each stat won the game: sacks 68, rushing yards 64, turnovers 61, yards per play 60, third downs 53, passing yards 46."><div class="grp">Team that won this stat won the game</div><div class="row"><span>Sacks</span><div class="bar"><i style="width:68%;background:var(--ink)"></i></div><b>68%</b></div><div class="row"><span>Rush yards</span><div class="bar"><i style="width:64%;background:var(--ink)"></i></div><b>64%</b></div><div class="row"><span>Turnovers</span><div class="bar"><i style="width:61%;background:var(--ink)"></i></div><b>61%</b></div><div class="row"><span>Yards/play</span><div class="bar"><i style="width:60%;background:var(--ink)"></i></div><b>60%</b></div><div class="row"><span>3rd downs</span><div class="bar"><i style="width:53%;background:#a89f8c"></i></div><b>53%</b></div><div class="row"><span>Pass yards</span><div class="bar"><i style="width:46%;background:#a89f8c"></i></div><b>46%</b></div></div>
+<p class="note">Whole-game numbers, seen after the fact, so they partly follow the score: a team ahead runs the ball more. Read them as signs to watch, not causes.</p>
+<h3 style="margin-top:22px">This game, quarter by quarter</h3>
+<ul class="tl"><li><b>1st quarter</b>Notre Dame&rsquo;s first two drives against the best scoring defense in the country, and any Iowa sack.</li><li><b>Halftime</b>The upset check. Iowa ahead means about half. A one-score Notre Dame lead wins about 73 in 100.</li><li><b>3rd quarter</b>The second score. Notre Dame up 9 or more after three quarters wins 93 in 100.</li><li><b>4th quarter</b>Field goals and field position. Iowa kicked two field goals against Tennessee and won by one point.</li></ul>
+<div class="wrong"><div><h3>Trouble for Iowa</h3><ul><li>Notre Dame scores touchdowns on its first two drives.</li><li>An Iowa turnover. It gave the ball away twice against Tennessee; Notre Dame has taken it away 25 times.</li><li>Down 9 or more after three quarters.</li></ul></div><div><h3>Trouble for Notre Dame</h3><ul><li>Two Iowa sacks before halftime; it has allowed 5 all year.</li><li>A Notre Dame turnover; it has 7 all year.</li><li>Iowa ahead at halftime: underdogs this size who led at the half won 16 of 31.</li></ul></div></div>
+
+<h2><small>Section 3</small>The ledger</h2>
+<div class="ledger"><div><b>13.2 &middot; 12.7</b><p>Points allowed a game, Notre Dame and Iowa: 3rd and 1st of 138.</p></div><div><b>7th &middot; 2nd</b><p>Notre Dame&rsquo;s offense and defense in yards a play, schedule adjusted, of 138. Iowa: 63rd and 12th.</p></div><div><b>+18 &middot; +4</b><p>Turnover margin: Notre Dame took the ball 25 times and lost it 7; Iowa took it 18 times and lost it 14.</p></div><div><b>34 days</b><p>Notre Dame&rsquo;s layoff: its last game was Nov. 28. Iowa played Dec. 19. We have no measure of rest against rust, so we print no number for it.</p></div></div>
+
+<h2><small>Section 4</small>Players to know</h2>
+<p>Season totals, from ESPN&rsquo;s game page.</p>
+<div class="cards"><div class="card A"><div class="band"><span>Iowa</span><span>QB</span></div><div class="body"><div class="nm">Hank Brown</div><div class="line">1,992 yds &middot; 12 TD &middot; 5 INT</div><div class="cw">12 of 24 against Tennessee.</div></div></div><div class="card A"><div class="band"><span>Iowa</span><span>RB</span></div><div class="body"><div class="nm">L.J. Phillips Jr.</div><div class="line">140 car &middot; 705 yds &middot; 2 TD</div><div class="cw">109 yards against Tennessee. Iowa&rsquo;s offense runs through him.</div></div></div><div class="card A"><div class="band"><span>Iowa</span><span>WR</span></div><div class="body"><div class="nm">Tony Diaz</div><div class="line">50 rec &middot; 696 yds &middot; 4 TD</div><div class="cw">Iowa&rsquo;s leading receiver, against the 5th-best pass defense.</div></div></div><div class="card A"><div class="band"><span>Iowa</span><span>LB</span></div><div class="body"><div class="nm">Cam Buffington</div><div class="line">127 tackles</div><div class="cw">18 tackles against Tennessee.</div></div></div><div class="card H"><div class="band"><span>Notre Dame</span><span>QB</span></div><div class="body"><div class="nm">CJ Carr</div><div class="line">2,966 yds &middot; 27 TD &middot; 4 INT</div><div class="cw">Four interceptions all season.</div></div></div><div class="card H"><div class="band"><span>Notre Dame</span><span>RB</span></div><div class="body"><div class="nm">Nolan James Jr.</div><div class="line">145 car &middot; 787 yds &middot; 12 TD</div><div class="cw">Twelve touchdowns. Against a defense that allows 2.8 yards a carry.</div></div></div><div class="card H"><div class="band"><span>Notre Dame</span><span>WR</span></div><div class="body"><div class="nm">Jordan Faison</div><div class="line">62 rec &middot; 836 yds &middot; 8 TD</div><div class="cw">The leading receiver.</div></div></div><div class="card H"><div class="band"><span>Notre Dame</span><span>DL</span></div><div class="body"><div class="nm">Boubacar Traore</div><div class="line">6 sacks</div><div class="cw">Leads a defense that ranks 2nd in yards a play allowed, schedule adjusted.</div></div></div></div>
+
+<h2><small>Section 5</small>Your scorecard</h2>
+<p>Fill it in as you watch. It saves on this phone.</p>
+<div class="score" id="score"></div>
+
+<a class="live" href="https://thesportspage.net/game.html?lg=cfb&amp;id=401874320"><b>Live game card &rarr;</b> the crowd&rsquo;s chance, ESPN&rsquo;s model and the halftime check, updated every minute during the game.</a>
+
+<div class="foot">
+<p><b>Sources.</b> Line, ESPN&rsquo;s forecast, the weather forecast, rankings, season stats and leaders: ESPN&rsquo;s game page, Saturday Dec. 19. Team rates, ranks, turnovers, sacks, third downs and scores: every game&rsquo;s box score from CollegeFootballData. The clock table: CollegeFootballData quarter-by-quarter scores for every major-college game this season with a winner. Schedule-adjusted yards a play is through the regular season. Underdog checks: every 2026 game between two major-college teams with a line.</p>
+<p><b>Method.</b> The crowd&rsquo;s chance comes from the line, with the house&rsquo;s margin taken out. ESPN&rsquo;s chance is its model on the game page. Team rates are per game against everyone played, not adjusted for schedule; ranks are out of 138 major-college teams. &ldquo;Yards a play, schedule adjusted&rdquo; is our own rating (CollegeFootballData box scores). The tells: for each stat, the share of one-score games (8 points or fewer) won by the team that had more of it (fewer, for turnovers); games where the teams tied on that stat are left out.</p>
+<p><a href="https://thesportspage.net/">The Sports Page</a> &middot; <a href="https://thesportspage.net/watch.html">What to Watch</a> &middot; <a href="https://thesportspage.net/odds.html">The Odds Board</a> &middot; <a href="https://thesportspage.net/how-to-watch.html">New to football? How to watch a game</a></p>
+</div>
+</div>
+
+<script>
+// A personal line, read from the link (?for=Name) and never stored: the program stays the same for every reader.
+(function(){
+  var p=new URLSearchParams(location.search).get('for');
+  if(!p) return;
+  p=p.replace(/[^A-Za-z .'\-]/g,'').trim().slice(0,40);
+  if(!p) return;
+  var d=document.getElementById('ded');
+  d.textContent='Made for '+p+'.';
+  d.style.display='block';
+})();
+// Scorecard, saved on this device only
+(function(){
+  var key='tsp-score-401874320', st={};
+  try{st=JSON.parse(localStorage.getItem(key))||{};}catch(e){}
+  var cols=['1','2','3','4','OT','Final'], el=document.getElementById('score'), h='<div class="h"></div>';
+  cols.forEach(function(c){h+='<div class="h">'+c+'</div>';});
+  [['Iowa','a'],['Notre Dame','h']].forEach(function(t){
+    h+='<div style="text-align:left;font-weight:600;color:var(--'+t[1]+')">'+t[0]+'</div>';
+    for(var q=0;q<5;q++) h+='<div><input inputmode="numeric" maxlength="2" data-k="'+t[1]+q+'" value="'+(st[t[1]+q]||'')+'" aria-label="'+t[0]+' '+cols[q]+'"></div>';
+    h+='<div class="tot" id="tot-'+t[1]+'"></div>';
+  });
+  el.innerHTML=h;
+  function total(){['a','h'].forEach(function(t){var s=0,any=false;for(var q=0;q<5;q++){var v=parseInt(st[t+q],10);if(!isNaN(v)){s+=v;any=true;}}document.getElementById('tot-'+t).textContent=any?s:'';});}
+  el.addEventListener('input',function(e){var k=e.target.getAttribute('data-k');if(!k)return;st[k]=e.target.value.replace(/\D/g,'');try{localStorage.setItem(key,JSON.stringify(st));}catch(err){}total();});
+  total();
+})();
+</script>
+</body>
+</html>

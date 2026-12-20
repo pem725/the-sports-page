@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Game Program: Texas vs. Wake Forest</title>
+<meta name="description" content="The Sports Page game program for Texas vs. Wake Forest, College Football Playoff quarterfinal at the Rose Bowl, Jan. 1, 2027: the bottom line, three things to know, the tells, and players to watch.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../assets/favicon.ico">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Roboto+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1a1208;--cream:#f5f0e8;--aged:#e0d8c5;--rust:#b83a1e;--steel:#2c4a6e;--gold:#c9962a;--muted:#6b5e4a;--h:#231f20;--a:#bf5700;--p:#bf5700;--rule:#cfc5ad}
+*{box-sizing:border-box}
+body{margin:0;background:var(--aged);color:var(--ink);font-family:'Libre Baskerville',Georgia,serif;font-size:16px;line-height:1.6}
+.paper{max-width:900px;margin:0 auto;background:var(--cream);padding:28px 32px 40px;box-shadow:0 0 0 1px var(--rule)}
+a{color:var(--steel)}
+.cover{border:3px double var(--ink);padding:22px 18px;text-align:center}
+.kick{font-family:'Roboto Mono',monospace;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.cover h1{font-family:'Playfair Display',serif;font-weight:900;font-size:clamp(36px,7vw,60px);line-height:1.02;margin:10px 0 6px}
+.cover h1 .at{font-style:italic;font-weight:400;font-size:.6em;color:var(--muted)}
+.cover .h{color:var(--h)} .cover .a{color:var(--a)}
+.cover .sub{font-family:'Playfair Display',serif;font-style:italic;font-size:20px;margin:4px 0 14px}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);margin-top:14px}
+.facts div{padding:8px 6px;border-right:1px solid var(--rule)} .facts div:last-child{border-right:0}
+.facts b{display:block;font-family:'Roboto Mono',monospace;font-size:19px}
+.facts span{font-family:'Roboto Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.price{font-family:'Roboto Mono',monospace;font-size:12px;color:var(--muted);margin-top:8px}
+.ded{display:none;margin:16px 0 0;padding:12px 16px;border:1px solid var(--p);background:#fbf1ef;font-family:'Playfair Display',serif;font-style:italic;font-size:19px;text-align:center;color:var(--p)}
+.bluf{background:var(--ink);color:var(--cream);padding:18px 20px;margin:22px 0 8px}
+.bluf .bn{font-family:'Roboto Mono',monospace;font-size:54px;font-weight:600;line-height:1;color:var(--gold)}
+.bluf .bn small{font-size:15px;font-weight:400;color:var(--cream);margin-left:8px}
+.bluf p{margin:10px 0 0;font-size:17px}
+.split{display:flex;height:14px;margin-top:14px;font-size:0}
+.split i{display:block;height:100%}
+.splitlab{display:flex;justify-content:space-between;font-family:'Roboto Mono',monospace;font-size:12px;margin-top:4px;color:#d9cfbb}
+h2{font-family:'Playfair Display',serif;font-weight:900;font-size:30px;margin:38px 0 4px;border-bottom:2px solid var(--ink);padding-bottom:4px}
+h2 small{font-family:'Roboto Mono',monospace;font-size:12px;font-weight:400;letter-spacing:.12em;text-transform:uppercase;color:var(--rust);display:block}
+h3{font-family:'Playfair Display',serif;font-size:22px;margin:0 0 6px;line-height:1.2}
+.pt{display:grid;grid-template-columns:230px 1fr;gap:20px;padding:18px 0;border-bottom:1px solid var(--rule)}
+.pt .lab{font-family:'Roboto Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--rust)}
+.pt p{margin:6px 0}
+.pt p b{font-family:'Roboto Mono',monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.big{font-family:'Roboto Mono',monospace;font-size:46px;font-weight:600;line-height:1;color:var(--p)}
+.big small{display:block;font-size:12px;font-weight:400;color:var(--muted);margin-top:6px;line-height:1.35}
+svg text{font-family:'Roboto Mono',monospace}
+.ledger{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:14px}
+.ledger div{border:1px solid var(--ink);padding:12px;background:#fffdf7}
+.ledger b{font-family:'Roboto Mono',monospace;font-size:28px;display:block;color:var(--p);line-height:1.1}
+.ledger p{margin:6px 0 0;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin-top:14px}
+.card{border:2px solid var(--ink);background:#fffdf7;display:flex;flex-direction:column}
+.card .band{padding:6px 10px;color:#fff;font-family:'Roboto Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;display:flex;justify-content:space-between}
+.card.H .band{background:var(--h)} .card.A .band{background:var(--a)}
+.card .body{padding:10px 12px;display:flex;flex-direction:column;flex:1}
+.card .nm{font-family:'Playfair Display',serif;font-weight:900;font-size:22px;line-height:1.05}
+.card .line{font-family:'Roboto Mono',monospace;font-size:12px;margin:6px 0;color:var(--muted)}
+.card .cw{font-size:13.5px;line-height:1.45;margin-top:auto}
+.score{display:grid;grid-template-columns:110px repeat(6,1fr);border:2px solid var(--ink);margin-top:12px;font-family:'Roboto Mono',monospace}
+.score div{border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:6px 4px;text-align:center}
+.score .h{background:var(--ink);color:var(--cream);font-size:11px;letter-spacing:.1em}
+.score input{width:100%;font:inherit;font-size:18px;text-align:center;border:0;background:transparent}
+.score .tot{font-weight:600;font-size:18px}
+.live{display:block;margin:18px 0 0;padding:12px 16px;background:var(--steel);color:#fff;text-decoration:none;font-family:'Roboto Mono',monospace;font-size:14px}
+.live b{color:var(--gold)}
+.note{font-size:13px;color:var(--muted)}
+.foot{margin-top:40px;border-top:3px double var(--ink);padding-top:10px;font-size:13px;color:var(--muted)}
+.foot p{margin:6px 0}
+@media (max-width:640px){.paper{padding:16px}.facts{grid-template-columns:repeat(2,1fr)}.facts div:nth-child(2){border-right:0}.pt{grid-template-columns:1fr;gap:8px}.bluf .bn{font-size:44px}.score{grid-template-columns:70px repeat(6,1fr)}.score input{font-size:15px}}
+.alert{margin:16px 0 0;padding:12px 16px;border:2px solid var(--rust);background:#fbf1ef;font-size:14.5px}
+.alert b{font-family:'Roboto Mono',monospace;font-size:12px;letter-spacing:.06em}
+.trio{display:flex;gap:10px;align-items:flex-start}
+.trio div{flex:1;text-align:center;border-top:3px solid var(--rule);padding-top:4px}
+.trio b{display:block;font-family:'Roboto Mono',monospace;font-size:34px;font-weight:600;line-height:1.1}
+.trio span{font-family:'Roboto Mono',monospace;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.trio .w{border-color:var(--p)} .trio .w b{color:var(--p)} .trio .l b{color:#a89f8c}
+.gene{margin-top:16px;border:2px solid var(--ink);background:#fffdf7;padding:14px 16px}
+.gene h3{margin:0 0 4px}
+.tdbars{margin-top:4px}
+.tdbars .row{display:grid;grid-template-columns:120px 1fr 44px;align-items:center;gap:6px;font-family:'Roboto Mono',monospace;font-size:11px;margin:3px 0}
+.tdbars .bar{height:12px;background:var(--rule)} .tdbars .bar i{display:block;height:100%}
+.tdbars .grp{font-family:'Roboto Mono',monospace;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:8px}
+.clock{border-collapse:collapse;font-family:'Roboto Mono',monospace;font-size:14px;margin:10px 0 4px;width:100%;max-width:520px}
+.clock th{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:400;text-align:right;padding:4px 8px;border-bottom:1px solid var(--ink)}
+.clock th:first-child,.clock td:first-child{text-align:left}
+.clock td{padding:5px 8px;text-align:right;border-bottom:1px solid var(--rule)}
+.clock tr.gap td{border-bottom:2px solid var(--ink)}
+.clock td.hot{font-weight:600;color:var(--rust)}
+.tl{margin:12px 0 0;padding:0;list-style:none;border-left:3px solid var(--ink)}
+.tl li{padding:6px 0 10px 14px;position:relative}
+.tl li b{font-family:'Roboto Mono',monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--rust);display:block}
+.wrong{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.wrong div{border:2px solid var(--ink);background:#fffdf7;padding:10px 14px}
+.wrong h3{font-size:18px;margin:0 0 4px}
+.wrong ul{margin:4px 0 0 18px;padding:0;font-size:14.5px}
+@media (max-width:640px){.wrong{grid-template-columns:1fr}}
+</style>
+<script src="../assets/sitenav.js" defer></script>
+</head>
+<body>
+<div class="paper">
+
+<div class="cover">
+  <a data-emblem href="https://thesportspage.net/" style="display:block;text-align:left;border:none;text-decoration:none;margin:0 0 .5rem;line-height:0"><img src="https://thesportspage.net/assets/logo-badge.png" srcset="https://thesportspage.net/assets/logo-badge.png 1x, https://thesportspage.net/assets/logo-badge@2x.png 2x" alt="The Sports Page" width="44" height="44" style="width:44px;height:44px;border:none;display:inline-block"></a>
+  <div class="kick">The Sports Page &middot; Official Game Program &middot; College Football Playoff Quarterfinal &middot; Rose Bowl</div>
+  <h1><span class="a">Texas</span> <span class="at">vs.</span> <span class="h">Wake Forest</span></h1>
+  <div class="sub">The highest-scoring team in the country meets the best defense, by our count. Texas is favored, and its best pass rusher wasn&rsquo;t in Saturday&rsquo;s box score.</div>
+  <div class="facts"><div><b>8 pm ET</b><span>ESPN &middot; Thu Jan 1</span></div><div><b>11&ndash;3 &middot; 12&ndash;1</b><span>Texas &middot; Wake Forest</span></div><div><b>No. 5 &middot; No. 4</b><span>CFP ranking</span></div><div><b>Outdoors</b><span>Rose Bowl, Pasadena</span></div></div>
+  <div class="price">Rose Bowl, Pasadena &middot; Texas favored by 3.5 points &rarr; about <b>60 in 100</b> Texas, by the crowd&rsquo;s line</div>
+</div>
+
+<div class="ded" id="ded"></div>
+<div class="alert"><b>INJURIES:</b> ESPN&rsquo;s college feed carries no injury report, so this program prints none. No report is not the same as nobody hurt; check the team&rsquo;s own release before kickoff. <b>Watch this one:</b> Colin Simmons, Texas&rsquo;s sack leader, does not appear in Texas&rsquo;s box score against Boise State on Dec. 19. We don&rsquo;t know why.</div>
+
+<div class="bluf">
+  <div class="bn">60 <small>times in 100, Texas wins</small></div>
+  <p><b>Bottom line:</b> this is close to even: Texas about 60 in 100. Wake Forest scores more than anyone, 42.6 a game. Texas allows fewer yards a play than anyone, once you account for who it played. Wake Forest almost never turns the ball over; Texas often does.</p>
+  <div class="split"><i style="width:60%;background:#bf5700"></i><i style="width:40%;background:#9e7e38"></i></div>
+  <div class="splitlab"><span>Texas 60</span><span>Wake Forest 40</span></div>
+</div>
+
+<h2><small>Section 1</small>Three things to know</h2>
+<div class="pt"><div><div class="lab">Strength on strength</div><div class="big">1st &middot; 1st<small>Wake Forest in points a game (42.6). Texas&rsquo;s defense in yards a play allowed, schedule adjusted, of 138.</small></div></div><div><h3>The best offense meets the best defense.</h3><p>Wake Forest gains 7.3 yards a play, the most in the country, and converts 53 of every 100 third downs, 4th. Texas allows 3.7 yards a play once the schedule is accounted for, 1st, and 2.9 a carry, 6th.</p><p><b>Why it matters:</b> a strength-on-strength fight usually comes down to the weaknesses. Texas&rsquo;s are the ball and its line (points 2 and 3).</p><p><b>If you miss it:</b> watch Wake Forest&rsquo;s first two drives. Points on both, and Texas&rsquo;s defense has met its match.</p></div></div><div class="pt"><div><div class="lab">Giveaways</div><div class="big">7 &middot; 22<small>times Wake Forest and Texas have lost the ball this season: 4th fewest and 111th of 138</small></div></div><div><h3>Wake Forest doesn&rsquo;t give the ball away. Texas does.</h3><p>Gio Lopez has thrown 2 interceptions in 316 passes. Arch Manning has thrown 12, though none against Boise State. Texas&rsquo;s line also gives up 2.8 sacks a game, 119th.</p><p><b>Why it matters:</b> fewer turnovers won 61 of 100 one-score games this season. In a game this close, one giveaway can be most of the margin.</p><p><b>If you miss it:</b> one Wake Forest turnover is news. One Texas interception is the season&rsquo;s pattern.</p></div></div><div class="pt"><div><div class="lab">Where is Simmons?</div><div class="big">10.5<small>sacks for Colin Simmons, Texas&rsquo;s leader. He is not in Texas&rsquo;s box score against Boise State.</small></div></div><div><h3>Texas&rsquo;s best pass rusher is the big question.</h3><p>Texas makes 2.6 sacks a game, 23rd. Wake Forest&rsquo;s line allows 1.5, 31st. Simmons doesn&rsquo;t appear in Texas&rsquo;s box score from Dec. 19. ESPN&rsquo;s college feed has no injury report, so we can&rsquo;t say why.</p><p><b>Why it matters:</b> sacks are the best tell we found: the team with more won 68 of 100 one-score games. Against an offense this good, the pass rush is how Texas ends drives.</p><p><b>If you miss it:</b> check Texas&rsquo;s own injury report before kickoff. If Simmons plays, watch him on Wake Forest&rsquo;s third downs.</p></div></div>
+
+<h2><small>Section 2</small>How to watch: the tells</h2>
+<p><b>The clock.</b> A one-score lead (up to 8) wins about 70 times in 100 whether it&rsquo;s the first quarter or the third: it does not get safer with time. What changes the game is the second score. Two scores up after three quarters wins 93 in 100. Seventeen up at any point is over.</p>
+<table class="clock" aria-label="How often the team ahead wins, by lead and quarter">
+<tr><th>Lead</th><th>After Q1</th><th>Half</th><th>After Q3</th></tr>
+<tr><td>1&ndash;3</td><td>53</td><td>57</td><td>59</td></tr>
+<tr class="gap"><td>4&ndash;8</td><td>72</td><td>73</td><td>70</td></tr>
+<tr><td>9&ndash;16</td><td>86</td><td>84</td><td class="hot">93</td></tr>
+<tr><td>17+</td><td class="hot">98</td><td>99</td><td>99</td></tr>
+</table><p class="note">Times in 100 the team ahead went on to win, 2026 major-college games. Line: one-score leads above, two-score leads below.</p>
+<p><b>The box score.</b> In the 319 games this season decided by one score, these are the stats whose winner most often won the game. Sacks lead. Third downs are barely better than a coin flip, and the team with more passing yards usually <i>lost</i>, because teams that trail throw.</p>
+<div class="tdbars" role="img" aria-label="In games decided by one score, how often the team that won each stat won the game: sacks 68, rushing yards 64, turnovers 61, yards per play 60, third downs 53, passing yards 46."><div class="grp">Team that won this stat won the game</div><div class="row"><span>Sacks</span><div class="bar"><i style="width:68%;background:var(--ink)"></i></div><b>68%</b></div><div class="row"><span>Rush yards</span><div class="bar"><i style="width:64%;background:var(--ink)"></i></div><b>64%</b></div><div class="row"><span>Turnovers</span><div class="bar"><i style="width:61%;background:var(--ink)"></i></div><b>61%</b></div><div class="row"><span>Yards/play</span><div class="bar"><i style="width:60%;background:var(--ink)"></i></div><b>60%</b></div><div class="row"><span>3rd downs</span><div class="bar"><i style="width:53%;background:#a89f8c"></i></div><b>53%</b></div><div class="row"><span>Pass yards</span><div class="bar"><i style="width:46%;background:#a89f8c"></i></div><b>46%</b></div></div>
+<p class="note">Whole-game numbers, seen after the fact, so they partly follow the score: a team ahead runs the ball more. Read them as signs to watch, not causes.</p>
+<h3 style="margin-top:22px">This game, quarter by quarter</h3>
+<ul class="tl"><li><b>1st quarter</b>Wake Forest&rsquo;s first two drives against the best defense in the country, by our count.</li><li><b>Halftime</b>Underdogs of 2.5 to 4.5 points who led at the half won 47 of 72 this season, about 65 in 100. All underdogs that size won 74 of 206, about 36.</li><li><b>3rd quarter</b>Two scores up after three quarters wins 93 in 100. A one-score lead wins about 70: in this game, that probably means it&rsquo;s still open.</li><li><b>4th quarter</b>Turnovers and sacks. Texas has given the ball away 22 times; a late one is how Wake Forest wins.</li></ul>
+<div class="wrong"><div><h3>Trouble for Texas</h3><ul><li>Wake Forest scores on its first two drives.</li><li>A Manning interception (12 this year).</li><li>Manning sacked on third down: Texas allows 2.8 sacks a game.</li></ul></div><div><h3>Trouble for Wake Forest</h3><ul><li>A Wake Forest turnover; it has 7 all year.</li><li>Stuck on third down: Wake converts 53 in 100, Texas allows 34.</li><li>Texas runs for 4 yards a carry or more; it averages 3.7, 116th.</li></ul></div></div>
+
+<h2><small>Section 3</small>The ledger</h2>
+<div class="ledger"><div><b>42.6 &middot; 16.7</b><p>Wake Forest&rsquo;s points scored and allowed a game: 1st and 10th of 138. Texas: 30.3 and 17.1.</p></div><div><b>4th &middot; 7th</b><p>Wake Forest&rsquo;s offense and defense in yards a play, schedule adjusted, of 138. Texas: 55th and 1st.</p></div><div><b>3.7</b><p>Yards a carry for Texas, 116th of 138: the weak spot in its offense.</p></div><div><b>14 games</b><p>Texas&rsquo;s season so far, with the first round. Wake Forest has played 13 and last played Dec. 5.</p></div></div>
+
+<h2><small>Section 4</small>Players to know</h2>
+<p>Season totals, from ESPN&rsquo;s game page.</p>
+<div class="cards"><div class="card A"><div class="band"><span>Texas</span><span>QB</span></div><div class="body"><div class="nm">Arch Manning</div><div class="line">3,070 yds &middot; 26 TD &middot; 12 INT</div><div class="cw">No interceptions against Boise State.</div></div></div><div class="card A"><div class="band"><span>Texas</span><span>WR</span></div><div class="body"><div class="nm">Ryan Wingo</div><div class="line">74 rec &middot; 894 yds &middot; 8 TD</div><div class="cw">Three touchdowns against Boise State.</div></div></div><div class="card A"><div class="band"><span>Texas</span><span>EDGE</span></div><div class="body"><div class="nm">Colin Simmons</div><div class="line">10.5 sacks</div><div class="cw">Not in the Dec. 19 box score. Check his status.</div></div></div><div class="card A"><div class="band"><span>Texas</span><span>LB</span></div><div class="body"><div class="nm">Rasheem Biles</div><div class="line">105 tackles</div><div class="cw">Leads the best schedule-adjusted defense in the country.</div></div></div><div class="card H"><div class="band"><span>Wake Forest</span><span>QB</span></div><div class="body"><div class="nm">Gio Lopez</div><div class="line">3,123 yds &middot; 25 TD &middot; 2 INT</div><div class="cw">Two interceptions in 316 throws.</div></div></div><div class="card H"><div class="band"><span>Wake Forest</span><span>WR</span></div><div class="body"><div class="nm">Carlos Hernandez</div><div class="line">86 rec &middot; 1,347 yds &middot; 9 TD</div><div class="cw">Nearly 104 yards a game.</div></div></div><div class="card H"><div class="band"><span>Wake Forest</span><span>RB</span></div><div class="body"><div class="nm">Deuce Lawrence</div><div class="line">121 car &middot; 594 yds &middot; 6 TD</div><div class="cw">Texas allows 2.9 yards a carry.</div></div></div><div class="card H"><div class="band"><span>Wake Forest</span><span>DL</span></div><div class="body"><div class="nm">Langston Hardy</div><div class="line">6.5 sacks</div><div class="cw">Against a line that allows 2.8 sacks a game.</div></div></div></div>
+
+<h2><small>Section 5</small>Your scorecard</h2>
+<p>Fill it in as you watch. It saves on this phone.</p>
+<div class="score" id="score"></div>
+
+<a class="live" href="https://thesportspage.net/game.html?lg=cfb&amp;id=401874321"><b>Live game card &rarr;</b> the crowd&rsquo;s chance, ESPN&rsquo;s model and the halftime check, updated every minute during the game.</a>
+
+<div class="foot">
+<p><b>Sources.</b> Line, ESPN&rsquo;s forecast, the weather forecast, rankings, season stats and leaders: ESPN&rsquo;s game page, Saturday Dec. 19. Team rates, ranks, turnovers, sacks, third downs and scores: every game&rsquo;s box score from CollegeFootballData. The clock table: CollegeFootballData quarter-by-quarter scores for every major-college game this season with a winner. Schedule-adjusted yards a play is through the regular season. Underdog checks: every 2026 game between two major-college teams with a line.</p>
+<p><b>Method.</b> The crowd&rsquo;s chance comes from the line, with the house&rsquo;s margin taken out. ESPN&rsquo;s chance is its model on the game page. Team rates are per game against everyone played, not adjusted for schedule; ranks are out of 138 major-college teams. &ldquo;Yards a play, schedule adjusted&rdquo; is our own rating (CollegeFootballData box scores). The tells: for each stat, the share of one-score games (8 points or fewer) won by the team that had more of it (fewer, for turnovers); games where the teams tied on that stat are left out.</p>
+<p><a href="https://thesportspage.net/">The Sports Page</a> &middot; <a href="https://thesportspage.net/watch.html">What to Watch</a> &middot; <a href="https://thesportspage.net/odds.html">The Odds Board</a> &middot; <a href="https://thesportspage.net/how-to-watch.html">New to football? How to watch a game</a></p>
+</div>
+</div>
+
+<script>
+// A personal line, read from the link (?for=Name) and never stored: the program stays the same for every reader.
+(function(){
+  var p=new URLSearchParams(location.search).get('for');
+  if(!p) return;
+  p=p.replace(/[^A-Za-z .'\-]/g,'').trim().slice(0,40);
+  if(!p) return;
+  var d=document.getElementById('ded');
+  d.textContent='Made for '+p+'.';
+  d.style.display='block';
+})();
+// Scorecard, saved on this device only
+(function(){
+  var key='tsp-score-401874321', st={};
+  try{st=JSON.parse(localStorage.getItem(key))||{};}catch(e){}
+  var cols=['1','2','3','4','OT','Final'], el=document.getElementById('score'), h='<div class="h"></div>';
+  cols.forEach(function(c){h+='<div class="h">'+c+'</div>';});
+  [['Texas','a'],['Wake Forest','h']].forEach(function(t){
+    h+='<div style="text-align:left;font-weight:600;color:var(--'+t[1]+')">'+t[0]+'</div>';
+    for(var q=0;q<5;q++) h+='<div><input inputmode="numeric" maxlength="2" data-k="'+t[1]+q+'" value="'+(st[t[1]+q]||'')+'" aria-label="'+t[0]+' '+cols[q]+'"></div>';
+    h+='<div class="tot" id="tot-'+t[1]+'"></div>';
+  });
+  el.innerHTML=h;
+  function total(){['a','h'].forEach(function(t){var s=0,any=false;for(var q=0;q<5;q++){var v=parseInt(st[t+q],10);if(!isNaN(v)){s+=v;any=true;}}document.getElementById('tot-'+t).textContent=any?s:'';});}
+  el.addEventListener('input',function(e){var k=e.target.getAttribute('data-k');if(!k)return;st[k]=e.target.value.replace(/\D/g,'');try{localStorage.setItem(key,JSON.stringify(st));}catch(err){}total();});
+  total();
+})();
+</script>
+</body>
+</html>
