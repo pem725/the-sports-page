@@ -131,6 +131,9 @@ def main():
                years=[years[y] for y in sorted(years)],
                repeat_2007_2017={"finished_then_finished": rep[(True, True)], "finished_then_not": rep[(True, False)],
                                  "dnf_then_finished": rep[(False, True)], "dnf_then_not": rep[(False, False)]})
+    rows = html_rows(local(2003))                            # who was behind him in 2003, by age group
+    out["behind_under40_2003"] = sum(1 for c in rows if not (c[5].isdigit() and int(c[5]) <= 21)
+                                     and "Aabye" not in c[0] and c[4] in ("16-19", "20-29", "30-39"))
     path = REPO / "data/deathrace/death-race.json"
     path.write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n")
     for r in out["years"]:

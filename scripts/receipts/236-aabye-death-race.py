@@ -41,4 +41,13 @@ def wilson(k, n, z=1.96):
     return 100 * (c - h), 100 * (c + h)
 out["rep_lo"], out["rep_hi"] = wilson(out["rep_fin"], out["rep_n"])
 out["dnf_lo"], out["dnf_hi"] = wilson(out["dnf_fin"], out["dnf_n"])
+# who he beat in 2003: age groups of the runners behind him (organizer's 2003 page, via the build's parser)
+import sys as _s; _s.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2] / "research/deathrace"))
+try:
+    import build as _b
+    rows = _b.html_rows(_b.local(2003))
+    out["behind_under40"] = sum(1 for c in rows if not (c[5].isdigit() and int(c[5]) <= 21) and "Aabye" not in c[0]
+                                and c[4] in ("16-19", "20-29", "30-39"))
+except Exception:
+    out["behind_under40"] = D.get("behind_under40_2003")      # committed fallback when the cache is absent
 print(json.dumps(out))
