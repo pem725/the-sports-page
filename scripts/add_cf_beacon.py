@@ -15,7 +15,7 @@ pages and the Python builders that emit the GoatCounter tag. Builders that fill
 their template with an f-string or str.format get doubled braces, because the
 beacon's attribute is JSON.
 
-    python3 scripts/add_cf_beacon.py            # apply
+    python3 scripts/add_cf_beacon.py            # apply (also moves old parsed tags to after-load)
     python3 scripts/add_cf_beacon.py --check    # list GoatCounter pages missing it
 """
 import pathlib
@@ -26,8 +26,15 @@ REPO = pathlib.Path(__file__).resolve().parent.parent
 TOKEN = "7992ee8f5e134982b2c06f6268da0670"
 GC = re.compile(r'<script data-goatcounter="https://thesportspage\.goatcounter\.com/count"[^>]*></script>')
 MARKER = "static.cloudflareinsights.com/beacon.min.js"
-BEACON = ("<script async src='https://static.cloudflareinsights.com/beacon.min.js' "
-          "data-cf-beacon='{\"token\": \"" + TOKEN + "\"}'></script>")
+# Injected after the page's load event, never as a parsed tag. Where DNS stalls on this host
+# (the editor's home network: 20 s, then failure, measured 2026-12-22) a parsed beacon, async
+# or defer, holds the load event, so the tab spinner never stops. After `load` it cannot.
+BEACON = ("<script>addEventListener('load',function(){var s=document.createElement('script');"
+          "s.src='https://static.cloudflareinsights.com/beacon.min.js';"
+          "s.setAttribute('data-cf-beacon','{\"token\": \"" + TOKEN + "\"}');"
+          "document.head.appendChild(s)})</script>")
+OLD = re.compile(r"<script (?:defer|async) src='https://static\.cloudflareinsights\.com/beacon\.min\.js' "
+                 r"data-cf-beacon='[^']*'></script>")
 
 # The Sunday template is read-only by rule; the editor approved this one line on 2026-11-30.
 SKIP = set()
@@ -63,9 +70,15 @@ def targets():
 
 def main():
     check = "--check" in sys.argv
-    done = added = 0
+    done = added = migrated = 0
     missing = []
     for p, rel, text in targets():
+        if OLD.search(text) and not check:                       # migrate a parsed tag
+            def swap(m):
+                return BEACON.replace("{", "{{").replace("}", "}}") if "{{" in m.group(0) else BEACON
+            p.write_text(OLD.sub(swap, text), encoding="utf-8")
+            migrated += 1
+            continue
         if MARKER in text:
             done += 1
             continue
@@ -82,7 +95,7 @@ def main():
         for r in missing:
             print("  " + r)
         sys.exit(1 if missing else 0)
-    print(f"beacon added to {added} files; {done} already had it")
+    print(f"beacon added to {added} files; {migrated} moved to after-load; {done} already right")
 
 
 if __name__ == "__main__":
