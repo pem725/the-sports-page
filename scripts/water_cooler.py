@@ -36,8 +36,10 @@ starts "CLAIM:". The text is saved PRIVATELY under ~/.local/share/sports-page/cl
 with a few header lines (Writer:, Outlet:, Sport:, Date:, URL:, Title:, Sent-by:), then run
 with --paste. Paywalled columns arrive this way, which is why the text is pasted, never
 fetched. Beyond the numbers, a pasted piece also gets its ARGUMENT recorded: the conclusion,
-the one variable it rests on, and any condition it names ("unless", "only when") -- the
-moderators. Our test of each argument lives in data/watercooler/verdicts.jsonl, by hand,
+one record per argument (a column on four teams makes four): the variable each rests on,
+the direction the column says it pushes, and any condition named ("unless", "only when") --
+the moderators. --board lists, per writer, every variable used in more than one column,
+side by side, so a human can see whether the writer argued it both ways. Our test of each argument lives in data/watercooler/verdicts.jsonl, by hand,
 with a receipt; the model never grades. Pipeline: tracking/claims-pipeline.md.
 """
 import argparse, collections, datetime as dt, email.utils, html, json, os, re, sys, time
@@ -142,16 +144,21 @@ def extract(title, text, sport, model):
         return json.loads(json.load(r)["message"]["content"])
 
 
-ARGUMENT = """You are reading a sports column to record the SHAPE of its argument. You are an extractor, not a judge.
-Do not say whether the argument is right. Use only what the text says.
+ARGUMENT = """You are reading a sports column to record the SHAPE of its arguments. You are an extractor, not a judge.
+Do not say whether an argument is right. Use only what the text says. A column about several teams usually
+makes one argument per team: list each one separately.
 
 Reply with JSON only:
-{{"conclusion": "the column's main prediction or verdict, under 20 words",
-  "rests_on": "the one variable or fact the conclusion leans on hardest, under 8 words",
+{{"arguments": [{{
+  "about": "team or player the argument is about",
+  "conclusion": "the verdict or prediction, under 20 words",
+  "rests_on": "the one variable or fact it leans on hardest, under 8 words",
+  "direction": "what the column says that variable does, e.g. 'rest hurts the rested team', 'bad third downs cost games', under 10 words",
   "rests_on_quote": "the sentence from the text that states it, copied word for word",
-  "other_variables": ["other factors the column uses to support the conclusion"],
-  "conditions_named": ["any condition the column says the conclusion depends on (unless, only if, depends on), or empty"],
-  "prediction": "yes if it predicts something that a later game or season can settle, else no"}}
+  "other_variables": ["other factors used in support"],
+  "conditions_named": ["any condition the column says it depends on (unless, only if, depends on), or empty"],
+  "prediction": "yes if a later game or season can settle it, else no"}}],
+ "main_conclusion": "the column's overall point, under 20 words"}}
 
 HEADLINE: {title}
 COLUMN:
@@ -183,21 +190,32 @@ def paste(path, model):
     title = meta.get("title", "")
     r = extract(title, text, sport, model)
     a = argument(title, text, model)
-    q = a.get("rests_on_quote") or ""
-    if q and " ".join(q.split()) not in text:          # a quote not in the piece word for word is thrown away
-        a["rests_on_quote"] = None
+    args = [x for x in a.get("arguments", []) if isinstance(x, dict)]
+    flat = " ".join(text.split())
+    for x in args:
+        q = " ".join((x.get("rests_on_quote") or "").split())
+        if q and q not in flat:                         # a quote not in the piece word for word is thrown away
+            x["rests_on_quote"] = None
     rec = dict(url=url, outlet=meta.get("outlet", "?"), writer=meta.get("writer", "?"), sport=sport,
                date=meta.get("date", dt.date.today().isoformat()), title=title, words=len(text.split()),
                collected=dt.date.today().isoformat(), model=model, channel="board",
                sent_by=meta.get("sent-by", "").split()[0] if meta.get("sent-by") else None,   # first name only
                claims=[c for c in r.get("claims", []) if isinstance(c, dict)], lead_family=r.get("lead_family"),
                lead_number=r.get("lead_number"), main_point=r.get("main_point"),
-               argument={k: a.get(k) for k in ("conclusion", "rests_on", "rests_on_quote", "other_variables",
-                                               "conditions_named", "prediction")})
+               main_conclusion=a.get("main_conclusion"),
+               arguments=[{k: x.get(k) for k in ("about", "conclusion", "rests_on", "direction", "rests_on_quote",
+                                                 "other_variables", "conditions_named", "prediction")} for x in args])
     with open(LEDGER, "a") as fh:
         fh.write(json.dumps(rec, ensure_ascii=False) + "\n")
-    print(f"{rec['writer']} ({rec['outlet']}): rests on {a.get('rests_on')!r}; "
-          f"conditions named: {len(a.get('conditions_named') or [])}; numbers: {len(rec['claims'])}")
+    print(f"{rec['writer']} ({rec['outlet']}): {len(args)} argument(s), {len(rec['claims'])} numbers")
+    for x in args:
+        print(f"  {x.get('about')}: rests on {x.get('rests_on')!r} -> {x.get('direction')!r}; "
+              f"conditions {len(x.get('conditions_named') or [])}; quote {'ok' if x.get('rests_on_quote') else 'dropped'}")
+
+
+def _args(r):
+    """Old records carry one 'argument'; new ones a list of 'arguments'."""
+    return r.get("arguments") or ([r["argument"]] if r.get("argument") else [])
 
 
 def board():
@@ -206,10 +224,22 @@ def board():
     print(f"{len(B)} pasted column(s)\n")
     for w in sorted({r["writer"] for r in B}):
         W = [r for r in B if r["writer"] == w]
-        rests = collections.Counter((r["argument"].get("rests_on") or "?").lower() for r in W)
-        cond = sum(1 for r in W if r["argument"].get("conditions_named"))
-        print(f"{w}  ({len(W)} columns; {cond} name a condition)")
-        print("  rests on: " + ", ".join(f"{k} {v}" for k, v in rests.most_common(8)) + "\n")
+        A = [(r, x) for r in W for x in _args(r)]
+        rests = collections.Counter((x.get("rests_on") or "?").lower() for _, x in A)
+        cond = sum(1 for _, x in A if x.get("conditions_named"))
+        print(f"{w}  ({len(W)} columns, {len(A)} arguments; {cond} name a condition)")
+        print("  rests on: " + ", ".join(f"{k} {v}" for k, v in rests.most_common(8)))
+        # Candidate contradictions: the same writer leaning on the same variable in two columns.
+        # Printed for a human to read side by side -- the tool does not decide that they disagree.
+        by = collections.defaultdict(list)
+        for r, x in A:
+            by[(x.get("rests_on") or "").lower()].append((r["date"], r["title"][:50], x.get("direction")))
+        for var, uses in by.items():
+            if var and len({u[1] for u in uses}) > 1:
+                print(f"  same variable, more than one column: {var}")
+                for d, t, dirn in sorted(uses):
+                    print(f"    {d}  {dirn!r}  | {t}")
+        print()
 
 
 def iso(pub):
