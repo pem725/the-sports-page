@@ -522,3 +522,38 @@ is not done.
 - **Tim's swimming parallel (2026-12-06), to verify before use:** "2009 World Championships (supersuit era): 14 of 20 men's and 15 of 20 women's world records broken; only 4 survive today, all men's." Polyurethane suits were banned from 2010. That makes it a natural experiment the marathon lacks: tech arrived, then was taken away, and you can watch which records survive. Marathon shoes were capped (40 mm stack, 2020) but never banned. Check against World Aquatics' record lists. The "of 20" denominators look like a long-course subset and need confirming.
 - **Middle of the pack, what our own data shows:** Berlin 2005-2013 (every finisher, data/marathon-middle.json via scripts/marathon_middle.py): the median is flat (men 3:54-4:07, women 4:22-4:35), moving with each year's weather. The "slower middle" is mostly a 1986-2001 story (RunRepeat), before any raw data we have. Next try: Zenodo record 6959864 (Colorado School of Mines, 2000-2019 big-city results, 354 MB; the API returned 504 on 2026-12-06). Reusser 2021 says the authors share the Berlin 1974-2019 register "without undue reservation"; ask them.
 - **Trap 3, scope:** running sits outside the usual beat (football, baseball, some hockey). Pitch it as a methods/statistics piece that uses the marathon. It is the editor's call.
+
+## F. The Jimmies and the Joes: availability, attrition, profiles (editor, 2026-12-22)
+
+The editor's frame for the claims series: columnists lean on one variable; the variables
+that decide playoff games are conditional. *"The playoffs are about survival. What
+proportion of the starting cast of characters is available? Shouldn't that be predictive?"*
+The aim is to help writers lean on better numbers, never to attack them.
+
+### F1. Availability of the starting cast (NFL first; the data is cached)
+**Question:** does the share of a team's regular-season core that actually plays in a
+playoff game predict the result, and does it add anything over the line?
+**Data:** nflverse snap counts 2013-2025 + games.csv (`~/.cache/sports-page/nflverse`).
+Core = top 11 offense + top 11 defense by regular-season snaps; "available" = 1+ snap.
+**First pass (155 playoff games, 2013-2025, scratch):** teams average 20 of their 22
+playing. The team with more of its core won 72 of 122 games with a gap; the line expected
+65. Beyond the line: +1.7 points per 10-point snap-weighted gap, 95% range -1.1 to +4.5.
+Line and gap correlate only .15. **Reading:** leans the editor's way, too few games to say.
+**Next:** (a) weight by position (QB, left tackle, edge, CB1) instead of 22 equal heads;
+(b) add regular-season weeks 12-18 for power (thousands of games); (c) the conditional
+the editor named: left tackle out, what happens to the run game (yards per carry, stuff rate).
+**Trap:** "played a snap" is not "healthy"; a midseason trade or a rookie promoted early
+looks like attrition. The crowd sees injury reports, so the test that matters is beyond the line.
+**College:** no injury feed and no snap counts we trust (ESPN's college feed has no injury
+report). Say so; do not guess.
+
+### F2. Profile analysis: where do two teams actually differ?
+Generalize the BYU-Indiana result (third downs decided it because it was the one stat
+where they differed): for each matchup, list the stats where the teams differ by a lot and
+test whether the game follows the biggest difference. Strength-on-strength vs
+strength-on-weakness. Pairs with the 561-game standout-stat test (66 in 100; yards per play
+62 of 73; third downs 46 of 87).
+
+### F3. Talent concentration ("a great system with great players is hard to beat")
+How many star-level skill players (team share of yards from its top 3) and does it predict
+beyond team totals? The 1999-2001 Rams are the hook; test, don't assume.
