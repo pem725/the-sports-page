@@ -41,3 +41,17 @@ the column left out, if we found one), `verdict` (`holds` / `holds-only-when` / 
 - **Critique the argument, not the person.** The piece says which variable the column
   leaned on and what the data show; it does not mock the writer.
 - `cannot-tell` is a legitimate verdict, and says so in print.
+
+## The prognostication ledger (data/watercooler/predictions.jsonl, from 2026-12-22)
+
+Every forecast that names a winner, with the chance it gave, logged before the game and graded
+on a primary feed afterward (Brier score: 0 is perfect, .25 is a coin flip). **Every expert is
+graded beside the crowd** (the printed spread turned into a chance), because picking winners
+straight up looks impressive when favorites win about 70 in 100. "Beats the crowd's favorite"
+is the bar. That is a forecast grade, not a betting tenor.
+
+Most columns never name a winner: of the first 29 forward-looking arguments on the board
+ledger, only a handful can be graded at all. Count that too. A claim that can't lose can't be tested.
+
+First batch: The Athletic's projection for the four quarterfinals (printed in Emerson and
+Sampson's 12/20 first look). It is more confident than the crowd in three of four.
