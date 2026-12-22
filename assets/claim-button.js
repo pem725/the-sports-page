@@ -31,6 +31,8 @@
   var title = ld.headline || meta('meta[property="og:title"]') || document.title;
   var date = (ld.datePublished || meta('meta[property="article:published_time"]') || "").slice(0, 10);
   var url = location.href.split(/[?#]/)[0];
+  var outlet = /nytimes\.com\/athletic\//.test(url) ? "The Athletic"
+             : meta('meta[property="og:site_name"]') || location.hostname.replace(/^www\./, "");
   var u = url.toLowerCase();
   var sport = /college-football|ncaaf|\/cfb|ncf/.test(u) ? "CFB" : /\/nfl/.test(u) ? "NFL" : /\/mlb/.test(u) ? "MLB" :
               /\/nhl/.test(u) ? "NHL" : /basketball|\/nba|\/wnba/.test(u) ? "CBB" : "";
@@ -49,13 +51,22 @@
     var t = (el.innerText || "").replace(/\s+/g, " ").trim();
     var isHead = /^H[23]$/.test(el.tagName);
     if (!t || have[t] || (!isHead && t.split(" ").length < 6)) return;
+    // Page furniture that sits inside the body: polls, puzzle ads, feedback asks, photo credits.
+    if (/\b\d[\d,]* votes\b|% Picked|^Connections:|Spot the pattern|Find the hidden link|^What did you think of this story/i.test(t)) return;
+    if (/ \/ (Getty|AP|USA Today|Imagn|Reuters)\b[^.]*$/.test(t) && t.split(" ").length < 40) return;
     have[t] = 1; out.push(t);
   });
+  if (!sport) {                                                  // the URL did not say; the words will
+    var probe = (title + " " + out.slice(0, 6).join(" "));
+    sport = /College Football Playoff|\bCFP\b|college football|Heisman|bowl game/i.test(probe) ? "CFB" :
+            /\bNFL\b|Super Bowl/.test(probe) ? "NFL" : /\bMLB\b|World Series/.test(probe) ? "MLB" :
+            /\bNHL\b|Stanley Cup/.test(probe) ? "NHL" : "";
+  }
   var words = out.join(" ").split(" ").length;
   if (words < 120) { alert("The CLAIM button found only " + words + " words here. Select the column's text, copy it yourself, and email it to " + TO + "."); return; }
   var take = prompt("CLAIM: " + out.length + " paragraphs found (" + words + " words).\n\nOptional: in one line, what does it get wrong?", "");
   if (take === null) return;                                    // Cancel means cancel
-  var head = ["Writer: " + writer, "Outlet: " + location.hostname.replace(/^www\./, ""), "Sport: " + sport,
+  var head = ["Writer: " + writer, "Outlet: " + outlet, "Sport: " + sport,
               "Date: " + date, "Title: " + title, "URL: " + url];
   if (take.trim()) head.push("Take: " + take.trim());
   var text = head.join("\n") + "\n\n" + out.join("\n\n") + "\n";
