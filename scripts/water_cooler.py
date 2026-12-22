@@ -186,7 +186,7 @@ def paste(path, model):
     url = meta.get("url") or "paste:" + os.path.basename(path)
     if os.path.exists(LEDGER) and any(json.loads(l)["url"] == url for l in open(LEDGER) if l.strip()):
         sys.exit(f"already in the ledger: {url}")
-    sport = meta.get("sport", "CFB").upper()
+    sport = (meta.get("sport") or "CFB").upper()
     title = meta.get("title", "")
     r = extract(title, text, sport, model)
     a = argument(title, text, model)
@@ -202,6 +202,7 @@ def paste(path, model):
                sent_by=meta.get("sent-by", "").split()[0] if meta.get("sent-by") else None,   # first name only
                claims=[c for c in r.get("claims", []) if isinstance(c, dict)], lead_family=r.get("lead_family"),
                lead_number=r.get("lead_number"), main_point=r.get("main_point"),
+               take=meta.get("take"),                          # the sender's one line on what it gets wrong
                main_conclusion=a.get("main_conclusion"),
                arguments=[{k: x.get(k) for k in ("about", "conclusion", "rests_on", "direction", "rests_on_quote",
                                                  "other_variables", "conditions_named", "prediction")} for x in args])

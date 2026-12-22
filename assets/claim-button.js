@@ -1,0 +1,83 @@
+/* The CLAIM button: a bookmarklet the board clicks while reading a column.
+   It copies the column's text with the header lines water_cooler.py --paste reads
+   (Writer, Outlet, Sport, Date, Title, URL, Take), then opens an email to
+   ideas@thesportspage.net with the subject filled in. The reader pastes and sends.
+   It runs only in the reader's own browser, on a page they can already read; nothing
+   is sent anywhere until they press Send. MODE is set by claim.html: "gmail" or "mail". */
+(function () {
+  var MODE = "__MODE__", TO = "ideas@thesportspage.net";
+  var q = function (s) { return document.querySelector(s); };
+  var meta = function (s) { var m = q(s); return m ? (m.content || "").trim() : ""; };
+  // Article metadata: JSON-LD first (most news sites carry it), then meta tags.
+  var ld = {};
+  document.querySelectorAll('script[type="application/ld+json"]').forEach(function (s) {
+    try {
+      [].concat(JSON.parse(s.textContent)).forEach(function (o) {
+        [].concat(o["@graph"] || o).forEach(function (x) {
+          if (x && /Article|Posting/.test([].concat(x["@type"]).join(" "))) ld = x;
+        });
+      });
+    } catch (e) {}
+  });
+  var names = function (a) { return [].concat(a || []).map(function (p) { return typeof p === "string" ? p : p && p.name; }).filter(Boolean); };
+  var writer = names(ld.author).join("; ") || meta('meta[name="author"]') || meta('meta[property="article:author"]');
+  if (!writer) {
+    var seen = {};
+    document.querySelectorAll('a[href*="/author/"], [rel="author"]').forEach(function (a) {
+      var t = a.textContent.trim(); if (t && t.split(" ").length <= 4) seen[t] = 1;
+    });
+    writer = Object.keys(seen).join("; ");
+  }
+  var title = ld.headline || meta('meta[property="og:title"]') || document.title;
+  var date = (ld.datePublished || meta('meta[property="article:published_time"]') || "").slice(0, 10);
+  var url = location.href.split(/[?#]/)[0];
+  var u = url.toLowerCase();
+  var sport = /college-football|ncaaf|\/cfb|ncf/.test(u) ? "CFB" : /\/nfl/.test(u) ? "NFL" : /\/mlb/.test(u) ? "MLB" :
+              /\/nhl/.test(u) ? "NHL" : /basketball|\/nba|\/wnba/.test(u) ? "CBB" : "";
+  // The text: paragraphs and subheads inside the article body, skipping widgets and captions.
+  // The body: of the likely containers, the one holding the most paragraph text. The first
+  // <article> on a page is sometimes an ad (ESPN's is), so never take it on faith.
+  var pw = function (el) { var n = 0; el.querySelectorAll("p").forEach(function (p) { var k = (p.innerText || "").split(/\s+/).length; if (k >= 6) n += k; }); return n; };
+  var root = document.body, best = 0;
+  document.querySelectorAll('[itemprop="articleBody"], article, main, [class*="article-body"], [class*="story-body"], [class*="StoryBody"], [class*="article__body"]').forEach(function (el) {
+    var n = pw(el); if (n > best) { best = n; root = el; }
+  });
+  if (best < 120) root = document.body;
+  var out = [], have = {};
+  root.querySelectorAll("p, h2, h3, li, blockquote").forEach(function (el) {
+    if (el.closest("figure, figcaption, nav, aside, footer, form, [aria-hidden='true']")) return;
+    var t = (el.innerText || "").replace(/\s+/g, " ").trim();
+    var isHead = /^H[23]$/.test(el.tagName);
+    if (!t || have[t] || (!isHead && t.split(" ").length < 6)) return;
+    have[t] = 1; out.push(t);
+  });
+  var words = out.join(" ").split(" ").length;
+  if (words < 120) { alert("The CLAIM button found only " + words + " words here. Select the column's text, copy it yourself, and email it to " + TO + "."); return; }
+  var take = prompt("CLAIM: " + out.length + " paragraphs found (" + words + " words).\n\nOptional: in one line, what does it get wrong?", "");
+  if (take === null) return;                                    // Cancel means cancel
+  var head = ["Writer: " + writer, "Outlet: " + location.hostname.replace(/^www\./, ""), "Sport: " + sport,
+              "Date: " + date, "Title: " + title, "URL: " + url];
+  if (take.trim()) head.push("Take: " + take.trim());
+  var text = head.join("\n") + "\n\n" + out.join("\n\n") + "\n";
+  var subject = "CLAIM: " + (writer.split(";")[0] || location.hostname) + " — " + title;
+  function copied(ok) {
+    var note = ok ? "(The column is on your clipboard. Paste it here with Ctrl+V or Cmd+V, then Send.)"
+                  : "(Copying failed. Go back, select the column's text, copy it, and paste it here.)";
+    var link = MODE === "gmail"
+      ? "https://mail.google.com/mail/?view=cm&fs=1&to=" + TO + "&su=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(note + "\n\n")
+      : "mailto:" + TO + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(note + "\n\n");
+    var box = document.createElement("div");
+    box.textContent = ok ? "Copied. Your email is opening; paste and send." : "Could not copy; see the email for what to do.";
+    box.style.cssText = "position:fixed;z-index:2147483647;top:16px;right:16px;background:#1a1208;color:#f5f0e8;font:600 14px/1.4 Georgia,serif;padding:12px 16px;border-left:4px solid #b83a1e;box-shadow:0 4px 16px rgba(0,0,0,.3)";
+    document.body.appendChild(box); setTimeout(function () { box.remove(); }, 6000);
+    if (MODE === "gmail") window.open(link, "_blank"); else location.href = link;
+  }
+  function fallback() {
+    var ta = document.createElement("textarea"); ta.value = text; ta.style.cssText = "position:fixed;top:-1000px";
+    document.body.appendChild(ta); ta.select(); var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) {}
+    ta.remove(); copied(ok);
+  }
+  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(function () { copied(true); }, fallback);
+  else fallback();
+})();

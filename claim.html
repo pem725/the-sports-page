@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>The CLAIM button — The Sports Page</title>
+<link rel="icon" href="assets/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Roboto+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1a1208;--cream:#f5f0e8;--aged:#e0d8c5;--rust:#b83a1e;--steel:#2c4a6e;--gold:#c9962a;--muted:#5a4e3c}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--aged);color:var(--ink);font-family:'Libre Baskerville',Georgia,serif;font-size:16px;line-height:1.65;padding:1.6rem 1rem 3rem}
+.wrap{max-width:680px;margin:0 auto;background:var(--cream);padding:1.6rem 1.5rem 2rem;border:1px solid #cfc5ad}
+.kicker{font-family:'Roboto Mono',monospace;font-size:.66rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+h1{font-family:'Playfair Display',serif;font-size:clamp(1.7rem,5vw,2.3rem);font-weight:900;line-height:1.15;margin:.3rem 0 .4rem}
+.deck{font-style:italic;color:var(--muted);border-left:3px solid var(--rust);padding-left:.85rem;margin:.5rem 0 1.4rem}
+h2{font-family:'Playfair Display',serif;font-size:1.1rem;text-transform:uppercase;letter-spacing:.05em;border-bottom:2px solid var(--rust);padding-bottom:.2rem;margin:1.6rem 0 .7rem}
+p,li{margin-bottom:.7rem}ol{padding-left:1.3rem}
+.buttons{display:flex;gap:1rem;flex-wrap:wrap;margin:1rem 0}
+.bm{display:inline-block;font-family:'Roboto Mono',monospace;font-weight:600;font-size:.95rem;background:var(--ink);color:var(--cream);text-decoration:none;padding:.7rem 1.1rem;border-left:5px solid var(--rust);cursor:grab}
+.bm.mail{border-left-color:var(--steel)}
+.small{font-size:.85rem;color:var(--muted)}
+code{font-family:'Roboto Mono',monospace;font-size:.85em;background:var(--aged);padding:0 .25em}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="kicker">The Sports Page · for the board</div>
+<a data-emblem href="https://thesportspage.net/" style="display:block;text-align:left;border:none;text-decoration:none;margin:0 0 .5rem;line-height:0"><img src="https://thesportspage.net/assets/logo-badge.png" srcset="https://thesportspage.net/assets/logo-badge.png 1x, https://thesportspage.net/assets/logo-badge@2x.png 2x" alt="The Sports Page" width="44" height="44" style="width:44px;height:44px;border:none;display:inline-block"></a>
+  <h1>The CLAIM button</h1>
+<p class="deck">Reading a column that rests its whole case on one number? One click copies it, and an email to us opens with the subject already filled in. You paste and press Send.</p>
+
+<h2>Set it up once</h2>
+<p>Drag the button you want up to your browser's bookmarks bar. (No bar showing? Press Ctrl+Shift+B, or Cmd+Shift+B on a Mac.)</p>
+<div class="buttons">
+  <a class="bm" id="bm-gmail" href="#">CLAIM → Gmail</a>
+  <a class="bm mail" id="bm-mail" href="#">CLAIM → Mail app</a>
+</div>
+<p class="small">Use Gmail if you write email in the browser. Use the Mail app if your email opens in Apple Mail or Outlook. Clicking the button on this page does nothing, because it's meant for a column.</p>
+
+<h2>Every time</h2>
+<ol>
+<li>Open the column, signed in as you normally are. Paywalled is fine.</li>
+<li>Click <b>CLAIM</b> on your bookmarks bar.</li>
+<li>It asks, optionally, what the column gets wrong. Type one line or leave it blank.</li>
+<li>An email to <b>ideas@thesportspage.net</b> opens with the subject filled in. Click into the message, paste (Ctrl+V or Cmd+V), and send.</li>
+</ol>
+
+<h2>What it does, and doesn't do</h2>
+<p>It reads the page already in front of you, takes the article's paragraphs, and puts them on your clipboard with the writer, outlet, date and link at the top. Nothing leaves your computer until you press Send. It reads no other page, keeps nothing, and phones nobody.</p>
+<p>On our end, we record what the column concluded, the one thing it leans on, and any condition it names. Then we test it against the real numbers. The text stays private; in print we critique the argument, never the writer.</p>
+<p class="small">If a site's layout fools it, it tells you how few words it found. Then just select the text, copy it, and email it to us the old way. On a phone, copy and paste by hand. Bookmark buttons barely work in mobile browsers.</p>
+</div>
+<script>
+fetch('assets/claim-button.js').then(function(r){return r.text();}).then(function(src){
+  src = src.replace(/\/\*[\s\S]*?\*\//, '');
+  [['bm-gmail','gmail'],['bm-mail','mail']].forEach(function(p){
+    var a = document.getElementById(p[0]);
+    a.href = 'javascript:' + encodeURIComponent(src.replace('__MODE__', p[1]));
+    a.addEventListener('click', function(e){ e.preventDefault(); alert('Drag this button to your bookmarks bar, then click it while reading a column.'); });
+  });
+});
+</script>
+</body>
+</html>
