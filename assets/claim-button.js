@@ -56,6 +56,16 @@
     if (/ \/ (Getty|AP|USA Today|Imagn|Reuters)\b[^.]*$/.test(t) && t.split(" ").length < 40) return;
     have[t] = 1; out.push(t);
   });
+  // Tables (projection odds, stat lines): one row per line, cells split by " | ".
+  root.querySelectorAll("table").forEach(function (tb) {
+    if (tb.closest("nav, aside, footer, form")) return;
+    var rows = [];
+    tb.querySelectorAll("tr").forEach(function (tr) {
+      var cells = [].map.call(tr.querySelectorAll("th, td"), function (c) { return (c.innerText || "").replace(/\s+/g, " ").trim(); });
+      if (cells.join("").length) rows.push(cells.join(" | "));
+    });
+    if (rows.length > 1) out.push("[table]\n" + rows.join("\n"));
+  });
   if (!sport) {                                                  // the URL did not say; the words will
     var probe = (title + " " + out.slice(0, 6).join(" "));
     sport = /College Football Playoff|\bCFP\b|college football|Heisman|bowl game/i.test(probe) ? "CFB" :
