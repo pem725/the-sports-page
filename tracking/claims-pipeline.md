@@ -1,0 +1,43 @@
+# The claims pipeline — collect the press's arguments, then test them
+
+Set by the editor 2026-12-22: *"a collector of claims and an evaluation of those claims."*
+The thesis it tests: most sports columns build a whole argument on **one variable**, when
+outcomes usually turn on **moderators** (it matters only when, only for, only against).
+
+## For the board — three steps, about a minute
+
+1. Read a column that rests its case on one number or one fact (a layoff, a record in
+   road games, "defense travels"), from any outlet, paywalled or not.
+2. Copy the **whole text** and paste it into an email to **ideas@thesportspage.net**.
+3. Subject line starts **`CLAIM:`**, then the writer and topic, e.g.
+   `CLAIM: Mandel — bye teams are rusty`. If you like, add one line at the very top:
+   *what you think it gets wrong.* That's it.
+
+Links alone don't work for paywalled pieces, so paste the text. Nothing you send is
+republished: the text is read once, kept privately, and never goes in the public repo.
+
+## On the desk
+
+| step | what | where |
+|---|---|---|
+| collect | search Gmail for `subject:CLAIM:`; save each body with header lines (Writer, Outlet, Sport, Date, URL, Title, Sent-by) | `~/.local/share/sports-page/claims-inbox/` (private, mode 700) |
+| extract | `python3 scripts/water_cooler.py --paste FILE` — the numbers it uses, plus the **argument**: conclusion, what it rests on (with a verbatim quote, or none), other variables, conditions named | `data/watercooler/claims.jsonl`, `channel: "board"` |
+| tally | `python3 scripts/water_cooler.py --board` — by writer: what they rest on, how often they name a condition | terminal |
+| test | for each testable argument, our test against a primary feed, with a receipt and an interval | `data/watercooler/verdicts.jsonl` (by hand) |
+| print | a claim becomes an issue when the test is in; a writer's tally becomes a piece after ~20 columns | queue |
+
+**Verdict record** (one JSON line each): `url`, `rests_on`, `test` (what we ran),
+`receipt` (script path), `result` (a count with its interval), `moderator` (the condition
+the column left out, if we found one), `verdict` (`holds` / `holds-only-when` / `does-not-hold`
+/ `cannot-tell`), `date`.
+
+## Rules
+
+- **The model is an extractor, never a judge.** It records what the column argued. Every
+  verdict is ours, from a primary feed, with a receipt.
+- **No article text in the repo**, ever. The ledger stores the outlet, writer, headline,
+  the claims and at most one verbatim sentence. Print at most one short quote per piece.
+- **Sent-by is a first name only.** No addresses in the repo.
+- **Critique the argument, not the person.** The piece says which variable the column
+  leaned on and what the data show; it does not mock the writer.
+- `cannot-tell` is a legitimate verdict, and says so in print.

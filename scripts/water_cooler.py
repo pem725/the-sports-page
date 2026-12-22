@@ -27,6 +27,18 @@ Usage:
   python3 scripts/water_cooler.py                 # collect new articles from all feeds
   python3 scripts/water_cooler.py --limit 10      # at most 10 new articles this run
   python3 scripts/water_cooler.py --report        # tally the ledger by stat and sport
+  python3 scripts/water_cooler.py --paste FILE    # one article the board sent in (see below)
+  python3 scripts/water_cooler.py --board         # tally the board's pasted articles by writer
+
+The board's channel (editor, 2026-12-22): anyone who reads a column that rests an argument
+on one number pastes the text into an email to ideas@thesportspage.net with a subject that
+starts "CLAIM:". The text is saved PRIVATELY under ~/.local/share/sports-page/claims-inbox/
+with a few header lines (Writer:, Outlet:, Sport:, Date:, URL:, Title:, Sent-by:), then run
+with --paste. Paywalled columns arrive this way, which is why the text is pasted, never
+fetched. Beyond the numbers, a pasted piece also gets its ARGUMENT recorded: the conclusion,
+the one variable it rests on, and any condition it names ("unless", "only when") -- the
+moderators. Our test of each argument lives in data/watercooler/verdicts.jsonl, by hand,
+with a receipt; the model never grades. Pipeline: tracking/claims-pipeline.md.
 """
 import argparse, collections, datetime as dt, email.utils, html, json, os, re, sys, time
 import urllib.request
@@ -130,6 +142,76 @@ def extract(title, text, sport, model):
         return json.loads(json.load(r)["message"]["content"])
 
 
+ARGUMENT = """You are reading a sports column to record the SHAPE of its argument. You are an extractor, not a judge.
+Do not say whether the argument is right. Use only what the text says.
+
+Reply with JSON only:
+{{"conclusion": "the column's main prediction or verdict, under 20 words",
+  "rests_on": "the one variable or fact the conclusion leans on hardest, under 8 words",
+  "rests_on_quote": "the sentence from the text that states it, copied word for word",
+  "other_variables": ["other factors the column uses to support the conclusion"],
+  "conditions_named": ["any condition the column says the conclusion depends on (unless, only if, depends on), or empty"],
+  "prediction": "yes if it predicts something that a later game or season can settle, else no"}}
+
+HEADLINE: {title}
+COLUMN:
+{text}"""
+
+
+def argument(title, text, model):
+    payload = {"model": model, "stream": False, "format": "json", "think": "low",
+               "options": {"temperature": 0.1, "num_ctx": 16384},
+               "messages": [{"role": "user", "content": ARGUMENT.format(title=title, text=text)}]}
+    req = urllib.request.Request(f"{HOST}/api/chat", data=json.dumps(payload).encode(),
+                                 headers={"Content-Type": "application/json"})
+    with urllib.request.urlopen(req, timeout=600) as r:
+        return json.loads(json.load(r)["message"]["content"])
+
+
+def paste(path, model):
+    """One article the board pasted in. Header lines first, a blank line, then the text."""
+    raw = open(path, encoding="utf-8", errors="replace").read()
+    head, _, text = raw.partition("\n\n")
+    meta = {k.strip().lower(): v.strip() for k, v in (l.split(":", 1) for l in head.splitlines() if ":" in l)}
+    text = " ".join(text.split()[:2500])
+    if len(text.split()) < 120:
+        sys.exit(f"{path}: under 120 words of text; was the column pasted in full?")
+    url = meta.get("url") or "paste:" + os.path.basename(path)
+    if os.path.exists(LEDGER) and any(json.loads(l)["url"] == url for l in open(LEDGER) if l.strip()):
+        sys.exit(f"already in the ledger: {url}")
+    sport = meta.get("sport", "CFB").upper()
+    title = meta.get("title", "")
+    r = extract(title, text, sport, model)
+    a = argument(title, text, model)
+    q = a.get("rests_on_quote") or ""
+    if q and " ".join(q.split()) not in text:          # a quote not in the piece word for word is thrown away
+        a["rests_on_quote"] = None
+    rec = dict(url=url, outlet=meta.get("outlet", "?"), writer=meta.get("writer", "?"), sport=sport,
+               date=meta.get("date", dt.date.today().isoformat()), title=title, words=len(text.split()),
+               collected=dt.date.today().isoformat(), model=model, channel="board",
+               sent_by=meta.get("sent-by", "").split()[0] if meta.get("sent-by") else None,   # first name only
+               claims=[c for c in r.get("claims", []) if isinstance(c, dict)], lead_family=r.get("lead_family"),
+               lead_number=r.get("lead_number"), main_point=r.get("main_point"),
+               argument={k: a.get(k) for k in ("conclusion", "rests_on", "rests_on_quote", "other_variables",
+                                               "conditions_named", "prediction")})
+    with open(LEDGER, "a") as fh:
+        fh.write(json.dumps(rec, ensure_ascii=False) + "\n")
+    print(f"{rec['writer']} ({rec['outlet']}): rests on {a.get('rests_on')!r}; "
+          f"conditions named: {len(a.get('conditions_named') or [])}; numbers: {len(rec['claims'])}")
+
+
+def board():
+    R = [json.loads(l) for l in open(LEDGER) if l.strip()]
+    B = [r for r in R if r.get("channel") == "board"]
+    print(f"{len(B)} pasted column(s)\n")
+    for w in sorted({r["writer"] for r in B}):
+        W = [r for r in B if r["writer"] == w]
+        rests = collections.Counter((r["argument"].get("rests_on") or "?").lower() for r in W)
+        cond = sum(1 for r in W if r["argument"].get("conditions_named"))
+        print(f"{w}  ({len(W)} columns; {cond} name a condition)")
+        print("  rests on: " + ", ".join(f"{k} {v}" for k, v in rests.most_common(8)) + "\n")
+
+
 def iso(pub):
     try:
         return email.utils.parsedate_to_datetime(pub).date().isoformat()
@@ -199,13 +281,19 @@ def main():
     ap.add_argument("--limit", type=int, default=60)
     ap.add_argument("--model", default="gpt-oss:20b")
     ap.add_argument("--report", action="store_true")
+    ap.add_argument("--paste", metavar="FILE")
+    ap.add_argument("--board", action="store_true")
     a = ap.parse_args()
     if a.report:
         return report()
+    if a.board:
+        return board()
     try:
         urllib.request.urlopen(f"{HOST}/api/tags", timeout=5)
     except OSError as e:
         sys.exit(f"AI box not reachable at {HOST} ({e}). This is a LAN-only desk tool.")
+    if a.paste:
+        return paste(a.paste, a.model)
     collect(a.limit, a.model)
 
 
