@@ -53,7 +53,7 @@ code{font-family:'Roboto Mono',monospace;font-size:.85em;background:var(--aged);
 <p class="small">If a site's layout fools it, it tells you how few words it found. Then just select the text, copy it, and email it to us the old way. On a phone, copy and paste by hand. Bookmark buttons barely work in mobile browsers.</p>
 </div>
 <script>
-fetch('assets/claim-button.js').then(function(r){return r.text();}).then(function(src){
+fetch('assets/claim-button.js?v=' + Date.now(), {cache: 'no-store'}).then(function(r){return r.text();}).then(function(src){
   src = src.replace(/\/\*[\s\S]*?\*\//, '');
   [['bm-gmail','gmail'],['bm-mail','mail']].forEach(function(p){
     var a = document.getElementById(p[0]);

@@ -92,13 +92,10 @@
     box.style.cssText = "position:fixed;z-index:2147483647;top:16px;right:16px;background:#1a1208;color:#f5f0e8;font:600 14px/1.4 Georgia,serif;padding:12px 16px;border-left:4px solid #b83a1e;box-shadow:0 4px 16px rgba(0,0,0,.3)";
     document.body.appendChild(box);
     if (MODE !== "gmail") { setTimeout(function () { box.remove(); }, 6000); location.href = link; return; }
-    // Chrome blocks a new tab opened seconds after the click (the question and the
-    // clipboard both take time). If it is blocked, the notice becomes the button:
-    // clicking it is a fresh click, which Chrome always allows.
-    var w = window.open(link, "_blank");
-    if (w) { setTimeout(function () { box.remove(); }, 6000); return; }
-    box.textContent = (ok ? "Copied. " : "Could not copy. ") + "Click here to open the email (Chrome blocked it).  ×";
-    box.style.cursor = "pointer";
+    // v3: never open the tab by itself. Chrome blocks a tab opened seconds after the
+    // click, sometimes silently; a click on this notice is a fresh click it always allows.
+    box.textContent = (ok ? "Copied (v3). " : "Could not copy (v3). ") + "Click HERE to open the email.";
+    box.style.cursor = "pointer"; box.style.fontSize = "16px";
     box.onclick = function () { window.open(link, "_blank"); box.remove(); };
   }
   function fallback() {
