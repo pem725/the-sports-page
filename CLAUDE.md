@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What This Is
 
-**The Sports Page** — a daily sports statistics newsletter at https://thesportspage.net/. Each issue takes one strange, extreme, or counterintuitive stat and explains what it actually means. Goal: 234 issues remaining of 500
+**The Sports Page** — a daily sports statistics newsletter at https://thesportspage.net/. Each issue takes one strange, extreme, or counterintuitive stat and explains what it actually means. Goal: 233 issues remaining of 500
 
 ## Repository Structure
 
@@ -1588,9 +1588,9 @@ Editorial broadsheet aesthetic (aged newsprint, NOT tech blog):
 
 ## Current State (update this when publishing)
 
-Published: 266 issues (#1-266)
-Queue: 7 articles ready (088-sorsby-supplemental-bet, 104-payroll-explosion-arms-race, 206-rivalry-leverage, 226-preseason-polls, 234-going-pro-denominator, 235-big-ten-ncaa-money, _TEMPLATE)
+Published: 267 issues (#1-267)
+Queue: 7 articles ready (088-sorsby-supplemental-bet, 104-payroll-explosion-arms-race, 206-rivalry-leverage, 226-preseason-polls, 235-big-ten-ncaa-money, 236-aabye-death-race, _TEMPLATE)
 Concept primers: 29 published (latest: concepts/nash-equilibrium.html, Concept No. 29)
 Reserve: 2 evergreen pieces (incl. sunday-recap-template.html)
-Goal: 234 issues remaining of 500
-Last published: Issue #266 — "The NCAA Capped the Pay of 10,000 Coaches. It Paid $400 Million to Settle." (233-pay-limit-settlements.html) on December 22, 2026
+Goal: 233 issues remaining of 500
+Last published: Issue #267 — "The Same 43 Draft Picks Are 1 in 100. Or 1 in 12." (234-going-pro-denominator.html) on December 23, 2026
