@@ -6,6 +6,9 @@
    is sent anywhere until they press Send. MODE is set by claim.html: "gmail" or "mail". */
 (function () {
   var MODE = "__MODE__", TO = "ideas@thesportspage.net";
+  // Anything the reader highlighted first (a reader comment, a chart caption) rides along
+  // below the column, marked, because comment boxes load apart from the article.
+  var picked = (window.getSelection ? String(window.getSelection()) : "").trim();
   var q = function (s) { return document.querySelector(s); };
   var meta = function (s) { var m = q(s); return m ? (m.content || "").trim() : ""; };
   // Article metadata: JSON-LD first (most news sites carry it), then meta tags.
@@ -74,12 +77,14 @@
   }
   var words = out.join(" ").split(" ").length;
   if (words < 120) { alert("The CLAIM button found only " + words + " words here. Select the column's text, copy it yourself, and email it to " + TO + "."); return; }
-  var take = prompt("CLAIM: " + out.length + " paragraphs found (" + words + " words).\n\nOptional: in one line, what does it get wrong?", "");
+  var take = prompt("CLAIM: " + out.length + " paragraphs found (" + words + " words)." +
+    (picked ? "\nPlus the text you highlighted (" + picked.split(/\s+/).length + " words), added at the end." : "") + "\n\nOptional: in one line, what does it get wrong?", "");
   if (take === null) return;                                    // Cancel means cancel
   var head = ["Writer: " + writer, "Outlet: " + outlet, "Sport: " + sport,
               "Date: " + date, "Title: " + title, "URL: " + url];
   if (take.trim()) head.push("Take: " + take.trim());
-  var text = head.join("\n") + "\n\n" + out.join("\n\n") + "\n";
+  var text = head.join("\n") + "\n\n" + out.join("\n\n") + "\n" +
+    (picked ? "\n[highlighted by the sender: comments or other text, not the column]\n" + picked + "\n" : "");
   var subject = "CLAIM: " + (writer.split(";")[0] || location.hostname) + " — " + title;
   function copied(ok) {
     var note = ok ? "(The column is on your clipboard. Paste it here with Ctrl+V or Cmd+V, then Send.)"
@@ -94,7 +99,7 @@
     if (MODE !== "gmail") { setTimeout(function () { box.remove(); }, 6000); location.href = link; return; }
     // v3: never open the tab by itself. Chrome blocks a tab opened seconds after the
     // click, sometimes silently; a click on this notice is a fresh click it always allows.
-    box.textContent = (ok ? "Copied (v3). " : "Could not copy (v3). ") + "Click HERE to open the email.";
+    box.textContent = (ok ? "Copied (v4). " : "Could not copy (v4). ") + "Click HERE to open the email.";
     box.style.cursor = "pointer"; box.style.fontSize = "16px";
     box.onclick = function () { window.open(link, "_blank"); box.remove(); };
   }

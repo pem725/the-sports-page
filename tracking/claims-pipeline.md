@@ -55,3 +55,9 @@ ledger, only a handful can be graded at all. Count that too. A claim that can't 
 
 First batch: The Athletic's projection for the four quarterfinals (printed in Emerson and
 Sampson's 12/20 first look). It is more confident than the crowd in three of four.
+
+## Reader comments (from 2026-12-23)
+The CLAIM button (v4) appends any text the sender highlighted before clicking, under a
+"[highlighted by the sender ...]" line. Commenters are private people: in the ledger,
+record what a comment points out (as an argument note), never the commenter's name or handle,
+and never quote a comment verbatim in print.
