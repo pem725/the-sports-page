@@ -598,6 +598,24 @@ strength, scope and awareness.
   measured in Issue 196 (coaching trees): Holtz sent 11 assistants to first head jobs, and they
   did 1.3 games in 100 worse than their programs had; Saban's seven did 5 better. Both are too
   few to call. The "always learning" claim is the curiosity question below.
+- **The Saban spread test** (editor, 12/25). **Question:** do coaches who change how they
+  play after they have already won (the "always learning" claim) last longer or win more
+  afterwards than coaches who stay with what won? The hook: Saban's Alabama, built on a
+  pro-style power run game, moving toward up-tempo spread passing from about 2014 (Kiffin hired
+  as coordinator; verify the date and the shift in the data, not from the legend).
+  **Measure of change:** a coach-season's shift in pass rate, plays per game (tempo), and
+  yards per pass against that coach's own prior three seasons. That is scheme change from
+  the box score, since no formation feed is trusted. **Outcome:** the next three seasons'
+  win rate against the program's own past (the Issue 196 yardstick), plus tenure.
+  **Population:** every FBS head coach with 5+ seasons at one school, changers and
+  non-changers alike (Wald: count the ones who changed and got fired too).
+  **Data:** CFBD team season stats and game box scores, 2004 on. **Trap 1:** CFBD's
+  pipeline key must not be used for bulk research (it emptied the monthly quota on
+  2026-10-19); use a research key or cached files. **Trap 2:** change and losing are
+  tangled, because coaches change *after* a bad year, so a changer's rebound is partly
+  regression to the mean. Compare against non-changers coming off the same kind of season.
+  **Trap 3:** a new coordinator changes the scheme, not the head coach's mind; record
+  coordinator turnover as its own variable.
 - **Curiosity** (Kashdan's work): is there any sports measure of exploration, such as a
   player adding a skill or a coach changing a scheme, and does it predict anything?
 
