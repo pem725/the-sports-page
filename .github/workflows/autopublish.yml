@@ -231,11 +231,14 @@ jobs:
           # plus nflverse. A failed league keeps yesterday's numbers.
           CFBD_KEY="${{ secrets.CFBD_KEY }}" \
             python3 scripts/ypp_ratings.py       || failed="$failed ypp"
+          # The primer shelf (concepts/index.html) lists every issue that uses each
+          # primer, scanned from published/. Rebuilt daily so today's issue joins it.
+          python3 scripts/build_concepts_index.py || failed="$failed primers"
           # Own pages open in the same tab; only other sites get a new one.
           python3 scripts/link_targets.py --check >/dev/null || echo "::warning::a generated page opens our own links in a new tab (scripts/link_targets.py --check)"
           [ -n "$failed" ] && echo "::warning::refreshers failed:$failed (committing what did work)"
 
-          FILES="odds.html about.html board/index.html board/k7q2-desk-9f4m/index.html data/playoff-odds-trajectory.json data/cfb-odds.json data/nfl-odds.json data/bracket.json data/readership-block.html data/rating-snapshots nfl-misery.html data/nfl-misery.json data/halftime-baselines.json data/ypp-ratings.json data/ypp-cfb-games.json"
+          FILES="odds.html about.html board/index.html board/k7q2-desk-9f4m/index.html data/playoff-odds-trajectory.json data/cfb-odds.json data/nfl-odds.json data/bracket.json data/readership-block.html data/rating-snapshots nfl-misery.html data/nfl-misery.json data/halftime-baselines.json data/ypp-ratings.json data/ypp-cfb-games.json concepts/index.html"
           # Gene's Rule data (refreshed before the publish); the queued piece only while it exists
           FILES="$FILES research/gene-rule/data"
           [ -f queue/203-genes-rule.html ] && FILES="$FILES queue/203-genes-rule.html"

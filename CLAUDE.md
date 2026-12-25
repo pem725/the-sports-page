@@ -819,6 +819,18 @@ Data: `python3 scripts/build_stands.py` → `data/stands-mlb-hitting.json` and
 World Series. It shares its season cache with the constructs research in
 `research/constructs/baseball-hitting/`, where the calibration and factor-analysis work lives.
 
+### `concepts/index.html` — the primer shelf, built from the archive
+
+Added 2026-12-25 on the editor's ask (*"Where's the primer section?"*, then *"an auto index so
+that readers who are interested in different models ... get a real example"*). Until then the
+29 primers were reachable only through (i) links inside issues. `scripts/build_concepts_index.py`
+groups them by theme from `concepts/registry.json`, takes each one's first deck sentence, and
+lists **every published issue that links to it**, scanned from `published/` with the reader
+number and headline from `index.html`. The daily run rebuilds it, so a new issue with an (i)
+link joins its primer's list the morning it publishes. The homepage footer and every primer
+link to it. A new primer needs only its registry entry; a theme with no shelf name fails the
+build rather than vanishing.
+
 ### `engine.html` — the guts, opened up
 
 The public account of how this paper is built: architecture, the daily run, the
