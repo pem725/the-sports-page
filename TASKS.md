@@ -557,3 +557,47 @@ strength-on-weakness. Pairs with the 561-game standout-stat test (66 in 100; yar
 ### F3. Talent concentration ("a great system with great players is hard to beat")
 How many star-level skill players (team share of yards from its top 3) and does it predict
 beyond team totals? The 1999-2001 Rams are the hook; test, don't assume.
+
+## G. Advice on trial: purpose, curiosity, and the coaches' sayings (editor, 2026-12-25)
+The editor, after the Jenks/Jordan CLAIM: *"These are single variables, and a lot of this we
+need to radically evaluate ... is it descriptive? Is it prescriptive? Is it predictive? ...
+what, why, how, and under what circumstances."* Fold in the editor's own purpose and
+curiosity research (McKnight & Kashdan, 2009, *Review of General Psychology*,
+doi:10.1037/a0017152; Kashdan et al., 2024, *American Psychologist*, doi:10.1037/amp0001223),
+which defines purpose as a central, self-organizing life aim with three dimensions:
+strength, scope and awareness.
+
+**The test every saying gets, in this order:**
+1. **What kind of claim is it?** Descriptive (this is what winners did), prescriptive (do
+   this), or predictive (people who do this will win more). Most coaching advice is a
+   description that gets sold as a prescription.
+2. **Compared to whom?** Who did the same thing and lost? This is Abraham Wald and the
+   bombers: armor the places where the returning planes show no holes, because the planes
+   hit there never came back. Primer: `concepts/survivorship-bias.html` (Concept No. 4) does not
+   tell the Wald story yet; add it. Source to read before writing it: Mangel & Samaniego
+   (1984), *JASA*, which reconstructs Wald's actual memos (the popular version is embellished).
+3. **Under what conditions?** The 2009 paper's own section "Value Judgments of Purpose":
+   a purpose that society supports gets easier to pursue over time; one that runs against
+   social norms gets harder with every goal. The editor's reading of Jordan, 12/25: the
+   arena held his purpose up, and retirement took the support away.
+4. **Which way does the arrow run?** Purpose55 (lab's GFS PNAS draft) finds physical health
+   predicted change in purpose more strongly than the reverse. Do not quote its numbers until
+   the paper is final; most are rendered from code.
+
+**Candidate pieces:**
+- **The Jordan case** (CLAIM logged 12/25): what identity-tied goals explain, and what the
+  arena was doing for him. NBA pitch count applies (Jeff's beat); run it as a purpose piece
+  with a basketball case, and ask Jeff.
+- **John Wooden.** The Pyramid of Success and the sayings ("Be quick, but don't hurry"). Sort
+  each into descriptive, prescriptive or predictive. Then the hard part: 10 titles in 12
+  seasons (1964-75) is a sample of one program. What did his assistants and imitators do
+  with the same advice? College basketball, so it fits the CBB volunteers below.
+- **Curiosity** (Kashdan's work): is there any sports measure of exploration, such as a
+  player adding a skill or a coach changing a scheme, and does it predict anything?
+
+**CBB volunteers (editor, 12/25):** Patrick jr, Coop and Jeff will dig into college
+basketball; the editor will look at college hoops but not the NBA.
+
+**Trap:** the editor's own papers are a source of *theory*, not of sports numbers. Every
+number printed still comes from a primary feed, and the paper's own findings are cited as
+findings, not as facts about any athlete.
