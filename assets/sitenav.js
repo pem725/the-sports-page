@@ -23,8 +23,10 @@
     ['What to Watch', 'Watch', 'watch.html', /(^|\/)watch\.html$/],
     ['Odds Board',  'Odds',  'odds.html',  /odds\.html$/],
     ['Pool Desk',   'Pool',  'pool/',      /\/pool\/?(index\.html)?$/],
+    ['Primers',     'Primers', 'concepts/', /\/concepts\/(index\.html)?$/],
     ['Ask The Sports Page', 'Ask', 'ask.html', /ask\.html$/]
-    /* About left the bar 2026-11-07 to make room for the Game Watch Guide
+    /* Primers joined 2026-12-25 as a seventh item (editor's call, over the six ceiling).
+       About left the bar 2026-11-07 to make room for the Game Watch Guide
        (editor's call); it is linked from the homepage footer instead. */
   ];
   var path = location.pathname.replace(/^\/the-sports-page/, '');
@@ -63,7 +65,11 @@
     '#sitenav .sn-x{position:absolute;top:.3rem;right:.5rem;background:none;border:none;font-size:1.3rem;line-height:1;' +
       'color:#6b5e4a;cursor:pointer;padding:.2rem .4rem}' +
     '@media(max-width:520px){#sitenav a,#sitenav button.sn-sub{padding:.6rem .62rem;letter-spacing:.06em}' +
-      '#sitenav .sn-drop{grid-template-columns:1fr}#sitenav .sn-qr{display:none}#sitenav .sn-l{display:none}#sitenav .sn-s{display:inline}}';
+      '#sitenav .sn-drop{grid-template-columns:1fr}#sitenav .sn-qr{display:none}#sitenav .sn-l{display:none}#sitenav .sn-s{display:inline}}' +
+    /* Seven items since Primers joined (2026-12-25): narrower phones get tighter
+       padding, never smaller type, so the row still fits on one line. */
+    '@media(max-width:430px){#sitenav a,#sitenav button.sn-sub{padding:.6rem .34rem;letter-spacing:.02em}}' +
+    '@media(max-width:380px){#sitenav a,#sitenav button.sn-sub{padding:.6rem .26rem;letter-spacing:0}}';
   document.head.appendChild(css);
 
   var nav = document.createElement('nav');
