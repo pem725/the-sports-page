@@ -8,7 +8,68 @@
     <atom:link href="https://thesportspage.net/feed.xml" rel="self" type="application/rss+xml" />
     <description>One strange sports statistic per issue, explained. Five pieces a week, with a Sunday Edition that scores our predictions against reality.</description>
     <language>en-us</language>
-    <lastBuildDate>Thu, 24 Dec 2026 09:32:57 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 25 Dec 2026 14:31:45 GMT</lastBuildDate>
+    <item>
+      <title>#269: The Death Race Stops Most Runners. It Couldn’t Stop Him at 62.</title>
+      <link>https://thesportspage.net/published/236-aabye-death-race.html</link>
+      <description>How rare is that? Treat each year as a coin flip and seven straight comes up about 1 in 260. But a finish is not a coin flip. A runner who finished one year finished the next 62 times in 100, and that makes the real odds closer to 1 in 30. Dag Aabye, 85, entered hospice care this month. Here is what his streak teaches.</description>
+      <content:encoded><![CDATA[<p style="text-align:center;margin:0 0 32px;"><a href="https://thesportspage.net/published/236-aabye-death-race.html" style="display:inline-block;"><img src="https://thesportspage.net/assets/og/236-aabye-death-race.png" alt="The Death Race Stops Most Runners. It Couldn’t Stop Him at 62." style="max-width:100%;height:auto;display:block;margin:0 auto;border:1px solid #c9962a;"></a></p><div style="max-width:640px;margin:0 auto;font-family:Georgia,'Times New Roman',serif;color:#1a1208;font-size:16px;line-height:1.6">
+  <h1 class="hed" style="font-family:Georgia,"Times New Roman",serif;font-size:26px;font-weight:bold;line-height:1.2;margin:0 0 8px;color:#1a1208">The Death Race Stops Most Runners. <em>It Couldn&rsquo;t Stop Him at 62.</em></h1>
+  <div class="deck" style="font-style:italic;color:#6b5e4a;border-left:3px solid #b83a1e;padding-left:12px;margin:12px 0 18px;font-size:17px;line-height:1.5">How rare is that? Treat each year as a coin flip and seven straight comes up about 1 in <span data-claim="naive_one_in" data-round="10">260</span>. But a finish is not a coin flip. A runner who finished one year finished the next <span data-claim="rep_pct">62</span> times in 100, and that makes the real odds closer to 1 in <span data-claim="habit_one_in">30</span>. Dag Aabye, 85, entered hospice care this month. Here is what his streak teaches.</div>
+  <div class="byline" style="font-family:monospace;font-size:11px;letter-spacing:1px;color:#6b5e4a;text-transform:uppercase;margin-bottom:18px">By The Sports Page &middot; from the race&rsquo;s own results, 2003&ndash;2017</div>
+  <div class="stat-row" style="margin:0 0 22px">
+    <div class="sc" style="border:1px solid #c8b99a;background:#ede5d2;padding:12px;text-align:center;margin-bottom:6px"><div class="v good" style="font-size:28px;font-weight:bold;line-height:1;display:block"><span data-claim="finishes">7</span></div><div class="l">straight finishes, ages <span data-claim="age_first">62</span>&ndash;<span data-claim="age_last_finish">68</span></div></div>
+    <div class="sc" style="border:1px solid #c8b99a;background:#ede5d2;padding:12px;text-align:center;margin-bottom:6px"><div class="v now" style="font-size:28px;font-weight:bold;line-height:1;display:block"><span data-claim="field_rate_0309">44</span></div><div class="l">in 100 starters finished, those years</div></div>
+    <div class="sc" style="border:1px solid #c8b99a;background:#ede5d2;padding:12px;text-align:center;margin-bottom:6px"><div class="v bad" style="font-size:28px;font-weight:bold;line-height:1;display:block"><span data-claim="only_70s_years">6</span></div><div class="l">years he was the only runner over 70</div></div>
+  </div>
+  <p>The Canadian Death Race runs 125 kilometers through the Rocky Mountains, over three peaks, and you get 24 hours. From 2003 to 2009, about 44 of every 100 starters reached the finish. Dag Aabye reached it every one of those years. He was 62 the first time and 68 the last.</p>
+  <p>This month Aabye, now 85, entered hospice care in British Columbia. Leyland Cecco told his story in <a href="https://www.theguardian.com/lifeandstyle/2026/dec/22/ultrarunner-dag-aabye-85-hospice-care-canada" target="_blank" rel="noopener">the Guardian</a> on Tuesday. There is the skier who did stunts for a Bond film, the winters alone in an old school bus in the woods, and the trails he built by hand. Go read it. We want to add the one thing a paper about numbers can add. How rare was his streak, and why does the obvious way to work it out give the wrong answer?</p>
+
+  <h2 class="sh" style="font-size:18px;font-weight:bold;text-transform:uppercase;letter-spacing:.5px;border-bottom:2px solid #b83a1e;padding-bottom:4px;margin:28px 0 12px;color:#1a1208">The coin-flip answer: 1 in 260</h2>
+  <p>Most of us would multiply. In 2003, <span data-claim="first_fin_2003">62</span> of <span data-claim="first_starters">106</span> starters finished. In 2004, 71 of 146. Keep going through 2009, multiply the seven rates together, and you get about 1 in 260. That is the chance that a runner picked out of the crowd at random finishes all seven.</p>
+  <p>Notice what that math assumes. It treats each August as a fresh flip of a coin with no memory of the last one. That is the mistake.</p>
+
+  <h2 class="sh" style="font-size:18px;font-weight:bold;text-transform:uppercase;letter-spacing:.5px;border-bottom:2px solid #b83a1e;padding-bottom:4px;margin:28px 0 12px;color:#1a1208">The habit answer: about 1 in 30</h2>
+  <p>We matched every runner in one year&rsquo;s results to the next year&rsquo;s, from 2007 to 2017. Of <span data-claim="rep_n">155</span> runners who finished one year and came back, <span data-claim="rep_fin">96</span> finished again: 62 in 100. Of <span data-claim="dnf_n">334</span> who did not finish and came back, only <span data-claim="dnf_fin">84</span> made it: <span data-claim="dnf_pct">25</span> in 100. Across all of those starts, <span data-claim="all_pct">36</span> in 100 finished.</p>
+  <div style="background:var(--card);border:1px solid var(--div);padding:1rem;margin:1.2rem 0"><img src="https://thesportspage.net/assets/figures/236-aabye-death-race-fig1.png" alt="The Sports Page — chart" style="width:100%;max-width:680px;height:auto;display:block;margin:0 auto;border:1px solid #c8b99a;"></div>
+  <p>A finish is not luck. It is legs, training and knowing the course, and all three come back with you next August. So redo the streak with 62 in 100 for every year after the first, and seven straight comes out near 1 in 30. Still rare. But about nine times likelier than the coin said.</p>
+  <p>Hold onto that, because it is the whole lesson: <strong>a streak is only as surprising as the coin you compare it to.</strong> Pick the wrong coin and you will be amazed by the wrong thing.</p>
+
+  <h2 class="sh" style="font-size:18px;font-weight:bold;text-transform:uppercase;letter-spacing:.5px;border-bottom:2px solid #b83a1e;padding-bottom:4px;margin:28px 0 12px;color:#1a1208">What the 1 in 30 leaves out</h2>
+  <p>That 1 in 30 belongs to the average returning finisher, and the average finisher was not in his sixties. Aabye placed <span data-claim="first_rank">21</span>st of 106 starters his first year, ahead of <span data-claim="ahead_2003">85</span> runners. <span data-claim="behind_under40">54</span> of them were under 40. He won his age group in <span data-claim="age_group_wins">6</span> of his 7 finishes.</p>
+  <p>Then the finishes stopped. From 2010 to 2016 he started <span data-claim="later_starts">7</span> more times, at ages 69 to <span data-claim="age_last_start">75</span>, and did not finish once. He kept starting anyway. In each of the six years from 2011 to 2016, he was the only runner in his 70s on the start line. Not the only man. The only one.</p>
+  <p>Our numbers can tell you how often a runner finishes. They cannot tell you why a 74-year-old lines up for a race he knows he will not finish. He gave the Guardian his own answer: <em>&ldquo;When I built trails, I built my own struggles.&rdquo;</em></p>
+
+  <h2 class="sh" style="font-size:18px;font-weight:bold;text-transform:uppercase;letter-spacing:.5px;border-bottom:2px solid #b83a1e;padding-bottom:4px;margin:28px 0 12px;color:#1a1208">What to take home</h2>
+  <p>The next time somebody calls a streak a miracle, ask one question: does anything carry over from one try to the next? If something does &mdash; skill, health, the same coach, the same stubborn heart &mdash; the streak is less of a fluke than it looks. Then the coin-flip math will fool you. If nothing carries over, it really is coin flips, and then the miracle math is right.</p>
+  <p>Aabye&rsquo;s streak was not seven lucky flips. It was one man, seven Augusts in a row.</p>
+
+  <div class="box" style="background:#2c4a6e;color:#dce8f5;padding:18px 22px;margin:22px 0"><h3 style="color:#ffffff;font-size:17px;font-weight:bold;margin:0 0 10px">How we counted</h3><p>Every count comes from the race organizer&rsquo;s own results files (Sinister Sports), solo division, 2003 to 2017. The finisher counts for 2003 to 2009 match the DUV ultramarathon database exactly. Starters: from 2007 on, the field size printed on the results; for 2003 to 2006, every runner listed with a checkpoint time. We matched runners from year to year by name, 2007 to 2017, ignoring spaces and punctuation; two runners with the same name would be merged, and anyone who changed names is missed. The 62 in 100 has a 95% range of 54 to 69; the 25 in 100, 21 to 30. The 1 in 30 uses the 2003 finish rate for his first year and the repeat rate after that, for a runner of any age, so it is generous to everyone but him. Ages are from his birth date, May 15, 1941; the race runs in early August.</p></div>
+
+  <!-- ASK BLOCK -- keep this in every issue. Reader questions are the best input we get. -->
+  <div style="border-top:1px solid var(--div);border-bottom:1px solid var(--div);padding:.9rem 0;margin:2rem 0 0;text-align:center">
+    <p style="font-family:'Roboto Mono',monospace;font-size:.68rem;letter-spacing:.06em;color:var(--muted);margin:0">
+      Argued about something you could not settle?
+      <a href="mailto:ideas@thesportspage.net?subject=The+Sports+Page+%E2%80%94+A+Reader+Asks&body=Here+is+something+I+have+argued+about+and+cannot+settle%3A%0A%0A%0A%0AWhy+it+bugs+me%3A%0A%0A%0A%0A%E2%80%94+" style="color:var(--rust);text-decoration:none;border-bottom:1px solid rgba(184,58,30,.35)">Send it to us</a>
+      &middot;
+      <a href="https://thesportspage.net/ask.html" style="color:var(--steel);text-decoration:none">what makes a good question</a>
+    </p>
+  </div>
+
+  <!-- FOOTER -->
+  
+  <div class="footer" style="border-top:3px double #1a1208;padding-top:10px;margin-top:28px;font-family:monospace;font-size:11px;color:#6b5e4a">
+    <span>The Sports Page</span>
+    <span>Vol. I, No. 269 &middot; December 2026</span>
+    <span>One Question Per Issue, Answered With Numbers.</span>
+  </div>
+  <div style="text-align:center;font-family:'Roboto Mono',monospace;font-size:.58rem;color:var(--muted);letter-spacing:.08em;margin-top:.8rem">Licensed under <a href="https://thesportspage.net/license.html" style="color:var(--rust);text-decoration:none;border-bottom:1px solid rgba(184,58,30,.3)">The Sports Page License</a> &middot; Borrow it, give it back better &middot; Non-commercial, attribution required</div>
+  <div style="text-align:center;font-family:'Roboto Mono',monospace;font-size:.58rem;color:var(--muted);letter-spacing:.08em;margin-top:.25rem"><a href="https://thesportspage.net/commercial-gain-quiz.html" style="color:var(--rust);text-decoration:none;border-bottom:1px solid rgba(184,58,30,.3)">Not sure what counts as commercial? Take the 2-minute quiz &rarr;</a></div>
+
+</div>]]></content:encoded>
+      <pubDate>Fri, 25 Dec 2026 00:00:00 GMT</pubDate>
+      <guid isPermaLink="true">https://thesportspage.net/published/236-aabye-death-race.html</guid>
+    </item>
     <item>
       <title>#268: The Preseason No. 1 Finished First 3 Times in 27 Years. This Year’s Is 22nd.</title>
       <link>https://thesportspage.net/published/226-preseason-polls.html</link>
