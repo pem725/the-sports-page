@@ -93,7 +93,7 @@ window.goatcounter = { path: function (p) {
     <div class="tier-label">Tier 1 &middot; The Two-Minute Version</div>
     <h3>Abraham Wald, the bullet holes, and the planes that came home.</h3>
 
-    <p>In 1943, the U.S. Air Force had a problem. American bombers were getting shot down at unsustainable rates over Europe. The brass needed to know where to put extra armor on the planes &mdash; armor is heavy, you cannot armor everywhere &mdash; and they asked statisticians to help.</p>
+    <p>Here is the story the way everyone tells it, including the way we told it here first. In 1943, the U.S. Army Air Forces had a problem. American bombers were getting shot down at unsustainable rates over Europe. The brass needed to know where to put extra armor on the planes &mdash; armor is heavy, you cannot armor everywhere &mdash; and they asked statisticians to help.</p>
 
     <p>The statisticians at the Statistical Research Group at Columbia were handed a stack of diagrams showing the bullet hole patterns on every bomber that had returned from a mission. The pattern was clear: holes everywhere on the wings, the fuselage, the tail. <em>Almost no holes</em> on the engines or the cockpit. The natural recommendation: armor the wings, fuselage, and tail. That is where the planes were getting hit.</p>
 
@@ -104,6 +104,25 @@ window.goatcounter = { path: function (p) {
     <p>This is survivorship bias. <strong>When you look at the people, teams, products, or strategies that made it, you are looking at a sample that has been pre-filtered by the very thing you are trying to study.</strong> The losers are not in your data because they did not survive to be measured.</p>
 
     <p>In sports it shows up constantly. The aging curve you read about? It is a chart of the players who lasted long enough to age. The "successful coach" book that tells you what successful coaches do? Almost certainly applies just as well to a long list of failed coaches who did exactly the same things. The "great teams have great chemistry" piece is written about teams that won. We do not interview the bad teams about how their chemistry was equally great.</p>
+  </div>
+
+  <div class="tier deeper">
+    <div class="tier-label">What Wald Actually Did</div>
+    <h3>The real story is better statistics than the legend.</h3>
+
+    <p>We owe you a correction. Read what Wald actually wrote, and two parts of the famous story fall away. No document records the brass pointing at the holes or Wald telling them to armor the engines. That exchange first shows up 37 years later, in a colleague&rsquo;s memory (W. Allen Wallis, writing in 1980). And Wald never told anyone what to armor. One historian of the episode puts it bluntly: Wald &ldquo;says nothing about what the military should do.&rdquo;</p>
+
+    <p>So what did he do? In 1943 he wrote eight memos for the Applied Mathematics Panel, a civilian wartime research body. They were never published in his lifetime. In them he built a <strong>method</strong>: start from the hits on the planes that came home, and estimate how likely a hit in each area was to bring a plane down.</p>
+
+    <p>That is a bigger idea than &ldquo;remember the planes that didn&rsquo;t come back.&rdquo; Notice what it needs. You cannot see the missing planes, so you have to say something about them, out loud. Wald said it plainly. Hits land on each part in proportion to its size. Every lost plane was lost to enemy fire. A second hit is as dangerous as the first. Grant him those, and the missing planes stop being a hole in the data. They become a number you can estimate.</p>
+
+    <p>His worked example used made-up numbers: 400 planes go out and 359 come back. In that example, a single hit to the engines brought a plane down about <strong>39 times in 100</strong>, and a hit to the fuselage about <strong>5 times in 100</strong>. The engines came out as the weak spot. Those numbers were invented to show the arithmetic; the method was the real thing, and analysts later used it on data from Korea and Vietnam.</p>
+
+    <p>Here is the lesson the legend leaves out. <strong>You can correct for survivorship, but only by saying how the losses happened.</strong> Every correction rests on an assumption about the cases you cannot see. If hits did not land evenly, Wald&rsquo;s answer would be off by just that much. A fix that hides its assumption is no fix at all. A fix that states it is something you can argue with.</p>
+
+    <p>One more turn of the screw. The memos almost did not survive either. In 1980 Wallis handed a box of old wartime papers to an analyst at the Center for Naval Analyses, and Wald&rsquo;s memos were the part that got kept and reprinted. The most famous survivorship story we have reached us because one bundle of paper survived.</p>
+
+    <p class="sources" style="font-size:13px;color:#6b5e4a">Sources: Wald&rsquo;s memos, reprinted as <em>A Method of Estimating Plane Vulnerability Based on Damage of Survivors</em>, Center for Naval Analyses CRC 432 (July 1980); Marc Mangel and Francisco Samaniego, &ldquo;Abraham Wald&rsquo;s Work on Aircraft Survivability,&rdquo; <em>Journal of the American Statistical Association</em> 79 (1984): 259&ndash;267; Bill Casselman, &ldquo;The Legend of Abraham Wald,&rdquo; American Mathematical Society Feature Column (June 2016).</p>
   </div>
 
   <div class="tier deeper">
