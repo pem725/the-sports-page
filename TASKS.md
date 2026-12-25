@@ -592,6 +592,12 @@ strength, scope and awareness.
   each into descriptive, prescriptive or predictive. Then the hard part: 10 titles in 12
   seasons (1964-75) is a sample of one program. What did his assistants and imitators do
   with the same advice? College basketball, so it fits the CBB volunteers below.
+- **Lou Holtz and Nick Saban** (editor, 12/25: "consummate scholars and students of their
+  craft. Always have to be learning"). Holtz's sayings (what's important now; do right, do
+  your best, treat others well) and Saban's "the process" get the same four questions. Already
+  measured in Issue 196 (coaching trees): Holtz sent 11 assistants to first head jobs, and they
+  did 1.3 games in 100 worse than their programs had; Saban's seven did 5 better. Both are too
+  few to call. The "always learning" claim is the curiosity question below.
 - **Curiosity** (Kashdan's work): is there any sports measure of exploration, such as a
   player adding a skill or a coach changing a scheme, and does it predict anything?
 
