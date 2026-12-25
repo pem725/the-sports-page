@@ -653,7 +653,7 @@ stays public by design and is linked from the board, not locked by it.
 
 Added 2026-10-15 on the editor's ask to make the Odds Board "more permanent and
 available" without adding clutter. `assets/sitenav.js` injects one slim bar
-under the masthead — **Home · What to Watch · Odds Board · Pool Desk · Ask The
+under the masthead — **Home · What to Watch · Odds Board · Pool Desk · Primers · Ask The
 Sports Page · Subscribe** (About moved to the homepage footer on 2026-11-07 to make
 room for the Game Watch Guide) — pinned to the top as the reader scrolls. **Subscribe is a
 toggle, not a link:** it drops the Buttondown form and the scan-to-subscribe code
@@ -669,6 +669,8 @@ rebuilds keep it. Issue pages do NOT carry it; they keep their own back link.
 
 **The bar is where a new permanent feature goes.** Only something a reader
 returns to earns a button, and six is the ceiling — past that, cut something.
+The editor went to seven on 2026-12-25 to add Primers; phones under 430 px get tighter
+padding (never smaller type), so the row fits on one line down to 360 px.
 
 **Links: our own pages open in the same tab; another site opens a new one.** Set by the
 editor 2026-11-13, reversing the June rule that sent every link to a new tab (those tabs were
