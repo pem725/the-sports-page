@@ -592,6 +592,10 @@ strength, scope and awareness.
   each into descriptive, prescriptive or predictive. Then the hard part: 10 titles in 12
   seasons (1964-75) is a sample of one program. What did his assistants and imitators do
   with the same advice? College basketball, so it fits the CBB volunteers below.
+  **Holtz rides along in the same piece** (editor, 12/25): his sayings get the same sort.
+  Check every attribution first; "Life is 10% what happens to you" is pinned on Holtz but
+  is probably Charles Swindoll's, and a misattributed quote is itself a survivorship story
+  (the famous name survives, the author does not).
 - **Lou Holtz and Nick Saban** (editor, 12/25: "consummate scholars and students of their
   craft. Always have to be learning"). Holtz's sayings (what's important now; do right, do
   your best, treat others well) and Saban's "the process" get the same four questions. Already
