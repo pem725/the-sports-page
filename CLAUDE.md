@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What This Is
 
-**The Sports Page** — a daily sports statistics newsletter at https://thesportspage.net/. Each issue takes one strange, extreme, or counterintuitive stat and explains what it actually means. Goal: 231 issues remaining of 500
+**The Sports Page** — a daily sports statistics newsletter at https://thesportspage.net/. Each issue takes one strange, extreme, or counterintuitive stat and explains what it actually means. Goal: 230 issues remaining of 500
 
 ## Repository Structure
 
@@ -1602,9 +1602,9 @@ Editorial broadsheet aesthetic (aged newsprint, NOT tech blog):
 
 ## Current State (update this when publishing)
 
-Published: 269 issues (#1-269)
-Queue: 5 articles ready (088-sorsby-supplemental-bet, 104-payroll-explosion-arms-race, 206-rivalry-leverage, 235-big-ten-ncaa-money, _TEMPLATE)
+Published: 270 issues (#1-270)
+Queue: 4 articles ready (088-sorsby-supplemental-bet, 104-payroll-explosion-arms-race, 206-rivalry-leverage, _TEMPLATE)
 Concept primers: 29 published (latest: concepts/nash-equilibrium.html, Concept No. 29)
 Reserve: 2 evergreen pieces (incl. sunday-recap-template.html)
-Goal: 231 issues remaining of 500
-Last published: Issue #269 — "The Death Race Stops Most Runners. It Couldn’t Stop Him at 62." (236-aabye-death-race.html) on December 25, 2026
+Goal: 230 issues remaining of 500
+Last published: Issue #270 — "Did the Big Ten Pass the NCAA? Once, When March Madness Was Canceled." (235-big-ten-ncaa-money.html) on December 26, 2026
