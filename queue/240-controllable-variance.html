@@ -1,0 +1,314 @@
+<!-- PUBLISH-META
+topic: NFL
+decay: slow
+tags: NFL:nfl, Turnovers, Regression to the Mean, Methods
+receipt: scripts/receipts/240-controllable-variance.py
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Sports Page — Turnovers Swing a Third of Every Game. Most of That Edge Never Comes Back.</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Roboto+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink:    #1a1208;
+  --cream:  #f5f0e8;
+  --aged:   #e0d8c5;
+  --rust:   #b83a1e;
+  --steel:  #2c4a6e;
+  --gold:   #c9962a;
+  --muted:  #6b5e4a;
+  --div:    #c8b99a;
+  --card:   #ede5d2;
+  --green:  #2a6e3f;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--aged);color:var(--ink);font-family:'Libre Baskerville',Georgia,serif;font-size:16px;line-height:1.72;padding:1.5rem 1rem 3rem}
+
+.masthead{max-width:820px;margin:0 auto;text-align:center;border-top:4px solid var(--ink);padding:.5rem 0 0}
+.kicker{font-family:'Roboto Mono',monospace;font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.title{font-family:'Playfair Display',serif;font-size:clamp(2rem,5vw,3.2rem);font-weight:700;line-height:1.1;letter-spacing:.04em;text-transform:uppercase;margin:.1rem 0}
+.tagline{font-family:'Playfair Display',serif;font-style:italic;font-size:.95rem;color:var(--muted);margin:.2rem 0 .4rem}
+.datebar{display:flex;justify-content:space-between;font-family:'Roboto Mono',monospace;font-size:.65rem;color:var(--muted);letter-spacing:.1em;border-top:1px solid var(--ink);border-bottom:3px double var(--ink);padding:.3rem 0;margin-top:.3rem}
+
+.paper{max-width:820px;margin:.8rem auto 0;background:var(--cream);padding:2.5rem 3rem 2.8rem;box-shadow:0 6px 40px rgba(0,0,0,.2);border:1px solid var(--div)}
+@media(max-width:600px){.paper{padding:1.6rem 1.4rem}}
+
+.hed{font-family:'Playfair Display',serif;font-size:clamp(2rem,5vw,3.1rem);font-weight:900;line-height:1.12;margin-bottom:.4rem}
+.hed em{color:var(--rust);font-style:italic}
+.deck{font-family:'Libre Baskerville',serif;font-style:italic;font-size:1.1rem;color:var(--muted);border-left:3px solid var(--rust);padding-left:.9rem;margin:.8rem 0 1.2rem;line-height:1.5}
+.byline{font-family:'Roboto Mono',monospace;font-size:.68rem;letter-spacing:.1em;color:var(--muted);text-transform:uppercase;margin-bottom:1.4rem}
+
+.stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--div);border:1px solid var(--div);margin:0 0 1.8rem}
+@media(max-width:460px){.stat-row{grid-template-columns:1fr 1fr}}
+.sc{background:var(--card);padding:1rem .8rem;text-align:center}
+.sc .v{font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:900;line-height:1}
+.sc .v.bad{color:var(--rust)}.sc .v.now{color:var(--steel)}.sc .v.good{color:var(--green)}
+.sc .l{font-family:'Roboto Mono',monospace;font-size:.63rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:.25rem}
+
+.sh{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;border-bottom:2px solid var(--rust);padding-bottom:.2rem;margin:2rem 0 1rem}
+
+.pull{border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);padding:.9rem 0;margin:1.8rem 0;text-align:center}
+.pull p{font-family:'Playfair Display',serif;font-size:1.35rem;font-weight:700;font-style:italic;color:var(--steel);line-height:1.45}
+.pull cite{font-family:'Roboto Mono',monospace;font-size:.65rem;color:var(--muted);letter-spacing:.1em;display:block;margin-top:.5rem}
+
+p{margin-bottom:1rem}
+p:last-child{margin-bottom:0}
+
+.footer{border-top:3px double var(--ink);padding-top:.7rem;margin-top:2rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.3rem;font-family:'Roboto Mono',monospace;font-size:.63rem;color:var(--muted);letter-spacing:.07em}
+hr{border:none;border-top:1px solid var(--div);margin:1.5rem 0}
+.skip-link{position:absolute;top:-40px;left:0;background:var(--ink);color:var(--cream);padding:.5rem 1rem;z-index:100;font-family:"Roboto Mono",monospace;font-size:.75rem;transition:top .2s}.skip-link:focus{top:0}
+
+/* Concept-primer (i) component — see /concepts/ */
+.cc{position:relative;display:inline-block;white-space:nowrap}
+.cc-i{display:inline-flex;align-items:center;justify-content:center;width:1.05em;height:1.05em;margin-left:.2em;border-radius:50%;border:1.4px solid var(--gold);background:transparent;color:var(--gold);font-family:'Playfair Display',serif;font-size:.7em;font-weight:700;font-style:italic;text-decoration:none;line-height:1;cursor:help;vertical-align:.18em;transition:background .15s,color .15s}
+.cc-i::before{content:"i"}
+.cc-i:hover,.cc-i:focus{background:var(--gold);color:var(--cream);outline:none}
+.cc[data-preview]:hover::after,.cc[data-preview]:focus-within::after{content:attr(data-preview);position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);background:var(--ink);color:var(--cream);font-family:'Roboto Mono',monospace;font-style:normal;font-weight:400;font-size:.72rem;line-height:1.55;letter-spacing:.02em;padding:.65rem .85rem;border-radius:3px;box-shadow:0 4px 14px rgba(0,0,0,.25);width:min(280px,calc(100vw - 2rem));white-space:normal;text-align:left;z-index:50;pointer-events:none}
+@media(max-width:520px){.cc[data-preview]:hover::after{left:0;transform:none}}
+.watch{border:2px solid var(--steel);background:var(--card);padding:1.1rem 1.4rem;margin:2rem 0 0}
+.watch-label{font-family:'Roboto Mono',monospace;font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:var(--steel);font-weight:600;margin-bottom:.6rem}
+.w-yday{font-size:.86rem !important;line-height:1.6;background:var(--cream);border-left:3px solid var(--gold);padding:.5rem .7rem;margin:0 0 .8rem !important}
+.w-ylab{font-family:'Roboto Mono',monospace;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-right:.4rem}
+.w-row{border-top:1px solid var(--div);padding:.55rem 0}
+.w-row:first-of-type{border-top:none;padding-top:0}
+.w-sport{font-family:'Roboto Mono',monospace;font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;color:var(--rust);font-weight:600}
+.w-game{font-size:1rem;line-height:1.4;margin:.1rem 0 .2rem}
+.w-time{font-family:'Roboto Mono',monospace;font-size:.7rem;color:var(--muted);margin-left:.5rem}
+.w-why{font-size:.86rem;line-height:1.6;color:var(--ink)}
+.watch-note{font-size:.74rem;color:var(--muted);line-height:1.55;border-top:1px solid var(--div);padding-top:.5rem;margin:.7rem 0 0 !important}
+.box{background:var(--ink);color:#c8b99a;padding:1.4rem 1.6rem;margin:1.8rem 0}
+.box h3{font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:700;color:var(--cream);margin-bottom:.7rem}
+.box p{font-size:.9rem;line-height:1.65;margin-bottom:.7rem}
+.box p:last-child{margin-bottom:0}
+.chart{width:100%;height:auto;display:block}
+
+.hed-glyph{display:inline-flex;align-items:center;vertical-align:-0.08em;margin-right:.44rem}
+.hed-glyph svg{width:.66em;height:.51em}
+</style>
+<!-- Open Graph + Twitter Card -->
+<meta property="og:title" content="Turnovers Swing a Third of Every Game. Most of That Edge Never Comes Back.">
+<meta property="og:description" content="What should a football team work on to win the games it has not played yet? Turnovers explain 31 of every 100 points of a game&rsquo;s margin, but teams keep only 16 in 100 of a turnover edge. Ordinary downs keep 51.">
+<meta property="og:url" content="https://thesportspage.net/published/240-controllable-variance.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="The Sports Page">
+<meta property="og:image" content="https://thesportspage.net/assets/og/240-controllable-variance.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Turnovers Swing a Third of Every Game. Most of That Edge Never Comes Back.">
+<meta name="twitter:description" content="What should a football team work on to win the games it has not played yet? Turnovers explain 31 of every 100 points of a game&rsquo;s margin, but teams keep only 16 in 100 of a turnover edge. Ordinary downs keep 51.">
+<meta name="twitter:image" content="https://thesportspage.net/assets/og/240-controllable-variance.png">
+<script>
+/* Collapse the GitHub Pages path namespace into the custom domain's. Half of all
+   recorded traffic arrived as /the-sports-page/... because the site answers on
+   both pem725.github.io/the-sports-page and thesportspage.net, and GoatCounter
+   counted them as different pages. Also folds /index.html into /. */
+window.goatcounter = { path: function (p) {
+  return (p.replace(/^\/the-sports-page/, '').replace(/\/index\.html$/, '/')) || '/';
+} };
+</script>
+<script data-goatcounter="https://thesportspage.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>addEventListener('load',function(){var s=document.createElement('script');s.src='https://static.cloudflareinsights.com/beacon.min.js';s.setAttribute('data-cf-beacon','{"token": "7992ee8f5e134982b2c06f6268da0670"}');document.head.appendChild(s)})</script>
+
+</head>
+<body>
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<!-- MASTHEAD -->
+<div class="masthead">
+  <div class="kicker">Pro Football &middot; What Teams Control, 2026</div>
+  <div class="title"><a href="https://thesportspage.net/" style="color:inherit;text-decoration:none"><style>@media(max-width:520px){img[data-emblem]{display:block!important;height:1.25em!important;margin:0 auto .2rem!important}}</style><img data-emblem src="https://thesportspage.net/assets/logo-badge.png" srcset="https://thesportspage.net/assets/logo-badge.png 1x, https://thesportspage.net/assets/logo-badge@2x.png 2x" alt="" width="40" height="40" style="display:inline-block;height:1.05em;width:auto;vertical-align:-.17em;margin-right:.28em;border:none">The Sports Page</a></div>
+  <div class="tagline">Making the numbers mean something since the first pitch</div>
+  <div class="datebar">
+    <span>Vol. I, No. 271</span>
+    <span>December 28, 2026</span>
+    <span>Free and Family-Friendly</span>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav style="max-width:820px;margin:.4rem auto 0;font-family:'Roboto Mono',monospace;font-size:.7rem;letter-spacing:.08em"><a href="https://thesportspage.net/" style="color:var(--rust);text-decoration:none;border-bottom:1px solid rgba(184,58,30,.3)">&larr; Back to Archive</a></nav>
+
+<!-- PAPER -->
+<div id="main-content" class="paper">
+
+  <h1 class="hed"><span class="hed-glyph" style="color:var(--steel)" title="NFL"><svg class="tg" width="26" height="20" viewBox="0 0 26 20" aria-hidden="true"><ellipse cx="13" cy="10" rx="10.6" ry="6.1" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10 10h6" stroke="currentColor" stroke-width="1.7"/></svg></span>Turnovers Swing a Third of Every Game. <em>Most of That Edge Never Comes Back.</em></h1>
+
+  <div class="deck">What should a football team work on if it wants to win the games it has not played yet? Not turnovers. They explain about <span data-claim="to_game">31</span> of every 100 points of a game&rsquo;s margin. But a team keeps only about <span data-claim="to_kept">16</span> in 100 of its turnover edge in its other games. Success on ordinary plays keeps <span data-claim="succ_kept">51</span>.</div>
+
+  <div class="byline">By The Sports Page &middot; 5,790 NFL games, two questions each</div>
+
+  <div class="stat-row">
+    <div class="sc"><div class="v bad"><span data-claim="to_kept">16</span></div><div class="l">in 100 of a turnover edge kept</div></div>
+    <div class="sc"><div class="v good"><span data-claim="succ_kept">51</span></div><div class="l">in 100 of an ordinary-down edge kept</div></div>
+    <div class="sc"><div class="v now"><span data-claim="pen_game">1</span></div><div class="l">in 100 points that penalties explain</div></div>
+  </div>
+
+  <p>Sunday the Jets beat the Patriots 34&ndash;0. You probably heard about one Patriots lineman drew three 15-yard flags in the first quarter. You probably did not hear this: The turnover battle was even, one apiece. The Jets won by 34 points on plain, ordinary plays: 450 yards to 97, and 32 first downs to 5.</p>
+
+  <p>Most fans think turnovers and penalties are about discipline. They are the things a coach yells about, so they feel like the things a coach can fix. So we asked every part of a football game two questions. <strong>Does it move the score?</strong> And <strong>does it come back?</strong> A part that moves the score but never comes back is weather. You can&rsquo;t plan around weather. What you will get from this: a two-question test for any stat a broadcast puts on your screen.</p>
+
+  <h2 class="sh">Two questions, six parts of the game</h2>
+
+  <p>We took every NFL regular-season game from 2015 to 2025: <span data-claim="team_games">5,790</span> team-games. For each one we counted what each team did minus what its opponent did. We counted six things: turnovers, sacks, third downs, plays of 20 yards or more, penalty yards, and the share of plays that kept a drive on schedule. That last one is called <strong>success rate</strong>. It is the boring stuff: four yards on first down, a short catch on third and three.</p>
+
+  <p>The first question is easy. Turnovers move the score a lot. One turnover is worth about <span data-claim="pts_per_turnover">3.4</span> points, even after you hold the other five parts fixed. Notice how close turnovers come to the top of the left side of the chart.</p>
+
+  <p>The second question is the one nobody asks. We split each team&rsquo;s season in half: odd weeks and even weeks. Then we took the top quarter of the league in one half, and the bottom quarter. How much of the gap between them was still there in the other half?</p>
+
+  <figure style="margin:1.6rem 0">
+<svg class="chart" viewBox="0 0 760 350" width="760" height="350" role="img" aria-label="Two bar charts. Left: share of one game's point margin each part explains. Right: share of a team's edge it still holds in the other half of the season. Turnovers explain 31 percent of a game but keep 16 percent; success on ordinary plays explains 37 percent and keeps 51 percent; penalty yards explain 1 percent." font-family="'Roboto Mono',monospace">
+<rect width="760" height="350" fill="#f5f0e8"/>
+<text x="205" y="22" font-size="13" font-weight="600" fill="#1a1208">Moves one game</text>
+<text x="205" y="40" font-size="11" fill="#6b5e4a">% of the point margin it explains</text>
+<text x="495" y="22" font-size="13" font-weight="600" fill="#1a1208">Comes back</text>
+<text x="495" y="40" font-size="11" fill="#6b5e4a">% of the edge kept, other half</text>
+<line x1="205.0" y1="58" x2="205.0" y2="304" stroke="#c8b99a" stroke-width="1"/>
+<text x="205.0" y="320" font-size="10.5" fill="#6b5e4a" text-anchor="middle">0</text>
+<line x1="278.3" y1="58" x2="278.3" y2="304" stroke="#c8b99a" stroke-width="1"/>
+<text x="278.3" y="320" font-size="10.5" fill="#6b5e4a" text-anchor="middle">20</text>
+<line x1="351.7" y1="58" x2="351.7" y2="304" stroke="#c8b99a" stroke-width="1"/>
+<text x="351.7" y="320" font-size="10.5" fill="#6b5e4a" text-anchor="middle">40</text>
+<line x1="425.0" y1="58" x2="425.0" y2="304" stroke="#c8b99a" stroke-width="1"/>
+<text x="425.0" y="320" font-size="10.5" fill="#6b5e4a" text-anchor="middle">60</text>
+<line x1="495.0" y1="58" x2="495.0" y2="304" stroke="#c8b99a" stroke-width="1"/>
+<text x="495.0" y="320" font-size="10.5" fill="#6b5e4a" text-anchor="middle">0</text>
+<line x1="568.3" y1="58" x2="568.3" y2="304" stroke="#c8b99a" stroke-width="1"/>
+<text x="568.3" y="320" font-size="10.5" fill="#6b5e4a" text-anchor="middle">20</text>
+<line x1="641.7" y1="58" x2="641.7" y2="304" stroke="#c8b99a" stroke-width="1"/>
+<text x="641.7" y="320" font-size="10.5" fill="#6b5e4a" text-anchor="middle">40</text>
+<line x1="715.0" y1="58" x2="715.0" y2="304" stroke="#c8b99a" stroke-width="1"/>
+<text x="715.0" y="320" font-size="10.5" fill="#6b5e4a" text-anchor="middle">60</text>
+<text x="193" y="85.0" font-size="12" fill="#1a1208" text-anchor="end" font-weight="600">Success on ordinary plays</text>
+<rect x="205.0" y="72" width="133.9" height="18" fill="#2c4a6e" opacity="0.95"/>
+<line x1="330.7" y1="81.0" x2="347.4" y2="81.0" stroke="#1a1208" stroke-width="1.4"/>
+<line x1="330.7" y1="76.0" x2="330.7" y2="86.0" stroke="#1a1208" stroke-width="1.4"/>
+<line x1="347.4" y1="76.0" x2="347.4" y2="86.0" stroke="#1a1208" stroke-width="1.4"/>
+<text x="353.4" y="85.0" font-size="11.5" fill="#1a1208">37</text>
+<rect x="495.0" y="72" width="185.7" height="18" fill="#2c4a6e" opacity="0.95"/>
+<line x1="651.6" y1="81.0" x2="713.3" y2="81.0" stroke="#1a1208" stroke-width="1.4"/>
+<line x1="651.6" y1="76.0" x2="651.6" y2="86.0" stroke="#1a1208" stroke-width="1.4"/>
+<line x1="713.3" y1="76.0" x2="713.3" y2="86.0" stroke="#1a1208" stroke-width="1.4"/>
+<text x="719.3" y="85.0" font-size="11.5" fill="#1a1208">51</text>
+<text x="193" y="125.0" font-size="12" fill="#1a1208" text-anchor="end">Sacks</text>
+<rect x="205.0" y="112" width="81.2" height="18" fill="#2c4a6e" opacity="0.6"/>
+<line x1="280.1" y1="121.0" x2="292.6" y2="121.0" stroke="#1a1208" stroke-width="1.4"/>
+<line x1="280.1" y1="116.0" x2="280.1" y2="126.0" stroke="#1a1208" stroke-width="1.4"/>
+<line x1="292.6" y1="116.0" x2="292.6" y2="126.0" stroke="#1a1208" stroke-width="1.4"/>
+<text x="298.6" y="125.0" font-size="11.5" fill="#1a1208">22</text>
+<rect x="495.0" y="112" width="127.0" height="18" fill="#2c4a6e" opacity="0.6"/>
+<line x1="586.8" y1="121.0" x2="660.6" y2="121.0" stroke="#1a1208" stroke-width="1.4"/>
+<line x1="586.8" y1="116.0" x2="586.8" y2="126.0" stroke="#1a1208" stroke-width="1.4"/>
+<line x1="660.6" y1="116.0" x2="660.6" y2="126.0" stroke="#1a1208" stroke-width="1.4"/>
+<text x="666.6" y="125.0" font-size="11.5" fill="#1a1208">35</text>
+<text x="193" y="165.0" font-size="12" fill="#1a1208" text-anchor="end">Third downs</text>
+<rect x="205.0" y="152" width="99.5" height="18" fill="#2c4a6e" opacity="0.6"/>
+<line x1="296.4" y1="161.0" x2="311.2" y2="161.0" stroke="#1a1208" stroke-width="1.4"/>
+<line x1="296.4" y1="156.0" x2="296.4" y2="166.0" stroke="#1a1208" stroke-width="1.4"/>
+<line x1="311.2" y1="156.0" x2="311.2" y2="166.0" stroke="#1a1208" stroke-width="1.4"/>
+<text x="317.2" y="165.0" font-size="11.5" fill="#1a1208">27</text>
+<rect x="495.0" y="152" width="115.6" height="18" fill="#2c4a6e" opacity="0.6"/>
+<line x1="574.9" y1="161.0" x2="645.4" y2="161.0" stroke="#1a1208" stroke-width="1.4"/>
+<line x1="574.9" y1="156.0" x2="574.9" y2="166.0" stroke="#1a1208" stroke-width="1.4"/>
+<line x1="645.4" y1="156.0" x2="645.4" y2="166.0" stroke="#1a1208" stroke-width="1.4"/>
+<text x="651.4" y="165.0" font-size="11.5" fill="#1a1208">32</text>
+<text x="193" y="205.0" font-size="12" fill="#1a1208" text-anchor="end">Plays of 20+ yards</text>
+<rect x="205.0" y="192" width="65.1" height="18" fill="#2c4a6e" opacity="0.6"/>
+<line x1="264.1" y1="201.0" x2="277.0" y2="201.0" stroke="#1a1208" stroke-width="1.4"/>
+<line x1="264.1" y1="196.0" x2="264.1" y2="206.0" stroke="#1a1208" stroke-width="1.4"/>
+<line x1="277.0" y1="196.0" x2="277.0" y2="206.0" stroke="#1a1208" stroke-width="1.4"/>
+<text x="283.0" y="205.0" font-size="11.5" fill="#1a1208">18</text>
+<rect x="495.0" y="192" width="96.7" height="18" fill="#2c4a6e" opacity="0.6"/>
+<line x1="555.4" y1="201.0" x2="631.1" y2="201.0" stroke="#1a1208" stroke-width="1.4"/>
+<line x1="555.4" y1="196.0" x2="555.4" y2="206.0" stroke="#1a1208" stroke-width="1.4"/>
+<line x1="631.1" y1="196.0" x2="631.1" y2="206.0" stroke="#1a1208" stroke-width="1.4"/>
+<text x="637.1" y="205.0" font-size="11.5" fill="#1a1208">26</text>
+<text x="193" y="245.0" font-size="12" fill="#1a1208" text-anchor="end" font-weight="600">Turnovers</text>
+<rect x="205.0" y="232" width="111.8" height="18" fill="#2c4a6e" opacity="0.95"/>
+<line x1="309.7" y1="241.0" x2="324.0" y2="241.0" stroke="#1a1208" stroke-width="1.4"/>
+<line x1="309.7" y1="236.0" x2="309.7" y2="246.0" stroke="#1a1208" stroke-width="1.4"/>
+<line x1="324.0" y1="236.0" x2="324.0" y2="246.0" stroke="#1a1208" stroke-width="1.4"/>
+<text x="330.0" y="245.0" font-size="11.5" fill="#1a1208">31</text>
+<rect x="495.0" y="232" width="60.3" height="18" fill="#b83a1e" opacity="0.95"/>
+<line x1="515.1" y1="241.0" x2="591.3" y2="241.0" stroke="#1a1208" stroke-width="1.4"/>
+<line x1="515.1" y1="236.0" x2="515.1" y2="246.0" stroke="#1a1208" stroke-width="1.4"/>
+<line x1="591.3" y1="236.0" x2="591.3" y2="246.0" stroke="#1a1208" stroke-width="1.4"/>
+<text x="597.3" y="245.0" font-size="11.5" fill="#1a1208">16</text>
+<text x="193" y="285.0" font-size="12" fill="#1a1208" text-anchor="end">Penalty yards</text>
+<rect x="205.0" y="272" width="3.1" height="18" fill="#2c4a6e" opacity="0.6"/>
+<line x1="206.6" y1="281.0" x2="210.0" y2="281.0" stroke="#1a1208" stroke-width="1.4"/>
+<line x1="206.6" y1="276.0" x2="206.6" y2="286.0" stroke="#1a1208" stroke-width="1.4"/>
+<line x1="210.0" y1="276.0" x2="210.0" y2="286.0" stroke="#1a1208" stroke-width="1.4"/>
+<text x="216.0" y="285.0" font-size="11.5" fill="#1a1208">1</text>
+<rect x="495.0" y="272" width="40.0" height="18" fill="#2c4a6e" opacity="0.6"/>
+<line x1="495.0" y1="281.0" x2="576.1" y2="281.0" stroke="#1a1208" stroke-width="1.4"/>
+<line x1="495.0" y1="276.0" x2="495.0" y2="286.0" stroke="#1a1208" stroke-width="1.4"/>
+<line x1="576.1" y1="276.0" x2="576.1" y2="286.0" stroke="#1a1208" stroke-width="1.4"/>
+<text x="582.1" y="285.0" font-size="11.5" fill="#1a1208">11</text>
+<text x="193" y="342" font-size="10" fill="#6b5e4a" text-anchor="end"></text>
+<text x="205" y="342" font-size="10" fill="#6b5e4a">NFL regular seasons 2015&#8211;2025, 5,790 team-games. Lines: 95% ranges.</text>
+</svg>
+    <figcaption style="font-family:'Roboto Mono',monospace;font-size:.7rem;color:var(--muted);margin-top:.5rem;line-height:1.5">Left: how much of one game&rsquo;s point margin each part explains, alone. Right: of the gap between the league&rsquo;s top and bottom quarter in one half of a season, how much is still there in the other half.</figcaption>
+  </figure>
+
+  <p>Look at the red bar. Of the turnover gap between the best and worst teams, about <span data-claim="to_kept">16</span> in 100 shows up again. The 95% range runs from <span data-claim="to_kept_lo">5</span> to <span data-claim="to_kept_hi">26</span>. Most of it is gone; that is <span class="cc" data-preview="When a measure is part skill and part luck, the extreme results drift back toward average next time, because the luck does not repeat.">regression to the mean<a class="cc-i" href="https://thesportspage.net/concepts/regression-to-the-mean.html" aria-label="Concept primer: Regression to the Mean"></a></span>: a fumble bounces your way, then it doesn&rsquo;t.</p>
+
+  <p>Success on ordinary plays keeps about half its edge, <span data-claim="succ_kept">51</span> in 100 (range <span data-claim="succ_kept_lo">43</span> to <span data-claim="succ_kept_hi">60</span>). It also moves one game more than anything else on the list, at <span data-claim="succ_game">37</span> in 100. It is the only part of the game that is big <em>and</em> sticky.</p>
+
+  <div class="pull">
+    <p>A turnover decides a game. Four yards on first down decides a season.</p>
+    <cite>&mdash; The Sports Page</cite>
+  </div>
+
+  <h2 class="sh">What about the penalties?</h2>
+
+  <p>Penalty yards explain about <span data-claim="pen_game">1</span> in 100 points of a game&rsquo;s margin. That should surprise you. It surprised us. A flag is loud; it stops the game, and the camera finds the player. But across five thousand games, the team with more penalty yards does not lose by much more than the team with fewer. And only about <span data-claim="pen_kept">11</span> in 100 of a team&rsquo;s penalty edge comes back.</p>
+
+  <p>That does not make Sunday&rsquo;s three flags harmless. They handed the Jets 45 yards over two drives, and the first ended in a touchdown. It means that over a season, flags are a small part of why teams win, and not one a team carries from week to week.</p>
+
+  <h2 class="sh">The test that matters most</h2>
+
+  <p>The cleanest test is this. Take a team&rsquo;s success rate in half its games. It predicts the team&rsquo;s point margin in its <em>other</em> games about as well as the point margin itself does. Both correlate at <span data-claim="succ_carry_r">0.48</span> and <span data-claim="margin_carry_r">0.48</span>. Turnover margin does it at <span data-claim="to_carry_r">0.25</span>.</p>
+
+  <p>Sort teams by turnovers and you see the same thing in points. The top quarter beat the bottom quarter by <span data-claim="to_gap1">11</span> points a game in one half of a season, and by <span data-claim="to_gap2">4.5</span> in the other. Sort them by success rate and the gap goes from <span data-claim="succ_gap1">14</span> to <span data-claim="succ_gap2">8.6</span>. Some of each lead is luck. Much more of the ordinary-down lead is real.</p>
+
+  <div class="box">
+    <h3>How we measured it, and where it can fool you</h3>
+    <p>Data: the nflverse play-by-play, every regular-season game 2015&ndash;2025. Each number is a team&rsquo;s count minus its opponent&rsquo;s in the same game. &ldquo;Moves one game&rdquo; is the share of the spread in game margins a part explains by itself (r&sup2;). &ldquo;Comes back&rdquo; compares the top and bottom quarter of teams in odd weeks with the same teams in even weeks, then the reverse, averaged. The 95% ranges come from resampling whole team-seasons. Our receipt script reruns every number on this page.</p>
+    <p>The trap is the score itself. A team that falls behind throws more, so it gets sacked and picked off more. That makes turnovers and sacks look a bit more like skill than they are, because bad teams trail more often. If anything, the true turnover number is lower than <span data-claim="to_kept">16</span>.</p>
+    <p>This builds on Issue #181, which found that a season&rsquo;s turnover margin barely predicts the next season&rsquo;s. Here we ask the same question inside one season, and line up every part of the game beside it.</p>
+  </div>
+
+  <h2 class="sh">What to take home</h2>
+
+  <p>When a stat shows up on your screen, ask it two questions. How much does it move the game? And does it come back? Turnovers pass the first test and fail the second. Penalties fail both. The boring plays pass both. Watch the plays nobody replays. That is where next week&rsquo;s game is being won.</p>
+
+  <!-- ASK BLOCK -- keep this in every issue. Reader questions are the best input we get. -->
+  <div style="border-top:1px solid var(--div);border-bottom:1px solid var(--div);padding:.9rem 0;margin:2rem 0 0;text-align:center">
+    <p style="font-family:'Roboto Mono',monospace;font-size:.68rem;letter-spacing:.06em;color:var(--muted);margin:0">
+      Argued about something you could not settle?
+      <a href="mailto:ideas@thesportspage.net?subject=The+Sports+Page+%E2%80%94+A+Reader+Asks&body=Here+is+something+I+have+argued+about+and+cannot+settle%3A%0A%0A%0A%0AWhy+it+bugs+me%3A%0A%0A%0A%0A%E2%80%94+" style="color:var(--rust);text-decoration:none;border-bottom:1px solid rgba(184,58,30,.35)">Send it to us</a>
+      &middot;
+      <a href="https://thesportspage.net/ask.html" style="color:var(--steel);text-decoration:none">what makes a good question</a>
+    </p>
+  </div>
+
+  <!-- FOOTER -->
+  <!-- WATCH_BLOCK -->
+  <div class="footer">
+    <span>The Sports Page</span>
+    <span>Vol. I, No. 271 &middot; December 28, 2026</span>
+    <span>One Question Per Issue, Answered With Numbers.</span>
+  </div>
+  <div style="text-align:center;font-family:'Roboto Mono',monospace;font-size:.58rem;color:var(--muted);letter-spacing:.08em;margin-top:.8rem">Licensed under <a href="https://thesportspage.net/license.html" style="color:var(--rust);text-decoration:none;border-bottom:1px solid rgba(184,58,30,.3)">The Sports Page License</a> &middot; Borrow it, give it back better &middot; Non-commercial, attribution required</div>
+  <div style="text-align:center;font-family:'Roboto Mono',monospace;font-size:.58rem;color:var(--muted);letter-spacing:.08em;margin-top:.25rem"><a href="https://thesportspage.net/commercial-gain-quiz.html" style="color:var(--rust);text-decoration:none;border-bottom:1px solid rgba(184,58,30,.3)">Not sure what counts as commercial? Take the 2-minute quiz &rarr;</a></div>
+
+</div>
+
+<!-- SHARE SECTION will be injected here at publish time -->
+
+</body>
+</html>
