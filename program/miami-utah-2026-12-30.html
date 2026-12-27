@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Game Program: Miami vs. Utah</title>
+<meta name="description" content="The Sports Page game program for Miami vs. Utah, College Football Playoff quarterfinal at the Fiesta Bowl, Dec. 30, 2026: the bottom line, three things to know, the tells, and players to watch.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../assets/favicon.ico">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Roboto+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1a1208;--cream:#f5f0e8;--aged:#e0d8c5;--rust:#b83a1e;--steel:#2c4a6e;--gold:#c9962a;--muted:#6b5e4a;--h:#cc0000;--a:#005030;--p:#0c2340;--rule:#cfc5ad}
+*{box-sizing:border-box}
+body{margin:0;background:var(--aged);color:var(--ink);font-family:'Libre Baskerville',Georgia,serif;font-size:16px;line-height:1.6}
+.paper{max-width:900px;margin:0 auto;background:var(--cream);padding:28px 32px 40px;box-shadow:0 0 0 1px var(--rule)}
+a{color:var(--steel)}
+.cover{border:3px double var(--ink);padding:22px 18px;text-align:center}
+.kick{font-family:'Roboto Mono',monospace;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.cover h1{font-family:'Playfair Display',serif;font-weight:900;font-size:clamp(36px,7vw,60px);line-height:1.02;margin:10px 0 6px}
+.cover h1 .at{font-style:italic;font-weight:400;font-size:.6em;color:var(--muted)}
+.cover .h{color:var(--h)} .cover .a{color:var(--a)}
+.cover .sub{font-family:'Playfair Display',serif;font-style:italic;font-size:20px;margin:4px 0 14px}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);margin-top:14px}
+.facts div{padding:8px 6px;border-right:1px solid var(--rule)} .facts div:last-child{border-right:0}
+.facts b{display:block;font-family:'Roboto Mono',monospace;font-size:19px}
+.facts span{font-family:'Roboto Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.price{font-family:'Roboto Mono',monospace;font-size:12px;color:var(--muted);margin-top:8px}
+.ded{display:none;margin:16px 0 0;padding:12px 16px;border:1px solid var(--p);background:#fbf1ef;font-family:'Playfair Display',serif;font-style:italic;font-size:19px;text-align:center;color:var(--p)}
+.bluf{background:var(--ink);color:var(--cream);padding:18px 20px;margin:22px 0 8px}
+.bluf .bn{font-family:'Roboto Mono',monospace;font-size:54px;font-weight:600;line-height:1;color:var(--gold)}
+.bluf .bn small{font-size:15px;font-weight:400;color:var(--cream);margin-left:8px}
+.bluf p{margin:10px 0 0;font-size:17px}
+.split{display:flex;height:14px;margin-top:14px;font-size:0}
+.split i{display:block;height:100%}
+.splitlab{display:flex;justify-content:space-between;font-family:'Roboto Mono',monospace;font-size:12px;margin-top:4px;color:#d9cfbb}
+h2{font-family:'Playfair Display',serif;font-weight:900;font-size:30px;margin:38px 0 4px;border-bottom:2px solid var(--ink);padding-bottom:4px}
+h2 small{font-family:'Roboto Mono',monospace;font-size:12px;font-weight:400;letter-spacing:.12em;text-transform:uppercase;color:var(--rust);display:block}
+h3{font-family:'Playfair Display',serif;font-size:22px;margin:0 0 6px;line-height:1.2}
+.pt{display:grid;grid-template-columns:230px 1fr;gap:20px;padding:18px 0;border-bottom:1px solid var(--rule)}
+.pt .lab{font-family:'Roboto Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--rust)}
+.pt p{margin:6px 0}
+.pt p b{font-family:'Roboto Mono',monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.big{font-family:'Roboto Mono',monospace;font-size:46px;font-weight:600;line-height:1;color:var(--p)}
+.big small{display:block;font-size:12px;font-weight:400;color:var(--muted);margin-top:6px;line-height:1.35}
+svg text{font-family:'Roboto Mono',monospace}
+.ledger{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:14px}
+.ledger div{border:1px solid var(--ink);padding:12px;background:#fffdf7}
+.ledger b{font-family:'Roboto Mono',monospace;font-size:28px;display:block;color:var(--p);line-height:1.1}
+.ledger p{margin:6px 0 0;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin-top:14px}
+.card{border:2px solid var(--ink);background:#fffdf7;display:flex;flex-direction:column}
+.card .band{padding:6px 10px;color:#fff;font-family:'Roboto Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;display:flex;justify-content:space-between}
+.card.H .band{background:var(--h)} .card.A .band{background:var(--a)}
+.card .body{padding:10px 12px;display:flex;flex-direction:column;flex:1}
+.card .nm{font-family:'Playfair Display',serif;font-weight:900;font-size:22px;line-height:1.05}
+.card .line{font-family:'Roboto Mono',monospace;font-size:12px;margin:6px 0;color:var(--muted)}
+.card .cw{font-size:13.5px;line-height:1.45;margin-top:auto}
+.score{display:grid;grid-template-columns:110px repeat(6,1fr);border:2px solid var(--ink);margin-top:12px;font-family:'Roboto Mono',monospace}
+.score div{border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:6px 4px;text-align:center}
+.score .h{background:var(--ink);color:var(--cream);font-size:11px;letter-spacing:.1em}
+.score input{width:100%;font:inherit;font-size:18px;text-align:center;border:0;background:transparent}
+.score .tot{font-weight:600;font-size:18px}
+.live{display:block;margin:18px 0 0;padding:12px 16px;background:var(--steel);color:#fff;text-decoration:none;font-family:'Roboto Mono',monospace;font-size:14px}
+.live b{color:var(--gold)}
+.note{font-size:13px;color:var(--muted)}
+.foot{margin-top:40px;border-top:3px double var(--ink);padding-top:10px;font-size:13px;color:var(--muted)}
+.foot p{margin:6px 0}
+@media (max-width:640px){.paper{padding:16px}.facts{grid-template-columns:repeat(2,1fr)}.facts div:nth-child(2){border-right:0}.pt{grid-template-columns:1fr;gap:8px}.bluf .bn{font-size:44px}.score{grid-template-columns:70px repeat(6,1fr)}.score input{font-size:15px}}
+.alert{margin:16px 0 0;padding:12px 16px;border:2px solid var(--rust);background:#fbf1ef;font-size:14.5px}
+.alert b{font-family:'Roboto Mono',monospace;font-size:12px;letter-spacing:.06em}
+.trio{display:flex;gap:10px;align-items:flex-start}
+.trio div{flex:1;text-align:center;border-top:3px solid var(--rule);padding-top:4px}
+.trio b{display:block;font-family:'Roboto Mono',monospace;font-size:34px;font-weight:600;line-height:1.1}
+.trio span{font-family:'Roboto Mono',monospace;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.trio .w{border-color:var(--p)} .trio .w b{color:var(--p)} .trio .l b{color:#a89f8c}
+.gene{margin-top:16px;border:2px solid var(--ink);background:#fffdf7;padding:14px 16px}
+.gene h3{margin:0 0 4px}
+.tdbars{margin-top:4px}
+.tdbars .row{display:grid;grid-template-columns:120px 1fr 44px;align-items:center;gap:6px;font-family:'Roboto Mono',monospace;font-size:11px;margin:3px 0}
+.tdbars .bar{height:12px;background:var(--rule)} .tdbars .bar i{display:block;height:100%}
+.tdbars .grp{font-family:'Roboto Mono',monospace;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:8px}
+.clock{border-collapse:collapse;font-family:'Roboto Mono',monospace;font-size:14px;margin:10px 0 4px;width:100%;max-width:520px}
+.clock th{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:400;text-align:right;padding:4px 8px;border-bottom:1px solid var(--ink)}
+.clock th:first-child,.clock td:first-child{text-align:left}
+.clock td{padding:5px 8px;text-align:right;border-bottom:1px solid var(--rule)}
+.clock tr.gap td{border-bottom:2px solid var(--ink)}
+.clock td.hot{font-weight:600;color:var(--rust)}
+.tl{margin:12px 0 0;padding:0;list-style:none;border-left:3px solid var(--ink)}
+.tl li{padding:6px 0 10px 14px;position:relative}
+.tl li b{font-family:'Roboto Mono',monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--rust);display:block}
+.wrong{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.wrong div{border:2px solid var(--ink);background:#fffdf7;padding:10px 14px}
+.wrong h3{font-size:18px;margin:0 0 4px}
+.wrong ul{margin:4px 0 0 18px;padding:0;font-size:14.5px}
+@media (max-width:640px){.wrong{grid-template-columns:1fr}}
+</style>
+<script src="../assets/sitenav.js" defer></script>
+</head>
+<body>
+<div class="paper">
+
+<div class="cover">
+  <a data-emblem href="https://thesportspage.net/" style="display:block;text-align:left;border:none;text-decoration:none;margin:0 0 .5rem;line-height:0"><img src="https://thesportspage.net/assets/logo-badge.png" srcset="https://thesportspage.net/assets/logo-badge.png 1x, https://thesportspage.net/assets/logo-badge@2x.png 2x" alt="The Sports Page" width="44" height="44" style="width:44px;height:44px;border:none;display:inline-block"></a>
+  <div class="kick">The Sports Page &middot; Official Game Program &middot; College Football Playoff Quarterfinal &middot; Fiesta Bowl</div>
+  <h1><span class="a">Miami</span> <span class="at">vs.</span> <span class="h">Utah</span></h1>
+  <div class="sub">The only unbeaten team left meets a quarterback who has thrown 4 interceptions all year.</div>
+  <div class="facts"><div><b>7:30 pm ET</b><span>TNT &middot; Wed Dec 30</span></div><div><b>12&ndash;2 &middot; 13&ndash;0</b><span>Miami &middot; Utah</span></div><div><b>No. 7 &middot; No. 2</b><span>CFP ranking</span></div><div><b>Roof</b><span>State Farm Stadium, Glendale</span></div></div>
+  <div class="price">State Farm Stadium, Glendale, Arizona &middot; Miami favored by 1.5 points &rarr; about <b>51 in 100</b> Miami, by the crowd&rsquo;s line</div>
+</div>
+
+<div class="ded" id="ded"></div>
+<div class="alert"><b>INJURIES:</b> ESPN&rsquo;s college feed carries no injury report, so this program prints none. No report is not the same as nobody hurt; check the team&rsquo;s own release before kickoff.</div>
+
+<div class="bluf">
+  <div class="bn">51 <small>times in 100, Miami wins</small></div>
+  <p><b>Bottom line:</b> a coin flip. The crowd, ESPN&rsquo;s model and SP+ all land within two points of even. Miami throws as well as anyone and rarely gives the ball away. Utah runs as well as almost anyone, into the second-best run defense in the country. Whoever wins that fight early probably wins the game.</p>
+  <div class="split"><i style="width:51%;background:#005030"></i><i style="width:49%;background:#cc0000"></i></div>
+  <div class="splitlab"><span>Miami 51</span><span>Utah 49</span></div>
+</div>
+
+<h2><small>Section 1</small>Three things to know</h2>
+<div class="pt"><div><div class="lab">Miami&rsquo;s arm, Utah&rsquo;s weak spot</div><div class="tdbars" role="img" aria-label="Passing yards a game. Miami gains 327, 3rd of 138. Utah allows 233, 106th."><div class="grp">Miami throws</div><div class="row"><span>MIA gains</span><div class="bar"><i style="width:82%;background:#005030"></i></div><b>327</b></div><div class="row"><span>UTAH allows</span><div class="bar"><i style="width:58%;background:#cc0000"></i></div><b>233</b></div></div><p class="note" style="margin-top:6px">passing yards a game, with rank of 138: Miami 3rd, Utah 106th</p></div><div><h3>Miami throws for more than almost anyone. Utah&rsquo;s pass defense is its soft spot.</h3><p>Darian Mensah has thrown for 4,330 yards and 38 touchdowns with 4 interceptions. Miami gains 327 passing yards a game, 3rd of 138. Utah allows 233, 106th.</p><p><b>Why it matters:</b> Miami has lost the ball 9 times in 14 games, 6th-fewest a game in the country. A team that throws that much and still doesn&rsquo;t turn it over makes the other side earn every stop.</p><p><b>If you miss it:</b> watch Miami&rsquo;s first two drives. Two scores, and Utah has to chase.</p></div></div>
+<div class="pt"><div><div class="lab">Utah&rsquo;s run, Miami&rsquo;s wall</div><div class="big">201 &middot; 80<small>rushing yards a game Utah gains (19th of 138); rushing yards a game Miami allows (2nd)</small></div></div><div><h3>Utah&rsquo;s best weapon runs straight into Miami&rsquo;s best unit.</h3><p>Utah runs for 201 yards a game at 5.2 a carry. Miami allows 80 a game and 3.0 a carry, 2nd and 7th in the country. Something gives.</p><p><b>Why it matters:</b> in games decided by one score this season, the team that ran for more yards won 64 times in 100. Partly that&rsquo;s the score: a team ahead runs the clock. But a team that can run when everyone knows it will is hard to beat late.</p><p><b>If you miss it:</b> check Utah&rsquo;s rushing yards at halftime. Past 100, Utah is winning the fight it came for.</p></div></div>
+<div class="pt"><div><div class="lab">One common opponent</div><div class="big">34&ndash;33 &middot; 35&ndash;33<small>Utah over Texas Tech, Dec. 4; Miami over Texas Tech in double overtime, Dec. 19</small></div></div><div><h3>Both beat Texas Tech by a point or two. Even the one shared opponent calls it even.</h3><p>In the Big 12 title game, Utah beat Texas Tech 34&ndash;33. Utah was behind 21&ndash;33 after three quarters. Teams up 9 to 16 after three quarters win 93 times in 100; Utah was one of the 7. Miami beat the same team 35&ndash;33 in double overtime in the first round.</p><p><b>Why it matters:</b> in an even game the halftime score carries more weight than usual. A one-score halftime lead has won 67 times in 100 this season.</p><p><b>If you miss it:</b> don&rsquo;t leave early. Both teams have already won this kind of game once this month.</p></div></div>
+
+<h2><small>Section 2</small>How to watch: the tells</h2>
+<p><b>The clock.</b> A one-score lead (up to 8) wins about 70 times in 100 whether it&rsquo;s the first quarter or the third: it does not get safer with time. What changes the game is the second score. Two scores up after three quarters wins 93 in 100. Seventeen up at any point is over.</p>
+<table class="clock" aria-label="How often the team ahead wins, by lead and quarter">
+<tr><th>Lead</th><th>After Q1</th><th>Half</th><th>After Q3</th></tr>
+<tr><td>1&ndash;3</td><td>53</td><td>57</td><td>59</td></tr>
+<tr class="gap"><td>4&ndash;8</td><td>72</td><td>73</td><td>70</td></tr>
+<tr><td>9&ndash;16</td><td>86</td><td>84</td><td class="hot">93</td></tr>
+<tr><td>17+</td><td class="hot">98</td><td>99</td><td>99</td></tr>
+</table><p class="note">Times in 100 the team ahead went on to win, 2026 major-college games. Line: one-score leads above, two-score leads below.</p>
+<p><b>The box score.</b> In the 319 games this season decided by one score, these are the stats whose winner most often won the game. Sacks lead. Third downs are barely better than a coin flip, and the team with more passing yards usually <i>lost</i>, because teams that trail throw.</p>
+<div class="tdbars" role="img" aria-label="In games decided by one score, how often the team that won each stat won the game: sacks 68, rushing yards 64, turnovers 61, yards per play 60, third downs 53, passing yards 46."><div class="grp">Team that won this stat won the game</div><div class="row"><span>Sacks</span><div class="bar"><i style="width:68%;background:var(--ink)"></i></div><b>68%</b></div><div class="row"><span>Rush yards</span><div class="bar"><i style="width:64%;background:var(--ink)"></i></div><b>64%</b></div><div class="row"><span>Turnovers</span><div class="bar"><i style="width:61%;background:var(--ink)"></i></div><b>61%</b></div><div class="row"><span>Yards/play</span><div class="bar"><i style="width:60%;background:var(--ink)"></i></div><b>60%</b></div><div class="row"><span>3rd downs</span><div class="bar"><i style="width:53%;background:#a89f8c"></i></div><b>53%</b></div><div class="row"><span>Pass yards</span><div class="bar"><i style="width:46%;background:#a89f8c"></i></div><b>46%</b></div></div>
+<p class="note">Whole-game numbers, seen after the fact, so they partly follow the score: a team ahead runs the ball more. Read them as signs to watch, not causes.</p>
+<h3 style="margin-top:22px">This game, quarter by quarter</h3>
+<ul class="tl"><li><b>1st quarter</b>Utah&rsquo;s first few runs against the 2nd-best run defense in the country, and Miami&rsquo;s first two drives through the air.</li><li><b>Halftime</b>Rushing yards and turnovers. A one-score lead wins about 67 times in 100 this season.</li><li><b>3rd quarter</b>The second score. Up 9 or more after three quarters wins 93 in 100, and Utah has already been on the wrong side of that once and won anyway.</li><li><b>4th quarter</b>Field goals, the kicking game and the clock. Both teams won their last game by two points or fewer.</li></ul>
+<div class="wrong"><div><h3>Trouble for Miami</h3><ul><li>Utah past 100 rushing yards by halftime.</li><li>A Miami interception; Mensah has thrown 4 all year.</li><li>Utah on the field for the last long drive, running the clock.</li></ul></div><div><h3>Trouble for Utah</h3><ul><li>Miami scores on its first two drives.</li><li>Utah behind by two scores; its pass defense ranks 106th.</li><li>Marquise Lightfoot in the backfield: he has 11.5 sacks.</li></ul></div></div>
+
+<h2><small>Section 3</small>The ledger</h2>
+<div class="ledger"><div><b>38.7 &middot; 41.4</b><p>Points a game, Utah and Miami: 8th and 4th of 138.</p></div><div><b>9th &middot; 2nd</b><p>Utah&rsquo;s and Miami&rsquo;s offenses in yards a play, schedule adjusted, of 138. Defenses: Utah 31st, Miami 24th.</p></div><div><b>+2 &middot; +7</b><p>Turnover margin: Utah took the ball 19 times and lost it 17; Miami took it 16 times and lost it 9.</p></div><div><b>26 days</b><p>Utah&rsquo;s layoff: its last game was Dec. 4. Miami played Dec. 19. Bye teams have won 1 of 8 of these games; <a href="https://thesportspage.net/published/227-bye-curse.html">Issue #255</a> weighed that, and found it worth about a point and a half.</p></div></div>
+
+<h2><small>Section 4</small>Players to know</h2>
+<p>Season totals, from ESPN&rsquo;s game page.</p>
+<div class="cards">
+<div class="card A"><div class="band"><span>Miami</span><span>QB</span></div><div class="body"><div class="nm">Darian Mensah</div><div class="line">4,330 yds &middot; 38 TD &middot; 4 INT</div><div class="cw">Four interceptions in 478 throws.</div></div></div>
+<div class="card A"><div class="band"><span>Miami</span><span>RB</span></div><div class="body"><div class="nm">Mark Fletcher Jr.</div><div class="line">168 car &middot; 744 yds &middot; 16 TD</div><div class="cw">Sixteen touchdowns on the ground.</div></div></div>
+<div class="card A"><div class="band"><span>Miami</span><span>WR</span></div><div class="body"><div class="nm">Malachi Toney</div><div class="line">101 rec &middot; 1,269 yds &middot; 13 TD</div><div class="cw">A hundred catches, against the 106th-ranked pass defense.</div></div></div>
+<div class="card A"><div class="band"><span>Miami</span><span>DL</span></div><div class="body"><div class="nm">Marquise Lightfoot</div><div class="line">11.5 sacks</div><div class="cw">Utah has allowed 27 sacks, 81st of 138.</div></div></div>
+<div class="card H"><div class="band"><span>Utah</span><span>QB</span></div><div class="body"><div class="nm">Devon Dampier</div><div class="line">3,329 yds &middot; 33 TD &middot; 9 INT</div><div class="cw">Runs the offense that runs for 201 a game.</div></div></div>
+<div class="card H"><div class="band"><span>Utah</span><span>RB</span></div><div class="body"><div class="nm">Wayshawn Parker</div><div class="line">143 car &middot; 802 yds &middot; 9 TD</div><div class="cw">5.6 a carry, into a defense that allows 3.0.</div></div></div>
+<div class="card H"><div class="band"><span>Utah</span><span>WR</span></div><div class="body"><div class="nm">Braden Pegan</div><div class="line">64 rec &middot; 1,096 yds &middot; 13 TD</div><div class="cw">Seventeen yards a catch.</div></div></div>
+<div class="card H"><div class="band"><span>Utah</span><span>LB</span></div><div class="body"><div class="nm">Elijah Elliss</div><div class="line">5.5 sacks</div><div class="cw">Utah&rsquo;s sack leader, against a line that has allowed 21.</div></div></div>
+</div>
+
+<h2><small>Section 5</small>Your scorecard</h2>
+<p>Fill it in as you watch. It saves on this phone.</p>
+<div class="score" id="score"></div>
+
+<a class="live" href="https://thesportspage.net/game.html?lg=cfb&amp;id=401874299"><b>Live game card &rarr;</b> the crowd&rsquo;s chance, ESPN&rsquo;s model and the halftime check, updated every minute during the game.</a>
+
+<div class="foot">
+<p><b>Sources.</b> Line, ESPN&rsquo;s forecast, the weather forecast, rankings, season stats and leaders: ESPN&rsquo;s game page, Sunday Dec. 27. Team rates, ranks, turnovers, sacks and scores: every game&rsquo;s box score from CollegeFootballData, through the first round. The clock table: CollegeFootballData quarter-by-quarter scores for every major-college game this season with a winner. Schedule-adjusted yards a play is through the regular season.</p>
+<p><b>Method.</b> The crowd&rsquo;s chance comes from the line, with the house&rsquo;s margin taken out. ESPN&rsquo;s chance is its model on the game page. Team rates are per game against everyone played, not adjusted for schedule; ranks are out of 138 major-college teams. &ldquo;Yards a play, schedule adjusted&rdquo; is our own rating (CollegeFootballData box scores). The tells: for each stat, the share of one-score games (8 points or fewer) won by the team that had more of it (fewer, for turnovers); games where the teams tied on that stat are left out.</p>
+<p><a href="https://thesportspage.net/">The Sports Page</a> &middot; <a href="https://thesportspage.net/watch.html">What to Watch</a> &middot; <a href="https://thesportspage.net/odds.html">The Odds Board</a> &middot; <a href="https://thesportspage.net/how-to-watch.html">New to football? How to watch a game</a></p>
+</div>
+</div>
+
+<script>
+// A personal line, read from the link (?for=Name) and never stored: the program stays the same for every reader.
+(function(){
+  var p=new URLSearchParams(location.search).get('for');
+  if(!p) return;
+  p=p.replace(/[^A-Za-z .'\-]/g,'').trim().slice(0,40);
+  if(!p) return;
+  var d=document.getElementById('ded');
+  d.textContent='Made for '+p+'.';
+  d.style.display='block';
+})();
+// Scorecard, saved on this device only
+(function(){
+  var key='tsp-score-401874299', st={};
+  try{st=JSON.parse(localStorage.getItem(key))||{};}catch(e){}
+  var cols=['1','2','3','4','OT','Final'], el=document.getElementById('score'), h='<div class="h"></div>';
+  cols.forEach(function(c){h+='<div class="h">'+c+'</div>';});
+  [['Miami','a'],['Utah','h']].forEach(function(t){
+    h+='<div style="text-align:left;font-weight:600;color:var(--'+t[1]+')">'+t[0]+'</div>';
+    for(var q=0;q<5;q++) h+='<div><input inputmode="numeric" maxlength="2" data-k="'+t[1]+q+'" value="'+(st[t[1]+q]||'')+'" aria-label="'+t[0]+' '+cols[q]+'"></div>';
+    h+='<div class="tot" id="tot-'+t[1]+'"></div>';
+  });
+  el.innerHTML=h;
+  function total(){['a','h'].forEach(function(t){var s=0,any=false;for(var q=0;q<5;q++){var v=parseInt(st[t+q],10);if(!isNaN(v)){s+=v;any=true;}}document.getElementById('tot-'+t).textContent=any?s:'';});}
+  el.addEventListener('input',function(e){var k=e.target.getAttribute('data-k');if(!k)return;st[k]=e.target.value.replace(/\D/g,'');try{localStorage.setItem(key,JSON.stringify(st));}catch(err){}total();});
+  total();
+})();
+</script>
+</body>
+</html>
