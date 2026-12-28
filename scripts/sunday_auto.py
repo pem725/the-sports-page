@@ -411,6 +411,33 @@ def _winner_of(eid):
     return None
 
 
+def _season_outcome(rule):
+    """A season-long NFL call (playoffs, No. 1 seed, Super Bowl) from ESPN's own feeds.
+    True / False once it is settled, None while it is not. Added 2026-12-28 for the
+    playoff-odds forecasters (The Athletic, ESPN FPI, the crowd)."""
+    season, team, market = rule.get("season"), rule.get("team"), rule.get("market")
+    if market in ("playoffs", "top_seed"):
+        d = get(f"https://site.api.espn.com/apis/v2/sports/football/nfl/standings?season={season}")
+        seeds, games = {}, []
+        for conf in d.get("children", []):
+            for e in conf["standings"]["entries"]:
+                st = {x["name"]: x for x in e["stats"]}
+                games.append(sum(float(st.get(k, {}).get("value") or 0) for k in ("wins", "losses", "ties")))
+                seeds[e["team"]["shortDisplayName"]] = float(st.get("playoffSeed", {}).get("value") or 99)
+        if not games or min(games) < 17 or team not in seeds:      # the regular season is not over
+            return None
+        return seeds[team] <= (7 if market == "playoffs" else 1)
+    if market == "title":
+        sb = get(ESPN.format(path=f"{LEAGUES['nfl'][0]}/scoreboard?seasontype=3&week=5&dates={season}")).get("events", [])
+        for e in sb:
+            c = e["competitions"][0]
+            if not c["status"]["type"].get("completed"):
+                return None
+            return any(t.get("winner") and t["team"]["shortDisplayName"] == team for t in c["competitors"])
+        return None
+    return None
+
+
 def grade_ledger(sunday, write=True):
     """Grade every logged forecast that has resolved. Returns (graded_now, pending)."""
     if not LEDGER.exists():
@@ -440,6 +467,18 @@ def grade_ledger(sunday, write=True):
             hit = wins > rule.get("miss_if_le", -1)
             r["outcome"] = f"{wins} of {len(rule['teams'])}"
             r["hit"] = hit
+        elif rule.get("type") == "nfl_season":
+            try:
+                hit = _season_outcome(rule)
+            except RuntimeError:
+                hit = None
+            if hit is None:
+                pending.append(r)
+                continue
+            p = float(r.get("chance") or 0.5)
+            r["outcome"] = "yes" if hit else "no"
+            r["hit"] = hit
+            r["brier"] = round((1 - p) ** 2 if hit else p ** 2, 4)
         else:
             w = _winner_of(str(r.get("espn_id", "")).strip())
             if w is None:

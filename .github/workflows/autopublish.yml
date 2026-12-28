@@ -177,6 +177,9 @@ jobs:
             python3 scripts/build_cfb_odds.py     || failed="$failed cfb"
           python3 scripts/build_bracket.py        || failed="$failed bracket"
           python3 scripts/build_nfl_odds.py       || failed="$failed nfl"
+          # Every playoff forecaster we can read (ESPN FPI, the crowd), one row per team
+          # per day, so the Sunday Edition can grade them. After build_nfl_odds: it reads that.
+          python3 scripts/playoff_forecasts.py    || failed="$failed forecasts"
           python3 scripts/refresh_odds.py         || failed="$failed mlb"
           # Rebuild the page from whatever data IS current, even if a feed died.
           python3 scripts/build_odds_page.py      || failed="$failed page"
@@ -238,7 +241,7 @@ jobs:
           python3 scripts/link_targets.py --check >/dev/null || echo "::warning::a generated page opens our own links in a new tab (scripts/link_targets.py --check)"
           [ -n "$failed" ] && echo "::warning::refreshers failed:$failed (committing what did work)"
 
-          FILES="odds.html about.html board/index.html board/k7q2-desk-9f4m/index.html data/playoff-odds-trajectory.json data/cfb-odds.json data/nfl-odds.json data/bracket.json data/readership-block.html data/rating-snapshots nfl-misery.html data/nfl-misery.json data/halftime-baselines.json data/ypp-ratings.json data/ypp-cfb-games.json concepts/index.html"
+          FILES="odds.html about.html board/index.html board/k7q2-desk-9f4m/index.html data/playoff-odds-trajectory.json data/cfb-odds.json data/nfl-odds.json data/bracket.json data/readership-block.html data/rating-snapshots nfl-misery.html data/nfl-misery.json data/halftime-baselines.json data/ypp-ratings.json data/ypp-cfb-games.json data/forecasts concepts/index.html"
           # Gene's Rule data (refreshed before the publish); the queued piece only while it exists
           FILES="$FILES research/gene-rule/data"
           [ -f queue/203-genes-rule.html ] && FILES="$FILES queue/203-genes-rule.html"

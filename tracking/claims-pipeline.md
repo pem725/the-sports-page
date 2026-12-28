@@ -61,3 +61,17 @@ The CLAIM button (v4) appends any text the sender highlighted before clicking, u
 "[highlighted by the sender ...]" line. Commenters are private people: in the ledger,
 record what a comment points out (as an argument note), never the commenter's name or handle,
 and never quote a comment verbatim in print.
+
+## Playoff-odds forecasters (from 2026-12-28)
+Readers lap up playoff percentages; nobody grades them. Editor: *"pull all of them ... stay on
+top of this stuff."* `scripts/playoff_forecasts.py` runs in the daily job and snapshots every
+forecaster we can read for free (ESPN FPI; the crowd, i.e. our Odds Board built from point
+spreads) into `data/forecasts/nfl-playoff-odds.jsonl`, one row per team per day; `--report`
+prints where they disagree. Paywalled models (The Athletic's, Austin Mock's) come in through
+CLAIM pastes and go straight into `predictions.jsonl` with
+`"rule": {"type": "nfl_season", "season": 2026, "team": "...", "market": "playoffs|top_seed|title"}`,
+which `sunday_auto.py` grades from ESPN's standings and the Super Bowl result. First batch,
+2026-12-28 (before Giants-Lions MNF): 11 playoff chances x 3 forecasters, 14 Super Bowl chances x 2,
+6 No. 1 seed chances (The Athletic only). Biggest spread that day: Browns, ESPN 33 / Athletic 39 /
+crowd 52. Still to add: other readable models (theScore, NYT's simulator are not open feeds;
+paste them in via CLAIM).
