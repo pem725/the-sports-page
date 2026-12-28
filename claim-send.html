@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Send a CLAIM to the desk — The Sports Page</title>
+<link rel="icon" href="assets/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Roboto+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1a1208;--cream:#f5f0e8;--aged:#e0d8c5;--rust:#b83a1e;--steel:#2c4a6e;--gold:#c9962a;--muted:#5a4e3c}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--aged);color:var(--ink);font-family:'Libre Baskerville',Georgia,serif;font-size:16px;line-height:1.65;padding:1.6rem 1rem 3rem}
+.wrap{max-width:680px;margin:0 auto;background:var(--cream);padding:1.6rem 1.5rem 2rem;border:1px solid #cfc5ad}
+.kicker{font-family:'Roboto Mono',monospace;font-size:.66rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+h1{font-family:'Playfair Display',serif;font-size:clamp(1.7rem,5vw,2.3rem);font-weight:900;line-height:1.15;margin:.3rem 0 .4rem}
+.deck{font-style:italic;color:var(--muted);border-left:3px solid var(--rust);padding-left:.85rem;margin:.5rem 0 1.4rem}
+h2{font-family:'Playfair Display',serif;font-size:1.1rem;text-transform:uppercase;letter-spacing:.05em;border-bottom:2px solid var(--rust);padding-bottom:.2rem;margin:1.6rem 0 .7rem}
+p,li{margin-bottom:.7rem}ol{padding-left:1.3rem}
+.buttons{display:flex;gap:1rem;flex-wrap:wrap;margin:1rem 0}
+.bm{display:inline-block;font-family:'Roboto Mono',monospace;font-weight:600;font-size:.95rem;background:var(--ink);color:var(--cream);text-decoration:none;padding:.7rem 1.1rem;border-left:5px solid var(--rust);cursor:grab}
+.bm.mail{border-left-color:var(--steel)}
+.small{font-size:.85rem;color:var(--muted)}
+code{font-family:'Roboto Mono',monospace;font-size:.85em;background:var(--aged);padding:0 .25em}
+label{display:block;font-family:'Roboto Mono',monospace;font-size:.8rem;margin:.6rem 0 .2rem}
+input{font:inherit;padding:.4rem .5rem;width:100%;max-width:320px;border:1px solid #cfc5ad;background:#fff}
+button{font-family:'Roboto Mono',monospace;font-weight:600;font-size:1rem;background:var(--ink);color:var(--cream);border:none;border-left:5px solid var(--rust);padding:.7rem 1.2rem;margin-top:1rem;cursor:pointer}
+button:disabled{opacity:.5;cursor:default}
+.what{background:var(--aged);padding:.7rem .9rem;font-size:.9rem;margin:.6rem 0}
+#status{font-weight:700;margin-top:1rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="kicker">The Sports Page · for the board</div>
+<a data-emblem href="https://thesportspage.net/" style="display:block;text-align:left;border:none;text-decoration:none;margin:0 0 .5rem;line-height:0"><img src="https://thesportspage.net/assets/logo-badge.png" srcset="https://thesportspage.net/assets/logo-badge.png 1x, https://thesportspage.net/assets/logo-badge@2x.png 2x" alt="The Sports Page" width="44" height="44" style="width:44px;height:44px;border:none;display:inline-block"></a>
+<h1>Send this CLAIM to the desk</h1>
+<p class="deck">One click and the column is on our desk. No email to write, nothing to paste.</p>
+<div class="what" id="what">Looking for the column&hellip;</div>
+<label for="who">Your first name</label>
+<input id="who" autocomplete="given-name">
+<label for="code">Board code (from Patrick, on Signal)</label>
+<input id="code" autocomplete="off">
+<p class="small">This browser remembers both, so you type them once.</p>
+<button id="go" disabled>Send to the desk</button>
+<div id="status"></div>
+<p class="small" style="margin-top:1.4rem">The column's text came here inside the link, so it never touched our server on the way. Pressing Send hands it to the desk's collector, which files it as one email to ideas@thesportspage.net. We keep it privately and never republish it.</p>
+</div>
+<script>
+// The collector's address (a Google Apps Script web app; code in apps-script/claim-collector.gs).
+var ENDPOINT = "";
+var $ = function (id) { return document.getElementById(id); };
+var data = null;
+try { data = JSON.parse(decodeURIComponent(location.hash.slice(1))); } catch (e) {}
+history.replaceState(null, "", location.pathname);              // the text does not stay in the address bar
+["who", "code"].forEach(function (k) { $(k).value = localStorage.getItem("tsp-claim-" + k) || ""; });
+if (!data || !data.text) {
+  $("what").textContent = "No column came with this page. Open a column and click the CLAIM \u2192 Desk button on your bookmarks bar.";
+} else {
+  var line = function (k) { var m = data.text.match(new RegExp("^" + k + ": (.*)$", "m")); return m ? m[1] : ""; };
+  var words = data.text.split(/\s+/).length;
+  $("what").textContent = (line("Title") || data.subject) + " \u2014 " + (line("Writer") || "writer unknown") + ", " + (line("Outlet") || "") + ". About " + words + " words.";
+  $("go").disabled = false;
+}
+if (!ENDPOINT) { $("go").disabled = true; $("status").textContent = "The desk's collector isn't switched on yet. Use the CLAIM \u2192 Gmail button for now."; }
+$("go").onclick = function () {
+  var who = $("who").value.trim(), code = $("code").value.trim();
+  if (!who || !code) { $("status").textContent = "Fill in your first name and the board code."; return; }
+  localStorage.setItem("tsp-claim-who", who); localStorage.setItem("tsp-claim-code", code);
+  $("go").disabled = true; $("status").textContent = "Sending\u2026";
+  // A plain-text body keeps this a simple request, which the collector answers without a preflight.
+  fetch(ENDPOINT, { method: "POST", body: JSON.stringify({ code: code, sent_by: who, subject: data.subject, text: data.text }) })
+    .then(function (r) { return r.json(); })
+    .then(function (r) {
+      if (r.ok) { $("status").textContent = "Sent. It's on the desk. You can close this tab."; }
+      else { $("status").textContent = r.error || "It didn't go through."; $("go").disabled = false; }
+    })
+    .catch(function () { $("status").textContent = "Couldn't reach the desk. Try again, or use CLAIM \u2192 Gmail."; $("go").disabled = false; });
+};
+</script>
+</body>
+</html>

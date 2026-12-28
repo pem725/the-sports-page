@@ -3,7 +3,7 @@
    (Writer, Outlet, Sport, Date, Title, URL, Take), then opens an email to
    ideas@thesportspage.net with the subject filled in. The reader pastes and sends.
    It runs only in the reader's own browser, on a page they can already read; nothing
-   is sent anywhere until they press Send. MODE is set by claim.html: "gmail" or "mail". */
+   is sent anywhere until they press Send. MODE is set by claim.html: "gmail", "mail" or "send" (v5: straight to the desk). */
 (function () {
   var MODE = "__MODE__", TO = "ideas@thesportspage.net";
   // Anything the reader highlighted first (a reader comment, a chart caption) rides along
@@ -86,22 +86,36 @@
   var text = head.join("\n") + "\n\n" + out.join("\n\n") + "\n" +
     (picked ? "\n[highlighted by the sender: comments or other text, not the column]\n" + picked + "\n" : "");
   var subject = "CLAIM: " + (writer.split(";")[0] || location.hostname) + " — " + title;
+  var enc = function (v) { return encodeURIComponent(v).replace(/%20/g, "+"); };
+  var GMAIL = "https://mail.google.com/mail/?view=cm&fs=1&to=" + TO + "&su=" + enc(subject) + "&body=";
+  // Gmail refuses a compose link much past 8,000 characters (tested 2026-12-28: 7,000 opened,
+  // 10,600 got "Bad Request"), so a short column rides in the link and a long one is pasted.
+  var LIMIT = 7500;
+  function notice(msg, link) {
+    var box = document.createElement("div");
+    box.textContent = msg;
+    box.style.cssText = "position:fixed;z-index:2147483647;top:16px;right:16px;max-width:360px;background:#1a1208;color:#f5f0e8;font:600 16px/1.4 Georgia,serif;padding:12px 16px;border-left:4px solid #b83a1e;box-shadow:0 4px 16px rgba(0,0,0,.3);cursor:pointer";
+    document.body.appendChild(box);
+    // Never open the tab by itself: Chrome blocks a tab opened seconds after the click,
+    // sometimes silently. A click on this notice is a fresh click it always allows.
+    box.onclick = function () { window.open(link, "_blank"); box.remove(); };
+  }
+  if (MODE === "send") {                                         // v5: straight to the desk, no email
+    notice("CLAIM (v5): " + words + " words ready. Click HERE to send them to the desk.",
+           "https://thesportspage.net/claim-send.html#" + encodeURIComponent(JSON.stringify({ subject: subject, text: text })));
+    return;
+  }
+  if (MODE === "gmail" && (GMAIL + enc(text)).length <= LIMIT) {  // v5: short column, no paste
+    notice("CLAIM (v5): the email is filled in. Click HERE to open it, then press Send.", GMAIL + enc(text));
+    return;
+  }
   function copied(ok) {
     var note = ok ? "(The column is on your clipboard. Paste it here with Ctrl+V or Cmd+V, then Send.)"
                   : "(Copying failed. Go back, select the column's text, copy it, and paste it here.)";
-    var link = MODE === "gmail"
-      ? "https://mail.google.com/mail/?view=cm&fs=1&to=" + TO + "&su=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(note + "\n\n")
+    var link = MODE === "gmail" ? GMAIL + enc(note + "\n\n")
       : "mailto:" + TO + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(note + "\n\n");
-    var box = document.createElement("div");
-    box.textContent = ok ? "Copied. Your email is opening; paste and send." : "Could not copy; see the email for what to do.";
-    box.style.cssText = "position:fixed;z-index:2147483647;top:16px;right:16px;background:#1a1208;color:#f5f0e8;font:600 14px/1.4 Georgia,serif;padding:12px 16px;border-left:4px solid #b83a1e;box-shadow:0 4px 16px rgba(0,0,0,.3)";
-    document.body.appendChild(box);
-    if (MODE !== "gmail") { setTimeout(function () { box.remove(); }, 6000); location.href = link; return; }
-    // v3: never open the tab by itself. Chrome blocks a tab opened seconds after the
-    // click, sometimes silently; a click on this notice is a fresh click it always allows.
-    box.textContent = (ok ? "Copied (v4). " : "Could not copy (v4). ") + "Click HERE to open the email.";
-    box.style.cursor = "pointer"; box.style.fontSize = "16px";
-    box.onclick = function () { window.open(link, "_blank"); box.remove(); };
+    if (MODE !== "gmail") { location.href = link; return; }
+    notice((ok ? "Copied (v5). " : "Could not copy (v5). ") + "This column is too long to fill in. Click HERE to open the email, then paste.", link);
   }
   function fallback() {
     var ta = document.createElement("textarea"); ta.value = text; ta.style.cssText = "position:fixed;top:-1000px";
