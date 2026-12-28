@@ -1,0 +1,341 @@
+<!-- PUBLISH-META
+topic: NFL
+decay: dated
+tags: NFL:nfl, Playoffs, Forecasting
+receipt: scripts/receipts/239-nfl-playoff-predictors.py
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Sports Page — Even the Best Guess Misses One Playoff Game in Three</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Roboto+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink:    #1a1208;
+  --cream:  #f5f0e8;
+  --aged:   #e0d8c5;
+  --rust:   #b83a1e;
+  --steel:  #2c4a6e;
+  --gold:   #c9962a;
+  --muted:  #6b5e4a;
+  --div:    #c8b99a;
+  --card:   #ede5d2;
+  --green:  #2a6e3f;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--aged);color:var(--ink);font-family:'Libre Baskerville',Georgia,serif;font-size:16px;line-height:1.72;padding:1.5rem 1rem 3rem}
+
+.masthead{max-width:820px;margin:0 auto;text-align:center;border-top:4px solid var(--ink);padding:.5rem 0 0}
+.kicker{font-family:'Roboto Mono',monospace;font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.title{font-family:'Playfair Display',serif;font-size:clamp(2rem,5vw,3.2rem);font-weight:700;line-height:1.1;letter-spacing:.04em;text-transform:uppercase;margin:.1rem 0}
+.tagline{font-family:'Playfair Display',serif;font-style:italic;font-size:.95rem;color:var(--muted);margin:.2rem 0 .4rem}
+.datebar{display:flex;justify-content:space-between;font-family:'Roboto Mono',monospace;font-size:.65rem;color:var(--muted);letter-spacing:.1em;border-top:1px solid var(--ink);border-bottom:3px double var(--ink);padding:.3rem 0;margin-top:.3rem}
+
+.paper{max-width:820px;margin:.8rem auto 0;background:var(--cream);padding:2.5rem 3rem 2.8rem;box-shadow:0 6px 40px rgba(0,0,0,.2);border:1px solid var(--div)}
+@media(max-width:600px){.paper{padding:1.6rem 1.4rem}}
+
+.hed{font-family:'Playfair Display',serif;font-size:clamp(2rem,5vw,3.1rem);font-weight:900;line-height:1.12;margin-bottom:.4rem}
+.hed em{color:var(--rust);font-style:italic}
+.deck{font-family:'Libre Baskerville',serif;font-style:italic;font-size:1.1rem;color:var(--muted);border-left:3px solid var(--rust);padding-left:.9rem;margin:.8rem 0 1.2rem;line-height:1.5}
+.byline{font-family:'Roboto Mono',monospace;font-size:.68rem;letter-spacing:.1em;color:var(--muted);text-transform:uppercase;margin-bottom:1.4rem}
+
+.stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--div);border:1px solid var(--div);margin:0 0 1.8rem}
+@media(max-width:460px){.stat-row{grid-template-columns:1fr 1fr}}
+.sc{background:var(--card);padding:1rem .8rem;text-align:center}
+.sc .v{font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:900;line-height:1}
+.sc .v.bad{color:var(--rust)}.sc .v.now{color:var(--steel)}.sc .v.good{color:var(--green)}
+.sc .l{font-family:'Roboto Mono',monospace;font-size:.63rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:.25rem}
+
+.sh{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;border-bottom:2px solid var(--rust);padding-bottom:.2rem;margin:2rem 0 1rem}
+
+.pull{border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);padding:.9rem 0;margin:1.8rem 0;text-align:center}
+.pull p{font-family:'Playfair Display',serif;font-size:1.35rem;font-weight:700;font-style:italic;color:var(--steel);line-height:1.45}
+.pull cite{font-family:'Roboto Mono',monospace;font-size:.65rem;color:var(--muted);letter-spacing:.1em;display:block;margin-top:.5rem}
+
+p{margin-bottom:1rem}
+p:last-child{margin-bottom:0}
+
+.footer{border-top:3px double var(--ink);padding-top:.7rem;margin-top:2rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.3rem;font-family:'Roboto Mono',monospace;font-size:.63rem;color:var(--muted);letter-spacing:.07em}
+hr{border:none;border-top:1px solid var(--div);margin:1.5rem 0}
+.skip-link{position:absolute;top:-40px;left:0;background:var(--ink);color:var(--cream);padding:.5rem 1rem;z-index:100;font-family:"Roboto Mono",monospace;font-size:.75rem;transition:top .2s}.skip-link:focus{top:0}
+
+/* Concept-primer (i) component — see /concepts/ */
+.cc{position:relative;display:inline-block;white-space:nowrap}
+.cc-i{display:inline-flex;align-items:center;justify-content:center;width:1.05em;height:1.05em;margin-left:.2em;border-radius:50%;border:1.4px solid var(--gold);background:transparent;color:var(--gold);font-family:'Playfair Display',serif;font-size:.7em;font-weight:700;font-style:italic;text-decoration:none;line-height:1;cursor:help;vertical-align:.18em;transition:background .15s,color .15s}
+.cc-i::before{content:"i"}
+.cc-i:hover,.cc-i:focus{background:var(--gold);color:var(--cream);outline:none}
+.cc[data-preview]:hover::after,.cc[data-preview]:focus-within::after{content:attr(data-preview);position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);background:var(--ink);color:var(--cream);font-family:'Roboto Mono',monospace;font-style:normal;font-weight:400;font-size:.72rem;line-height:1.55;letter-spacing:.02em;padding:.65rem .85rem;border-radius:3px;box-shadow:0 4px 14px rgba(0,0,0,.25);width:min(280px,calc(100vw - 2rem));white-space:normal;text-align:left;z-index:50;pointer-events:none}
+@media(max-width:520px){.cc[data-preview]:hover::after{left:0;transform:none}}
+.watch{border:2px solid var(--steel);background:var(--card);padding:1.1rem 1.4rem;margin:2rem 0 0}
+.watch-label{font-family:'Roboto Mono',monospace;font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:var(--steel);font-weight:600;margin-bottom:.6rem}
+.w-yday{font-size:.86rem !important;line-height:1.6;background:var(--cream);border-left:3px solid var(--gold);padding:.5rem .7rem;margin:0 0 .8rem !important}
+.w-ylab{font-family:'Roboto Mono',monospace;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-right:.4rem}
+.w-row{border-top:1px solid var(--div);padding:.55rem 0}
+.w-row:first-of-type{border-top:none;padding-top:0}
+.w-sport{font-family:'Roboto Mono',monospace;font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;color:var(--rust);font-weight:600}
+.w-game{font-size:1rem;line-height:1.4;margin:.1rem 0 .2rem}
+.w-time{font-family:'Roboto Mono',monospace;font-size:.7rem;color:var(--muted);margin-left:.5rem}
+.w-why{font-size:.86rem;line-height:1.6;color:var(--ink)}
+.watch-note{font-size:.74rem;color:var(--muted);line-height:1.55;border-top:1px solid var(--div);padding-top:.5rem;margin:.7rem 0 0 !important}
+.box{background:var(--ink);color:#c8b99a;padding:1.4rem 1.6rem;margin:1.8rem 0}
+.box h3{font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:700;color:var(--cream);margin-bottom:.7rem}
+.box p{font-size:.9rem;line-height:1.65;margin-bottom:.7rem}
+.box p:last-child{margin-bottom:0}
+.chart{width:100%;height:auto;display:block}
+
+.hed-glyph{display:inline-flex;align-items:center;vertical-align:-0.08em;margin-right:.44rem}
+.hed-glyph svg{width:.66em;height:.51em}
+</style>
+<!-- Open Graph + Twitter Card -->
+<meta property="og:title" content="Even the Best Guess Misses One Playoff Game in Three">
+<meta property="og:description" content="Since 2002, point margin picked 63 of every 100 playoff winners. A forecast that knew the true chances would pick about 65. A hot December added nothing.">
+<meta property="og:url" content="https://thesportspage.net/published/239-nfl-playoff-predictors.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="The Sports Page">
+<meta property="og:image" content="https://thesportspage.net/assets/og/239-nfl-playoff-predictors.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Even the Best Guess Misses One Playoff Game in Three">
+<meta name="twitter:description" content="Since 2002, point margin picked 63 of every 100 playoff winners. A forecast that knew the true chances would pick about 65. A hot December added nothing.">
+<meta name="twitter:image" content="https://thesportspage.net/assets/og/239-nfl-playoff-predictors.png">
+<script>
+/* Collapse the GitHub Pages path namespace into the custom domain's. Half of all
+   recorded traffic arrived as /the-sports-page/... because the site answers on
+   both pem725.github.io/the-sports-page and thesportspage.net, and GoatCounter
+   counted them as different pages. Also folds /index.html into /. */
+window.goatcounter = { path: function (p) {
+  return (p.replace(/^\/the-sports-page/, '').replace(/\/index\.html$/, '/')) || '/';
+} };
+</script>
+<script data-goatcounter="https://thesportspage.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>addEventListener('load',function(){var s=document.createElement('script');s.src='https://static.cloudflareinsights.com/beacon.min.js';s.setAttribute('data-cf-beacon','{"token": "7992ee8f5e134982b2c06f6268da0670"}');document.head.appendChild(s)})</script>
+
+</head>
+<body>
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<!-- MASTHEAD -->
+<div class="masthead">
+  <div class="kicker">Forecasting &middot; NFL Playoffs, 2026</div>
+  <div class="title"><a href="https://thesportspage.net/" style="color:inherit;text-decoration:none"><style>@media(max-width:520px){img[data-emblem]{display:block!important;height:1.25em!important;margin:0 auto .2rem!important}}</style><img data-emblem src="https://thesportspage.net/assets/logo-badge.png" srcset="https://thesportspage.net/assets/logo-badge.png 1x, https://thesportspage.net/assets/logo-badge@2x.png 2x" alt="" width="40" height="40" style="display:inline-block;height:1.05em;width:auto;vertical-align:-.17em;margin-right:.28em;border:none">The Sports Page</a></div>
+  <div class="tagline">Making the numbers mean something since the first pitch</div>
+  <div class="datebar">
+    <span>Vol. I, No. TODO_NN</span>
+    <span>December 31, 2026</span>
+    <span>Free and Family-Friendly</span>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav style="max-width:820px;margin:.4rem auto 0;font-family:'Roboto Mono',monospace;font-size:.7rem;letter-spacing:.08em"><a href="https://thesportspage.net/" style="color:var(--rust);text-decoration:none;border-bottom:1px solid rgba(184,58,30,.3)">&larr; Back to Archive</a></nav>
+
+<!-- PAPER -->
+<div id="main-content" class="paper">
+
+  <h1 class="hed"><span class="hed-glyph" style="color:var(--steel)" title="NFL"><svg class="tg" width="26" height="20" viewBox="0 0 26 20" aria-hidden="true"><ellipse cx="13" cy="10" rx="10.6" ry="6.1" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10 10h6" stroke="currentColor" stroke-width="1.7"/></svg></span>Even the Best Guess Misses <em>One Playoff Game in Three</em></h1>
+
+  <div class="deck">
+    Since 2002, the best single number for picking a playoff winner &mdash; how much a team outscores its opponents &mdash; got <span data-claim="margin_rate">63</span> of every 100 right. A forecast that knew the true chances would get about <span data-claim="ceiling">65</span>. A hot December added nothing.
+  </div>
+
+  <div class="byline">By The Sports Page &middot; 24 seasons, <span data-claim="games">276</span> playoff games, every pick graded on seasons it never saw</div>
+
+  <div class="stat-row">
+    <div class="sc"><div class="v good"><span data-claim="ceiling">65</span></div><div class="l">Of 100 picked by a perfect forecast</div></div>
+    <div class="sc"><div class="v now"><span data-claim="margin_rate">63</span></div><div class="l">Of 100 picked by point margin</div></div>
+    <div class="sc"><div class="v bad"><span data-claim="late_combo_loss">3</span></div><div class="l">Fewer picks per 100 with a hot streak added</div></div>
+  </div>
+
+  <p><strong>The question:</strong> if you had the best model there is, what would you look at to tell which playoff team is better?</p>
+
+  <p><strong>The answer:</strong> two things. The point margin &mdash; how many points a game each team outscored its opponents by &mdash; and where the game is played. That alone picked <span data-claim="margin_rate">63</span> of every 100 playoff games from 2002 through last season. The crowd&rsquo;s point spread picked <span data-claim="crowd_rate">64</span>. A forecast that knew every team&rsquo;s true chance would pick about <span data-claim="ceiling">65</span>.</p>
+
+  <p><strong>Why that should surprise you:</strong> every January, you hear that the hot team is dangerous and that some teams just know how to win close games. We tested both. Neither adds a single pick once you know point margin. Adding the hot streak made the picks <em>worse</em>.</p>
+
+  <p><strong>What you get:</strong> a short list for reading this year&rsquo;s field, and a reason to go easy on the forecaster who misses a third of the time. That forecaster may be doing about as well as anyone can.</p>
+
+  <h2 class="sh">Why Make a Prediction at All?</h2>
+
+  <p>A prediction is how you find out whether you understood something. Before the game, you say what you expect and how sure you are. After it, the field tells you. Nobody has to trust your story, because the result grades it.</p>
+
+  <p>Hold onto one idea here. A forecast is a <em>chance</em>, not a call. Say a team wins 65 of 100 games like this one. Then it loses 35 of them, and a loss does not mean the forecast was wrong. You judge a forecaster over many games, never one Sunday.</p>
+
+  <h2 class="sh">The Test</h2>
+
+  <p>We took every playoff game from 2002 through the 2025 season: <span data-claim="games">276</span> of them. For each one, we compared the two teams on seven regular-season measures. Each measure got its own simple model, and each model was fit only on the <em>other</em> seasons. So no game was ever graded by a model that had already seen it.</p>
+
+  <figure style="margin:1.6rem 0">
+<svg class="chart" viewBox="0 0 640 360" width="640" height="360" role="img" aria-labelledby="f1t f1d" xmlns="http://www.w3.org/2000/svg" font-family="'Roboto Mono',monospace">
+<title id="f1t">Playoff games picked right, of every 100, 2002 to 2025</title>
+<desc id="f1d">Every method picks between 60 and 64 of every 100 playoff games, and their 95% ranges overlap. A perfect forecast would pick about 65. A coin picks 50.</desc>
+<rect x="0" y="0" width="640" height="360" fill="#f5f0e8"/>
+<line x1="200.0" y1="32" x2="200.0" y2="306" stroke="#e0d8c5" stroke-width="1"/>
+<text x="200.0" y="324" font-size="11" fill="#6b5e4a" text-anchor="middle">45</text>
+<line x1="260.0" y1="32" x2="260.0" y2="306" stroke="#e0d8c5" stroke-width="1"/>
+<text x="260.0" y="324" font-size="11" fill="#6b5e4a" text-anchor="middle">50</text>
+<line x1="320.0" y1="32" x2="320.0" y2="306" stroke="#e0d8c5" stroke-width="1"/>
+<text x="320.0" y="324" font-size="11" fill="#6b5e4a" text-anchor="middle">55</text>
+<line x1="380.0" y1="32" x2="380.0" y2="306" stroke="#e0d8c5" stroke-width="1"/>
+<text x="380.0" y="324" font-size="11" fill="#6b5e4a" text-anchor="middle">60</text>
+<line x1="440.0" y1="32" x2="440.0" y2="306" stroke="#e0d8c5" stroke-width="1"/>
+<text x="440.0" y="324" font-size="11" fill="#6b5e4a" text-anchor="middle">65</text>
+<line x1="500.0" y1="32" x2="500.0" y2="306" stroke="#e0d8c5" stroke-width="1"/>
+<text x="500.0" y="324" font-size="11" fill="#6b5e4a" text-anchor="middle">70</text>
+<line x1="560.0" y1="32" x2="560.0" y2="306" stroke="#e0d8c5" stroke-width="1"/>
+<text x="560.0" y="324" font-size="11" fill="#6b5e4a" text-anchor="middle">75</text>
+<text x="380" y="344" font-size="11" fill="#6b5e4a" text-anchor="middle">games picked right, of every 100, with 95% range</text>
+<text x="600" y="26" font-size="11" fill="#6b5e4a" text-anchor="middle">of 100</text>
+<line x1="260.0" y1="32" x2="260.0" y2="306" stroke="#6b5e4a" stroke-width="1.2" stroke-dasharray="3 3"/>
+<text x="260.0" y="26" font-size="11" fill="#6b5e4a" text-anchor="middle">a coin: 50</text>
+<line x1="441.9" y1="32" x2="441.9" y2="306" stroke="#2a6e3f" stroke-width="1.6" stroke-dasharray="5 3"/>
+<text x="441.9" y="26" font-size="11" fill="#2a6e3f" text-anchor="middle" font-weight="600">a perfect forecast: 65</text>
+<text x="190" y="50" font-size="12" fill="#1a1208" text-anchor="end">Better record</text>
+<line x1="313.7" y1="46" x2="436.5" y2="46" stroke="#2c4a6e" stroke-width="2"/>
+<line x1="313.7" y1="41" x2="313.7" y2="51" stroke="#2c4a6e" stroke-width="2"/>
+<line x1="436.5" y1="41" x2="436.5" y2="51" stroke="#2c4a6e" stroke-width="2"/>
+<circle cx="381.7" cy="46" r="5" fill="#2c4a6e"/>
+<text x="600" y="50" font-size="12" fill="#2c4a6e" font-weight="600" text-anchor="middle">60</text>
+<text x="190" y="80" font-size="12" fill="#1a1208" text-anchor="end">EPA per play</text>
+<line x1="324.7" y1="76" x2="443.0" y2="76" stroke="#2c4a6e" stroke-width="2"/>
+<line x1="324.7" y1="71" x2="324.7" y2="81" stroke="#2c4a6e" stroke-width="2"/>
+<line x1="443.0" y1="71" x2="443.0" y2="81" stroke="#2c4a6e" stroke-width="2"/>
+<circle cx="386.1" cy="76" r="5" fill="#2c4a6e"/>
+<text x="600" y="80" font-size="12" fill="#2c4a6e" font-weight="600" text-anchor="middle">61</text>
+<text x="190" y="110" font-size="12" fill="#1a1208" text-anchor="end">Last four games</text>
+<line x1="320.9" y1="106" x2="448.1" y2="106" stroke="#2c4a6e" stroke-width="2"/>
+<line x1="320.9" y1="101" x2="320.9" y2="111" stroke="#2c4a6e" stroke-width="2"/>
+<line x1="448.1" y1="101" x2="448.1" y2="111" stroke="#2c4a6e" stroke-width="2"/>
+<circle cx="386.1" cy="106" r="5" fill="#2c4a6e"/>
+<text x="600" y="110" font-size="12" fill="#2c4a6e" font-weight="600" text-anchor="middle">61</text>
+<text x="190" y="140" font-size="12" fill="#1a1208" text-anchor="end">Home team</text>
+<line x1="332.9" y1="136" x2="455.7" y2="136" stroke="#2c4a6e" stroke-width="2"/>
+<line x1="332.9" y1="131" x2="332.9" y2="141" stroke="#2c4a6e" stroke-width="2"/>
+<line x1="455.7" y1="131" x2="455.7" y2="141" stroke="#2c4a6e" stroke-width="2"/>
+<circle cx="394.8" cy="136" r="5" fill="#2c4a6e"/>
+<text x="600" y="140" font-size="12" fill="#2c4a6e" font-weight="600" text-anchor="middle">61</text>
+<text x="190" y="170" font-size="12" fill="#1a1208" text-anchor="end">One-score record</text>
+<line x1="348.2" y1="166" x2="467.2" y2="166" stroke="#2c4a6e" stroke-width="2"/>
+<line x1="348.2" y1="161" x2="348.2" y2="171" stroke="#2c4a6e" stroke-width="2"/>
+<line x1="467.2" y1="161" x2="467.2" y2="171" stroke="#2c4a6e" stroke-width="2"/>
+<circle cx="407.8" cy="166" r="5" fill="#2c4a6e"/>
+<text x="600" y="170" font-size="12" fill="#2c4a6e" font-weight="600" text-anchor="middle">62</text>
+<text x="190" y="200" font-size="12" fill="#1a1208" text-anchor="end">Turnover margin</text>
+<line x1="350.6" y1="196" x2="464.5" y2="196" stroke="#2c4a6e" stroke-width="2"/>
+<line x1="350.6" y1="191" x2="350.6" y2="201" stroke="#2c4a6e" stroke-width="2"/>
+<line x1="464.5" y1="191" x2="464.5" y2="201" stroke="#2c4a6e" stroke-width="2"/>
+<circle cx="407.8" cy="196" r="5" fill="#2c4a6e"/>
+<text x="600" y="200" font-size="12" fill="#2c4a6e" font-weight="600" text-anchor="middle">62</text>
+<text x="190" y="230" font-size="12" fill="#1a1208" text-anchor="end">Success rate</text>
+<line x1="347.0" y1="226" x2="464.3" y2="226" stroke="#2c4a6e" stroke-width="2"/>
+<line x1="347.0" y1="221" x2="347.0" y2="231" stroke="#2c4a6e" stroke-width="2"/>
+<line x1="464.3" y1="221" x2="464.3" y2="231" stroke="#2c4a6e" stroke-width="2"/>
+<circle cx="407.8" cy="226" r="5" fill="#2c4a6e"/>
+<text x="600" y="230" font-size="12" fill="#2c4a6e" font-weight="600" text-anchor="middle">62</text>
+<text x="190" y="260" font-size="12" fill="#1a1208" text-anchor="end">Point margin</text>
+<line x1="352.0" y1="256" x2="470.0" y2="256" stroke="#b83a1e" stroke-width="2"/>
+<line x1="352.0" y1="251" x2="352.0" y2="261" stroke="#b83a1e" stroke-width="2"/>
+<line x1="470.0" y1="251" x2="470.0" y2="261" stroke="#b83a1e" stroke-width="2"/>
+<circle cx="412.2" cy="256" r="5" fill="#b83a1e"/>
+<text x="600" y="260" font-size="12" fill="#b83a1e" font-weight="600" text-anchor="middle">63</text>
+<text x="190" y="290" font-size="12" fill="#1a1208" text-anchor="end">The crowd’s line</text>
+<line x1="378.2" y1="286" x2="479.6" y2="286" stroke="#b83a1e" stroke-width="2"/>
+<line x1="378.2" y1="281" x2="378.2" y2="291" stroke="#b83a1e" stroke-width="2"/>
+<line x1="479.6" y1="281" x2="479.6" y2="291" stroke="#b83a1e" stroke-width="2"/>
+<circle cx="428.0" cy="286" r="5" fill="#b83a1e"/>
+<text x="600" y="290" font-size="12" fill="#b83a1e" font-weight="600" text-anchor="middle">64</text>
+</svg>
+    <figcaption style="font-family:'Roboto Mono',monospace;font-size:.72rem;color:var(--muted);margin-top:.5rem;line-height:1.5">Playoff games picked right, of every 100, NFL 2002&ndash;2025. Dots are the share picked; bars are 95% ranges from resampling whole seasons. Source: nflverse play-by-play and point spreads; our calculation.</figcaption>
+  </figure>
+
+  <p>Notice how close together the dots sit. Picking the team with the better record got <span data-claim="record_rate">60</span>. Picking the home team got <span data-claim="home_rate">61</span>. Point margin got <span data-claim="margin_rate">63</span>, with a 95% range of <span data-claim="margin_lo">58</span> to <span data-claim="margin_hi">68</span>. Every range overlaps every other one. With <span data-claim="games">276</span> games, we cannot honestly rank these measures against each other. We can say none of them gets far.</p>
+
+  <p>The ceiling explains why. Turn each point spread into a chance and ask how often the favorite <em>should</em> win if those chances were right. The answer is about <span data-claim="ceiling">65</span> in 100. About <span data-claim="fav_under60">33</span> in 100 playoff games had a favorite given less than 60 in 100. Only <span data-claim="fav_over75">13</span> in 100 had a favorite above 75. Playoff teams are good teams. When two good teams meet, the gap between them is small, and the coin does a lot of the work.</p>
+
+  <h2 class="sh">What Adds Nothing</h2>
+
+  <p>Then we asked a harder question. Once you know point margin, does anything else help?</p>
+
+  <p><strong>The hot streak.</strong> We measured form as point margin over a team&rsquo;s last four games. Added to point margin, it dropped the picks from <span data-claim="margin_rate">63</span> to <span data-claim="late_combo_rate">60</span> of every 100. How can more information make a forecast worse? The model gives the hot streak some weight, and that weight mostly chases noise. So in a close game it tips the pick the wrong way. Four games is a small sample, and a hot month mostly <span class="cc" data-preview="A team far above its usual level will usually land closer to it next time, with no change in the team at all.">regresses<a class="cc-i" href="https://thesportspage.net/concepts/regression-to-the-mean.html" aria-label="Concept primer: regression to the mean"></a></span> toward the team&rsquo;s full season.</p>
+
+  <p><strong>The close-game record.</strong> Wins in games decided by eight points or fewer added nothing either. Close games are mostly decided by a bounce, and a team&rsquo;s record in them tells you little about the next one.</p>
+
+  <p><strong>Turnover margin.</strong> It picks about as many games as point margin on its own, because good teams force turnovers. Once you know point margin, it adds nothing. Our issue on what a team controls (coming soon) shows why. Most of a team&rsquo;s turnover edge is gone by the second half of its own season.</p>
+
+  <div class="pull">
+    <p>When two good teams meet, the gap between them is small, and the coin does a lot of the work.</p>
+    <cite>&mdash; The Sports Page</cite>
+  </div>
+
+  <h2 class="sh">Reading This Year&rsquo;s Field</h2>
+
+  <p>Here are the clubs our Odds Board gives at least an even chance to make the playoffs, through Week 16 of 2026, ranked by point margin. The range shows how far that number could be off after so few games.</p>
+
+  <table style="width:100%;border-collapse:collapse;font-family:'Roboto Mono',monospace;font-size:.8rem;margin:1rem 0 1.4rem">
+    <thead><tr style="border-bottom:2px solid var(--ink);text-align:left"><th>Team</th><th>Record</th><th>Margin per game</th><th>95% range</th><th>Last 4 games</th></tr></thead>
+    <tbody>
+      <tr><td>49ers</td><td>13-1</td><td>+11</td><td>+6 to +15</td><td>+10</td></tr>
+      <tr><td>Jaguars</td><td>10-4</td><td>+10</td><td>+2 to +18</td><td>+6</td></tr>
+      <tr><td>Bills</td><td>13-2</td><td>+8</td><td>+4 to +12</td><td>+3</td></tr>
+      <tr><td>Seahawks</td><td>10-5</td><td>+8</td><td>+1 to +14</td><td>+17</td></tr>
+      <tr><td>Chiefs</td><td>9-5</td><td>+7</td><td>0 to +14</td><td>&minus;2</td></tr>
+      <tr><td>Bears</td><td>12-3</td><td>+6</td><td>0 to +12</td><td>+5</td></tr>
+      <tr><td>Lions</td><td>11-3</td><td>+6</td><td>+1 to +11</td><td>+4</td></tr>
+      <tr><td>Bengals</td><td>10-5</td><td>+5</td><td>&minus;2 to +12</td><td>&minus;4</td></tr>
+      <tr><td>Vikings</td><td>10-5</td><td>+3</td><td>&minus;3 to +9</td><td>+1</td></tr>
+      <tr><td>Panthers</td><td>9-6</td><td>+3</td><td>&minus;6 to +11</td><td>+10</td></tr>
+      <tr><td>Broncos</td><td>11-4</td><td>+2</td><td>&minus;4 to +9</td><td>+8</td></tr>
+      <tr><td>Steelers</td><td>8-6-1</td><td>+1</td><td>&minus;6 to +7</td><td>&minus;6</td></tr>
+      <tr><td>Giants</td><td>8-5-1</td><td>&minus;1</td><td>&minus;7 to +5</td><td>&minus;6</td></tr>
+      <tr><td>Browns</td><td>8-7</td><td>&minus;1</td><td>&minus;7 to +5</td><td>+5</td></tr>
+      <tr><td>Patriots</td><td>8-7</td><td>&minus;2</td><td>&minus;11 to +8</td><td>&minus;8</td></tr>
+    </tbody>
+  </table>
+
+  <p>Watch the gap between the record column and the points column. Denver has <span data-claim="den_wins">11</span> wins but outscores teams by about <span data-claim="den_ppg">2</span> points a game. Kansas City outscores them by about <span data-claim="kc_ppg">7</span>. Put those two in Denver and the model gives the Broncos about <span data-claim="den_home_vs_kc">52</span> in 100. Home field nearly cancels the gap, and nothing more.</p>
+
+  <p>Now look at the last column. Seattle has outscored its last four opponents by about <span data-claim="sea_last4">17</span> a game. You will hear that number in January. Our test says it should not move your forecast. Seattle&rsquo;s full season says what it says.</p>
+
+  <p>Two more rules from the test. Between equal teams, the home team wins about <span data-claim="home_equal">60</span> in 100. Each point of margin gap adds about <span data-claim="pts_per_point">1.6</span> more. So a home team that outscores opponents by six more points a game than its visitor wins about <span data-claim="home_gap6">69</span> in 100. That is a solid favorite who still loses three games in ten.</p>
+
+  <div class="box">
+    <h3>How we did it, and what it cannot tell you</h3>
+    <p>Data: nflverse play-by-play for every regular-season and playoff game, 2002&ndash;2025, and nflverse closing point spreads (<span data-claim="crowd_games">275</span> of the <span data-claim="games">276</span> games carry one; the crowd&rsquo;s favorite won <span data-claim="crowd_right">176</span>). We start at 2002, when the league reached 32 teams; the 1999 and 2000 files are each missing a game or two.</p>
+    <p>Measures, each as the home team minus the visitor: point margin, wins, success rate on runs and passes, expected points per play, turnover margin, record in one-score games, and point margin over the last four games. Each model is a logistic regression with a home-field term (zero at the Super Bowl), refit with one season held out at a time. Ranges come from 2,000 resamples of whole seasons.</p>
+    <p>Limits. <span data-claim="games">276</span> games cannot separate measures that sit two or three picks apart, so do not read the small differences as a ranking. The &ldquo;perfect forecast&rdquo; ceiling assumes the crowd&rsquo;s chances were right on average; they could be a little off, which would move the ceiling a point or two either way. The 2026 table stops at Week 16, and two weeks remain.</p>
+  </div>
+
+  <h2 class="sh">What to Take Home</h2>
+
+  <p>When someone tells you who will win a playoff game, ask two questions. How much better is that team, per game, over the whole season? And where is the game? That is most of what the best model knows. The rest is a coin you cannot see, and it lands the wrong way about a third of the time.</p>
+
+  <p>So grade forecasters the way you grade a weather report: over a season, by whether their 65s come in about 65 times in 100. A forecaster who gets every playoff game right in January was lucky. One who claims to know why the hot team will win is telling you a story the numbers do not back.</p>
+
+  <!-- ASK BLOCK -- keep this in every issue. Reader questions are the best input we get. -->
+  <div style="border-top:1px solid var(--div);border-bottom:1px solid var(--div);padding:.9rem 0;margin:2rem 0 0;text-align:center">
+    <p style="font-family:'Roboto Mono',monospace;font-size:.68rem;letter-spacing:.06em;color:var(--muted);margin:0">
+      Argued about something you could not settle?
+      <a href="mailto:ideas@thesportspage.net?subject=The+Sports+Page+%E2%80%94+A+Reader+Asks&body=Here+is+something+I+have+argued+about+and+cannot+settle%3A%0A%0A%0A%0AWhy+it+bugs+me%3A%0A%0A%0A%0A%E2%80%94+" style="color:var(--rust);text-decoration:none;border-bottom:1px solid rgba(184,58,30,.35)">Send it to us</a>
+      &middot;
+      <a href="https://thesportspage.net/ask.html" style="color:var(--steel);text-decoration:none">what makes a good question</a>
+    </p>
+  </div>
+
+  <!-- FOOTER -->
+  <!-- WATCH_BLOCK -->
+  <div class="footer">
+    <span>The Sports Page</span>
+    <span>Vol. I, No. TODO_NN &middot; December 31, 2026</span>
+    <span>One Question Per Issue, Answered With Numbers.</span>
+  </div>
+  <div style="text-align:center;font-family:'Roboto Mono',monospace;font-size:.58rem;color:var(--muted);letter-spacing:.08em;margin-top:.8rem">Licensed under <a href="https://thesportspage.net/license.html" style="color:var(--rust);text-decoration:none;border-bottom:1px solid rgba(184,58,30,.3)">The Sports Page License</a> &middot; Borrow it, give it back better &middot; Non-commercial, attribution required</div>
+  <div style="text-align:center;font-family:'Roboto Mono',monospace;font-size:.58rem;color:var(--muted);letter-spacing:.08em;margin-top:.25rem"><a href="https://thesportspage.net/commercial-gain-quiz.html" style="color:var(--rust);text-decoration:none;border-bottom:1px solid rgba(184,58,30,.3)">Not sure what counts as commercial? Take the 2-minute quiz &rarr;</a></div>
+
+</div>
+
+<!-- SHARE SECTION will be injected here at publish time -->
+
+</body>
+</html>
