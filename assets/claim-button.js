@@ -47,6 +47,24 @@
   document.querySelectorAll('[itemprop="articleBody"], article, main, [class*="article-body"], [class*="story-body"], [class*="StoryBody"], [class*="article__body"]').forEach(function (el) {
     var n = pw(el); if (n > best) { best = n; root = el; }
   });
+  // v6: some sites (ESPN) load the NEXT story below the one you are reading, and it can be
+  // longer. On 2026-12-28 a Notre Dame layoff column arrived as Bill Connelly's coaching
+  // grades. So prefer the container whose headline matches any of this page's titles
+  // (ESPN's h1, og:title and <title> all differ); failing that, the FIRST container in
+  // page order that carries an h1, because appended stories come after it.
+  var norm = function (t) { return String(t || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim(); };
+  var wants = [ld.headline, meta('meta[property="og:title"]'), document.title.split(/ [-|] /)[0]]
+    .map(function (t) { return norm(t).slice(0, 25); }).filter(function (t) { return t.length > 12; });
+  var cands = [].slice.call(document.querySelectorAll('[itemprop="articleBody"], article, main, [class*="article-body"], [class*="story-body"], [class*="StoryBody"], [class*="article__body"]'));
+  var heads = function (el) { return [].slice.call((el.closest("article") || el).querySelectorAll("h1")); };
+  var pick = null;
+  cands.forEach(function (el) {
+    if (pick || pw(el) < 120) return;
+    if (heads(el).some(function (h) { var t = norm(h.innerText); return wants.some(function (w) { return t.indexOf(w) === 0; }); })) pick = el;
+  });
+  if (!pick && cands.filter(function (el) { return el.tagName === "ARTICLE" && pw(el) >= 120; }).length > 1)
+    cands.forEach(function (el) { if (!pick && pw(el) >= 120 && heads(el).length) pick = el; });
+  if (pick) { root = pick; best = pw(pick); }
   if (best < 120) root = document.body;
   var out = [], have = {};
   root.querySelectorAll("p, h2, h3, li, blockquote").forEach(function (el) {
@@ -101,12 +119,12 @@
     box.onclick = function () { window.open(link, "_blank"); box.remove(); };
   }
   if (MODE === "send") {                                         // v5: straight to the desk, no email
-    notice("CLAIM (v5): " + words + " words ready. Click HERE to send them to the desk.",
+    notice("CLAIM (v6): " + words + " words ready. Click HERE to send them to the desk.",
            "https://thesportspage.net/claim-send.html#" + encodeURIComponent(JSON.stringify({ subject: subject, text: text })));
     return;
   }
   if (MODE === "gmail" && (GMAIL + enc(text)).length <= LIMIT) {  // v5: short column, no paste
-    notice("CLAIM (v5): the email is filled in. Click HERE to open it, then press Send.", GMAIL + enc(text));
+    notice("CLAIM (v6): the email is filled in. Click HERE to open it, then press Send.", GMAIL + enc(text));
     return;
   }
   function copied(ok) {
@@ -115,7 +133,7 @@
     var link = MODE === "gmail" ? GMAIL + enc(note + "\n\n")
       : "mailto:" + TO + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(note + "\n\n");
     if (MODE !== "gmail") { location.href = link; return; }
-    notice((ok ? "Copied (v5). " : "Could not copy (v5). ") + "This column is too long to fill in. Click HERE to open the email, then paste.", link);
+    notice((ok ? "Copied (v6). " : "Could not copy (v6). ") + "This column is too long to fill in. Click HERE to open the email, then paste.", link);
   }
   function fallback() {
     var ta = document.createElement("textarea"); ta.value = text; ta.style.cssText = "position:fixed;top:-1000px";
