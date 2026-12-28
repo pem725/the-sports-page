@@ -1,0 +1,67 @@
+name: Sunday Edition
+
+# The editor, 2026-12-27, after two Sundays went out empty: "We can't miss any
+# more Sundays. So the Sunday edition needs to be an auto make."
+#
+# scripts/sunday_auto.py builds the edition from ESPN's feeds (the week's big
+# games and the stat that jumped out of each, the graded forecast log, the upset
+# arithmetic with a figure, today's card), runs the score check against a second
+# feed, and publishes. A hand-polished queue/sunday-NNN.html that passes
+# sunday_ready.py is published instead. Already published today -> exits 0.
+#
+# Same lessons as autopublish.yml: GitHub fires schedules late, so stack several
+# odd-minute slots; the first that succeeds publishes and the rest exit.
+on:
+  schedule:
+    #                          EST (winter)   EDT (summer)
+    - cron: '43 9 * * 0'     # 4:43         5:43
+    - cron: '19 10 * * 0'    # 5:19         6:19
+    - cron: '47 11 * * 0'    # 6:47         7:47
+    - cron: '23 13 * * 0'    # 8:23         9:23   last resort
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: sunday-edition
+  cancel-in-progress: false
+
+jobs:
+  sunday:
+    runs-on: ubuntu-latest
+    env:
+      TZ: America/New_York
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Configure git identity
+        run: |
+          git config user.name "The Sports Page Bot"
+          git config user.email "sports-page-bot@users.noreply.github.com"
+
+      - name: Install Python dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libcairo2
+          python3 -m pip install --quiet --upgrade pip
+          python3 -m pip install --quiet -r requirements.txt
+
+      - name: Build and publish the Sunday Edition
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          CFBD_KEY: ${{ secrets.CFBD_KEY }}
+        run: python3 scripts/sunday_auto.py --publish
+
+      - name: Alarm if no Sunday Edition is live by the last slot
+        if: failure()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh issue list --state open --label publish-failure --search "Sunday Edition failed" --json number -q '.[].number' | grep -q . \
+            || gh issue create --label publish-failure --title "Sunday Edition failed ($(date +%F))" \
+                 --body "The Sunday workflow failed: see the run log. Re-run it from the Actions tab (Sunday Edition -> Run workflow) once fixed."

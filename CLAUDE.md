@@ -154,7 +154,7 @@ late *email*. That is the part subscribers notice.
 
 
 
-A GitHub Actions workflow (`.github/workflows/autopublish.yml`) runs at 4:30am ET Monday–Saturday. It calls `scripts/autopublish.py` which handles the full Regular Publishing Workflow deterministically. **Sunday Editions remain manual** — they require live data, prediction scoring, and editorial prose that a script cannot provide.
+A GitHub Actions workflow (`.github/workflows/autopublish.yml`) runs at 4:30am ET Monday–Saturday. It calls `scripts/autopublish.py` which handles the full Regular Publishing Workflow deterministically. **Sunday Editions are automatic too, from 2026-12-27** — `.github/workflows/sunday.yml` runs `scripts/sunday_auto.py --publish`; see the Sunday Edition Workflow below.
 
 **Every issue carries a "What to Watch" block.** `scripts/daily_watch.py` runs
 *before* the publish and writes `data/daily-watch.html`; `autopublish.py` swaps it
@@ -332,6 +332,32 @@ To manually trigger: go to GitHub → Actions tab → "Autopublish Daily Issue" 
 To dry-run locally: `python3 scripts/autopublish.py --dry-run`
 
 ### Sunday Edition Workflow (Sundays ONLY — runs every Sunday at 4:30am ET)
+
+**IT BUILDS ITSELF. A SUNDAY IS NEVER MISSED.** Set by the editor 2026-12-27, after the
+editions of 12/20 and 12/27 both went out empty (the cloud routine could not reach the score
+feeds, issue #49, and nobody built one by hand): *"We can't miss any more Sundays. So the
+Sunday edition needs to be an auto make."* `.github/workflows/sunday.yml` runs
+`python3 scripts/sunday_auto.py --publish` at 4:43, 5:19, 6:47 and 8:23 ET (late-cron-proof;
+the first success publishes, the rest exit). It carries his list, every week:
+
+- **the week's big games**, picked by stakes x surprise (last Sunday through Saturday, NFL and
+  college), each with the line as a chance and **the stat that jumped out** of its box score:
+  out-gained and still won, turnovers, third downs, the leader;
+- **where we were right and wrong**, graded from `data/watercooler/predictions.jsonl` (it writes
+  `outcome`, `hit`, `brier`, `graded_on` back). **A forecast that is not logged there cannot be
+  graded on Sunday: log every forecast a piece makes, the day it is written.** Multi-game calls
+  take a rule, e.g. `"rule": {"type": "count_wins", "teams": [...], "miss_if_le": 1}`;
+- **how surprised to be**: the upset arithmetic per league with 95% ranges, and its figure (so
+  the OG card carries a chart);
+- **today's card** by nearness to a coin flip, the week ahead's playoff games, the week's issues;
+- **an apology line, automatically**, when an earlier Sunday is missing from the archive.
+
+It is a coffee read: short generated sentences, counts not rates (grade ~4). Every score goes
+through `check_scores.py`; a game whose score fails is dropped and the page rebuilt, never
+printed wrong. **A hand-polished `queue/sunday-NNN.html` that passes `sunday_ready.py` is
+published instead**, so the editor can still write one; the steps below describe that hand
+path. Preview any Sunday without publishing:
+`python3 scripts/sunday_auto.py --date YYYY-MM-DD --preview /tmp/sunday.html`.
 
 This workflow runs instead of the Regular Workflow every Sunday.
 
