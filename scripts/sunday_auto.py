@@ -438,6 +438,47 @@ def _season_outcome(rule):
     return None
 
 
+def _game_line(eid, rule):
+    """A call about one game's numbers rather than its winner, from ESPN's summary.
+    True / False once the game is final, None before. Added 2026-12-29 for columnists'
+    calls (a high- or low-scoring game, a first-half margin, one runner's yards).
+    rule: {"type": "game_line", "stat": "total" | "half_margin" | "rush_yds",
+           "op": "over" | "under", "value": number, "team": location (half_margin: that
+           team's halftime score minus the other's), "player": name (rush_yds)}"""
+    for lg in LEAGUES:
+        try:
+            s = summary(lg, eid)
+        except RuntimeError:
+            continue
+        comp = s.get("header", {}).get("competitions", [{}])[0]
+        if not comp:
+            continue
+        if not comp.get("status", {}).get("type", {}).get("completed"):
+            return None
+        cs = comp.get("competitors", [])
+        stat = rule.get("stat")
+        if stat == "total":
+            x = sum(int(c.get("score", 0)) for c in cs)
+        elif stat == "half_margin":
+            half = {c["team"].get("location"): sum(int(float(l.get("displayValue") or 0)) for l in c.get("linescores", [])[:2]) for c in cs}
+            me = rule["team"]
+            x = half[me] - sum(v for k, v in half.items() if k != me)
+        elif stat == "rush_yds":
+            key = lambda n: re.sub(r"[^a-z]", "", n.lower())
+            want = key(rule["player"]); x = 0
+            for t in s.get("boxscore", {}).get("players", []):
+                for st in t.get("statistics", []):
+                    if st.get("name") == "rushing":
+                        i = st["keys"].index("rushingYards")
+                        for a in st.get("athletes", []):
+                            if key(a["athlete"]["displayName"]) == want:
+                                x = int(a["stats"][i])
+        else:
+            return None
+        return x > rule["value"] if rule.get("op") == "over" else x < rule["value"]
+    return None
+
+
 def grade_ledger(sunday, write=True):
     """Grade every logged forecast that has resolved. Returns (graded_now, pending)."""
     if not LEDGER.exists():
@@ -467,6 +508,15 @@ def grade_ledger(sunday, write=True):
             hit = wins > rule.get("miss_if_le", -1)
             r["outcome"] = f"{wins} of {len(rule['teams'])}"
             r["hit"] = hit
+        elif rule.get("type") == "game_line":
+            hit = _game_line(str(r.get("espn_id", "")).strip(), rule)
+            if hit is None:
+                pending.append(r)
+                continue
+            p = float(r.get("chance") or 0.5)
+            r["outcome"] = "yes" if hit else "no"
+            r["hit"] = hit
+            r["brier"] = round((1 - p) ** 2 if hit else p ** 2, 4)
         elif rule.get("type") == "nfl_season":
             try:
                 hit = _season_outcome(rule)
