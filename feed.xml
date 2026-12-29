@@ -8,7 +8,114 @@
     <atom:link href="https://thesportspage.net/feed.xml" rel="self" type="application/rss+xml" />
     <description>One strange sports statistic per issue, explained. Five pieces a week, with a Sunday Edition that scores our predictions against reality.</description>
     <language>en-us</language>
-    <lastBuildDate>Mon, 28 Dec 2026 09:32:44 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 29 Dec 2026 09:32:38 GMT</lastBuildDate>
+    <item>
+      <title>#273: Twenty-Seven Is Baseball’s Best Age. Most of the Hitting Comes After.</title>
+      <link>https://thesportspage.net/published/237-at-twenty-seven.html</link>
+      <description>Hitters earn more bases at 27 than at any other age. Yet the typical man who was a regular at 27 still had 53 of every 100 career bases ahead of him. The top of the hill is not the end of the road.</description>
+      <content:encoded><![CDATA[<p style="text-align:center;margin:0 0 32px;"><a href="https://thesportspage.net/published/237-at-twenty-seven.html" style="display:inline-block;"><img src="https://thesportspage.net/assets/og/237-at-twenty-seven.png" alt="Twenty-Seven Is Baseball’s Best Age. Most of the Hitting Comes After." style="max-width:100%;height:auto;display:block;margin:0 auto;border:1px solid #c9962a;"></a></p><div style="max-width:640px;margin:0 auto;font-family:Georgia,'Times New Roman',serif;color:#1a1208;font-size:16px;line-height:1.6">
+
+  <h1 class="hed" style="font-family:Georgia,"Times New Roman",serif;font-size:26px;font-weight:bold;line-height:1.2;margin:0 0 8px;color:#1a1208"><span class="hed-glyph" style="color:var(--steel);font-family:Georgia,"Times New Roman",serif;font-size:26px;font-weight:bold;line-height:1.2;margin:0 0 8px;color:#1a1208" title="MLB"><svg class="tg" width="26" height="20" viewBox="0 0 26 20" aria-hidden="true"><circle cx="13" cy="10" r="6.8" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8.3 5.3c2.5 2.7 2.5 6.7 0 9.4M17.7 5.3c-2.5 2.7-2.5 6.7 0 9.4" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></span>Twenty-Seven Is Baseball&rsquo;s Best Age. <em>Most of the Hitting Comes After.</em></h1>
+
+  <div class="deck" style="font-style:italic;color:#6b5e4a;border-left:3px solid #b83a1e;padding-left:12px;margin:12px 0 18px;font-size:17px;line-height:1.5">
+    Hitters earn more bases at 27 than at any other age. Yet the typical man who was a regular at 27 still had <span data-claim="reg_ahead">53</span> of every 100 career bases ahead of him. The top of the hill is not the end of the road.
+  </div>
+
+  <div class="byline" style="font-family:monospace;font-size:11px;letter-spacing:1px;color:#6b5e4a;text-transform:uppercase;margin-bottom:18px">By The Sports Page &middot; Every hitter, 1901&ndash;2026</div>
+
+  <!-- STAT CARDS -->
+  <div class="stat-row" style="margin:0 0 22px">
+    <div class="sc" style="border:1px solid #c8b99a;background:#ede5d2;padding:12px;text-align:center;margin-bottom:6px"><div class="v now" style="font-size:28px;font-weight:bold;line-height:1;display:block"><span data-claim="mode_age">27</span></div><div class="l">The age that earns the most bases</div></div>
+    <div class="sc" style="border:1px solid #c8b99a;background:#ede5d2;padding:12px;text-align:center;margin-bottom:6px"><div class="v good" style="font-size:28px;font-weight:bold;line-height:1;display:block"><span data-claim="reg_ahead">53</span> in 100</div><div class="l">Career bases still ahead at 27</div></div>
+    <div class="sc" style="border:1px solid #c8b99a;background:#ede5d2;padding:12px;text-align:center;margin-bottom:6px"><div class="v bad" style="font-size:28px;font-weight:bold;line-height:1;display:block"><span data-claim="peak_27_later">65</span> in 100</div><div class="l">Long careers that peaked at 27 or later</div></div>
+  </div>
+
+  <p><strong>The question:</strong> how far along is a hitter at 27? Is that the top, with the rest downhill?</p>
+
+  <p><strong>The answer:</strong> 27 is the top, but only barely, and the top is not the halfway mark. Take the <span data-claim="reg_n" data-round="100">2,000</span> or so men who were regulars at 27 and have since retired. The typical one still had <span data-claim="reg_ahead">53</span> of every 100 career bases ahead of him.</p>
+
+  <p><strong>Why it surprises:</strong> you hear &ldquo;peak&rdquo; and picture a cliff. Baseball&rsquo;s age curve is no cliff. It climbs fast and falls slowly, so more of it lies past the top than before it.</p>
+
+  <p><strong>What you get:</strong> by the end you will be able to tell the top of a curve from where most of it lives. That matters every time someone says a player is &ldquo;past his prime.&rdquo;</p>
+
+  <h2 class="sh" style="font-size:18px;font-weight:bold;text-transform:uppercase;letter-spacing:.5px;border-bottom:2px solid #b83a1e;padding-bottom:4px;margin:28px 0 12px;color:#1a1208">The Peak Is a Plateau</h2>
+
+  <p>Start with every base you could have watched in the majors since 1901. We count a base the way a batter earns it: total bases on hits, plus walks, plus times hit by a pitch. That is <span data-claim="player_seasons_k">98</span> thousand player-seasons of hitting, from the MLB Stats API, with each player&rsquo;s age as the league lists it.</p>
+
+  <p>Now sort those bases by the hitter&rsquo;s age; then look at the chart. Age 27 wins. Hitters that age earned about <span data-claim="age27_share">9.9</span> of every 100 bases in big-league history, more than any other age. But notice who is right behind it. Age 26 earned <span data-claim="age26_share">9.6</span>. Age 28 earned <span data-claim="age28_share">9.4</span>. The error bars nearly touch. The peak is less a mountaintop than a mesa.</p>
+
+  <figure style="margin:1.6rem 0">
+<img src="https://thesportspage.net/assets/figures/237-at-twenty-seven-fig1.png" alt="The Sports Page — chart" style="width:100%;max-width:680px;height:auto;display:block;margin:0 auto;border:1px solid #c8b99a;">
+
+    <figcaption style="font-family:'Roboto Mono',monospace;font-size:.72rem;color:var(--muted);margin-top:.5rem;line-height:1.5">The curve climbs fast and falls slowly. Age 27 tops it by a hair. More bases came after 27 than before it.</figcaption>
+  </figure>
+
+  <p>Then look at the two sides. The climb from 20 to 27 is steep; it takes seven years. The fall runs from 28 all the way to 40, and it is gentle. At 33 hitters still earned <span data-claim="age33_share">4.7</span> of every 100 bases. Add it up and hitters 28 and older earned <span data-claim="after27">55</span> of every 100 bases. Hitters 27 and younger earned <span data-claim="upto27">45</span>.</p>
+
+  <p>Hold onto that. The highest point of a curve and the place where most of it sits are two different things. Statisticians call the first the <em>mode</em>. The second is the bulk of the area. A lopsided curve pulls them apart.</p>
+
+  <h2 class="sh" style="font-size:18px;font-weight:bold;text-transform:uppercase;letter-spacing:.5px;border-bottom:2px solid #b83a1e;padding-bottom:4px;margin:28px 0 12px;color:#1a1208">Halfway, Not Done</h2>
+
+  <p>A league curve mixes everyone together, so you should ask the personal version. Take every hitter who had 300 or more trips to the plate at age 27, and whose career is over. Count what share of his career bases came after that season.</p>
+
+  <p>The typical answer is <span data-claim="reg_ahead">53</span> of every 100 bases still ahead. Our 95% range for that figure runs from <span data-claim="reg_ahead_lo">52</span> to <span data-claim="reg_ahead_hi">54</span>. More than half, <span data-claim="reg_half_ahead">56</span> in 100, still had at least half their career ahead. For the men who lasted, 5,000 trips or more, the typical share ahead was <span data-claim="long_ahead">61</span> in 100.</p>
+
+  <p>When did those long careers hit their best single season? We found <span data-claim="peak_n" data-round="100">nearly 900</span> of them. The middle age for a best year was <span data-claim="peak_median">28</span>. Only <span data-claim="peak_before_27">35</span> in 100 had their best year before 27. About <span data-claim="peak_at_27">11</span> in 100 had it right at 27. The rest came later.</p>
+
+  <div class="pull" style="border-top:2px solid #1a1208;border-bottom:2px solid #1a1208;padding:14px 0;margin:22px 0;text-align:center">
+    <p style="font-size:19px;font-weight:bold;font-style:italic;color:#2c4a6e;line-height:1.45;margin:0">The top of the curve is not the middle of the career. At 27, most hitters are about halfway.</p>
+    <cite>&mdash; The Sports Page</cite>
+  </div>
+
+  <h2 class="sh" style="font-size:18px;font-weight:bold;text-transform:uppercase;letter-spacing:.5px;border-bottom:2px solid #b83a1e;padding-bottom:4px;margin:28px 0 12px;color:#1a1208">Two MVPs at 27, and a Trap</h2>
+
+  <p>Ken Griffey Jr. was <span data-claim="griffey_age97">27</span> in 1997. He hit <span data-claim="griffey_hr97">56</span> home runs and won the American League MVP. If 27 were the end of the good part, that would be his summit. It was the middle. About <span data-claim="griffey_ahead">52</span> of every 100 bases he earned came after that season.</p>
+
+  <p>Ichiro Suzuki also won the MVP at 27, in <span data-claim="ichiro_first">2001</span>. The feed says <span data-claim="ichiro_ahead">92</span> of every 100 of his bases came after 27. You should not cheer the late bloomer yet. 2001 was his first season in the majors. He arrived from Japan&rsquo;s top league at 27, and the feed only starts counting when he crossed the ocean. The number is true. The story it seems to tell is not.</p>
+
+  <p>That is the trap in any &ldquo;late bloomer&rdquo; list. Ask where the early years went. Edgar Martinez passes the test. He reached the majors at <span data-claim="edgar_first_age">24</span> and became a regular at 27, in <span data-claim="edgar_year27">1990</span>. About <span data-claim="edgar_ahead">92</span> of every 100 of his bases came after that. He was not elsewhere. He was waiting for a job.</p>
+
+  <h2 class="sh" style="font-size:18px;font-weight:bold;text-transform:uppercase;letter-spacing:.5px;border-bottom:2px solid #b83a1e;padding-bottom:4px;margin:28px 0 12px;color:#1a1208">What This Cannot Tell You</h2>
+
+  <p>The right side of the league curve has a bias built in. A 34-year-old is in the majors only if he is still good enough to stay; the weaker players are gone. That is <span class="cc" data-preview="Looking only at the ones who made it through a filter, then mistaking the filter's work for a fact about everyone.">survivorship bias<a class="cc-i" href="https://thesportspage.net/concepts/survivorship-bias.html" aria-label="Concept primer: Survivorship Bias"></a></span>, and it makes the thirties look kinder than they are for any one man. It is why we asked the personal question about every regular at 27, including the ones whose careers ended at 28.</p>
+
+  <p>Other limits. Bases measure hitting only, not defense or speed. Pitchers age on their own curve, and we did not test it here. Careers had to end by 2020, and anyone who played in 1901 was left out, since his career may have started before the data does.</p>
+
+  <h2 class="sh" style="font-size:18px;font-weight:bold;text-transform:uppercase;letter-spacing:.5px;border-bottom:2px solid #b83a1e;padding-bottom:4px;margin:28px 0 12px;color:#1a1208">What to Take Home</h2>
+
+  <p>When you hear that a player has peaked, you have two questions to ask. Peaked compared to what, and how much is left on the other side? For hitters the answer at 27 is clear. It is the best single year on average, by a hair. It is also about the halfway point of a career. The road after the top is long and gentle, and most of the hitting happens on it.</p>
+
+  <p style="font-style:italic;color:var(--muted);font-size:.95rem;margin-top:1.4rem;border-left:3px solid var(--gold);padding-left:.9rem">This issue is for Patrick jr, of our editorial board, who turns 27 this week. By the numbers, the best of it is still ahead.</p>
+
+  <div class="box" style="background:#2c4a6e;color:#dce8f5;padding:18px 22px;margin:22px 0">
+    <h3 style="color:#ffffff;font-size:17px;font-weight:bold;margin:0 0 10px">How we did it</h3>
+    <p>Data: MLB Stats API season hitting lines, 1901&ndash;2026, one row per player per season (traded players&rsquo; season totals), with the API&rsquo;s own season age. Bases = total bases + walks + hit by pitch. League shares pool every season; the 95% ranges resample whole seasons 2,000 times. The career questions use finished careers (last season 2020 or earlier) and drop anyone who played in 1901. Medians&rsquo; ranges come from resampling players. Code: research/at-27/0_age_curve.py.</p>
+  </div>
+
+  <!-- ASK BLOCK -- keep this in every issue. Reader questions are the best input we get. -->
+  <div style="border-top:1px solid var(--div);border-bottom:1px solid var(--div);padding:.9rem 0;margin:2rem 0 0;text-align:center">
+    <p style="font-family:'Roboto Mono',monospace;font-size:.68rem;letter-spacing:.06em;color:var(--muted);margin:0">
+      Argued about something you could not settle?
+      <a href="mailto:ideas@thesportspage.net?subject=The+Sports+Page+%E2%80%94+A+Reader+Asks&body=Here+is+something+I+have+argued+about+and+cannot+settle%3A%0A%0A%0A%0AWhy+it+bugs+me%3A%0A%0A%0A%0A%E2%80%94+" style="color:var(--rust);text-decoration:none;border-bottom:1px solid rgba(184,58,30,.35)">Send it to us</a>
+      &middot;
+      <a href="https://thesportspage.net/ask.html" style="color:var(--steel);text-decoration:none">what makes a good question</a>
+    </p>
+  </div>
+
+  <!-- FOOTER -->
+  
+  <div class="footer" style="border-top:3px double #1a1208;padding-top:10px;margin-top:28px;font-family:monospace;font-size:11px;color:#6b5e4a">
+    <span>The Sports Page</span>
+    <span>Vol. I, No. 273 &middot; December 29, 2026</span>
+    <span>One Question Per Issue, Answered With Numbers.</span>
+  </div>
+  <div style="text-align:center;font-family:'Roboto Mono',monospace;font-size:.58rem;color:var(--muted);letter-spacing:.08em;margin-top:.8rem">Licensed under <a href="https://thesportspage.net/license.html" style="color:var(--rust);text-decoration:none;border-bottom:1px solid rgba(184,58,30,.3)">The Sports Page License</a> &middot; Borrow it, give it back better &middot; Non-commercial, attribution required</div>
+  <div style="text-align:center;font-family:'Roboto Mono',monospace;font-size:.58rem;color:var(--muted);letter-spacing:.08em;margin-top:.25rem"><a href="https://thesportspage.net/commercial-gain-quiz.html" style="color:var(--rust);text-decoration:none;border-bottom:1px solid rgba(184,58,30,.3)">Not sure what counts as commercial? Take the 2-minute quiz &rarr;</a></div>
+
+</div>]]></content:encoded>
+      <pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
+      <guid isPermaLink="true">https://thesportspage.net/published/237-at-twenty-seven.html</guid>
+    </item>
     <item>
       <title>#272: Turnovers Swing a Third of Every Game. Most of That Edge Never Comes Back.</title>
       <link>https://thesportspage.net/published/240-controllable-variance.html</link>

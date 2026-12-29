@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What This Is
 
-**The Sports Page** — a daily sports statistics newsletter at https://thesportspage.net/. Each issue takes one strange, extreme, or counterintuitive stat and explains what it actually means. Goal: 228 issues remaining of 500
+**The Sports Page** — a daily sports statistics newsletter at https://thesportspage.net/. Each issue takes one strange, extreme, or counterintuitive stat and explains what it actually means. Goal: 227 issues remaining of 500
 
 ## Repository Structure
 
@@ -1628,9 +1628,9 @@ Editorial broadsheet aesthetic (aged newsprint, NOT tech blog):
 
 ## Current State (update this when publishing)
 
-Published: 272 issues (#1-272)
-Queue: 8 articles ready (088-sorsby-supplemental-bet, 104-payroll-explosion-arms-race, 206-rivalry-leverage, 237-at-twenty-seven, 238-cfp-quarterfinals, 239-nfl-playoff-predictors, 241-where-they-work, _TEMPLATE)
+Published: 273 issues (#1-273)
+Queue: 7 articles ready (088-sorsby-supplemental-bet, 104-payroll-explosion-arms-race, 206-rivalry-leverage, 238-cfp-quarterfinals, 239-nfl-playoff-predictors, 241-where-they-work, _TEMPLATE)
 Concept primers: 29 published (latest: concepts/nash-equilibrium.html, Concept No. 29)
 Reserve: 2 evergreen pieces (incl. sunday-recap-template.html)
-Goal: 228 issues remaining of 500
-Last published: Issue #272 — "Turnovers Swing a Third of Every Game. Most of That Edge Never Comes Back." (240-controllable-variance.html) on December 28, 2026
+Goal: 227 issues remaining of 500
+Last published: Issue #273 — "Twenty-Seven Is Baseball’s Best Age. Most of the Hitting Comes After." (237-at-twenty-seven.html) on December 29, 2026
