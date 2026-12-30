@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What This Is
 
-**The Sports Page** — a daily sports statistics newsletter at https://thesportspage.net/. Each issue takes one strange, extreme, or counterintuitive stat and explains what it actually means. Goal: 227 issues remaining of 500
+**The Sports Page** — a daily sports statistics newsletter at https://thesportspage.net/. Each issue takes one strange, extreme, or counterintuitive stat and explains what it actually means. Goal: 226 issues remaining of 500
 
 ## Repository Structure
 
@@ -1628,9 +1628,9 @@ Editorial broadsheet aesthetic (aged newsprint, NOT tech blog):
 
 ## Current State (update this when publishing)
 
-Published: 273 issues (#1-273)
-Queue: 7 articles ready (088-sorsby-supplemental-bet, 104-payroll-explosion-arms-race, 206-rivalry-leverage, 238-cfp-quarterfinals, 239-nfl-playoff-predictors, 241-where-they-work, _TEMPLATE)
+Published: 274 issues (#1-274)
+Queue: 7 articles ready (088-sorsby-supplemental-bet, 104-payroll-explosion-arms-race, 206-rivalry-leverage, 239-nfl-playoff-predictors, 241-where-they-work, 242-bench-to-field, _TEMPLATE)
 Concept primers: 29 published (latest: concepts/nash-equilibrium.html, Concept No. 29)
 Reserve: 2 evergreen pieces (incl. sunday-recap-template.html)
-Goal: 227 issues remaining of 500
-Last published: Issue #273 — "Twenty-Seven Is Baseball’s Best Age. Most of the Hitting Comes After." (237-at-twenty-seven.html) on December 29, 2026
+Goal: 226 issues remaining of 500
+Last published: Issue #274 — "Four Favorites, Four Games. All Four Win About 1 Time in 5." (238-cfp-quarterfinals.html) on December 30, 2026
