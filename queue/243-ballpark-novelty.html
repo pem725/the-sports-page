@@ -1,0 +1,308 @@
+<!-- PUBLISH-META
+topic: MLB
+decay: keeps
+tags: MLB:mlb, Royals, Return on Investment, Base Rate
+receipt: scripts/receipts/243-ballpark-novelty.py
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Sports Page — New Ballparks Draw a Crowd. Ten Years Later, Most of It Is Gone.</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Roboto+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink:    #1a1208;
+  --cream:  #f5f0e8;
+  --aged:   #e0d8c5;
+  --rust:   #b83a1e;
+  --steel:  #2c4a6e;
+  --gold:   #c9962a;
+  --muted:  #6b5e4a;
+  --div:    #c8b99a;
+  --card:   #ede5d2;
+  --green:  #2a6e3f;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--aged);color:var(--ink);font-family:'Libre Baskerville',Georgia,serif;font-size:16px;line-height:1.72;padding:1.5rem 1rem 3rem}
+
+.masthead{max-width:820px;margin:0 auto;text-align:center;border-top:4px solid var(--ink);padding:.5rem 0 0}
+.kicker{font-family:'Roboto Mono',monospace;font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.title{font-family:'Playfair Display',serif;font-size:clamp(2rem,5vw,3.2rem);font-weight:700;line-height:1.1;letter-spacing:.04em;text-transform:uppercase;margin:.1rem 0}
+.tagline{font-family:'Playfair Display',serif;font-style:italic;font-size:.95rem;color:var(--muted);margin:.2rem 0 .4rem}
+.datebar{display:flex;justify-content:space-between;font-family:'Roboto Mono',monospace;font-size:.65rem;color:var(--muted);letter-spacing:.1em;border-top:1px solid var(--ink);border-bottom:3px double var(--ink);padding:.3rem 0;margin-top:.3rem}
+
+.paper{max-width:820px;margin:.8rem auto 0;background:var(--cream);padding:2.5rem 3rem 2.8rem;box-shadow:0 6px 40px rgba(0,0,0,.2);border:1px solid var(--div)}
+@media(max-width:600px){.paper{padding:1.6rem 1.4rem}}
+
+.hed{font-family:'Playfair Display',serif;font-size:clamp(2rem,5vw,3.1rem);font-weight:900;line-height:1.12;margin-bottom:.4rem}
+.hed em{color:var(--rust);font-style:italic}
+.deck{font-family:'Libre Baskerville',serif;font-style:italic;font-size:1.1rem;color:var(--muted);border-left:3px solid var(--rust);padding-left:.9rem;margin:.8rem 0 1.2rem;line-height:1.5}
+.byline{font-family:'Roboto Mono',monospace;font-size:.68rem;letter-spacing:.1em;color:var(--muted);text-transform:uppercase;margin-bottom:1.4rem}
+
+.stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--div);border:1px solid var(--div);margin:0 0 1.8rem}
+@media(max-width:460px){.stat-row{grid-template-columns:1fr 1fr}}
+.sc{background:var(--card);padding:1rem .8rem;text-align:center}
+.sc .v{font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:900;line-height:1}
+.sc .v.bad{color:var(--rust)}.sc .v.now{color:var(--steel)}.sc .v.good{color:var(--green)}
+.sc .l{font-family:'Roboto Mono',monospace;font-size:.63rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:.25rem}
+
+.sh{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;border-bottom:2px solid var(--rust);padding-bottom:.2rem;margin:2rem 0 1rem}
+
+.pull{border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);padding:.9rem 0;margin:1.8rem 0;text-align:center}
+.pull p{font-family:'Playfair Display',serif;font-size:1.35rem;font-weight:700;font-style:italic;color:var(--steel);line-height:1.45}
+.pull cite{font-family:'Roboto Mono',monospace;font-size:.65rem;color:var(--muted);letter-spacing:.1em;display:block;margin-top:.5rem}
+
+p{margin-bottom:1rem}
+p:last-child{margin-bottom:0}
+
+.footer{border-top:3px double var(--ink);padding-top:.7rem;margin-top:2rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.3rem;font-family:'Roboto Mono',monospace;font-size:.63rem;color:var(--muted);letter-spacing:.07em}
+hr{border:none;border-top:1px solid var(--div);margin:1.5rem 0}
+.skip-link{position:absolute;top:-40px;left:0;background:var(--ink);color:var(--cream);padding:.5rem 1rem;z-index:100;font-family:"Roboto Mono",monospace;font-size:.75rem;transition:top .2s}.skip-link:focus{top:0}
+
+/* Concept-primer (i) component — see /concepts/ */
+.cc{position:relative;display:inline-block;white-space:nowrap}
+.cc-i{display:inline-flex;align-items:center;justify-content:center;width:1.05em;height:1.05em;margin-left:.2em;border-radius:50%;border:1.4px solid var(--gold);background:transparent;color:var(--gold);font-family:'Playfair Display',serif;font-size:.7em;font-weight:700;font-style:italic;text-decoration:none;line-height:1;cursor:help;vertical-align:.18em;transition:background .15s,color .15s}
+.cc-i::before{content:"i"}
+.cc-i:hover,.cc-i:focus{background:var(--gold);color:var(--cream);outline:none}
+.cc[data-preview]:hover::after,.cc[data-preview]:focus-within::after{content:attr(data-preview);position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);background:var(--ink);color:var(--cream);font-family:'Roboto Mono',monospace;font-style:normal;font-weight:400;font-size:.72rem;line-height:1.55;letter-spacing:.02em;padding:.65rem .85rem;border-radius:3px;box-shadow:0 4px 14px rgba(0,0,0,.25);width:min(280px,calc(100vw - 2rem));white-space:normal;text-align:left;z-index:50;pointer-events:none}
+@media(max-width:520px){.cc[data-preview]:hover::after{left:0;transform:none}}
+.watch{border:2px solid var(--steel);background:var(--card);padding:1.1rem 1.4rem;margin:2rem 0 0}
+.watch-label{font-family:'Roboto Mono',monospace;font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:var(--steel);font-weight:600;margin-bottom:.6rem}
+.w-yday{font-size:.86rem !important;line-height:1.6;background:var(--cream);border-left:3px solid var(--gold);padding:.5rem .7rem;margin:0 0 .8rem !important}
+.w-ylab{font-family:'Roboto Mono',monospace;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-right:.4rem}
+.w-row{border-top:1px solid var(--div);padding:.55rem 0}
+.w-row:first-of-type{border-top:none;padding-top:0}
+.w-sport{font-family:'Roboto Mono',monospace;font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;color:var(--rust);font-weight:600}
+.w-game{font-size:1rem;line-height:1.4;margin:.1rem 0 .2rem}
+.w-time{font-family:'Roboto Mono',monospace;font-size:.7rem;color:var(--muted);margin-left:.5rem}
+.w-why{font-size:.86rem;line-height:1.6;color:var(--ink)}
+.watch-note{font-size:.74rem;color:var(--muted);line-height:1.55;border-top:1px solid var(--div);padding-top:.5rem;margin:.7rem 0 0 !important}
+.box{background:var(--ink);color:#c8b99a;padding:1.4rem 1.6rem;margin:1.8rem 0}
+.box h3{font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:700;color:var(--cream);margin-bottom:.7rem}
+.box p{font-size:.9rem;line-height:1.65;margin-bottom:.7rem}
+.box p:last-child{margin-bottom:0}
+.chart{width:100%;height:auto;display:block}
+
+.hed-glyph{display:inline-flex;align-items:center;vertical-align:-0.08em;margin-right:.44rem}
+.hed-glyph svg{width:.66em;height:.51em}
+.tbl{width:100%;border-collapse:collapse;font-family:'Roboto Mono',monospace;font-size:.8rem;margin:1.2rem 0 1.6rem}
+.tbl th{text-align:right;border-bottom:2px solid var(--ink);padding:.35rem .5rem;font-weight:600;font-size:.7rem;letter-spacing:.05em}
+.tbl td{text-align:right;padding:.35rem .5rem;border-bottom:1px solid var(--div)}
+.tbl th:first-child,.tbl td:first-child{text-align:left}
+.tbl tr.all td{font-weight:600;background:var(--card)}
+.tbl .r{color:var(--muted);font-size:.7rem}
+</style>
+<!-- Open Graph + Twitter Card -->
+<meta property="og:title" content="New Ballparks Draw a Crowd. Ten Years Later, Most of It Is Gone.">
+<meta property="og:description" content="Kansas City&#39;s ballpark plan counts on 20% more fans a game for 30 years. Of 23 new parks since 1989, 15 opened that far up. Ten years later, 5 of 21 still were.">
+<meta property="og:url" content="https://thesportspage.net/published/243-ballpark-novelty.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="The Sports Page">
+<meta property="og:image" content="https://thesportspage.net/assets/og/243-ballpark-novelty.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="New Ballparks Draw a Crowd. Ten Years Later, Most of It Is Gone.">
+<meta name="twitter:description" content="Kansas City&#39;s ballpark plan counts on 20% more fans a game for 30 years. Of 23 new parks since 1989, 15 opened that far up. Ten years later, 5 of 21 still were.">
+<meta name="twitter:image" content="https://thesportspage.net/assets/og/243-ballpark-novelty.png">
+<script>
+/* Collapse the GitHub Pages path namespace into the custom domain's. Half of all
+   recorded traffic arrived as /the-sports-page/... because the site answers on
+   both pem725.github.io/the-sports-page and thesportspage.net, and GoatCounter
+   counted them as different pages. Also folds /index.html into /. */
+window.goatcounter = { path: function (p) {
+  return (p.replace(/^\/the-sports-page/, '').replace(/\/index\.html$/, '/')) || '/';
+} };
+</script>
+<script data-goatcounter="https://thesportspage.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>addEventListener('load',function(){var s=document.createElement('script');s.src='https://static.cloudflareinsights.com/beacon.min.js';s.setAttribute('data-cf-beacon','{"token": "7992ee8f5e134982b2c06f6268da0670"}');document.head.appendChild(s)})</script>
+
+</head>
+<body>
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<!-- MASTHEAD -->
+<div class="masthead">
+  <div class="kicker">Baseball &middot; The Return on a Ballpark</div>
+  <div class="title"><a href="https://thesportspage.net/" style="color:inherit;text-decoration:none"><style>@media(max-width:520px){img[data-emblem]{display:block!important;height:1.25em!important;margin:0 auto .2rem!important}}</style><img data-emblem src="https://thesportspage.net/assets/logo-badge.png" srcset="https://thesportspage.net/assets/logo-badge.png 1x, https://thesportspage.net/assets/logo-badge@2x.png 2x" alt="" width="40" height="40" style="display:inline-block;height:1.05em;width:auto;vertical-align:-.17em;margin-right:.28em;border:none">The Sports Page</a></div>
+  <div class="tagline">Making the numbers mean something since the first pitch</div>
+  <div class="datebar">
+    <span>Vol. I, No. TODO_NN</span>
+    <span>January 4, 2027</span>
+    <span>Free and Family-Friendly</span>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav style="max-width:820px;margin:.4rem auto 0;font-family:'Roboto Mono',monospace;font-size:.7rem;letter-spacing:.08em"><a href="https://thesportspage.net/" style="color:var(--rust);text-decoration:none;border-bottom:1px solid rgba(184,58,30,.3)">&larr; Back to Archive</a></nav>
+
+<!-- PAPER -->
+<div id="main-content" class="paper">
+
+  <h1 class="hed"><span class="hed-glyph" style="color:var(--steel)" title="MLB"><svg class="tg" width="26" height="20" viewBox="0 0 26 20" aria-hidden="true"><circle cx="13" cy="10" r="6.8" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8.3 5.3c2.5 2.7 2.5 6.7 0 9.4M17.7 5.3c-2.5 2.7-2.5 6.7 0 9.4" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></span>New Ballparks Draw a Crowd. <em>Ten Years Later, Most of It Is Gone.</em></h1>
+
+  <div class="deck">Kansas City&rsquo;s plan for a new ballpark counts on 20 more fans for every 100, every year, for 30 years. Has a new park ever done that? Of the <span data-claim="n_parks">23</span> parks opened from <span data-claim="first_year">1989</span> to <span data-claim="last_year">2017</span>, <span data-claim="y0_up20">15</span> started at least that far up. Ten years later, <span data-claim="y10_up20">5</span> of <span data-claim="y10_n">21</span> still were.</div>
+
+  <div class="byline">By The Sports Page &middot; Every new big-league ballpark from 1989 to 2017</div>
+
+  <div class="stat-row">
+    <div class="sc"><div class="v now"><span data-claim="n_parks">23</span></div><div class="l">new parks we could follow</div></div>
+    <div class="sc"><div class="v good"><span data-claim="y0_up20">15</span></div><div class="l">opened with 20% more fans or better</div></div>
+    <div class="sc"><div class="v bad"><span data-claim="y10_up20">5</span> of <span data-claim="y10_n">21</span></div><div class="l">still that far up ten years later</div></div>
+  </div>
+
+  <p>Here is the question: <strong>does a new ballpark&rsquo;s crowd last?</strong> Kansas City wants a new home for the Royals, and the public would pay a large share of it. The case rests on one number. A study for the project says the park will draw 2.1 million fans in its first year. That is <span data-claim="kc_new">25,926</span> a game, against <span data-claim="kc_old">21,590</span> in 2025: about <span data-claim="kc_pct">20</span> more fans for every 100. And the plan, as Reason described it, keeps that gain for 30 years.</p>
+
+  <p>So we checked every new park since 1989. The short answer: the crowd comes, and then most of it goes home. In the first season, <span data-claim="y0_up20">15</span> of <span data-claim="n_parks">23</span> new parks drew at least 20% more fans a game than the old park did in its last season. Ten years later, <span data-claim="y10_up20">5</span> of <span data-claim="y10_n">21</span> did. You would expect a nice new park to stay nice, so the fans should stay too. They mostly don&rsquo;t. The building stays new; the newness wears off.</p>
+
+  <p>What you get from this: a way to read any &ldquo;it pays for itself&rdquo; plan. Find the first-year number. Then ask what the plan assumes about year ten.</p>
+
+  <h2 class="sh">The first year is the easy part</h2>
+
+  <p>Notice how big the opening bump is. We held two things fixed: how well the team played, and the ups and downs of the whole league. A team&rsquo;s first season in a new park then drew <span data-claim="adj_y0">44</span>% more fans a game than its last season in the old one. The 95% range runs from <span data-claim="adj_y0_lo">34</span>% to <span data-claim="adj_y0_hi">56</span>%. The plain average, with nothing held fixed, is <span data-claim="raw_y0">24</span>%.</p>
+
+  <p>So Kansas City&rsquo;s first-year guess of <span data-claim="kc_pct">20</span> is not wild. If anything, it is modest. The trouble is the next 29 years.</p>
+
+<svg class="chart" viewBox="0 0 760 380" width="760" height="380" role="img" aria-label="Crowd change at 23 new ballparks, by season since opening, against the team's last season in its old park. The first season averages 44% more fans. It falls to 32% a year later, 19% five years later and 9% ten years later, when the range includes zero. A dashed line marks Kansas City's plan of 20% for 30 years." font-family="'Roboto Mono',monospace">
+<line x1="90" x2="710" y1="280" y2="280" stroke="#c8b99a" stroke-width="1.2"/>
+<text x="82" y="284" text-anchor="end" font-size="11" font-weight="400" fill="none" stroke="#f5f0e8" stroke-width="4" stroke-linejoin="round">0%</text><text x="82" y="284" text-anchor="end" font-size="11" font-weight="400" fill="#6b5e4a">0%</text>
+<line x1="90" x2="710" y1="200" y2="200" stroke="#c8b99a" stroke-width="0.6"/>
+<text x="82" y="204" text-anchor="end" font-size="11" font-weight="400" fill="none" stroke="#f5f0e8" stroke-width="4" stroke-linejoin="round">+20%</text><text x="82" y="204" text-anchor="end" font-size="11" font-weight="400" fill="#6b5e4a">+20%</text>
+<line x1="90" x2="710" y1="120" y2="120" stroke="#c8b99a" stroke-width="0.6"/>
+<text x="82" y="124" text-anchor="end" font-size="11" font-weight="400" fill="none" stroke="#f5f0e8" stroke-width="4" stroke-linejoin="round">+40%</text><text x="82" y="124" text-anchor="end" font-size="11" font-weight="400" fill="#6b5e4a">+40%</text>
+<line x1="90" x2="710" y1="40" y2="40" stroke="#c8b99a" stroke-width="0.6"/>
+<text x="82" y="44" text-anchor="end" font-size="11" font-weight="400" fill="none" stroke="#f5f0e8" stroke-width="4" stroke-linejoin="round">+60%</text><text x="82" y="44" text-anchor="end" font-size="11" font-weight="400" fill="#6b5e4a">+60%</text>
+<line x1="90" x2="710" y1="200" y2="200" stroke="#b83a1e" stroke-width="1.6" stroke-dasharray="6 4"/>
+<line x1="100" x2="100" y1="294.8" y2="201.6" stroke="#2c4a6e" stroke-width="1.6"/>
+<line x1="96" x2="104" y1="294.8" y2="294.8" stroke="#2c4a6e" stroke-width="1.6"/>
+<line x1="96" x2="104" y1="201.6" y2="201.6" stroke="#2c4a6e" stroke-width="1.6"/>
+<circle cx="100" cy="254.0" r="4.5" fill="#f5f0e8" stroke="#2c4a6e" stroke-width="1.6"/>
+<text x="100" y="340" text-anchor="middle" font-size="11" font-weight="400" fill="none" stroke="#f5f0e8" stroke-width="4" stroke-linejoin="round">&minus;3</text><text x="100" y="340" text-anchor="middle" font-size="11" font-weight="400" fill="#6b5e4a">&minus;3</text>
+<line x1="140" x2="140" y1="300.8" y2="216.4" stroke="#2c4a6e" stroke-width="1.6"/>
+<line x1="136" x2="144" y1="300.8" y2="300.8" stroke="#2c4a6e" stroke-width="1.6"/>
+<line x1="136" x2="144" y1="216.4" y2="216.4" stroke="#2c4a6e" stroke-width="1.6"/>
+<circle cx="140" cy="262.0" r="4.5" fill="#f5f0e8" stroke="#2c4a6e" stroke-width="1.6"/>
+<text x="140" y="340" text-anchor="middle" font-size="11" font-weight="400" fill="none" stroke="#f5f0e8" stroke-width="4" stroke-linejoin="round">&minus;2</text><text x="140" y="340" text-anchor="middle" font-size="11" font-weight="400" fill="#6b5e4a">&minus;2</text>
+<circle cx="180" cy="280.0" r="4.5" fill="#f5f0e8" stroke="#2c4a6e" stroke-width="1.6"/>
+<text x="180" y="340" text-anchor="middle" font-size="11" font-weight="400" fill="none" stroke="#f5f0e8" stroke-width="4" stroke-linejoin="round">&minus;1</text><text x="180" y="340" text-anchor="middle" font-size="11" font-weight="400" fill="#6b5e4a">&minus;1</text>
+<line x1="220" x2="220" y1="142.8" y2="55.6" stroke="#2c4a6e" stroke-width="1.6"/>
+<line x1="216" x2="224" y1="142.8" y2="142.8" stroke="#2c4a6e" stroke-width="1.6"/>
+<line x1="216" x2="224" y1="55.6" y2="55.6" stroke="#2c4a6e" stroke-width="1.6"/>
+<circle cx="220" cy="104.0" r="4.5" fill="#b83a1e" stroke="#b83a1e" stroke-width="1.6"/>
+<text x="220" y="340" text-anchor="middle" font-size="11" font-weight="400" fill="none" stroke="#f5f0e8" stroke-width="4" stroke-linejoin="round">0</text><text x="220" y="340" text-anchor="middle" font-size="11" font-weight="400" fill="#6b5e4a">0</text>
+<line x1="260" x2="260" y1="198.8" y2="109.2" stroke="#2c4a6e" stroke-width="1.6"/>
+<line x1="256" x2="264" y1="198.8" y2="198.8" stroke="#2c4a6e" stroke-width="1.6"/>
+<line x1="256" x2="264" y1="109.2" y2="109.2" stroke="#2c4a6e" stroke-width="1.6"/>
+<circle cx="260" cy="153.6" r="4.5" fill="#2c4a6e" stroke="#2c4a6e" stroke-width="1.6"/>
+<text x="260" y="340" text-anchor="middle" font-size="11" font-weight="400" fill="none" stroke="#f5f0e8" stroke-width="4" stroke-linejoin="round">1</text><text x="260" y="340" text-anchor="middle" font-size="11" font-weight="400" fill="#6b5e4a">1</text>
+<line x1="300" x2="300" y1="236.4" y2="144.4" stroke="#2c4a6e" stroke-width="1.6"/>
+<line x1="296" x2="304" y1="236.4" y2="236.4" stroke="#2c4a6e" stroke-width="1.6"/>
+<line x1="296" x2="304" y1="144.4" y2="144.4" stroke="#2c4a6e" stroke-width="1.6"/>
+<circle cx="300" cy="190.0" r="4.5" fill="#2c4a6e" stroke="#2c4a6e" stroke-width="1.6"/>
+<text x="300" y="340" text-anchor="middle" font-size="11" font-weight="400" fill="none" stroke="#f5f0e8" stroke-width="4" stroke-linejoin="round">2</text><text x="300" y="340" text-anchor="middle" font-size="11" font-weight="400" fill="#6b5e4a">2</text>
+<line x1="340" x2="340" y1="238.0" y2="140.0" stroke="#2c4a6e" stroke-width="1.6"/>
+<line x1="336" x2="344" y1="238.0" y2="238.0" stroke="#2c4a6e" stroke-width="1.6"/>
+<line x1="336" x2="344" y1="140.0" y2="140.0" stroke="#2c4a6e" stroke-width="1.6"/>
+<circle cx="340" cy="186.8" r="4.5" fill="#2c4a6e" stroke="#2c4a6e" stroke-width="1.6"/>
+<text x="340" y="340" text-anchor="middle" font-size="11" font-weight="400" fill="none" stroke="#f5f0e8" stroke-width="4" stroke-linejoin="round">3</text><text x="340" y="340" text-anchor="middle" font-size="11" font-weight="400" fill="#6b5e4a">3</text>
+<line x1="380" x2="380" y1="229.2" y2="144.4" stroke="#2c4a6e" stroke-width="1.6"/>
+<line x1="376" x2="384" y1="229.2" y2="229.2" stroke="#2c4a6e" stroke-width="1.6"/>
+<line x1="376" x2="384" y1="144.4" y2="144.4" stroke="#2c4a6e" stroke-width="1.6"/>
+<circle cx="380" cy="186.8" r="4.5" fill="#2c4a6e" stroke="#2c4a6e" stroke-width="1.6"/>
+<text x="380" y="340" text-anchor="middle" font-size="11" font-weight="400" fill="none" stroke="#f5f0e8" stroke-width="4" stroke-linejoin="round">4</text><text x="380" y="340" text-anchor="middle" font-size="11" font-weight="400" fill="#6b5e4a">4</text>
+<line x1="420" x2="420" y1="244.4" y2="160.8" stroke="#2c4a6e" stroke-width="1.6"/>
+<line x1="416" x2="424" y1="244.4" y2="244.4" stroke="#2c4a6e" stroke-width="1.6"/>
+<line x1="416" x2="424" y1="160.8" y2="160.8" stroke="#2c4a6e" stroke-width="1.6"/>
+<circle cx="420" cy="203.6" r="4.5" fill="#2c4a6e" stroke="#2c4a6e" stroke-width="1.6"/>
+<text x="420" y="340" text-anchor="middle" font-size="11" font-weight="400" fill="none" stroke="#f5f0e8" stroke-width="4" stroke-linejoin="round">5</text><text x="420" y="340" text-anchor="middle" font-size="11" font-weight="400" fill="#6b5e4a">5</text>
+<line x1="460" x2="460" y1="265.6" y2="150.4" stroke="#2c4a6e" stroke-width="1.6"/>
+<line x1="456" x2="464" y1="265.6" y2="265.6" stroke="#2c4a6e" stroke-width="1.6"/>
+<line x1="456" x2="464" y1="150.4" y2="150.4" stroke="#2c4a6e" stroke-width="1.6"/>
+<circle cx="460" cy="211.2" r="4.5" fill="#2c4a6e" stroke="#2c4a6e" stroke-width="1.6"/>
+<text x="460" y="340" text-anchor="middle" font-size="11" font-weight="400" fill="none" stroke="#f5f0e8" stroke-width="4" stroke-linejoin="round">6</text><text x="460" y="340" text-anchor="middle" font-size="11" font-weight="400" fill="#6b5e4a">6</text>
+<line x1="500" x2="500" y1="271.2" y2="168.8" stroke="#2c4a6e" stroke-width="1.6"/>
+<line x1="496" x2="504" y1="271.2" y2="271.2" stroke="#2c4a6e" stroke-width="1.6"/>
+<line x1="496" x2="504" y1="168.8" y2="168.8" stroke="#2c4a6e" stroke-width="1.6"/>
+<circle cx="500" cy="221.2" r="4.5" fill="#2c4a6e" stroke="#2c4a6e" stroke-width="1.6"/>
+<text x="500" y="340" text-anchor="middle" font-size="11" font-weight="400" fill="none" stroke="#f5f0e8" stroke-width="4" stroke-linejoin="round">7</text><text x="500" y="340" text-anchor="middle" font-size="11" font-weight="400" fill="#6b5e4a">7</text>
+<line x1="540" x2="540" y1="250.8" y2="162.0" stroke="#2c4a6e" stroke-width="1.6"/>
+<line x1="536" x2="544" y1="250.8" y2="250.8" stroke="#2c4a6e" stroke-width="1.6"/>
+<line x1="536" x2="544" y1="162.0" y2="162.0" stroke="#2c4a6e" stroke-width="1.6"/>
+<circle cx="540" cy="210.4" r="4.5" fill="#2c4a6e" stroke="#2c4a6e" stroke-width="1.6"/>
+<text x="540" y="340" text-anchor="middle" font-size="11" font-weight="400" fill="none" stroke="#f5f0e8" stroke-width="4" stroke-linejoin="round">8</text><text x="540" y="340" text-anchor="middle" font-size="11" font-weight="400" fill="#6b5e4a">8</text>
+<line x1="580" x2="580" y1="257.2" y2="177.2" stroke="#2c4a6e" stroke-width="1.6"/>
+<line x1="576" x2="584" y1="257.2" y2="257.2" stroke="#2c4a6e" stroke-width="1.6"/>
+<line x1="576" x2="584" y1="177.2" y2="177.2" stroke="#2c4a6e" stroke-width="1.6"/>
+<circle cx="580" cy="220.0" r="4.5" fill="#2c4a6e" stroke="#2c4a6e" stroke-width="1.6"/>
+<text x="580" y="340" text-anchor="middle" font-size="11" font-weight="400" fill="none" stroke="#f5f0e8" stroke-width="4" stroke-linejoin="round">9</text><text x="580" y="340" text-anchor="middle" font-size="11" font-weight="400" fill="#6b5e4a">9</text>
+<line x1="620" x2="620" y1="286.0" y2="204.0" stroke="#2c4a6e" stroke-width="1.6"/>
+<line x1="616" x2="624" y1="286.0" y2="286.0" stroke="#2c4a6e" stroke-width="1.6"/>
+<line x1="616" x2="624" y1="204.0" y2="204.0" stroke="#2c4a6e" stroke-width="1.6"/>
+<circle cx="620" cy="244.4" r="4.5" fill="#2c4a6e" stroke="#2c4a6e" stroke-width="1.6"/>
+<text x="620" y="340" text-anchor="middle" font-size="11" font-weight="400" fill="none" stroke="#f5f0e8" stroke-width="4" stroke-linejoin="round">10</text><text x="620" y="340" text-anchor="middle" font-size="11" font-weight="400" fill="#6b5e4a">10</text>
+<line x1="660" x2="660" y1="290.0" y2="217.6" stroke="#2c4a6e" stroke-width="1.6"/>
+<line x1="656" x2="664" y1="290.0" y2="290.0" stroke="#2c4a6e" stroke-width="1.6"/>
+<line x1="656" x2="664" y1="217.6" y2="217.6" stroke="#2c4a6e" stroke-width="1.6"/>
+<circle cx="660" cy="252.8" r="4.5" fill="#2c4a6e" stroke="#2c4a6e" stroke-width="1.6"/>
+<text x="660" y="340" text-anchor="middle" font-size="11" font-weight="400" fill="none" stroke="#f5f0e8" stroke-width="4" stroke-linejoin="round">11</text><text x="660" y="340" text-anchor="middle" font-size="11" font-weight="400" fill="#6b5e4a">11</text>
+<line x1="700" x2="700" y1="294.8" y2="214.4" stroke="#2c4a6e" stroke-width="1.6"/>
+<line x1="696" x2="704" y1="294.8" y2="294.8" stroke="#2c4a6e" stroke-width="1.6"/>
+<line x1="696" x2="704" y1="214.4" y2="214.4" stroke="#2c4a6e" stroke-width="1.6"/>
+<circle cx="700" cy="252.8" r="4.5" fill="#2c4a6e" stroke="#2c4a6e" stroke-width="1.6"/>
+<text x="700" y="340" text-anchor="middle" font-size="11" font-weight="400" fill="none" stroke="#f5f0e8" stroke-width="4" stroke-linejoin="round">12</text><text x="700" y="340" text-anchor="middle" font-size="11" font-weight="400" fill="#6b5e4a">12</text>
+<text x="211" y="108" text-anchor="end" font-size="12" font-weight="600" fill="none" stroke="#f5f0e8" stroke-width="4" stroke-linejoin="round">+44%</text><text x="211" y="108" text-anchor="end" font-size="12" font-weight="600" fill="#b83a1e">+44%</text>
+<text x="629" y="248.4" text-anchor="start" font-size="12" font-weight="600" fill="none" stroke="#f5f0e8" stroke-width="4" stroke-linejoin="round">+9%</text><text x="629" y="248.4" text-anchor="start" font-size="12" font-weight="600" fill="#2c4a6e">+9%</text>
+<text x="180" y="300" text-anchor="middle" font-size="10" font-weight="400" fill="none" stroke="#f5f0e8" stroke-width="4" stroke-linejoin="round">old park</text><text x="180" y="300" text-anchor="middle" font-size="10" font-weight="400" fill="#6b5e4a">old park</text>
+<text x="400" y="366" text-anchor="middle" font-size="11" font-weight="400" fill="none" stroke="#f5f0e8" stroke-width="4" stroke-linejoin="round">Seasons since the new park opened (0 = first season)</text><text x="400" y="366" text-anchor="middle" font-size="11" font-weight="400" fill="#6b5e4a">Seasons since the new park opened (0 = first season)</text>
+<line x1="100" x2="128" y1="22" y2="22" stroke="#b83a1e" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="136" y="26" text-anchor="start" font-size="11" font-weight="400" fill="none" stroke="#f5f0e8" stroke-width="4" stroke-linejoin="round">Kansas City&rsquo;s plan: 20% more fans, held for 30 years</text><text x="136" y="26" text-anchor="start" font-size="11" font-weight="400" fill="#b83a1e">Kansas City&rsquo;s plan: 20% more fans, held for 30 years</text>
+<line x1="525" x2="525" y1="15" y2="29" stroke="#2c4a6e" stroke-width="1.6"/><circle cx="525" cy="22" r="4" fill="#2c4a6e"/>
+<text x="535" y="26" text-anchor="start" font-size="11" font-weight="400" fill="none" stroke="#f5f0e8" stroke-width="4" stroke-linejoin="round">Real parks, with 95% ranges</text><text x="535" y="26" text-anchor="start" font-size="11" font-weight="400" fill="#2c4a6e">Real parks, with 95% ranges</text>
+</svg>
+
+  <h2 class="sh">How fast it fades</h2>
+
+  <p>Now watch the dots fall. A year after opening, the bump is <span data-claim="adj_y1">32</span>%. Three years after, <span data-claim="adj_y3">23</span>%. Five years after, <span data-claim="adj_y5">19</span>%. Ten years after, it is <span data-claim="adj_y10">9</span>%, and its range runs from below zero to <span data-claim="adj_y10_hi">19</span>%. At that point we cannot tell it apart from no bump at all.</p>
+
+  <p>Fans do not leave all at once. They drift away, a few each year. The likeliest reason is simple: people come to see the new place, and once they have seen it, the reason to come back is the team again. We cannot prove that from attendance alone, but it fits the shape.</p>
+
+  <p>And here is the part that should bother you. We can follow <span data-claim="y12_n">19</span> of these parks for 12 years. Not one of them shows us year 30, so nobody has evidence for a 30-year gain from these parks. What the evidence does show is a gain that shrinks every few years. A plan that holds year one&rsquo;s crowd for three decades is betting against every park we have. Before you trust a forecast like that, ask for its <span class="cc" data-preview="How often something happens in general, before you know anything special about this case.">base rate<a class="cc-i" href="https://thesportspage.net/concepts/base-rate.html" aria-label="Open primer"></a></span>: how often has the thing it promises actually happened?</p>
+
+  <div class="box">
+    <h3>How we counted, and where it can fool you</h3>
+    <p>Data: the Lahman baseball tables (home games, parks and teams), which record attendance and openings for every team and season. A &ldquo;new park&rdquo; is one a team moved into for good, first used that season or the season before: <span data-claim="n_parks">23</span> from <span data-claim="first_year">1989</span> to <span data-claim="last_year">2017</span>. Texas opened its newest park in 2020 with no fans, so it is left out, and we dropped 2020 and 2021 for everyone. The curve compares each team with its own other seasons, with each season&rsquo;s league-wide level and the team&rsquo;s winning this year and last held fixed. The 95% ranges come from resampling whole franchises 300 times. The 21,590 checks against MLB&rsquo;s own feed; the 2.1 million and the 30-year plan are from Reason&rsquo;s report on the study, and we have not seen the study itself. Our receipt script reruns every number on this page.</p>
+    <p>Three limits. Holding winning fixed could hide part of what a park does, if its new money buys better players. Many new parks have fewer seats than the old ones did, so a team that sells out cannot show more growth. And twelve years is not thirty.</p>
+  </div>
+
+  <h2 class="sh">What to take home</h2>
+
+  <p>A new park buys a crowd, but the crowd is on loan. When a plan keeps the first year&rsquo;s gain for decades, ask to see the parks that did it. Of the <span data-claim="y10_n">21</span> we could follow for ten years, <span data-claim="y10_up20">5</span> were still 20% up. Call it about 1 in 4, and judge the plan the same way.</p>
+
+  <!-- ASK BLOCK -- keep this in every issue. Reader questions are the best input we get. -->
+  <div style="border-top:1px solid var(--div);border-bottom:1px solid var(--div);padding:.9rem 0;margin:2rem 0 0;text-align:center">
+    <p style="font-family:'Roboto Mono',monospace;font-size:.68rem;letter-spacing:.06em;color:var(--muted);margin:0">
+      Argued about something you could not settle?
+      <a href="mailto:ideas@thesportspage.net?subject=The+Sports+Page+%E2%80%94+A+Reader+Asks&body=Here+is+something+I+have+argued+about+and+cannot+settle%3A%0A%0A%0A%0AWhy+it+bugs+me%3A%0A%0A%0A%0A%E2%80%94+" style="color:var(--rust);text-decoration:none;border-bottom:1px solid rgba(184,58,30,.35)">Send it to us</a>
+      &middot;
+      <a href="https://thesportspage.net/ask.html" style="color:var(--steel);text-decoration:none">what makes a good question</a>
+    </p>
+  </div>
+
+  <!-- FOOTER -->
+  <!-- WATCH_BLOCK -->
+  <div class="footer">
+    <span>The Sports Page</span>
+    <span>Vol. I, No. TODO_NN &middot; January 4, 2027</span>
+    <span>One Question Per Issue, Answered With Numbers.</span>
+  </div>
+  <div style="text-align:center;font-family:'Roboto Mono',monospace;font-size:.58rem;color:var(--muted);letter-spacing:.08em;margin-top:.8rem">Licensed under <a href="https://thesportspage.net/license.html" style="color:var(--rust);text-decoration:none;border-bottom:1px solid rgba(184,58,30,.3)">The Sports Page License</a> &middot; Borrow it, give it back better &middot; Non-commercial, attribution required</div>
+  <div style="text-align:center;font-family:'Roboto Mono',monospace;font-size:.58rem;color:var(--muted);letter-spacing:.08em;margin-top:.25rem"><a href="https://thesportspage.net/commercial-gain-quiz.html" style="color:var(--rust);text-decoration:none;border-bottom:1px solid rgba(184,58,30,.3)">Not sure what counts as commercial? Take the 2-minute quiz &rarr;</a></div>
+
+</div>
+
+<!-- SHARE SECTION will be injected here at publish time -->
+
+</body>
+</html>

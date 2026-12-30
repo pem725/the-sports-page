@@ -97,3 +97,13 @@ rawd = {r['k']: r for r in out['raw']}
 for c in out['curve']:
     r = rawd.get(c['k'], {})
     print(f"{c['k']:>3} {c['pct']:+6.1f} ({c['lo']:+.1f} to {c['hi']:+.1f})   {r.get('pct','')} ({r.get('n','')})")
+# counts the piece prints: parks at least 20% (and at all) above their last old-park season, by year
+out['counts'] = []
+for k in range(0, KMAX + 1):
+    n = up20 = up0 = 0
+    for fr, y, p, t in events:
+        b, r = rows.get((y - 1, fr)), rows.get((y + k, fr))
+        if r and r['park'] == p and (y + k) not in (2020, 2021):
+            ch = r['apg'] / b['apg'] - 1; n += 1; up20 += ch >= .20; up0 += ch > 0
+    out['counts'].append(dict(k=k, n=n, up20=up20, up0=up0))
+json.dump(out, open('/home/pem725/GitTemp/the-sports-page/research/stadium-novelty/novelty.json', 'w'), indent=1)

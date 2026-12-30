@@ -1645,7 +1645,7 @@ Editorial broadsheet aesthetic (aged newsprint, NOT tech blog):
 ## Current State (update this when publishing)
 
 Published: 274 issues (#1-274)
-Queue: 7 articles ready (088-sorsby-supplemental-bet, 104-payroll-explosion-arms-race, 206-rivalry-leverage, 239-nfl-playoff-predictors, 241-where-they-work, 242-bench-to-field, _TEMPLATE)
+Queue: 8 articles ready (088-sorsby-supplemental-bet, 104-payroll-explosion-arms-race, 206-rivalry-leverage, 239-nfl-playoff-predictors, 241-where-they-work, 242-bench-to-field, 243-ballpark-novelty, _TEMPLATE)
 Concept primers: 29 published (latest: concepts/nash-equilibrium.html, Concept No. 29)
 Reserve: 2 evergreen pieces (incl. sunday-recap-template.html)
 Goal: 226 issues remaining of 500
