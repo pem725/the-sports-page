@@ -1250,6 +1250,22 @@ there rather than quietly substituting it.
   purpose); mark any other deliberate quote with `data-scorecheck="skip"`.
   before publishing any Sunday Edition.
 
+- **CHECK OTHER PEOPLE'S NUMBERS THE SAME WAY: `scripts/check_column.py`.** Built
+  2026-12-30 on the editor's ask (*"I need to be able to flag these things right away
+  ... check every number"*), after a hand check of a Notre Dame-Iowa column and its
+  comments. Paste the column into a file OUTSIDE the repo and run
+  `python3 scripts/check_column.py FILE --league cfb|nfl`. It runs every score and
+  record through `check_scores.verify` across the whole season, and checks team
+  counts, per-game rates and national ranks ("34 sacks", "No. 3 in fewest turnovers
+  lost", "led the nation in sacks with 51"): college against CFBD box scores AND ESPN
+  team stats, the NFL against ESPN only (marked one feed). `--json` prints the
+  checks in the claims-ledger shape for the entry's `checks` field. A rank passes
+  within one place (ties; total vs per game). Player lines, play-by-play, rankings at
+  kickoff, bowl fields, lines and dates are not covered yet and it says so. **Limit:**
+  regex extraction, so a number written in words is missed; it prefers missing a
+  claim to inventing one. First run caught Tennessee's sacks, 51 by ESPN and 50 by
+  CFBD: when the feeds split, it says CHECK, never OK.
+
 - **HEADLINES OPEN THE GAP. THE DECK CLOSES IT.** Added 2026-09-01 after the
   editor's verdict that the titles were not creating enough pull. The diagnosis
   was not bad writing. Measured across the last 43 published pieces, **67% were
