@@ -427,6 +427,18 @@ def _season_outcome(rule):
         if not games or min(games) < 17 or team not in seeds:      # the regular season is not over
             return None
         return seeds[team] <= (7 if market == "playoffs" else 1)
+    if market == "below_500":   # editor's Jets call, 2026-12-30: a losing record (ties count half)
+        d = get(f"https://site.api.espn.com/apis/v2/sports/football/nfl/standings?season={season}")
+        games, rec = [], {}
+        for conf in d.get("children", []):
+            for e in conf["standings"]["entries"]:
+                st = {x["name"]: float(x.get("value") or 0) for x in e["stats"] if x["name"] in ("wins", "losses", "ties")}
+                games.append(sum(st.values()))
+                rec[e["team"]["shortDisplayName"]] = st
+        if not games or min(games) < 17 or team not in rec:
+            return None
+        r = rec[team]
+        return r.get("wins", 0) + 0.5 * r.get("ties", 0) < r.get("losses", 0) + 0.5 * r.get("ties", 0)
     if market == "title":
         sb = get(ESPN.format(path=f"{LEAGUES['nfl'][0]}/scoreboard?seasontype=3&week=5&dates={season}")).get("events", [])
         for e in sb:
