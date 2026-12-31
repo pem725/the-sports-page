@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What This Is
 
-**The Sports Page** — a daily sports statistics newsletter at https://thesportspage.net/. Each issue takes one strange, extreme, or counterintuitive stat and explains what it actually means. Goal: 226 issues remaining of 500
+**The Sports Page** — a daily sports statistics newsletter at https://thesportspage.net/. Each issue takes one strange, extreme, or counterintuitive stat and explains what it actually means. Goal: 225 issues remaining of 500
 
 ## Repository Structure
 
@@ -1644,9 +1644,9 @@ Editorial broadsheet aesthetic (aged newsprint, NOT tech blog):
 
 ## Current State (update this when publishing)
 
-Published: 274 issues (#1-274)
-Queue: 12 articles ready (088-sorsby-supplemental-bet, 104-payroll-explosion-arms-race, 206-rivalry-leverage, 239-nfl-playoff-predictors, 241-where-they-work, 242-bench-to-field, 243-ballpark-novelty, 244-fumbles-bounce, 245-kentucky-fade, 246-penalties-habit [held], 247-georgia-first-quarter, _TEMPLATE)
+Published: 275 issues (#1-275)
+Queue: 11 articles ready (088-sorsby-supplemental-bet, 104-payroll-explosion-arms-race, 206-rivalry-leverage, 241-where-they-work, 242-bench-to-field, 243-ballpark-novelty, 244-fumbles-bounce, 245-kentucky-fade, 246-penalties-habit, 247-georgia-first-quarter, _TEMPLATE)
 Concept primers: 29 published (latest: concepts/nash-equilibrium.html, Concept No. 29)
 Reserve: 2 evergreen pieces (incl. sunday-recap-template.html)
-Goal: 226 issues remaining of 500
-Last published: Issue #274 — "Four Favorites, Four Games. All Four Win About 1 Time in 5." (238-cfp-quarterfinals.html) on December 30, 2026
+Goal: 225 issues remaining of 500
+Last published: Issue #275 — "Even the Best Guess Misses One Playoff Game in Three" (239-nfl-playoff-predictors.html) on December 31, 2026
