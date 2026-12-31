@@ -133,6 +133,6 @@ Wed 16 Sep. Section kept for the record.
   NFL 2006-2025 and college 2025-2026: penalties repeat within a season (35 and 37 of 100
   most-penalized teams stay there, chance 25) but show no link to scoring margin in the other
   games, and the habit carries over a coaching change about as well as without one (46 vs 42).
-  The body date (Jan 7) is provisional. *Revival trigger:* the editor picks a date, or a
+  The body date (Jan 8) is provisional. *Revival trigger:* the editor picks a date, or a
   `keeps` slot opens and the buffer needs it. Check the headline with him first: "Nobody"
   speaks for teams as a group (the margin gap's range is -1.4 to +0.9 points), not every team.
