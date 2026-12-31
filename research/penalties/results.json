@@ -1,0 +1,82 @@
+{
+ "nfl": {
+  "n": 640,
+  "pen_per_game": 6.2,
+  "tie_breaks": 200,
+  "stay": 0.346,
+  "stay_lo": 0.281,
+  "stay_hi": 0.412,
+  "most_pen_margin": -0.226,
+  "most_pen_margin_lo": -1.08,
+  "most_pen_margin_hi": 0.585,
+  "least_pen_margin": 0.035,
+  "least_pen_margin_lo": -0.828,
+  "least_pen_margin_hi": 0.838,
+  "repeat_r": 0.359,
+  "repeat_r_lo": 0.287,
+  "repeat_r_hi": 0.428,
+  "predicts_r": -0.031,
+  "predicts_r_lo": -0.085,
+  "predicts_r_hi": 0.025,
+  "margin_gap": -0.26,
+  "margin_gap_lo": -1.36,
+  "margin_gap_hi": 0.92
+ },
+ "nfl_coach": {
+  "same": {
+   "n": 467,
+   "r": 0.379,
+   "lo": 0.304,
+   "hi": 0.449,
+   "top_n": 105.7,
+   "stayed": 48.6,
+   "stay": 0.46,
+   "stay_lo": 0.368,
+   "stay_hi": 0.557
+  },
+  "new": {
+   "n": 141,
+   "r": 0.369,
+   "lo": 0.186,
+   "hi": 0.534,
+   "top_n": 46.3,
+   "stayed": 19.4,
+   "stay": 0.419,
+   "stay_lo": 0.282,
+   "stay_hi": 0.565
+  },
+  "diff_lo": -0.177,
+  "diff_hi": 0.203
+ },
+ "nfl_seasons": [
+  2006,
+  2025
+ ],
+ "cfb": {
+  "n": 274,
+  "pen_per_game": 6.14,
+  "tie_breaks": 200,
+  "stay": 0.373,
+  "stay_lo": 0.275,
+  "stay_hi": 0.464,
+  "most_pen_margin": 0.856,
+  "most_pen_margin_lo": -1.285,
+  "most_pen_margin_hi": 2.987,
+  "least_pen_margin": 0.296,
+  "least_pen_margin_lo": -2.354,
+  "least_pen_margin_hi": 2.68,
+  "repeat_r": 0.409,
+  "repeat_r_lo": 0.315,
+  "repeat_r_hi": 0.498,
+  "predicts_r": 0.014,
+  "predicts_r_lo": -0.08,
+  "predicts_r_hi": 0.107,
+  "margin_gap": 0.56,
+  "margin_gap_lo": -2.57,
+  "margin_gap_hi": 3.78
+ },
+ "cfb_seasons": [
+  2025,
+  2026
+ ]
+}

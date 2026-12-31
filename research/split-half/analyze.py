@@ -86,8 +86,8 @@ def main():
     rng = np.random.default_rng(20261231)
     idx = [rng.integers(0, n, n) for _ in range(2000)]
     # per-game counts tie a lot (fumbles lost: 0.25, 0.5 ...). Break ties at random so
-    # "top quarter" is exactly a quarter and chance really is 25 in 100.
-    ja, jb = rng.uniform(0, 1e-6, n), rng.uniform(0, 1e-6, n)
+    # "top quarter" is exactly a quarter and chance really is 25 in 100. The point estimate
+    # averages 200 tie-breaks; each bootstrap draw takes a fresh one.
 
     def rep(s, i=slice(None)):
         x, y = a[s][i], b[s][i]; m = ~(np.isnan(x) | np.isnan(y))
@@ -102,6 +102,7 @@ def main():
     def topq(s, i=slice(None)):
         # of top-quarter teams in one half, share in top quarter of the other (both directions)
         hits = tot = 0
+        ja, jb = rng.uniform(0, 1e-6, n), rng.uniform(0, 1e-6, n)
         for x, y in (((a[s] + ja)[i], (b[s] + jb)[i]), ((b[s] + jb)[i], (a[s] + ja)[i])):
             m = ~(np.isnan(x) | np.isnan(y)); x, y = x[m], y[m]
             qx, qy = np.quantile(x, .75), np.quantile(y, .75)
@@ -116,7 +117,7 @@ def main():
             repeat_lo=round(float(np.percentile(rb, 2.5)), 3), repeat_hi=round(float(np.percentile(rb, 97.5)), 3),
             predicts=round(pred(s), 3),
             predicts_lo=round(float(np.percentile(pb, 2.5)), 3), predicts_hi=round(float(np.percentile(pb, 97.5)), 3),
-            topq_stay=round(topq(s), 3),
+            topq_stay=round(float(np.mean([topq(s) for _ in range(200)])), 3),
             topq_lo=round(float(np.percentile(tb, 2.5)), 3), topq_hi=round(float(np.percentile(tb, 97.5)), 3),
             mean_per_game=round(float(np.nanmean(np.r_[a[s], b[s]])), 3))
     # margin in the other half for top- vs bottom-quarter teams on each half's net ypp / fumbles lost

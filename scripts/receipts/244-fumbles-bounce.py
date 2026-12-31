@@ -27,6 +27,9 @@ out = dict(n=d["n_team_seasons"], first_year=d["first_season"], last_year=d["las
 for k, name in (("margin", "margin"), ("net_ypp", "ypp"), ("penalties", "pen"), ("ints", "int"),
                 ("fumbles", "fum"), ("fum_lost", "fl"), ("lost_share", "share")):
     out[f"{name}_stay"], out[f"{name}_lo"], out[f"{name}_hi"] = p(s[k]["topq_stay"]), p(s[k]["topq_lo"]), p(s[k]["topq_hi"])
+# penalties: one number, one source -- the dedicated analysis behind 246 (same data, same test)
+pn = json.load(open(R / "research" / "penalties" / "results.json"))["nfl"]
+out["pen_stay"], out["pen_lo"], out["pen_hi"] = p(pn["stay"]), p(pn["stay_lo"]), p(pn["stay_hi"])
 if "--figure" in sys.argv:
     print(json.dumps(out, indent=1))
 else:

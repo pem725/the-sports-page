@@ -1,0 +1,289 @@
+<!-- PUBLISH-META
+topic: NFL
+decay: keeps
+tags: NFL:nfl, CFB:cfb, Penalties, Signal vs. Noise
+receipt: scripts/receipts/246-penalties-habit.py
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Sports Page — The Most-Flagged Teams Stay That Way. Nobody Loses More for It.</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Roboto+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink:    #1a1208;
+  --cream:  #f5f0e8;
+  --aged:   #e0d8c5;
+  --rust:   #b83a1e;
+  --steel:  #2c4a6e;
+  --gold:   #c9962a;
+  --muted:  #6b5e4a;
+  --div:    #c8b99a;
+  --card:   #ede5d2;
+  --green:  #2a6e3f;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--aged);color:var(--ink);font-family:'Libre Baskerville',Georgia,serif;font-size:16px;line-height:1.72;padding:1.5rem 1rem 3rem}
+
+.masthead{max-width:820px;margin:0 auto;text-align:center;border-top:4px solid var(--ink);padding:.5rem 0 0}
+.kicker{font-family:'Roboto Mono',monospace;font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.title{font-family:'Playfair Display',serif;font-size:clamp(2rem,5vw,3.2rem);font-weight:700;line-height:1.1;letter-spacing:.04em;text-transform:uppercase;margin:.1rem 0}
+.tagline{font-family:'Playfair Display',serif;font-style:italic;font-size:.95rem;color:var(--muted);margin:.2rem 0 .4rem}
+.datebar{display:flex;justify-content:space-between;font-family:'Roboto Mono',monospace;font-size:.65rem;color:var(--muted);letter-spacing:.1em;border-top:1px solid var(--ink);border-bottom:3px double var(--ink);padding:.3rem 0;margin-top:.3rem}
+
+.paper{max-width:820px;margin:.8rem auto 0;background:var(--cream);padding:2.5rem 3rem 2.8rem;box-shadow:0 6px 40px rgba(0,0,0,.2);border:1px solid var(--div)}
+@media(max-width:600px){.paper{padding:1.6rem 1.4rem}}
+
+.hed{font-family:'Playfair Display',serif;font-size:clamp(2rem,5vw,3.1rem);font-weight:900;line-height:1.12;margin-bottom:.4rem}
+.hed em{color:var(--rust);font-style:italic}
+.deck{font-family:'Libre Baskerville',serif;font-style:italic;font-size:1.1rem;color:var(--muted);border-left:3px solid var(--rust);padding-left:.9rem;margin:.8rem 0 1.2rem;line-height:1.5}
+.byline{font-family:'Roboto Mono',monospace;font-size:.68rem;letter-spacing:.1em;color:var(--muted);text-transform:uppercase;margin-bottom:1.4rem}
+
+.stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--div);border:1px solid var(--div);margin:0 0 1.8rem}
+@media(max-width:460px){.stat-row{grid-template-columns:1fr 1fr}}
+.sc{background:var(--card);padding:1rem .8rem;text-align:center}
+.sc .v{font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:900;line-height:1}
+.sc .v.bad{color:var(--rust)}.sc .v.now{color:var(--steel)}.sc .v.good{color:var(--green)}
+.sc .l{font-family:'Roboto Mono',monospace;font-size:.63rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:.25rem}
+
+.sh{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;border-bottom:2px solid var(--rust);padding-bottom:.2rem;margin:2rem 0 1rem}
+
+.pull{border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);padding:.9rem 0;margin:1.8rem 0;text-align:center}
+.pull p{font-family:'Playfair Display',serif;font-size:1.35rem;font-weight:700;font-style:italic;color:var(--steel);line-height:1.45}
+.pull cite{font-family:'Roboto Mono',monospace;font-size:.65rem;color:var(--muted);letter-spacing:.1em;display:block;margin-top:.5rem}
+
+p{margin-bottom:1rem}
+p:last-child{margin-bottom:0}
+
+.footer{border-top:3px double var(--ink);padding-top:.7rem;margin-top:2rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.3rem;font-family:'Roboto Mono',monospace;font-size:.63rem;color:var(--muted);letter-spacing:.07em}
+hr{border:none;border-top:1px solid var(--div);margin:1.5rem 0}
+.skip-link{position:absolute;top:-40px;left:0;background:var(--ink);color:var(--cream);padding:.5rem 1rem;z-index:100;font-family:"Roboto Mono",monospace;font-size:.75rem;transition:top .2s}.skip-link:focus{top:0}
+
+/* Concept-primer (i) component — see /concepts/ */
+.cc{position:relative;display:inline-block;white-space:nowrap}
+.cc-i{display:inline-flex;align-items:center;justify-content:center;width:1.05em;height:1.05em;margin-left:.2em;border-radius:50%;border:1.4px solid var(--gold);background:transparent;color:var(--gold);font-family:'Playfair Display',serif;font-size:.7em;font-weight:700;font-style:italic;text-decoration:none;line-height:1;cursor:help;vertical-align:.18em;transition:background .15s,color .15s}
+.cc-i::before{content:"i"}
+.cc-i:hover,.cc-i:focus{background:var(--gold);color:var(--cream);outline:none}
+.cc[data-preview]:hover::after,.cc[data-preview]:focus-within::after{content:attr(data-preview);position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);background:var(--ink);color:var(--cream);font-family:'Roboto Mono',monospace;font-style:normal;font-weight:400;font-size:.72rem;line-height:1.55;letter-spacing:.02em;padding:.65rem .85rem;border-radius:3px;box-shadow:0 4px 14px rgba(0,0,0,.25);width:min(280px,calc(100vw - 2rem));white-space:normal;text-align:left;z-index:50;pointer-events:none}
+@media(max-width:520px){.cc[data-preview]:hover::after{left:0;transform:none}}
+.watch{border:2px solid var(--steel);background:var(--card);padding:1.1rem 1.4rem;margin:2rem 0 0}
+.watch-label{font-family:'Roboto Mono',monospace;font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:var(--steel);font-weight:600;margin-bottom:.6rem}
+.w-yday{font-size:.86rem !important;line-height:1.6;background:var(--cream);border-left:3px solid var(--gold);padding:.5rem .7rem;margin:0 0 .8rem !important}
+.w-ylab{font-family:'Roboto Mono',monospace;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-right:.4rem}
+.w-row{border-top:1px solid var(--div);padding:.55rem 0}
+.w-row:first-of-type{border-top:none;padding-top:0}
+.w-sport{font-family:'Roboto Mono',monospace;font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;color:var(--rust);font-weight:600}
+.w-game{font-size:1rem;line-height:1.4;margin:.1rem 0 .2rem}
+.w-time{font-family:'Roboto Mono',monospace;font-size:.7rem;color:var(--muted);margin-left:.5rem}
+.w-why{font-size:.86rem;line-height:1.6;color:var(--ink)}
+.watch-note{font-size:.74rem;color:var(--muted);line-height:1.55;border-top:1px solid var(--div);padding-top:.5rem;margin:.7rem 0 0 !important}
+.box{background:var(--ink);color:#c8b99a;padding:1.4rem 1.6rem;margin:1.8rem 0}
+.box h3{font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:700;color:var(--cream);margin-bottom:.7rem}
+.box p{font-size:.9rem;line-height:1.65;margin-bottom:.7rem}
+.box p:last-child{margin-bottom:0}
+.chart{width:100%;height:auto;display:block}
+
+.hed-glyph{display:inline-flex;align-items:center;vertical-align:-0.08em;margin-right:.44rem}
+.hed-glyph svg{width:.66em;height:.51em}
+.tbl{width:100%;border-collapse:collapse;font-family:'Roboto Mono',monospace;font-size:.8rem;margin:1.2rem 0 1.6rem}
+.tbl th{text-align:right;border-bottom:2px solid var(--ink);padding:.35rem .5rem;font-weight:600;font-size:.7rem;letter-spacing:.05em}
+.tbl td{text-align:right;padding:.35rem .5rem;border-bottom:1px solid var(--div)}
+.tbl th:first-child,.tbl td:first-child{text-align:left}
+.tbl tr.all td{font-weight:600;background:var(--card)}
+.tbl .r{color:var(--muted);font-size:.7rem}
+</style>
+<!-- Open Graph + Twitter Card -->
+<meta property="og:title" content="The Most-Flagged Teams Stay That Way. Nobody Loses More for It.">
+<meta property="og:description" content="Penalties are a real team habit in the NFL and in college: the flag-happiest teams stay flag-happy. But in their other games they score about as well as the cleanest teams. And a new coach doesn&#39;t change it.">
+<meta property="og:url" content="https://thesportspage.net/published/246-penalties-habit.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="The Sports Page">
+<meta property="og:image" content="https://thesportspage.net/assets/og/246-penalties-habit.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The Most-Flagged Teams Stay That Way. Nobody Loses More for It.">
+<meta name="twitter:description" content="Penalties are a real team habit in the NFL and in college: the flag-happiest teams stay flag-happy. But in their other games they score about as well as the cleanest teams. And a new coach doesn&#39;t change it.">
+<meta name="twitter:image" content="https://thesportspage.net/assets/og/246-penalties-habit.png">
+<script>
+/* Collapse the GitHub Pages path namespace into the custom domain's. Half of all
+   recorded traffic arrived as /the-sports-page/... because the site answers on
+   both pem725.github.io/the-sports-page and thesportspage.net, and GoatCounter
+   counted them as different pages. Also folds /index.html into /. */
+window.goatcounter = { path: function (p) {
+  return (p.replace(/^\/the-sports-page/, '').replace(/\/index\.html$/, '/')) || '/';
+} };
+</script>
+<script data-goatcounter="https://thesportspage.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>addEventListener('load',function(){var s=document.createElement('script');s.src='https://static.cloudflareinsights.com/beacon.min.js';s.setAttribute('data-cf-beacon','{"token": "7992ee8f5e134982b2c06f6268da0670"}');document.head.appendChild(s)})</script>
+
+</head>
+<body>
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<!-- MASTHEAD -->
+<div class="masthead">
+  <div class="kicker">Football &middot; What Comes Back</div>
+  <div class="title"><a href="https://thesportspage.net/" style="color:inherit;text-decoration:none"><style>@media(max-width:520px){img[data-emblem]{display:block!important;height:1.25em!important;margin:0 auto .2rem!important}}</style><img data-emblem src="https://thesportspage.net/assets/logo-badge.png" srcset="https://thesportspage.net/assets/logo-badge.png 1x, https://thesportspage.net/assets/logo-badge@2x.png 2x" alt="" width="40" height="40" style="display:inline-block;height:1.05em;width:auto;vertical-align:-.17em;margin-right:.28em;border:none">The Sports Page</a></div>
+  <div class="tagline">Making the numbers mean something since the first pitch</div>
+  <div class="datebar">
+    <span>Vol. I, No. TODO_NN</span>
+    <span>January 7, 2027</span>
+    <span>Free and Family-Friendly</span>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav style="max-width:820px;margin:.4rem auto 0;font-family:'Roboto Mono',monospace;font-size:.7rem;letter-spacing:.08em"><a href="https://thesportspage.net/" style="color:var(--rust);text-decoration:none;border-bottom:1px solid rgba(184,58,30,.3)">&larr; Back to Archive</a></nav>
+
+<!-- PAPER -->
+<div id="main-content" class="paper">
+
+  <h1 class="hed"><span class="hed-glyph" style="color:var(--steel)" title="NFL"><svg class="tg" width="26" height="20" viewBox="0 0 26 20" aria-hidden="true"><ellipse cx="13" cy="10" rx="10.6" ry="6.1" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10 10h6" stroke="currentColor" stroke-width="1.7"/></svg></span>The Most-Flagged Teams Stay That Way. <em>Nobody Loses More for It.</em></h1>
+
+  <div class="deck">Flags are a real team habit. Of 100 NFL teams in the most-penalized quarter in half their games, <span data-claim="nfl_stay">35</span> were still there in the other half; in college, <span data-claim="cfb_stay">37</span>. Chance would put 25 there. But in those other games, the flag-happiest teams scored about as well as the cleanest ones. And a new coach doesn&rsquo;t change the habit.</div>
+
+  <div class="byline">By The Sports Page &middot; NFL <span data-claim="nfl_first">2006</span>&ndash;<span data-claim="nfl_last">2025</span>, college <span data-claim="cfb_first">2025</span>&ndash;<span data-claim="cfb_last">2026</span></div>
+
+  <div class="stat-row">
+    <div class="sc"><div class="v now"><span data-claim="nfl_stay">35</span> of 100</div><div class="l">most-penalized NFL teams who stayed that way</div></div>
+    <div class="sc"><div class="v good">None</div><div class="l">points a game we could find it cost them</div></div>
+    <div class="sc"><div class="v bad"><span data-claim="new_stay">42</span> of 100</div><div class="l">still most-penalized after a coaching change</div></div>
+  </div>
+
+  <p>Here is the question: <strong>does a team that draws a lot of flags lose because of it?</strong> As far as we can measure, no. Penalties are a habit; a team that draws a lot of them in half its games draws a lot in the other half too. But it does not get outscored more for it. Across <span data-claim="nfl_n">640</span> NFL team-seasons, the most-penalized quarter was outscored by <span data-claim="nfl_most_abs">0.2</span> points a game in its other games, and the least-penalized quarter broke about even. That gap is nothing.</p>
+
+  <p>You would expect the opposite. Every broadcast treats a flag as a self-inflicted wound, and every coach says a disciplined team wins. One flag does cost yards. What you get from this: a way to tell a habit that shows up in the box score from one that shows up on the scoreboard. They are not the same thing.</p>
+
+  <h2 class="sh">A real habit</h2>
+
+  <p>We split every team&rsquo;s season in two, odd games and even games, the same test we ran on fumbles. Same team, same coach, same year. Then we asked how many of the most-penalized teams in one pile were still among the most penalized in the other pile.</p>
+
+  <p>In the NFL, <span data-claim="nfl_stay">35</span> of every 100 were (range <span data-claim="nfl_stay_lo">28</span> to <span data-claim="nfl_stay_hi">41</span>). In college, using every major-college game the last two seasons, <span data-claim="cfb_stay">37</span> were (range <span data-claim="cfb_stay_lo">28</span> to <span data-claim="cfb_stay_hi">46</span>). Both sit well above 25, which is what pure chance would give. Teams average about <span data-claim="nfl_pen">6</span> flags a game in both leagues, so each half of a season holds dozens of them; that is enough for a real habit to show.</p>
+
+<svg class="chart" viewBox="0 0 760 460" width="760" height="460" role="img" aria-label="Top: of 100 teams in the most-penalized quarter, how many stayed there, with 95% ranges; chance is 25. NFL other half 35, college other half 37, NFL next season with the same coach 46, with a new coach 42. Bottom: scoring margin a game in the other half of the season. NFL most penalized -0.2, least 0.0; college most 0.9, least 0.3. Every range crosses zero." font-family="'Roboto Mono',monospace">
+<line x1="290.0" x2="290.0" y1="30" y2="170" stroke="#c8b99a" stroke-width=".6"/>
+<text x="290.0" y="186" text-anchor="middle" font-size="11" font-weight="400" fill="none" stroke="#f5f0e8" stroke-width="4" stroke-linejoin="round">0</text><text x="290.0" y="186" text-anchor="middle" font-size="11" font-weight="400" fill="#6b5e4a">0</text>
+<line x1="452.5" x2="452.5" y1="30" y2="170" stroke="#c8b99a" stroke-width=".6"/>
+<text x="452.5" y="186" text-anchor="middle" font-size="11" font-weight="400" fill="none" stroke="#f5f0e8" stroke-width="4" stroke-linejoin="round">25</text><text x="452.5" y="186" text-anchor="middle" font-size="11" font-weight="400" fill="#6b5e4a">25</text>
+<line x1="615.0" x2="615.0" y1="30" y2="170" stroke="#c8b99a" stroke-width=".6"/>
+<text x="615.0" y="186" text-anchor="middle" font-size="11" font-weight="400" fill="none" stroke="#f5f0e8" stroke-width="4" stroke-linejoin="round">50</text><text x="615.0" y="186" text-anchor="middle" font-size="11" font-weight="400" fill="#6b5e4a">50</text>
+<line x1="452.5" x2="452.5" y1="30" y2="170" stroke="#b83a1e" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="458.5" y="24" text-anchor="start" font-size="11" font-weight="400" fill="none" stroke="#f5f0e8" stroke-width="4" stroke-linejoin="round">chance: 25</text><text x="458.5" y="24" text-anchor="start" font-size="11" font-weight="400" fill="#b83a1e">chance: 25</text>
+<text x="278" y="54" text-anchor="end" font-size="12" font-weight="400" fill="none" stroke="#f5f0e8" stroke-width="4" stroke-linejoin="round">NFL, other half of season</text><text x="278" y="54" text-anchor="end" font-size="12" font-weight="400" fill="#1a1208">NFL, other half of season</text>
+<line x1="472.0" x2="556.5" y1="50" y2="50" stroke="#2c4a6e" stroke-width="1.6"/>
+<line x1="472.0" x2="472.0" y1="46" y2="54" stroke="#2c4a6e" stroke-width="1.6"/>
+<line x1="556.5" x2="556.5" y1="46" y2="54" stroke="#2c4a6e" stroke-width="1.6"/>
+<circle cx="517.5" cy="50" r="5" fill="#2c4a6e"/>
+<text x="566.5" y="54" text-anchor="start" font-size="12" font-weight="600" fill="none" stroke="#f5f0e8" stroke-width="4" stroke-linejoin="round">35</text><text x="566.5" y="54" text-anchor="start" font-size="12" font-weight="600" fill="#2c4a6e">35</text>
+<text x="278" y="88" text-anchor="end" font-size="12" font-weight="400" fill="none" stroke="#f5f0e8" stroke-width="4" stroke-linejoin="round">College, other half</text><text x="278" y="88" text-anchor="end" font-size="12" font-weight="400" fill="#1a1208">College, other half</text>
+<line x1="472.0" x2="589.0" y1="84" y2="84" stroke="#b83a1e" stroke-width="1.6"/>
+<line x1="472.0" x2="472.0" y1="80" y2="88" stroke="#b83a1e" stroke-width="1.6"/>
+<line x1="589.0" x2="589.0" y1="80" y2="88" stroke="#b83a1e" stroke-width="1.6"/>
+<circle cx="530.5" cy="84" r="5" fill="#b83a1e"/>
+<text x="599.0" y="88" text-anchor="start" font-size="12" font-weight="600" fill="none" stroke="#f5f0e8" stroke-width="4" stroke-linejoin="round">37</text><text x="599.0" y="88" text-anchor="start" font-size="12" font-weight="600" fill="#b83a1e">37</text>
+<text x="278" y="122" text-anchor="end" font-size="12" font-weight="400" fill="none" stroke="#f5f0e8" stroke-width="4" stroke-linejoin="round">NFL next season, same coach</text><text x="278" y="122" text-anchor="end" font-size="12" font-weight="400" fill="#1a1208">NFL next season, same coach</text>
+<line x1="530.5" x2="654.0" y1="118" y2="118" stroke="#2c4a6e" stroke-width="1.6"/>
+<line x1="530.5" x2="530.5" y1="114" y2="122" stroke="#2c4a6e" stroke-width="1.6"/>
+<line x1="654.0" x2="654.0" y1="114" y2="122" stroke="#2c4a6e" stroke-width="1.6"/>
+<circle cx="589.0" cy="118" r="5" fill="#2c4a6e"/>
+<text x="664.0" y="122" text-anchor="start" font-size="12" font-weight="600" fill="none" stroke="#f5f0e8" stroke-width="4" stroke-linejoin="round">46</text><text x="664.0" y="122" text-anchor="start" font-size="12" font-weight="600" fill="#2c4a6e">46</text>
+<text x="278" y="156" text-anchor="end" font-size="12" font-weight="400" fill="none" stroke="#f5f0e8" stroke-width="4" stroke-linejoin="round">NFL next season, new coach</text><text x="278" y="156" text-anchor="end" font-size="12" font-weight="400" fill="#1a1208">NFL next season, new coach</text>
+<line x1="472.0" x2="654.0" y1="152" y2="152" stroke="#6b5e4a" stroke-width="1.6"/>
+<line x1="472.0" x2="472.0" y1="148" y2="156" stroke="#6b5e4a" stroke-width="1.6"/>
+<line x1="654.0" x2="654.0" y1="148" y2="156" stroke="#6b5e4a" stroke-width="1.6"/>
+<circle cx="563.0" cy="152" r="5" fill="#6b5e4a"/>
+<text x="664.0" y="156" text-anchor="start" font-size="12" font-weight="600" fill="none" stroke="#f5f0e8" stroke-width="4" stroke-linejoin="round">42</text><text x="664.0" y="156" text-anchor="start" font-size="12" font-weight="600" fill="#6b5e4a">42</text>
+<text x="498.0" y="206" text-anchor="middle" font-size="11" font-weight="400" fill="none" stroke="#f5f0e8" stroke-width="4" stroke-linejoin="round">Of 100 most-penalized teams, how many were still most-penalized</text><text x="498.0" y="206" text-anchor="middle" font-size="11" font-weight="400" fill="#6b5e4a">Of 100 most-penalized teams, how many were still most-penalized</text>
+<line x1="290" x2="290" y1="270" y2="410" stroke="#c8b99a" stroke-width="0.6"/>
+<text x="290" y="426" text-anchor="middle" font-size="11" font-weight="400" fill="none" stroke="#f5f0e8" stroke-width="4" stroke-linejoin="round">&#8722;3</text><text x="290" y="426" text-anchor="middle" font-size="11" font-weight="400" fill="#6b5e4a">&#8722;3</text>
+<line x1="340" x2="340" y1="270" y2="410" stroke="#c8b99a" stroke-width="0.6"/>
+<text x="340" y="426" text-anchor="middle" font-size="11" font-weight="400" fill="none" stroke="#f5f0e8" stroke-width="4" stroke-linejoin="round">&#8722;2</text><text x="340" y="426" text-anchor="middle" font-size="11" font-weight="400" fill="#6b5e4a">&#8722;2</text>
+<line x1="390" x2="390" y1="270" y2="410" stroke="#c8b99a" stroke-width="0.6"/>
+<text x="390" y="426" text-anchor="middle" font-size="11" font-weight="400" fill="none" stroke="#f5f0e8" stroke-width="4" stroke-linejoin="round">&#8722;1</text><text x="390" y="426" text-anchor="middle" font-size="11" font-weight="400" fill="#6b5e4a">&#8722;1</text>
+<line x1="440" x2="440" y1="270" y2="410" stroke="#c8b99a" stroke-width="1.2"/>
+<text x="440" y="426" text-anchor="middle" font-size="11" font-weight="400" fill="none" stroke="#f5f0e8" stroke-width="4" stroke-linejoin="round">0</text><text x="440" y="426" text-anchor="middle" font-size="11" font-weight="400" fill="#6b5e4a">0</text>
+<line x1="490" x2="490" y1="270" y2="410" stroke="#c8b99a" stroke-width="0.6"/>
+<text x="490" y="426" text-anchor="middle" font-size="11" font-weight="400" fill="none" stroke="#f5f0e8" stroke-width="4" stroke-linejoin="round">+1</text><text x="490" y="426" text-anchor="middle" font-size="11" font-weight="400" fill="#6b5e4a">+1</text>
+<line x1="540" x2="540" y1="270" y2="410" stroke="#c8b99a" stroke-width="0.6"/>
+<text x="540" y="426" text-anchor="middle" font-size="11" font-weight="400" fill="none" stroke="#f5f0e8" stroke-width="4" stroke-linejoin="round">+2</text><text x="540" y="426" text-anchor="middle" font-size="11" font-weight="400" fill="#6b5e4a">+2</text>
+<line x1="590" x2="590" y1="270" y2="410" stroke="#c8b99a" stroke-width="0.6"/>
+<text x="590" y="426" text-anchor="middle" font-size="11" font-weight="400" fill="none" stroke="#f5f0e8" stroke-width="4" stroke-linejoin="round">+3</text><text x="590" y="426" text-anchor="middle" font-size="11" font-weight="400" fill="#6b5e4a">+3</text>
+<line x1="640" x2="640" y1="270" y2="410" stroke="#c8b99a" stroke-width="0.6"/>
+<text x="640" y="426" text-anchor="middle" font-size="11" font-weight="400" fill="none" stroke="#f5f0e8" stroke-width="4" stroke-linejoin="round">+4</text><text x="640" y="426" text-anchor="middle" font-size="11" font-weight="400" fill="#6b5e4a">+4</text>
+<text x="278" y="294" text-anchor="end" font-size="12" font-weight="400" fill="none" stroke="#f5f0e8" stroke-width="4" stroke-linejoin="round">NFL, most penalized</text><text x="278" y="294" text-anchor="end" font-size="12" font-weight="400" fill="#1a1208">NFL, most penalized</text>
+<line x1="385.0" x2="470.0" y1="290" y2="290" stroke="#2c4a6e" stroke-width="1.6"/>
+<line x1="385.0" x2="385.0" y1="286" y2="294" stroke="#2c4a6e" stroke-width="1.6"/>
+<line x1="470.0" x2="470.0" y1="286" y2="294" stroke="#2c4a6e" stroke-width="1.6"/>
+<circle cx="430.0" cy="290" r="5" fill="#2c4a6e"/>
+<text x="480.0" y="294" text-anchor="start" font-size="12" font-weight="600" fill="none" stroke="#f5f0e8" stroke-width="4" stroke-linejoin="round">&#8722;0.2</text><text x="480.0" y="294" text-anchor="start" font-size="12" font-weight="600" fill="#2c4a6e">&#8722;0.2</text>
+<text x="278" y="328" text-anchor="end" font-size="12" font-weight="400" fill="none" stroke="#f5f0e8" stroke-width="4" stroke-linejoin="round">NFL, least penalized</text><text x="278" y="328" text-anchor="end" font-size="12" font-weight="400" fill="#1a1208">NFL, least penalized</text>
+<line x1="400.0" x2="480.0" y1="324" y2="324" stroke="#6b5e4a" stroke-width="1.6"/>
+<line x1="400.0" x2="400.0" y1="320" y2="328" stroke="#6b5e4a" stroke-width="1.6"/>
+<line x1="480.0" x2="480.0" y1="320" y2="328" stroke="#6b5e4a" stroke-width="1.6"/>
+<circle cx="440.0" cy="324" r="5" fill="#6b5e4a"/>
+<text x="490.0" y="328" text-anchor="start" font-size="12" font-weight="600" fill="none" stroke="#f5f0e8" stroke-width="4" stroke-linejoin="round">0.0</text><text x="490.0" y="328" text-anchor="start" font-size="12" font-weight="600" fill="#6b5e4a">0.0</text>
+<text x="278" y="362" text-anchor="end" font-size="12" font-weight="400" fill="none" stroke="#f5f0e8" stroke-width="4" stroke-linejoin="round">College, most penalized</text><text x="278" y="362" text-anchor="end" font-size="12" font-weight="400" fill="#1a1208">College, most penalized</text>
+<line x1="375.0" x2="590.0" y1="358" y2="358" stroke="#b83a1e" stroke-width="1.6"/>
+<line x1="375.0" x2="375.0" y1="354" y2="362" stroke="#b83a1e" stroke-width="1.6"/>
+<line x1="590.0" x2="590.0" y1="354" y2="362" stroke="#b83a1e" stroke-width="1.6"/>
+<circle cx="485.0" cy="358" r="5" fill="#b83a1e"/>
+<text x="600.0" y="362" text-anchor="start" font-size="12" font-weight="600" fill="none" stroke="#f5f0e8" stroke-width="4" stroke-linejoin="round">+0.9</text><text x="600.0" y="362" text-anchor="start" font-size="12" font-weight="600" fill="#b83a1e">+0.9</text>
+<text x="278" y="396" text-anchor="end" font-size="12" font-weight="400" fill="none" stroke="#f5f0e8" stroke-width="4" stroke-linejoin="round">College, least penalized</text><text x="278" y="396" text-anchor="end" font-size="12" font-weight="400" fill="#1a1208">College, least penalized</text>
+<line x1="320.0" x2="575.0" y1="392" y2="392" stroke="#6b5e4a" stroke-width="1.6"/>
+<line x1="320.0" x2="320.0" y1="388" y2="396" stroke="#6b5e4a" stroke-width="1.6"/>
+<line x1="575.0" x2="575.0" y1="388" y2="396" stroke="#6b5e4a" stroke-width="1.6"/>
+<circle cx="455.0" cy="392" r="5" fill="#6b5e4a"/>
+<text x="585.0" y="396" text-anchor="start" font-size="12" font-weight="600" fill="none" stroke="#f5f0e8" stroke-width="4" stroke-linejoin="round">+0.3</text><text x="585.0" y="396" text-anchor="start" font-size="12" font-weight="600" fill="#6b5e4a">+0.3</text>
+<text x="477.5" y="446" text-anchor="middle" font-size="11" font-weight="400" fill="none" stroke="#f5f0e8" stroke-width="4" stroke-linejoin="round">Points a game they outscored opponents by, in their other games</text><text x="477.5" y="446" text-anchor="middle" font-size="11" font-weight="400" fill="#6b5e4a">Points a game they outscored opponents by, in their other games</text>
+<line x1="20" x2="740" y1="245" y2="245" stroke="#c8b99a" stroke-width=".6"/>
+</svg>
+
+  <h2 class="sh">It doesn&rsquo;t show on the scoreboard</h2>
+
+  <p>Now look at the bottom of the chart. Every range there crosses zero. In the NFL, the gap between the most- and least-penalized teams runs from <span data-claim="nfl_gap_lo">-1.4</span> to <span data-claim="nfl_gap_hi">0.9</span> points a game. In college it runs from <span data-claim="cfb_gap_lo">-2.6</span> to <span data-claim="cfb_gap_hi">3.8</span>; college ranges are wider because we have two seasons, not twenty. Compare yards per play: NFL teams in its top quarter outscored opponents by <span data-claim="ypp_top">4.4</span> points a game in their other games, and the bottom quarter got outscored by <span data-claim="ypp_bot">4.6</span>.</p>
+
+  <p>How can a flag cost yards and a flag-prone team not lose more? We can&rsquo;t say for sure. One guess: the things that draw flags (a pass rush that jumps early, corners who play tight, an offense that throws deep) also win plays. The cost and the payoff come from the same aggressive habit.</p>
+
+  <h2 class="sh">It doesn&rsquo;t follow the coach</h2>
+
+  <p>If the habit were the coach&rsquo;s, a new coach should break it. So we followed NFL teams from one season to the next. Of the most-penalized teams that kept their head coach, about <span data-claim="same_stayed">49</span> of <span data-claim="same_top">106</span> were among the most penalized again the next year: <span data-claim="same_stay">46</span> of every 100. Of those that changed coaches, about <span data-claim="new_stayed">19</span> of <span data-claim="new_top">46</span> were: <span data-claim="new_stay">42</span> of every 100. The ranges overlap almost completely. A new coach does not wipe out the habit, so whatever it is, it isn&rsquo;t only the coach. The players, the scheme they were built for and the way their games tend to go all carry over too.</p>
+
+  <div class="box">
+    <h3>How we counted, and where it can fool you</h3>
+    <p>Data: NFL regular seasons <span data-claim="nfl_first">2006</span>&ndash;<span data-claim="nfl_last">2025</span> from nflverse play-by-play (<span data-claim="nfl_n">640</span> team-seasons; a flagged play counts once, and declined flags count). College: CollegeFootballData box scores, major-college teams playing each other, <span data-claim="cfb_first">2025</span> and <span data-claim="cfb_last">2026</span> (<span data-claim="cfb_n">274</span> team-seasons). Seasons split by alternating games. &ldquo;Most penalized&rdquo; is the top quarter by flags a game, with ties broken at random so chance is 25; every count is the average over 200 such tie-breaks. A coaching change is a different head coach most of one season to the next. The 95% ranges come from resampling team-seasons 2,000 times. Our receipt script reruns every number on this page.</p>
+    <p>Three limits. We count flags, not their size or timing: a hold that wipes out a touchdown counts the same as a false start. The coaching test has only about <span data-claim="new_top">46</span> most-penalized teams that changed coaches, so its range is wide; a small coaching effect could hide in it. And &ldquo;no link to the score&rdquo; is about teams, not plays. A single flag at the wrong moment still costs you.</p>
+  </div>
+
+  <h2 class="sh">What to take home</h2>
+
+  <p>When a team is &ldquo;undisciplined,&rdquo; believe it; the flags will keep coming. But don&rsquo;t blame the losses on them until you check the yards. Across <span data-claim="nfl_n">640</span> NFL seasons, the most-penalized teams scored about as well as the cleanest ones in their other games. A habit can be real and still not be what decides games.</p>
+
+  <!-- ASK BLOCK -- keep this in every issue. Reader questions are the best input we get. -->
+  <div style="border-top:1px solid var(--div);border-bottom:1px solid var(--div);padding:.9rem 0;margin:2rem 0 0;text-align:center">
+    <p style="font-family:'Roboto Mono',monospace;font-size:.68rem;letter-spacing:.06em;color:var(--muted);margin:0">
+      Argued about something you could not settle?
+      <a href="mailto:ideas@thesportspage.net?subject=The+Sports+Page+%E2%80%94+A+Reader+Asks&body=Here+is+something+I+have+argued+about+and+cannot+settle%3A%0A%0A%0A%0AWhy+it+bugs+me%3A%0A%0A%0A%0A%E2%80%94+" style="color:var(--rust);text-decoration:none;border-bottom:1px solid rgba(184,58,30,.35)">Send it to us</a>
+      &middot;
+      <a href="https://thesportspage.net/ask.html" style="color:var(--steel);text-decoration:none">what makes a good question</a>
+    </p>
+  </div>
+
+  <!-- FOOTER -->
+  <!-- WATCH_BLOCK -->
+  <div class="footer">
+    <span>The Sports Page</span>
+    <span>Vol. I, No. TODO_NN &middot; January 7, 2027</span>
+    <span>One Question Per Issue, Answered With Numbers.</span>
+  </div>
+  <div style="text-align:center;font-family:'Roboto Mono',monospace;font-size:.58rem;color:var(--muted);letter-spacing:.08em;margin-top:.8rem">Licensed under <a href="https://thesportspage.net/license.html" style="color:var(--rust);text-decoration:none;border-bottom:1px solid rgba(184,58,30,.3)">The Sports Page License</a> &middot; Borrow it, give it back better &middot; Non-commercial, attribution required</div>
+  <div style="text-align:center;font-family:'Roboto Mono',monospace;font-size:.58rem;color:var(--muted);letter-spacing:.08em;margin-top:.25rem"><a href="https://thesportspage.net/commercial-gain-quiz.html" style="color:var(--rust);text-decoration:none;border-bottom:1px solid rgba(184,58,30,.3)">Not sure what counts as commercial? Take the 2-minute quiz &rarr;</a></div>
+
+</div>
+
+<!-- SHARE SECTION will be injected here at publish time -->
+
+</body>
+</html>

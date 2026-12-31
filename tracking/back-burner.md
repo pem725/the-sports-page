@@ -124,3 +124,15 @@ Wed 16 Sep. Section kept for the record.
   The analysis itself lives on in Scorecard No. 3, which grades the frozen predictions.
   *Revival trigger:* rivalry week 2027, as a template: rerun `rivalry_leverage.py` on that
   year's final ranking before rivalry week and rewrite every number. Never publish this text as-is.
+
+## Held 2026-12-31 — `246-penalties-habit` written, waiting for a slot
+
+- **`246-penalties-habit.html`** ("The Most-Flagged Teams Stay That Way. Nobody Loses More
+  for It.", NFL with college, `keeps`). Written on the editor's ask the same night as 245; he
+  asked for both pieces and only 245 queued ("write both ... but just cue one for Wednesday").
+  NFL 2006-2025 and college 2025-2026: penalties repeat within a season (35 and 37 of 100
+  most-penalized teams stay there, chance 25) but show no link to scoring margin in the other
+  games, and the habit carries over a coaching change about as well as without one (46 vs 42).
+  The body date (Jan 7) is provisional. *Revival trigger:* the editor picks a date, or a
+  `keeps` slot opens and the buffer needs it. Check the headline with him first: "Nobody"
+  speaks for teams as a group (the margin gap's range is -1.4 to +0.9 points), not every team.
