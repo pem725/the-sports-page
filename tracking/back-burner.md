@@ -125,7 +125,7 @@ Wed 16 Sep. Section kept for the record.
   *Revival trigger:* rivalry week 2027, as a template: rerun `rivalry_leverage.py` on that
   year's final ranking before rivalry week and rewrite every number. Never publish this text as-is.
 
-## Held 2026-12-31 — `246-penalties-habit` written, waiting for a slot
+## Released 2026-12-31 — `246-penalties-habit` queued for Fri 1/8 (was held the same day)
 
 - **`246-penalties-habit.html`** ("The Most-Flagged Teams Stay That Way. Nobody Loses More
   for It.", NFL with college, `keeps`). Written on the editor's ask the same night as 245; he
@@ -136,3 +136,4 @@ Wed 16 Sep. Section kept for the record.
   The body date (Jan 8) is provisional. *Revival trigger:* the editor picks a date, or a
   `keeps` slot opens and the buffer needs it. Check the headline with him first: "Nobody"
   speaks for teams as a group (the margin gap's range is -1.4 to +0.9 points), not every team.
+  *Released:* the editor queued it for Friday, Jan 8, the same day it was written.
