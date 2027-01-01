@@ -64,7 +64,7 @@ def load(years, pa=None):
                         flag = pa.get((r["game_id"], r["play_id"]))
                         if flag is not None:
                             k = "pa" if flag else "npa"
-                            g[k] += 1; g[k + "_epa"] += epa
+                            g[k] += 1; g[k + "_epa"] += epa; g[k + "_yds"] += yd
                 elif r["rush"] == "1":
                     g["ru"] += 1; g["ru_succ"] += float(r["success"] or 0); g["ru_epa"] += epa
                     chunk["ru"] += 1; chunk["ru20"] += yd >= 20
@@ -142,17 +142,18 @@ def test2():
     G, _ = load(range(2022, 2026), pa)
     seas = []
     for k, gs in seasons(G).items():
-        s = agg(gs, ("pa", "pa_epa", "npa", "npa_epa", "ru", "ru_succ"))
+        s = agg(gs, ("pa", "pa_epa", "npa", "npa_epa", "ru", "ru_succ", "pa_yds", "npa_yds"))
         if s["pa"] >= 30 and s["npa"] >= 100:
             seas.append((s["ru_succ"] / s["ru"], s["pa_epa"] / s["pa"] - s["npa_epa"] / s["npa"], s["pa"] / (s["pa"] + s["npa"]),
-                         s["pa_epa"] / s["pa"], s["npa_epa"] / s["npa"]))
+                         s["pa_epa"] / s["pa"], s["npa_epa"] / s["npa"],
+                         s["pa_yds"] / s["pa"] - s["npa_yds"] / s["npa"], s["pa_yds"] / s["pa"], s["npa_yds"] / s["npa"]))
     S = np.array(seas); n = len(S)
     r = np.corrcoef(S[:, 0], S[:, 1])[0, 1]
     bs = [np.corrcoef(S[i, 0], S[i, 1])[0, 1] for i in (rng.integers(0, n, n) for _ in range(2000))]
     # top vs bottom third by run success: mean PA boost
     q1, q2 = np.quantile(S[:, 0], [1 / 3, 2 / 3])
-    def grp(m):
-        v = S[m, 1]; b = [v[rng.integers(0, len(v), len(v))].mean() for _ in range(2000)]
+    def grp(m, col=1):
+        v = S[m, col]; b = [v[rng.integers(0, len(v), len(v))].mean() for _ in range(2000)]
         return [round(float(v.mean()), 3), round(float(np.percentile(b, 2.5)), 3), round(float(np.percentile(b, 97.5)), 3), int(m.sum())]
     # team-game level: PA boost vs run success in that game (games with 3+ PA and 8+ other dropbacks, 8+ runs)
     gm = []
@@ -165,6 +166,10 @@ def test2():
     allpa = float(np.mean(S[:, 3])); allnpa = float(np.mean(S[:, 4]))
     return dict(n_team_seasons=n, r=round(float(r), 3), r_lo=round(float(np.percentile(bs, 2.5)), 3), r_hi=round(float(np.percentile(bs, 97.5)), 3),
                 boost_top_run=grp(S[:, 0] >= q2), boost_bottom_run=grp(S[:, 0] <= q1), boost_all=round(float(S[:, 1].mean()), 3),
+                boost_mid_run=grp((S[:, 0] > q1) & (S[:, 0] < q2)),
+                yds_top=grp(S[:, 0] >= q2, 5), yds_mid=grp((S[:, 0] > q1) & (S[:, 0] < q2), 5), yds_bottom=grp(S[:, 0] <= q1, 5),
+                yds_all=grp(S[:, 0] > -1, 5), pa_yds=round(float(S[:, 6].mean()), 2), npa_yds=round(float(S[:, 7].mean()), 2),
+                yds_r=round(float(np.corrcoef(S[:, 0], S[:, 5])[0, 1]), 3),
                 pa_epa=round(allpa, 3), npa_epa=round(allnpa, 3), pa_share=round(float(S[:, 2].mean()), 3),
                 n_games=ng, game_r=round(float(rg), 3), game_r_lo=round(float(np.percentile(bg, 2.5)), 3), game_r_hi=round(float(np.percentile(bg, 97.5)), 3))
 

@@ -137,3 +137,12 @@ Wed 16 Sep. Section kept for the record.
   `keeps` slot opens and the buffer needs it. Check the headline with him first: "Nobody"
   speaks for teams as a group (the margin gap's range is -1.4 to +0.9 points), not every team.
   *Released:* the editor queued it for Friday, Jan 8, the same day it was written.
+
+## Held 2027-01-01 — `248-play-action` written, waiting for a non-NFL piece ahead of it
+
+- **`248-play-action.html`** ("You Don't Need a Running Game to Fake One.", NFL, `keeps`). The
+  editor's question after Notre Dame-Iowa (does running the ball set up the pass?), written on his
+  yes the same day. Appending it would land Sat 1/9 right after Fri 1/8's NFL penalties piece (a
+  back-to-back clash), and no other piece can be reordered without moving penalties off the
+  Friday the editor chose. *Revival trigger:* any non-NFL piece queued for Sat 1/9 (a CFP
+  semifinal piece fits); then 248 takes Mon 1/11. Body date is already Jan 11.
