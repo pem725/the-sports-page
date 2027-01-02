@@ -165,7 +165,13 @@ res["second_job"]["list"] = sorted(sec, key=lambda d: -d["rec1"])
 gs = S[:, 2] - S[:, 1]; gf = F[:, 1] - F[:, 0]
 dd = [gs[rng.integers(0, len(gs), len(gs))].mean() - gf[rng.integers(0, len(gf), len(gf))].mean() for _ in range(2000)]
 res["gain_compare"] = dict(second=round(float(gs.mean()), 3), first=round(float(gf.mean()), 3), diff=round(float(gs.mean() - gf.mean()), 3),
-                           lo=round(float(np.percentile(dd, 2.5)), 3), hi=round(float(np.percentile(dd, 97.5)), 3))
+                           lo=round(float(np.percentile(dd, 2.5)), 3), hi=round(float(np.percentile(dd, 97.5)), 3),
+                           second_ci=mci(gs)[1:3], first_ci=mci(gf)[1:3])
+# Belichick with and without Brady: 95% range on win share by resampling seasons
+def seas_ci(L):
+    w = np.array([r["wins"] for r in L]); g = np.array([r["games"] for r in L])
+    b = [w[i].sum() / g[i].sum() for i in (rng.integers(0, len(L), len(L)) for _ in range(2000))]
+    return [round(float(np.percentile(b, 2.5)), 3), round(float(np.percentile(b, 97.5)), 3)]
 
 # ---- Belichick
 bb_rows = []
@@ -177,7 +183,7 @@ wb = [r for r in bb_rows if r["brady_starts"] >= 8]; nb = [r for r in bb_rows if
 agg = lambda L: dict(seasons=len(L), wins=sum(r["wins"] for r in L), games=sum(r["games"] for r in L),
                      wp=round(sum(r["wins"] for r in L) / max(1, sum(r["games"] for r in L)), 3),
                      margin=round(sum(r["margin"] * r["games"] for r in L) / max(1, sum(r["games"] for r in L)), 1))
-res["belichick_split"] = dict(with_brady=agg(wb), without_brady=agg(nb))
+res["belichick_split"] = dict(with_brady=agg(wb), without_brady=agg(nb), with_ci=seas_ci(wb), without_ci=seas_ci(nb))
 (HERE / "results.json").write_text(json.dumps(res, indent=1) + "\n")
 print(json.dumps({k: v for k, v in res.items() if k not in ("belichick",)}, indent=1)[:5000])
 for r in bb_rows: print(r)

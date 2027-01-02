@@ -146,3 +146,13 @@ Wed 16 Sep. Section kept for the record.
   back-to-back clash), and no other piece can be reordered without moving penalties off the
   Friday the editor chose. *Revival trigger:* any non-NFL piece queued for Sat 1/9 (a CFP
   semifinal piece fits); then 248 takes Mon 1/11. Body date is already Jan 11.
+
+## Held 2027-01-02 — `249-coach-shelf-life` written, waiting for a clean NFL slot
+
+- **`249-coach-shelf-life.html`** ("Second-Time NFL Coaches Win No More Than First-Timers.",
+  NFL, `keeps`). The editor's question after the WSJ column on Belichick (claims ledger,
+  2027-01-02): evidence first. Written on his "write it and hold it." Second-job coaches
+  +0.9 wins a season vs first-timers +1.5 (gap -2.2 to +0.9); 88 of 98 ended tenures below
+  the coach's best year there; Belichick .77 with Brady starting, .46 without. *Revival
+  trigger:* a slot after a non-NFL piece (248 play action is also NFL and waits for the
+  same thing). Body date Jan 13 is provisional.
