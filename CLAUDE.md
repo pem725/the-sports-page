@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What This Is
 
-**The Sports Page** — a daily sports statistics newsletter at https://thesportspage.net/. Each issue takes one strange, extreme, or counterintuitive stat and explains what it actually means. Goal: 224 issues remaining of 500
+**The Sports Page** — a daily sports statistics newsletter at https://thesportspage.net/. Each issue takes one strange, extreme, or counterintuitive stat and explains what it actually means. Goal: 223 issues remaining of 500
 
 ## Repository Structure
 
@@ -1644,9 +1644,9 @@ Editorial broadsheet aesthetic (aged newsprint, NOT tech blog):
 
 ## Current State (update this when publishing)
 
-Published: 276 issues (#1-276)
-Queue: 11 articles ready (088-sorsby-supplemental-bet, 104-payroll-explosion-arms-race, 206-rivalry-leverage, 241-where-they-work, 243-ballpark-novelty, 244-fumbles-bounce, 245-kentucky-fade, 246-penalties-habit, 247-georgia-first-quarter, 248-play-action [held], _TEMPLATE)
+Published: 277 issues (#1-277)
+Queue: 10 articles ready (088-sorsby-supplemental-bet, 104-payroll-explosion-arms-race, 206-rivalry-leverage, 243-ballpark-novelty, 244-fumbles-bounce, 245-kentucky-fade, 246-penalties-habit, 247-georgia-first-quarter, 248-play-action, _TEMPLATE)
 Concept primers: 29 published (latest: concepts/nash-equilibrium.html, Concept No. 29)
 Reserve: 2 evergreen pieces (incl. sunday-recap-template.html)
-Goal: 224 issues remaining of 500
-Last published: Issue #276 — "Backups Who Stepped Down Played. Three in Four Who Stayed Didn’t." (242-bench-to-field.html) on January 1, 2027
+Goal: 223 issues remaining of 500
+Last published: Issue #277 — "Thirteen Steelers Came From Four Schools. Luck Does That 22 Times in 100." (241-where-they-work.html) on January 2, 2027
