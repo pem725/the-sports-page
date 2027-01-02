@@ -1,0 +1,134 @@
+{
+ "n_coaches": 30,
+ "min_games": 100,
+ "excluded_pre1999": [
+  "Andy Reid",
+  "Art Shell",
+  "Bill Belichick",
+  "Bill Cowher",
+  "Bill Parcells",
+  "Brian Billick",
+  "Bruce Coslet",
+  "Chris Palmer",
+  "Dan Reeves",
+  "Dave Wannstedt",
+  "Dennis Green",
+  "Dick Vermeil",
+  "Dom Capers",
+  "Jeff Fisher",
+  "Jim Fassel",
+  "Joe Gibbs",
+  "Jon Gruden",
+  "Marty Schottenheimer",
+  "Mike Holmgren",
+  "Mike Riley",
+  "Mike Shanahan",
+  "Norv Turner",
+  "Pete Carroll",
+  "Steve Mariucci",
+  "Tom Coughlin",
+  "Tony Dungy",
+  "Wade Phillips"
+ ],
+ "seasons": [
+  1999,
+  2025
+ ],
+ "median_career_games": 133.0,
+ "convergence": {
+  "8": [
+   0.1436,
+   0.3797,
+   0.2333
+  ],
+  "17": [
+   0.1136,
+   0.2132,
+   0.3667
+  ],
+  "34": [
+   0.1033,
+   0.1626,
+   0.4
+  ],
+  "51": [
+   0.0697,
+   0.1273,
+   0.4
+  ],
+  "68": [
+   0.0489,
+   0.0951,
+   0.6333
+  ],
+  "85": [
+   0.0328,
+   0.0824,
+   0.7667
+  ],
+  "100": [
+   0.0228,
+   0.0695,
+   0.8667
+  ]
+ },
+ "settle_half": 55,
+ "settle_90": null,
+ "forecast": {
+  "8": {
+   "r": 0.15,
+   "lo": -0.137,
+   "hi": 0.448,
+   "slope": 0.047,
+   "miss_w": 1.06,
+   "naive_w": 3.17,
+   "flat_w": 1.08
+  },
+  "17": {
+   "r": 0.11,
+   "lo": -0.164,
+   "hi": 0.399,
+   "slope": 0.057,
+   "miss_w": 1.06,
+   "naive_w": 2.27,
+   "flat_w": 1.1
+  },
+  "34": {
+   "r": 0.039,
+   "lo": -0.205,
+   "hi": 0.322,
+   "slope": 0.03,
+   "miss_w": 1.26,
+   "naive_w": 2.13,
+   "flat_w": 1.26
+  },
+  "51": {
+   "r": 0.133,
+   "lo": -0.082,
+   "hi": 0.378,
+   "slope": 0.156,
+   "miss_w": 1.35,
+   "naive_w": 1.9,
+   "flat_w": 1.38
+  },
+  "68": {
+   "r": 0.279,
+   "lo": 0.017,
+   "hi": 0.551,
+   "slope": 0.426,
+   "miss_w": 1.48,
+   "naive_w": 1.84,
+   "flat_w": 1.57
+  },
+  "85": {
+   "r": 0.329,
+   "lo": 0.04,
+   "hi": 0.596,
+   "slope": 0.64,
+   "miss_w": 1.74,
+   "naive_w": 1.9,
+   "flat_w": 1.84
+  }
+ },
+ "career_spread_w": 1.24
+}
