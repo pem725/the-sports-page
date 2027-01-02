@@ -156,3 +156,13 @@ Wed 16 Sep. Section kept for the record.
   the coach's best year there; Belichick .77 with Brady starting, .46 without. *Revival
   trigger:* a slot after a non-NFL piece (248 play action is also NFL and waits for the
   same thing). Body date Jan 13 is provisional.
+
+## Held 2027-01-02 — `250-coach-three-seasons` (The Coaching Clock, Part 1)
+
+- **`250-coach-three-seasons.html`** ("Judging a Coach on One Season Is Worse Than Guessing.",
+  NFL, `keeps`). The editor's front-end question: how many games until we know a coach? Trusting
+  year one misses the rest of a career by 2.3 wins a season, calling him average by 1.1; half of
+  30 long-career coaches sit within a win a season of their career record only after ~55 games.
+  *Order:* Part 1 runs BEFORE `249-coach-shelf-life` (now Part 2, the back end). *Revival
+  trigger:* non-NFL pieces to interleave (248, 250, 249 are all NFL); college basketball pieces
+  are the planned filler. The age test (Part 3?) uses `research/coach-age/dob.json`.
