@@ -1,0 +1,864 @@
+{
+ "seasons": [
+  1999,
+  2025
+ ],
+ "coach_seasons": 865,
+ "raw_by_tenure": {
+  "1": [
+   0.4365,
+   0.4099,
+   0.4624,
+   194
+  ],
+  "2": [
+   0.4649,
+   0.436,
+   0.4914,
+   153
+  ],
+  "3": [
+   0.4996,
+   0.4664,
+   0.5348,
+   117
+  ],
+  "4": [
+   0.5117,
+   0.4654,
+   0.5549,
+   77
+  ],
+  "5": [
+   0.547,
+   0.4954,
+   0.5977,
+   50
+  ],
+  "6": [
+   0.5011,
+   0.4338,
+   0.5771,
+   34
+  ],
+  "7": [
+   0.6306,
+   0.5817,
+   0.6806,
+   24
+  ],
+  "8": [
+   0.5453,
+   0.4585,
+   0.6368,
+   19
+  ],
+  "9": [
+   0.5662,
+   0.4752,
+   0.6369,
+   17
+  ],
+  "10": [
+   0.6106,
+   0.5692,
+   0.6498,
+   58
+  ]
+ },
+ "change_by_tenure": {
+  "1": [
+   0.001,
+   -0.0309,
+   0.0345,
+   153
+  ],
+  "2": [
+   -0.0077,
+   -0.0453,
+   0.0327,
+   117
+  ],
+  "3": [
+   -0.0586,
+   -0.1084,
+   -0.0101,
+   77
+  ],
+  "4": [
+   -0.052,
+   -0.1152,
+   0.0099,
+   50
+  ],
+  "5": [
+   -0.098,
+   -0.1806,
+   -0.0177,
+   34
+  ],
+  "6": [
+   0.0778,
+   0.0016,
+   0.1525,
+   24
+  ],
+  "7": [
+   -0.1144,
+   -0.2087,
+   -0.0216,
+   19
+  ],
+  "8": [
+   -0.0066,
+   -0.1049,
+   0.0948,
+   17
+  ],
+  "9": [
+   -0.0318,
+   -0.071,
+   0.008,
+   58
+  ]
+ },
+ "drift": {
+  "n": 829,
+  "slope": 0.33,
+  "intercept": 0.335
+ },
+ "resid_by_tenure": {
+  "1": [
+   -0.0235,
+   -0.049,
+   0.0029,
+   153
+  ],
+  "2": [
+   -0.0032,
+   -0.0357,
+   0.0294,
+   117
+  ],
+  "3": [
+   -0.0118,
+   -0.0563,
+   0.031,
+   77
+  ],
+  "4": [
+   0.014,
+   -0.0355,
+   0.0646,
+   50
+  ],
+  "5": [
+   -0.0319,
+   -0.1016,
+   0.0339,
+   34
+  ],
+  "6": [
+   0.1128,
+   0.063,
+   0.1616,
+   24
+  ],
+  "7": [
+   -0.0077,
+   -0.091,
+   0.0805,
+   19
+  ],
+  "8": [
+   0.0419,
+   -0.0382,
+   0.1136,
+   17
+  ],
+  "9": [
+   0.0633,
+   0.027,
+   0.1012,
+   58
+  ]
+ },
+ "resid_early": [
+  -0.0141,
+  -0.0327,
+  0.0058,
+  347
+ ],
+ "resid_late": [
+  0.0386,
+  0.0096,
+  0.0647,
+  152
+ ],
+ "cum_path": {
+  "2": 0.001,
+  "3": -0.0067,
+  "4": -0.0653,
+  "5": -0.1173,
+  "6": -0.2153,
+  "7": -0.1375,
+  "8": -0.2518,
+  "9": -0.2584,
+  "10": -0.2902
+ },
+ "stint_len": {
+  "n": 162,
+  "median": 3.0,
+  "over5": 25,
+  "over10": 5
+ },
+ "second_job": {
+  "n": 36,
+  "coef_record": [
+   0.408,
+   -0.145,
+   1.15
+  ],
+  "coef_prior": [
+   0.101,
+   -0.276,
+   0.433
+  ],
+  "mean_rec1": 0.472,
+  "mean_prior": 0.358,
+  "mean_new3": 0.409,
+  "proven": {
+   "n": 5,
+   "rec1": 0.624,
+   "prior": 0.33,
+   "new3": 0.55,
+   "improved": 4,
+   "matched_old": 1
+  },
+  "losing": {
+   "n": 10,
+   "rec1": 0.335,
+   "prior": 0.436,
+   "new3": 0.383
+  },
+  "list": [
+   {
+    "coach": "Jim Harbaugh",
+    "first_team": "SF",
+    "first_years": 4,
+    "rec1": 0.6953125,
+    "new_team": "LAC",
+    "start": 2024,
+    "prior": 0.29411764705882354,
+    "new3": 0.6470588235294118
+   },
+   {
+    "coach": "Sean Payton",
+    "first_team": "NO",
+    "first_years": 6,
+    "rec1": 0.6311274509803921,
+    "new_team": "DEN",
+    "start": 2023,
+    "prior": 0.29411764705882354,
+    "new3": 0.6274509803921569
+   },
+   {
+    "coach": "Bruce Arians",
+    "first_team": "ARI",
+    "first_years": 5,
+    "rec1": 0.61875,
+    "new_team": "TB",
+    "start": 2019,
+    "prior": 0.3125,
+    "new3": 0.6299019607843137
+   },
+   {
+    "coach": "Mike McCarthy",
+    "first_team": "GB",
+    "first_years": 13,
+    "rec1": 0.6129807692307693,
+    "new_team": "DAL",
+    "start": 2020,
+    "prior": 0.5,
+    "new3": 0.5955882352941178
+   },
+   {
+    "coach": "Lovie Smith",
+    "first_team": "CHI",
+    "first_years": 9,
+    "rec1": 0.5625,
+    "new_team": "TB",
+    "start": 2014,
+    "prior": 0.25,
+    "new3": 0.25
+   },
+   {
+    "coach": "Chip Kelly",
+    "first_team": "PHI",
+    "first_years": 3,
+    "rec1": 0.5499999999999999,
+    "new_team": "SF",
+    "start": 2016,
+    "prior": 0.3125,
+    "new3": 0.125
+   },
+   {
+    "coach": "Mike Vrabel",
+    "first_team": "TEN",
+    "first_years": 6,
+    "rec1": 0.5471813725490197,
+    "new_team": "NE",
+    "start": 2025,
+    "prior": 0.23529411764705882,
+    "new3": 0.8235294117647058
+   },
+   {
+    "coach": "Jim Caldwell",
+    "first_team": "IND",
+    "first_years": 3,
+    "rec1": 0.5416666666666666,
+    "new_team": "DET",
+    "start": 2014,
+    "prior": 0.4375,
+    "new3": 0.5625
+   },
+   {
+    "coach": "Dan Quinn",
+    "first_team": "ATL",
+    "first_years": 5,
+    "rec1": 0.5375,
+    "new_team": "WAS",
+    "start": 2024,
+    "prior": 0.23529411764705882,
+    "new3": 0.5
+   },
+   {
+    "coach": "Frank Reich",
+    "first_team": "IND",
+    "first_years": 5,
+    "rec1": 0.5336601307189542,
+    "new_team": "CAR",
+    "start": 2023,
+    "prior": 0.4117647058823529,
+    "new3": 0.09090909090909091
+   },
+   {
+    "coach": "Doug Pederson",
+    "first_team": "PHI",
+    "first_years": 5,
+    "rec1": 0.53125,
+    "new_team": "JAX",
+    "start": 2022,
+    "prior": 0.17647058823529413,
+    "new3": 0.43137254901960786
+   },
+   {
+    "coach": "Ron Rivera",
+    "first_team": "CAR",
+    "first_years": 9,
+    "rec1": 0.53125,
+    "new_team": "WAS",
+    "start": 2020,
+    "prior": 0.1875,
+    "new3": 0.44975490196078427
+   },
+   {
+    "coach": "John Fox",
+    "first_team": "CAR",
+    "first_years": 9,
+    "rec1": 0.5069444444444444,
+    "new_team": "DEN",
+    "start": 2011,
+    "prior": 0.25,
+    "new3": 0.7083333333333334
+   },
+   {
+    "coach": "Hue Jackson",
+    "first_team": "LV",
+    "first_years": 1,
+    "rec1": 0.5,
+    "new_team": "CLE",
+    "start": 2016,
+    "prior": 0.1875,
+    "new3": 0.125
+   },
+   {
+    "coach": "Marty Schottenheimer",
+    "first_team": "WAS",
+    "first_years": 1,
+    "rec1": 0.5,
+    "new_team": "LAC",
+    "start": 2002,
+    "prior": 0.3125,
+    "new3": 0.5
+   },
+   {
+    "coach": "Herm Edwards",
+    "first_team": "NYJ",
+    "first_years": 5,
+    "rec1": 0.4875,
+    "new_team": "KC",
+    "start": 2006,
+    "prior": 0.625,
+    "new3": 0.3125
+   },
+   {
+    "coach": "Jack Del Rio",
+    "first_team": "JAX",
+    "first_years": 9,
+    "rec1": 0.48169191919191917,
+    "new_team": "LV",
+    "start": 2015,
+    "prior": 0.1875,
+    "new3": 0.5208333333333334
+   },
+   {
+    "coach": "Gary Kubiak",
+    "first_team": "HOU",
+    "first_years": 8,
+    "rec1": 0.4801682692307692,
+    "new_team": "DEN",
+    "start": 2015,
+    "prior": 0.75,
+    "new3": 0.65625
+   },
+   {
+    "coach": "Adam Gase",
+    "first_team": "MIA",
+    "first_years": 3,
+    "rec1": 0.4791666666666667,
+    "new_team": "NYJ",
+    "start": 2019,
+    "prior": 0.25,
+    "new3": 0.28125
+   },
+   {
+    "coach": "Eric Mangini",
+    "first_team": "NYJ",
+    "first_years": 3,
+    "rec1": 0.4791666666666667,
+    "new_team": "CLE",
+    "start": 2009,
+    "prior": 0.25,
+    "new3": 0.3125
+   },
+   {
+    "coach": "Rex Ryan",
+    "first_team": "NYJ",
+    "first_years": 6,
+    "rec1": 0.4791666666666667,
+    "new_team": "BUF",
+    "start": 2015,
+    "prior": 0.5625,
+    "new3": 0.48333333333333334
+   },
+   {
+    "coach": "Bill Callahan",
+    "first_team": "LV",
+    "first_years": 2,
+    "rec1": 0.46875,
+    "new_team": "WAS",
+    "start": 2019,
+    "prior": 0.4375,
+    "new3": 0.2727272727272727
+   },
+   {
+    "coach": "Doug Marrone",
+    "first_team": "BUF",
+    "first_years": 2,
+    "rec1": 0.46875,
+    "new_team": "JAX",
+    "start": 2017,
+    "prior": 0.1875,
+    "new3": 0.4375
+   },
+   {
+    "coach": "Jim Haslett",
+    "first_team": "NO",
+    "first_years": 6,
+    "rec1": 0.46875,
+    "new_team": "LA",
+    "start": 2008,
+    "prior": 0.1875,
+    "new3": 0.16666666666666666
+   },
+   {
+    "coach": "Ken Whisenhunt",
+    "first_team": "ARI",
+    "first_years": 6,
+    "rec1": 0.46875,
+    "new_team": "TEN",
+    "start": 2014,
+    "prior": 0.4375,
+    "new3": 0.15625
+   },
+   {
+    "coach": "Tony Sparano",
+    "first_team": "MIA",
+    "first_years": 4,
+    "rec1": 0.4675480769230769,
+    "new_team": "LV",
+    "start": 2014,
+    "prior": 0.25,
+    "new3": 0.25
+   },
+   {
+    "coach": "Mike Mularkey",
+    "first_team": "BUF",
+    "first_years": 2,
+    "rec1": 0.4375,
+    "new_team": "JAX",
+    "start": 2012,
+    "prior": 0.3125,
+    "new3": 0.125
+   },
+   {
+    "coach": "Josh McDaniels",
+    "first_team": "DEN",
+    "first_years": 2,
+    "rec1": 0.375,
+    "new_team": "LV",
+    "start": 2022,
+    "prior": 0.5882352941176471,
+    "new3": 0.36397058823529416
+   },
+   {
+    "coach": "Romeo Crennel",
+    "first_team": "CLE",
+    "first_years": 4,
+    "rec1": 0.375,
+    "new_team": "KC",
+    "start": 2012,
+    "prior": 0.4375,
+    "new3": 0.125
+   },
+   {
+    "coach": "Todd Bowles",
+    "first_team": "NYJ",
+    "first_years": 4,
+    "rec1": 0.375,
+    "new_team": "TB",
+    "start": 2022,
+    "prior": 0.7647058823529411,
+    "new3": 0.5294117647058824
+   },
+   {
+    "coach": "Joe Vitt",
+    "first_team": "LA",
+    "first_years": 1,
+    "rec1": 0.36363636363636365,
+    "new_team": "NO",
+    "start": 2012,
+    "prior": 0.8125,
+    "new3": 0.5
+   },
+   {
+    "coach": "Gregg Williams",
+    "first_team": "BUF",
+    "first_years": 3,
+    "rec1": 0.3541666666666667,
+    "new_team": "CLE",
+    "start": 2018,
+    "prior": 0.0,
+    "new3": 0.625
+   },
+   {
+    "coach": "Raheem Morris",
+    "first_team": "TB",
+    "first_years": 3,
+    "rec1": 0.3541666666666667,
+    "new_team": "ATL",
+    "start": 2020,
+    "prior": 0.4375,
+    "new3": 0.36363636363636365
+   },
+   {
+    "coach": "Pat Shurmur",
+    "first_team": "CLE",
+    "first_years": 2,
+    "rec1": 0.28125,
+    "new_team": "NYG",
+    "start": 2018,
+    "prior": 0.1875,
+    "new3": 0.28125
+   },
+   {
+    "coach": "Dennis Allen",
+    "first_team": "LV",
+    "first_years": 2,
+    "rec1": 0.25,
+    "new_team": "NO",
+    "start": 2022,
+    "prior": 0.5294117647058824,
+    "new3": 0.411764705882353
+   },
+   {
+    "coach": "Steve Wilks",
+    "first_team": "ARI",
+    "first_years": 1,
+    "rec1": 0.1875,
+    "new_team": "CAR",
+    "start": 2022,
+    "prior": 0.29411764705882354,
+    "new3": 0.5
+   }
+  ]
+ },
+ "ends": {
+  "n": 98,
+  "median_after_peak": 2.0,
+  "last_below_earlier_best": 88,
+  "last_below_peak_by": 0.268,
+  "mean_peak": 0.635,
+  "mean_last": 0.367,
+  "peak_in_last": 5,
+  "peak_at_least_2_before": 69
+ },
+ "first_time": {
+  "n": 131,
+  "prior": 0.354,
+  "first3": 0.445,
+  "improved": 89
+ },
+ "gain_compare": {
+  "second": 0.052,
+  "first": 0.091,
+  "diff": -0.039,
+  "lo": -0.13,
+  "hi": 0.053
+ },
+ "belichick": [
+  {
+   "season": 2000,
+   "team": "NE",
+   "games": 16,
+   "wins": 5.0,
+   "wp": 0.312,
+   "margin": -3.9,
+   "brady_starts": 0
+  },
+  {
+   "season": 2001,
+   "team": "NE",
+   "games": 16,
+   "wins": 11.0,
+   "wp": 0.688,
+   "margin": 6.2,
+   "brady_starts": 14
+  },
+  {
+   "season": 2002,
+   "team": "NE",
+   "games": 16,
+   "wins": 9.0,
+   "wp": 0.562,
+   "margin": 2.2,
+   "brady_starts": 16
+  },
+  {
+   "season": 2003,
+   "team": "NE",
+   "games": 16,
+   "wins": 14.0,
+   "wp": 0.875,
+   "margin": 6.9,
+   "brady_starts": 16
+  },
+  {
+   "season": 2004,
+   "team": "NE",
+   "games": 16,
+   "wins": 14.0,
+   "wp": 0.875,
+   "margin": 11.1,
+   "brady_starts": 16
+  },
+  {
+   "season": 2005,
+   "team": "NE",
+   "games": 16,
+   "wins": 10.0,
+   "wp": 0.625,
+   "margin": 2.6,
+   "brady_starts": 15
+  },
+  {
+   "season": 2006,
+   "team": "NE",
+   "games": 16,
+   "wins": 12.0,
+   "wp": 0.75,
+   "margin": 9.2,
+   "brady_starts": 16
+  },
+  {
+   "season": 2007,
+   "team": "NE",
+   "games": 16,
+   "wins": 16.0,
+   "wp": 1.0,
+   "margin": 19.7,
+   "brady_starts": 16
+  },
+  {
+   "season": 2008,
+   "team": "NE",
+   "games": 16,
+   "wins": 11.0,
+   "wp": 0.688,
+   "margin": 6.3,
+   "brady_starts": 1
+  },
+  {
+   "season": 2009,
+   "team": "NE",
+   "games": 16,
+   "wins": 10.0,
+   "wp": 0.625,
+   "margin": 8.9,
+   "brady_starts": 16
+  },
+  {
+   "season": 2010,
+   "team": "NE",
+   "games": 16,
+   "wins": 14.0,
+   "wp": 0.875,
+   "margin": 12.8,
+   "brady_starts": 16
+  },
+  {
+   "season": 2011,
+   "team": "NE",
+   "games": 16,
+   "wins": 13.0,
+   "wp": 0.812,
+   "margin": 10.7,
+   "brady_starts": 16
+  },
+  {
+   "season": 2012,
+   "team": "NE",
+   "games": 16,
+   "wins": 12.0,
+   "wp": 0.75,
+   "margin": 14.1,
+   "brady_starts": 16
+  },
+  {
+   "season": 2013,
+   "team": "NE",
+   "games": 16,
+   "wins": 12.0,
+   "wp": 0.75,
+   "margin": 6.6,
+   "brady_starts": 16
+  },
+  {
+   "season": 2014,
+   "team": "NE",
+   "games": 16,
+   "wins": 12.0,
+   "wp": 0.75,
+   "margin": 9.7,
+   "brady_starts": 15
+  },
+  {
+   "season": 2015,
+   "team": "NE",
+   "games": 16,
+   "wins": 12.0,
+   "wp": 0.75,
+   "margin": 9.4,
+   "brady_starts": 16
+  },
+  {
+   "season": 2016,
+   "team": "NE",
+   "games": 16,
+   "wins": 14.0,
+   "wp": 0.875,
+   "margin": 11.9,
+   "brady_starts": 12
+  },
+  {
+   "season": 2017,
+   "team": "NE",
+   "games": 16,
+   "wins": 13.0,
+   "wp": 0.812,
+   "margin": 10.1,
+   "brady_starts": 16
+  },
+  {
+   "season": 2018,
+   "team": "NE",
+   "games": 16,
+   "wins": 11.0,
+   "wp": 0.688,
+   "margin": 6.9,
+   "brady_starts": 16
+  },
+  {
+   "season": 2019,
+   "team": "NE",
+   "games": 16,
+   "wins": 12.0,
+   "wp": 0.75,
+   "margin": 12.2,
+   "brady_starts": 16
+  },
+  {
+   "season": 2020,
+   "team": "NE",
+   "games": 16,
+   "wins": 7.0,
+   "wp": 0.438,
+   "margin": -1.7,
+   "brady_starts": 0
+  },
+  {
+   "season": 2021,
+   "team": "NE",
+   "games": 17,
+   "wins": 10.0,
+   "wp": 0.588,
+   "margin": 9.4,
+   "brady_starts": 0
+  },
+  {
+   "season": 2022,
+   "team": "NE",
+   "games": 17,
+   "wins": 8.0,
+   "wp": 0.471,
+   "margin": 1.0,
+   "brady_starts": 0
+  },
+  {
+   "season": 2023,
+   "team": "NE",
+   "games": 17,
+   "wins": 4.0,
+   "wp": 0.235,
+   "margin": -7.6,
+   "brady_starts": 0
+  }
+ ],
+ "belichick_split": {
+  "with_brady": {
+   "seasons": 18,
+   "wins": 221.0,
+   "games": 288,
+   "wp": 0.767,
+   "margin": 9.5
+  },
+  "without_brady": {
+   "seasons": 6,
+   "wins": 45.0,
+   "games": 99,
+   "wp": 0.455,
+   "margin": 0.6
+  }
+ }
+}
